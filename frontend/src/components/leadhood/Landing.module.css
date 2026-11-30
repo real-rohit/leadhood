@@ -825,6 +825,9 @@
   border-radius: 28px;
   text-align: center;
   color: var(--color-text-inverse);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background: radial-gradient(600px 300px at 20% 0%, color-mix(in srgb, var(--c4) 55%, transparent), transparent),
     radial-gradient(600px 300px at 90% 100%, color-mix(in srgb, var(--c6) 45%, transparent), transparent), var(--c9);
 }
@@ -857,14 +860,246 @@
   font-size: 13px;
 }
 
+
+/* ── Motion (client islands in LandingMotion.tsx) ── */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hero entrance: the h1 only moves (it is the largest paint and never starts hidden). */
+.heroCopy > * {
+  animation: heroIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.heroCopy > :nth-child(2) {
+  animation-name: heroRise;
+  animation-delay: 0.08s;
+}
+.heroCopy > :nth-child(3) {
+  animation-delay: 0.18s;
+}
+.heroCopy > :nth-child(4) {
+  animation-delay: 0.28s;
+}
+.heroCopy > :nth-child(5) {
+  animation-delay: 0.38s;
+}
+@keyframes heroIn {
+  from { opacity: 0; translate: 0 18px; }
+}
+@keyframes heroRise {
+  from { translate: 0 18px; }
+}
+
+/* The word in the headline that cycles */
+.rotator {
+  display: inline-block;
+}
+.rotatorStack {
+  display: inline-grid;
+  white-space: nowrap;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rotatorWord {
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--c8);
+  transition: opacity 0.5s ease, translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rotatorWord[data-state='in'] {
+  opacity: 1;
+  translate: 0 0;
+}
+.rotatorWord[data-state='out'] {
+  opacity: 0;
+  translate: 0 -0.45em;
+}
+.rotatorWord[data-state='wait'] {
+  opacity: 0;
+  translate: 0 0.45em;
+  transition: none;
+}
+
+/* The console's turning light border */
+.consoleFrame {
+  position: relative;
+  min-width: 0;
+  padding: 2px;
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--c9) 18%, transparent), 0 0 0 6px color-mix(in srgb, var(--c4) 14%, transparent);
+}
+.consoleFrame::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, var(--c2) 0 55%, var(--c4) 72%, var(--c8) 82%, var(--c2) 100%);
+  animation: spin 7s linear infinite;
+}
+@keyframes spin {
+  to { rotate: 1turn; }
+}
+.consoleFrame > .console {
+  border-color: transparent;
+  background: var(--card);
+  box-shadow: none;
+}
+
+/* A light that follows the pointer over a card ([data-spot], set by <Spotlight>) */
+.page [data-spot] {
+  position: relative;
+  isolation: isolate;
+}
+.page [data-spot]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c4) 24%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.page [data-spot]:hover::before {
+  opacity: 1;
+}
+.page [data-spot]:hover {
+  border-color: var(--c4);
+}
+
+/* Reveal on scroll: hidden only once JS runs ([data-js]); played once with a 60 ms stagger (--i). */
+.page[data-js] [data-reveal]:not([data-in]) {
+  opacity: 0;
+}
+.page[data-js] [data-reveal][data-in] {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 28px; filter: blur(6px); }
+}
+
+/* Who it is for */
+.audiences {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .audiences {
+    grid-template-columns: 1fr;
+  }
+}
+.audience {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  overflow: hidden;
+  transition: translate 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.audience:hover {
+  translate: 0 -4px;
+  box-shadow: 0 24px 50px color-mix(in srgb, var(--c9) 14%, transparent);
+}
+.audienceBig {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c1) 70%, var(--card)), var(--card) 60%);
+  border-color: var(--c2);
+}
+.audienceTag {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c8);
+  background: var(--c1);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.audienceTitle {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 8px 0 0;
+}
+.audienceList {
+  list-style: none;
+  margin: 8px 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.audienceList li {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.audienceList li::before {
+  content: '✓';
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
+}
+.audience .cta,
+.audience .ghost {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Final CTA: slow light behind the text */
+.aurora {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: radial-gradient(30% 40% at 30% 40%, color-mix(in srgb, var(--c4) 60%, transparent), transparent),
+    radial-gradient(30% 40% at 70% 60%, color-mix(in srgb, var(--c6) 55%, transparent), transparent),
+    radial-gradient(25% 30% at 50% 30%, color-mix(in srgb, var(--c2) 40%, transparent), transparent);
+  filter: blur(30px);
+  animation: spin 24s linear infinite;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .blobA,
   .blobB,
   .blobC,
   .gradientText,
   .pulse,
-  .tickerTrack {
+  .tickerTrack,
+  .heroCopy > *,
+  .consoleFrame::before,
+  .aurora,
+  .page[data-js] [data-reveal][data-in] {
     animation: none;
+  }
+  .page[data-js] [data-reveal]:not([data-in]) {
+    opacity: 1;
+  }
+  .rotatorStack,
+  .rotatorWord,
+  .audience,
+  .page [data-spot]::before {
+    transition: none;
   }
   .step,
   .row {

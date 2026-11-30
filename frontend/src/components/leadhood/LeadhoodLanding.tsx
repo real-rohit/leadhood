@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import styles from './Landing.module.css';
+import { CountUp, RevealRoot, RotatingWord, ScoreDial, Spotlight } from './LandingMotion';
 
 /** Steps from the live dental hunt (2026-11-30), business names replaced with letters. */
 const CONSOLE_STEPS: Array<{ text: string; api: string }> = [
@@ -68,6 +70,37 @@ const COMPARE: Array<[string, string, string]> = [
   ['Staying current', 'Export again later', 'Monitors re-run and alert on new hot leads'],
 ];
 
+/** The marketing kit's reveal contract (data-reveal + --i); primitives.reveal() is client-only. */
+const rv = (i = 0) => ({ 'data-reveal': '', style: { ['--i' as string]: i } as CSSProperties });
+
+/** Who the headline names, in turn. The first one is what screen readers and reduced motion get. */
+const AUDIENCE_WORDS = ['businesses', 'clinics', 'D2C brands', 'cafés', 'enterprises'];
+
+const AUDIENCES: Array<{ tag: string; title: string; text: string; points: string[] }> = [
+  {
+    tag: 'Small business and freelancers',
+    title: 'Your first ten clients, without a sales team',
+    text: 'Name a city and a kind of business. Leadhood does the digging a sales hire would, and you approve every message.',
+    points: [
+      'Set up with one Scrapingdog key; a Gemini or Claude key is optional',
+      'Pay for the searches you run, and cached answers cost little to re-run',
+      'Every opener waits for your approval',
+      'Check hunts on your phone with the Android app',
+    ],
+  },
+  {
+    tag: 'Agencies and enterprise teams',
+    title: 'A pipeline that keeps filling itself',
+    text: 'Run many hunts across cities and industries, share them with your team, and keep watch on the markets that matter.',
+    points: [
+      'Monitors re-run hunts on a schedule and alert on new hot companies',
+      'Team roles: owner, admin, manager and sales agent',
+      'Credit usage per API, and a daily cap on automatic sending',
+      'Keys stay on the server, encrypted, and are never shown again',
+    ],
+  },
+];
+
 const FAQ: Array<[string, string]> = [
   ['How does this help the businesses I find?', 'Each research brief lists what is holding the business back: a weak website, missing from Google or AI answers, unhappy reviews, with the page that shows it. Your first message offers a specific improvement instead of a generic pitch.'],
   ['Where does the data come from?', 'From Scrapingdog’s APIs at the moment you run a hunt: Google Maps, Search, AI Overview, AI Mode, Jobs, News, Maps Reviews, LinkedIn company profiles and Web Scraping. Leadhood keeps no database of its own.'],
@@ -79,7 +112,7 @@ const FAQ: Array<[string, string]> = [
 
 export default function LeadhoodLanding() {
   return (
-    <main className={styles.page}>
+    <RevealRoot className={styles.page}>
       <div className={styles.mesh} aria-hidden>
         <span className={styles.blobA} />
         <span className={styles.blobB} />
@@ -92,6 +125,7 @@ export default function LeadhoodLanding() {
             <img src="/brand/leadhood-wordmark.svg" alt="Leadhood" />
           </Link>
           <span className={styles.navLinks}>
+            <a className={styles.link} href="#who">Who it’s for</a>
             <a className={styles.link} href="#how">How it works</a>
             <a className={styles.link} href="#signals">Signals</a>
             <a className={styles.link} href="#data">Data</a>
@@ -108,7 +142,8 @@ export default function LeadhoodLanding() {
             <span className={styles.pulse} /> Live Google data · 9 Scrapingdog APIs
           </span>
           <h1 className={styles.h1}>
-            Find businesses ready to grow — <span className={styles.gradientText}>and show them how.</span>
+            Find <RotatingWord words={AUDIENCE_WORDS} /> ready to grow —{' '}
+            <span className={styles.gradientText}>and show them how.</span>
           </h1>
           <p className={styles.lead}>
             Type who you want to help. An AI agent hunts Google Maps, Search, AI answers, Jobs and News for businesses
@@ -124,7 +159,8 @@ export default function LeadhoodLanding() {
           </p>
         </div>
 
-        <div className={styles.console} aria-label="A hunt running">
+        <Spotlight className={styles.consoleFrame}>
+        <div className={styles.console} aria-label="A hunt running" data-spot="">
           <div className={styles.consoleBar}>
             <span className={styles.dots}><i /><i /><i /></span>
             <span className={styles.consoleTitle}>Hunt · Dental clinics in Pune with weak websites</span>
@@ -153,6 +189,7 @@ export default function LeadhoodLanding() {
             ))}
           </div>
         </div>
+        </Spotlight>
       </section>
 
       <div className={styles.ticker} aria-label="Signals Leadhood finds">
@@ -172,20 +209,42 @@ export default function LeadhoodLanding() {
           ['0', 'scores made up by the AI'],
           ['87', 'credits for 15 clinics, live'],
           ['40+', 'is hot: several real reasons to talk now'],
-        ].map(([n, t]) => (
-          <div key={t} className={styles.stat}>
-            <div className={styles.statN}>{n}</div>
+        ].map(([n, t], i) => (
+          <div key={t} className={styles.stat} {...rv(i)}>
+            <CountUp className={styles.statN} value={n} />
             <div className={styles.statT}>{t}</div>
           </div>
         ))}
       </section>
 
+      <section className={styles.section} id="who">
+        <h2 className={styles.h2} {...rv()}>From a one-person agency to a full sales team</h2>
+        <p className={styles.sub} {...rv(1)}>
+          The same live hunt at any size. You pay Scrapingdog for the searches you run, not a fee for every seat.
+        </p>
+        <Spotlight className={styles.audiences}>
+          {AUDIENCES.map((a, i) => (
+            <article key={a.tag} className={`${styles.audience} ${i === 1 ? styles.audienceBig : ''}`} data-spot="" {...rv(i + 2)}>
+              <span className={styles.audienceTag}>{a.tag}</span>
+              <h3 className={styles.audienceTitle}>{a.title}</h3>
+              <p className={styles.cardText}>{a.text}</p>
+              <ul className={styles.audienceList}>
+                {a.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+              <a className={i === 1 ? styles.cta : styles.ghost} href="/register">Start a hunt</a>
+            </article>
+          ))}
+        </Spotlight>
+      </section>
+
       <section className={styles.section} id="how">
-        <h2 className={styles.h2}>From one sentence to a ranked list</h2>
-        <p className={styles.sub}>Five steps, all of them visible while they happen.</p>
+        <h2 className={styles.h2} {...rv()}>From one sentence to a ranked list</h2>
+        <p className={styles.sub} {...rv(1)}>Five steps, all of them visible while they happen.</p>
         <div className={styles.timeline}>
           {STEPS.map((s, i) => (
-            <div key={s.title} className={styles.tStep}>
+            <div key={s.title} className={styles.tStep} {...rv(i + 2)}>
               <span className={styles.tNo}>{i + 1}</span>
               <div className={styles.cardTitle}>{s.title}</div>
               <div className={styles.cardText}>{s.text}</div>
@@ -197,18 +256,13 @@ export default function LeadhoodLanding() {
       <section className={styles.section} id="signals">
         <div className={styles.split}>
           <div>
-            <h2 className={styles.h2}>Every point is something you can help fix</h2>
-            <p className={styles.sub}>
+            <h2 className={styles.h2} {...rv()}>Every point is something you can help fix</h2>
+            <p className={styles.sub} {...rv(1)}>
               Scores are added up in code from what Scrapingdog returned, capped per type, so no single loud signal fills
               the score. Hot starts at 40.
             </p>
-            <div className={styles.dialWrap}>
-              <div className={styles.dial} style={{ ['--v' as string]: 43 }}>
-                <div className={styles.dialInner}>
-                  <span className={styles.dialN}>43</span>
-                  <span className={styles.dialL}>Hot</span>
-                </div>
-              </div>
+            <div className={styles.dialWrap} {...rv(2)}>
+              <ScoreDial score={43} label="Hot" />
               <div className={styles.dialNotes}>
                 <div><b>+15</b> weak website <span>· Web Scraping</span></div>
                 <div><b>+10</b> not on Google <span>· Google Search</span></div>
@@ -217,9 +271,9 @@ export default function LeadhoodLanding() {
               </div>
             </div>
           </div>
-          <div className={styles.bento}>
-            {SIGNALS.map((s) => (
-              <div key={s.name} className={`${styles.bentoCard} ${styles[`tone_${s.tone}`]}`}>
+          <Spotlight className={styles.bento}>
+            {SIGNALS.map((s, i) => (
+              <div key={s.name} className={`${styles.bentoCard} ${styles[`tone_${s.tone}`]}`} data-spot="" {...rv(i)}>
                 <div className={styles.bentoTop}>
                   <span className={styles.cardTitle}>{s.name}</span>
                   <span className={styles.pts}>{s.pts}</span>
@@ -227,28 +281,28 @@ export default function LeadhoodLanding() {
                 <div className={styles.cardText}>{s.text}</div>
               </div>
             ))}
-          </div>
+          </Spotlight>
         </div>
       </section>
 
       <section className={styles.section} id="data">
-        <h2 className={styles.h2}>Nine Scrapingdog APIs, one hunt</h2>
-        <p className={styles.sub}>Each API is one tool the agent can call. Answers are cached and every credit is counted per API.</p>
-        <div className={styles.grid}>
+        <h2 className={styles.h2} {...rv()}>Nine Scrapingdog APIs, one hunt</h2>
+        <p className={styles.sub} {...rv(1)}>Each API is one tool the agent can call. Answers are cached and every credit is counted per API.</p>
+        <Spotlight className={styles.grid}>
           {APIS.map(([name, what], i) => (
-            <div key={name} className={styles.apiCard}>
+            <div key={name} className={styles.apiCard} data-spot="" {...rv(i)}>
               <span className={styles.apiNo}>{String(i + 1).padStart(2, '0')}</span>
               <div className={styles.cardTitle}>{name}</div>
               <div className={styles.cardText}>{what}</div>
             </div>
           ))}
-        </div>
+        </Spotlight>
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.h2}>Not another lead list</h2>
-        <p className={styles.sub}>What changes when leads come from live signals instead of a database.</p>
-        <div className={styles.compare} role="table">
+        <h2 className={styles.h2} {...rv()}>Not another lead list</h2>
+        <p className={styles.sub} {...rv(1)}>What changes when leads come from live signals instead of a database.</p>
+        <div className={styles.compare} role="table" {...rv(2)}>
           <div className={styles.cHead} role="row">
             <span role="columnheader" />
             <span role="columnheader">Lead databases</span>
@@ -265,14 +319,14 @@ export default function LeadhoodLanding() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.h2}>You stay in charge</h2>
+        <h2 className={styles.h2} {...rv()}>You stay in charge</h2>
         <div className={styles.modes}>
           {[
             ['Watch', 'Find and score only. No openers.'],
             ['Approve first', 'The default. Every opener waits for you.'],
             ['Automatic', 'Approves openers up to a daily cap you set.'],
           ].map(([t, d], i) => (
-            <div key={t} className={`${styles.mode} ${i === 1 ? styles.modeOn : ''}`}>
+            <div key={t} className={`${styles.mode} ${i === 1 ? styles.modeOn : ''}`} {...rv(i + 1)}>
               <div className={styles.cardTitle}>{t}</div>
               <div className={styles.cardText}>{d}</div>
             </div>
@@ -284,10 +338,10 @@ export default function LeadhoodLanding() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.h2}>Questions</h2>
+        <h2 className={styles.h2} {...rv()}>Questions</h2>
         <div className={styles.faq}>
-          {FAQ.map(([q, a]) => (
-            <details key={q} className={styles.faqItem}>
+          {FAQ.map(([q, a], i) => (
+            <details key={q} className={styles.faqItem} {...rv(i + 1)}>
               <summary>{q}</summary>
               <p>{a}</p>
             </details>
@@ -295,7 +349,8 @@ export default function LeadhoodLanding() {
         </div>
       </section>
 
-      <section className={styles.finalCta}>
+      <section className={styles.finalCta} {...rv()}>
+        <span className={styles.aurora} aria-hidden />
         <h2 className={styles.finalH}>Your next customers are ready to grow. Show them how.</h2>
         <p className={styles.finalP}>Set up in minutes with your Scrapingdog key. A Gemini or Claude key is optional.</p>
         <div className={styles.ctaRow}>
@@ -305,6 +360,6 @@ export default function LeadhoodLanding() {
       </section>
 
       <footer className={styles.footer}>Leadhood · hackathon edition, built on the VentaIQ platform and Scrapingdog</footer>
-    </main>
+    </RevealRoot>
   );
 }
