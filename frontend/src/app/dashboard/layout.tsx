@@ -1001,7 +1001,7 @@ export default function DashboardLayout({
         <SuperAdminElevationBanner showConsoleLink />
         {pathname !== '/dashboard/onboarding' && (
           <div style={{ padding: pathname.includes('/operations/forms/builder') ? '4px 8px 0' : '8px 16px 0' }}>
-            <TrialBanner
+            {!LEADHOOD_FOCUS && <TrialBanner
               subscription={userProfile?.subscription}
               onboarding={userProfile?.onboardingSummary}
               onOpenSetup={() => router.push('/dashboard/onboarding')}
@@ -1010,7 +1010,7 @@ export default function DashboardLayout({
                   ? () => router.push('/dashboard/settings/billing')
                   : undefined
               }
-            />
+            />}
             {!LEADHOOD_FOCUS && pathname !== '/dashboard/settings/billing' && <AiCreditsBanner />}
           </div>
         )}
