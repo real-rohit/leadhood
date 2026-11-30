@@ -26,3 +26,4 @@ scripts/i18n/missing.json
 **/.env
 **/.env.local
 !**/.env.example
+dist-apk/

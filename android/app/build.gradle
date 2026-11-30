@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ai.leadhood.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ai.leadhood.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'LEADHOOD_URL', "\"${project.findProperty('leadhoodUrl') ?: 'https://leadhood-web.onrender.com'}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Release signing comes from Gradle properties (never committed):
+    // -PleadhoodKeystore=/path/key.jks -PleadhoodKeystorePassword=... -PleadhoodKeyAlias=... -PleadhoodKeyPassword=...
+    signingConfigs {
+        release {
+            if (project.hasProperty('leadhoodKeystore')) {
+                storeFile file(project.property('leadhoodKeystore'))
+                storePassword project.property('leadhoodKeystorePassword')
+                keyAlias project.property('leadhoodKeyAlias')
+                keyPassword project.property('leadhoodKeyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (project.hasProperty('leadhoodKeystore')) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

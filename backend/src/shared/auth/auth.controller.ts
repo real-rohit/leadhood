@@ -48,7 +48,8 @@ import {
 import { countUsersByPhone, findUserByPhone } from './phone-login.util';
 
 /** Website sign-ups per IP per hour (stops scripted sign-up floods). */
-const SIGNUPS_PER_IP_PER_HOUR = 5;
+// Several judges or a team often share one office network: 30 an hour, or SIGNUPS_PER_IP_PER_HOUR.
+const SIGNUPS_PER_IP_PER_HOUR = Math.max(1, Number(process.env.SIGNUPS_PER_IP_PER_HOUR) || 30);
 
 @Controller('auth')
 export class AuthController {

@@ -31,6 +31,9 @@ services:
         value: "22"
       - key: NODE_ENV
         value: production
+      # VentaIQ's local-embedding package must not download CUDA binaries at install time.
+      - key: npm_config_onnxruntime_node_install
+        value: skip
       - key: DATABASE_URL
         fromDatabase:
           name: leadhood-db
