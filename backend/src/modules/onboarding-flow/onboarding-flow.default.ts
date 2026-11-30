@@ -39,7 +39,7 @@ const BUILTIN = {
         },
       ],
       instructions:
-        'Unofficial: ask a short name for the number (offer the business name as a chip), then run_tool create_whatsapp_instance {name, provider:"evolution"}, then show_whatsapp_qr with the returned id. Tell them: WhatsApp → Linked devices → Link a device → scan. On the same phone, they tap "Use phone number instead" on the card. Wait for "WhatsApp connected" before moving on; if they say it failed, show_whatsapp_qr again.\nOfficial: call show_doubletick_form. The key is typed in the card, never in the chat. Wait for "DoubleTick connected".',
+        'Unofficial: ask a short name for the number (offer the business name as a chip), then run_tool create_whatsapp_instance {name, provider:"evolution"}, then show_whatsapp_qr with the returned id. Tell them: WhatsApp → Linked devices → Link a device → scan. On the same phone, they tap "Use phone number instead" on the card. Wait for "WhatsApp connected" before moving on; if they say it failed, show_whatsapp_qr again. If create_whatsapp_instance returns an error, do not retry it and do not guess a cause (never ask about phone numbers or regions): tell them the reason from the error in one line and offer "Official WhatsApp API (DoubleTick)" | "Try the QR again" as chips.\nOfficial: call show_doubletick_form. The key is typed in the card, never in the chat. Wait for "DoubleTick connected".',
       required: true,
       enabled: true,
       statusSteps: ['whatsapp_connected'],

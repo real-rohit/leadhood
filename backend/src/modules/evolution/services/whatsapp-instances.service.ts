@@ -6,7 +6,15 @@ import {
   BadRequestException,
   ForbiddenException,
   Optional,
+  ServiceUnavailableException,
 } from '@nestjs/common';
+
+/** Shown when this server has no WhatsApp Web (QR) service configured. */
+export const WHATSAPP_WEB_NOT_SET_UP =
+  'Unofficial WhatsApp (QR) is not set up on this Leadhood server, so a QR number cannot be added here. Use the Official WhatsApp API (DoubleTick) instead.';
+/** Shown when the WhatsApp Web (QR) service did not answer. */
+export const WHATSAPP_WEB_UNREACHABLE =
+  'Could not reach the WhatsApp Web (QR) service. Try again in a minute, or use the Official WhatsApp API (DoubleTick) instead.';
 import { PlanLimitsService } from '../../billing/plan-limits.service.js';
 import {
   hideForNewInstancePhone,
@@ -174,8 +182,19 @@ export class WhatsappInstancesService {
       return { ...instance, webhookConfigured };
     }
 
-    // Create in Evolution API
-    await this.evolutionProvider.createInstance(providerInstanceId);
+    // Create in Evolution API. A missing or unreachable WhatsApp Web service gets a plain reason
+    // (the AI Agent shows it to the owner instead of guessing at phone numbers or regions).
+    if (!this.evolutionApiClient.isConfigured()) {
+      throw new ServiceUnavailableException(WHATSAPP_WEB_NOT_SET_UP);
+    }
+    try {
+      await this.evolutionProvider.createInstance(providerInstanceId);
+    } catch (error: any) {
+      if (!error?.response) {
+        throw new ServiceUnavailableException(WHATSAPP_WEB_UNREACHABLE);
+      }
+      throw error;
+    }
 
     // Set Webhooks
     const webhookUrl = `${this.backendUrl}/api/webhooks/evolution`;

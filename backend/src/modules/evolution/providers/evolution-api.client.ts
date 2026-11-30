@@ -43,6 +43,11 @@ export class EvolutionApiClient {
     this.latencySampler.hookAxios(this.httpService.axiosRef, 'evolution');
   }
 
+  /** False when this server has no WhatsApp Web (Evolution) service set up (no EVOLUTION_API_URL). */
+  isConfigured(): boolean {
+    return /^https?:\/\//i.test(String(this.apiUrl ?? '').trim());
+  }
+
   private get headers() {
     return {
       apikey: this.apiKey,
