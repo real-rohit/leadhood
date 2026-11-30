@@ -20,7 +20,7 @@ export async function GET() {
   const body = [
     '# Leadhood',
     '',
-    '> An AI platform that sells on WhatsApp for Indian MSMEs (small and medium businesses): every WhatsApp enquiry captured as a lead, an AI sales agent that replies and follows up, a website and blog builder, and tracking of which posts and ads bring sales.',
+    "> An AI agent that finds businesses ready to grow, and shows them how: it checks businesses live on Google through Scrapingdog's APIs (Maps, Search, AI Overview, AI Mode, reviews, jobs, news, company profiles, websites), scores each one with the source of every point, and writes a first message that offers the fix.",
     '',
     `- Website: ${MARKETING_ORIGIN}`,
     `- Pricing: ${MARKETING_ORIGIN}/pricing`,

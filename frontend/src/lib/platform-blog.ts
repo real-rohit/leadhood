@@ -24,7 +24,13 @@ const NAV = [
 /** `path` is the blog address: /blog, /blog/<slug>, /blog/tag/<tag> or /blog/category/<category>. Null when there's none. */
 export async function fetchPlatformBlog(path: string): Promise<PublicPageResponse | null> {
   const suffix = path.replace(/^\/blog/, '');
-  const res = await fetch(`${serverApiBase()}/public/blog${suffix}`, { next: { revalidate: 300, tags: ['platform-blog'] } });
+  // A short timeout: a build or page must never hang on an API that is still waking up.
+  let res: Response;
+  try {
+    res = await fetch(`${serverApiBase()}/public/blog${suffix}`, { next: { revalidate: 300, tags: ['platform-blog'] }, signal: AbortSignal.timeout(8000) });
+  } catch {
+    return null; // API asleep or unreachable: no blog rather than a broken page
+  }
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Blog API ${res.status}`);
   const page = (await res.json()) as PublicPageResponse['page'];
@@ -34,7 +40,7 @@ export async function fetchPlatformBlog(path: string): Promise<PublicPageRespons
 /** Blog addresses for the sitemap; empty when Leadhood's blog isn't set up. */
 export async function platformBlogSitemap(): Promise<{ path: string; updatedAt: string }[]> {
   try {
-    const res = await fetch(`${serverApiBase()}/public/blog/sitemap`, { next: { revalidate: 3600, tags: ['platform-blog'] } });
+    const res = await fetch(`${serverApiBase()}/public/blog/sitemap`, { next: { revalidate: 3600, tags: ['platform-blog'] }, signal: AbortSignal.timeout(8000) });
     return res.ok ? ((await res.json()) as { path: string; updatedAt: string }[]) : [];
   } catch {
     return [];
