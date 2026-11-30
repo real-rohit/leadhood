@@ -23,7 +23,8 @@ services:
     plan: free
     region: singapore
     rootDir: backend
-    buildCommand: npm ci --include=dev && npm run build
+    # The full TypeScript compile needs more than Node's default 2 GB heap (build machine only).
+    buildCommand: npm ci --include=dev && NODE_OPTIONS=--max-old-space-size=6144 npm run build
     startCommand: node scripts/migrate-lf.mjs && node --max-old-space-size=400 dist/src/main.js
     healthCheckPath: /api/health
     envVars:

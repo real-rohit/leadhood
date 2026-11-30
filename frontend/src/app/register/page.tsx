@@ -149,14 +149,14 @@ export default function RegisterPage() {
 
         <figure className="reg-shot">
           <img
-            src="/marketing/crop-chat.webp"
-            alt="Leadhood chat: a customer asks for a rate, and the AI assistant replies with context"
-            width={1272}
-            height={1060}
+            src="/marketing/leadhood-brief.webp"
+            alt="Leadhood research brief: a Pune dental clinic scored 43, with each gap, its source and a first message that offers the fix"
+            width={900}
+            height={886}
             loading="eager"
             decoding="async"
           />
-          <figcaption>Real product screen · demo workspace</figcaption>
+          <figcaption>Real product screen · live demo hunt</figcaption>
         </figure>
       </aside>
 

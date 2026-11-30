@@ -1,0 +1,56 @@
+{
+  "s01": {
+    "text": "Every morning, agencies open a list of five hundred businesses and ask: who do I call, and what do I even say?",
+    "seconds": 8.39,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s02": {
+    "text": "Meanwhile, good businesses lose customers to gaps they can't see.",
+    "seconds": 4.87,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s04": {
+    "text": "Leadhood finds businesses ready to grow, and shows them how.",
+    "seconds": 4.14,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s05": {
+    "text": "You describe who you want to help. An AI agent plans live research on nine Scrapingdog APIs.",
+    "seconds": 7.57,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s06": {
+    "text": "Sign up, and connect your own Scrapingdog key. Leadhood tests it before saving it.",
+    "seconds": 5.6,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s07": {
+    "text": "Then just say who to find, in plain words.",
+    "seconds": 3.38,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s08": {
+    "text": "The agent picks each Scrapingdog call itself: Maps, Search, AI Mode, reviews, jobs and news. You watch every step, live.",
+    "seconds": 11.98,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s09": {
+    "text": "Every company gets a score, and every point is a real gap or buying moment, with its source.",
+    "seconds": 6.81,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s10": {
+    "text": "Leadhood writes a first message that offers the fix. Nothing is sent until you approve it.",
+    "seconds": 6.01,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  }
+}

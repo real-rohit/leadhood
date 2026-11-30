@@ -29,7 +29,7 @@ export const MESSAGES = m({
   'webAuthOtp.signup.create': { english: "Create workspace", hinglish: "Workspace banao", hindi: "वर्कस्पेस बनाएँ" },
   'webAuthOtp.signup.noPassword': { english: "No password needed now. You can set one later in My preferences.", hinglish: "Abhi password ki zaroorat nahi. Baad mein My preferences mein set kar sakte ho.", hindi: "अभी पासवर्ड की ज़रूरत नहीं। बाद में My preferences में सेट कर सकते हैं।" },
   'webAuthOtp.register.title': { english: "Create your Leadhood workspace", hinglish: "Apna Leadhood workspace banao", hindi: "अपना Leadhood वर्कस्पेस बनाएँ" },
-  'webAuthOtp.register.trial': { english: "{days}-day free trial. It starts when you connect WhatsApp or Instagram.", hinglish: "{days} din ka free trial. Ye WhatsApp ya Instagram connect karne par shuru hoga.", hindi: "{days} दिन का मुफ़्त ट्रायल। यह WhatsApp या Instagram जोड़ने पर शुरू होगा।" },
+  'webAuthOtp.register.trial': { english: "Free to use. Bring your own Scrapingdog API key and start hunting.", hinglish: "Free hai. Apni Scrapingdog API key lao aur hunting shuru karo.", hindi: "मुफ़्त है। अपनी Scrapingdog API key लाएँ और हंटिंग शुरू करें।" },
   'webAuthOtp.register.useEmail': { english: "Sign up with email and password instead", hinglish: "Email aur password se sign up karo", hindi: "ईमेल और पासवर्ड से साइन अप करें" },
   'webAuthOtp.register.useWhatsapp': { english: "Sign up with a WhatsApp code instead", hinglish: "WhatsApp code se sign up karo", hindi: "WhatsApp कोड से साइन अप करें" },
   'webAuthOtp.trial.waiting': { english: "Free trial starts when you connect WhatsApp or Instagram", hinglish: "Free trial WhatsApp ya Instagram connect karne par shuru hoga", hindi: "मुफ़्त ट्रायल WhatsApp या Instagram जोड़ने पर शुरू होगा" },
