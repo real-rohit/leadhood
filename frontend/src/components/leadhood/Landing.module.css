@@ -1,17 +1,32 @@
-/* Leadhood landing. Colours only through theme variables (Bright Cyan ramp = --mantine-color-bubble-*). */
+/* Leadhood landing, sci-fi edition. Colours only through theme variables: deep space from the
+   navy ramp (--mantine-color-series2-*), neon from the cyan ramp (--mantine-color-primary-*),
+   rose (highlight) and gold (accent) as second lights. The app is light-only, so the page sets
+   its own dark pairs here. */
 .page {
-  --c0: var(--mantine-color-bubble-0, var(--color-marketing-hero-bg));
-  --c1: var(--mantine-color-bubble-1, var(--color-action-primary-soft));
-  --c2: var(--mantine-color-bubble-2, var(--color-action-primary-soft));
-  --c4: var(--mantine-color-bubble-4, var(--color-marketing-cta-fill));
-  --c6: var(--mantine-color-bubble-6, var(--color-marketing-cta-fill));
-  --c7: var(--mantine-color-bubble-7, var(--color-action-primary));
-  --c8: var(--mantine-color-bubble-8, var(--color-action-primary));
-  --c9: var(--mantine-color-bubble-9, var(--color-action-primary-hover));
-  --ink: var(--color-text-primary);
-  --ink2: var(--color-text-secondary);
-  --card: var(--color-bg-card);
-  --line: var(--color-border-default);
+  --c0: var(--mantine-color-series2-9, var(--color-bg-inverse));
+  --c1: color-mix(in srgb, var(--mantine-color-primary-6) 14%, transparent);
+  --c2: color-mix(in srgb, var(--mantine-color-primary-6) 32%, transparent);
+  --c4: var(--mantine-color-primary-4, var(--color-marketing-cta-fill));
+  --c6: var(--mantine-color-primary-6, var(--color-marketing-cta-fill));
+  --c7: var(--mantine-color-primary-5, var(--color-action-primary));
+  --c8: var(--mantine-color-primary-3, var(--color-marketing-cta-fill));
+  --c9: var(--mantine-color-primary-2, var(--color-marketing-cta-fill));
+  --rose: var(--mantine-color-highlight-3);
+  --rose2: var(--mantine-color-highlight-5);
+  --gold: var(--mantine-color-accent-3);
+  --space: var(--mantine-color-series2-9, var(--color-bg-inverse));
+  --space2: var(--mantine-color-series2-8, var(--color-bg-inverse));
+  --space3: var(--mantine-color-series2-6, var(--color-bg-inverse));
+  --ink: var(--color-text-inverse);
+  --ink2: color-mix(in srgb, var(--color-text-inverse) 70%, var(--space));
+  --card: color-mix(in srgb, var(--mantine-color-series2-7) 70%, transparent);
+  --cardSolid: var(--space2);
+  --line: color-mix(in srgb, var(--mantine-color-primary-6) 22%, transparent);
+  --ok-bg: color-mix(in srgb, var(--mantine-color-success-4) 24%, transparent);
+  --ok-fg: var(--mantine-color-success-2);
+  --warn-bg: color-mix(in srgb, var(--mantine-color-caution-4) 26%, transparent);
+  --warn-fg: var(--mantine-color-caution-2);
+  --mono: var(--font-family-mono);
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
@@ -350,8 +365,8 @@
   display: grid;
   place-items: center;
   font-size: 11px;
-  background: var(--color-status-success-bg);
-  color: var(--color-status-success-fg);
+  background: var(--ok-bg);
+  color: var(--ok-fg);
 }
 .stepText {
   flex: 1;
@@ -393,15 +408,15 @@
   font-variant-numeric: tabular-nums;
 }
 .hot {
-  background: var(--color-status-success-bg);
-  color: var(--color-status-success-fg);
+  background: var(--ok-bg);
+  color: var(--ok-fg);
 }
 .warm {
-  background: var(--color-status-caution-bg);
-  color: var(--color-status-caution-fg);
+  background: var(--warn-bg);
+  color: var(--warn-fg);
 }
 .cold {
-  background: var(--color-bg-subtle);
+  background: var(--c1);
   color: var(--ink2);
 }
 .co {
@@ -597,7 +612,7 @@
   width: 128px;
   height: 128px;
   border-radius: 50%;
-  background: var(--card);
+  background: var(--cardSolid);
   display: grid;
   place-items: center;
   align-content: center;
@@ -610,7 +625,7 @@
 .dialL {
   font-size: 13px;
   font-weight: 700;
-  color: var(--color-status-success-fg);
+  color: var(--ok-fg);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -660,12 +675,12 @@
   white-space: nowrap;
 }
 .tone_hot .pts {
-  background: var(--color-status-success-bg);
-  color: var(--color-status-success-fg);
+  background: var(--ok-bg);
+  color: var(--ok-fg);
 }
 .tone_warm .pts {
-  background: var(--color-status-caution-bg);
-  color: var(--color-status-caution-fg);
+  background: var(--warn-bg);
+  color: var(--warn-fg);
 }
 .tone_info .pts {
   background: var(--c1);
@@ -726,7 +741,10 @@
   font-weight: 750;
   font-size: 14px;
   color: var(--ink2);
-  background: var(--color-bg-subtle);
+  background: var(--c1);
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 .cRow + .cRow,
 .cHead + .cRow {
@@ -953,7 +971,7 @@
 .consoleFrame > .console[data-spot]:hover {
   border-radius: var(--radius-lg);
   border-color: transparent;
-  background: var(--card);
+  background: var(--cardSolid);
   box-shadow: none;
 }
 
@@ -1060,8 +1078,8 @@
   display: grid;
   place-items: center;
   font-size: 11px;
-  background: var(--color-status-success-bg);
-  color: var(--color-status-success-fg);
+  background: var(--ok-bg);
+  color: var(--ok-fg);
 }
 .audience .cta,
 .audience .ghost {
@@ -1082,6 +1100,234 @@
   pointer-events: none;
 }
 
+
+/* ══ Sci-fi layer: space, neon and HUD details over the rules above ══ */
+.page {
+  isolation: isolate;
+  background: radial-gradient(1100px 700px at 75% -10%, color-mix(in srgb, var(--space3) 75%, transparent), transparent),
+    radial-gradient(900px 600px at 0% 30%, color-mix(in srgb, var(--rose2) 14%, transparent), transparent), var(--space);
+}
+.page ::selection {
+  background: color-mix(in srgb, var(--c6) 40%, transparent);
+  color: var(--ink);
+}
+
+/* Stars: three layers of dots that twinkle out of step */
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(1px 1px at 20px 40px, var(--ink), transparent),
+    radial-gradient(1px 1px at 140px 120px, var(--c8), transparent),
+    radial-gradient(1.5px 1.5px at 260px 60px, var(--ink), transparent),
+    radial-gradient(1px 1px at 330px 210px, var(--rose), transparent),
+    radial-gradient(1px 1px at 80px 260px, var(--c9), transparent),
+    radial-gradient(1.5px 1.5px at 200px 320px, var(--ink), transparent);
+  background-size: 360px 360px;
+  opacity: 0.5;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 0.6; }
+}
+
+/* Glow blobs in neon colours */
+.blobA,
+.blobB,
+.blobC {
+  opacity: 0.4;
+  mix-blend-mode: screen;
+}
+.blobA {
+  background: var(--c6);
+}
+.blobB {
+  background: var(--rose2);
+}
+.blobC {
+  background: var(--space3);
+  opacity: 0.7;
+}
+
+/* A neon grid floor that runs toward you under the hero */
+.mesh::after {
+  inset: auto -30% 0 -30%;
+  height: 46%;
+  background-image: linear-gradient(color-mix(in srgb, var(--c6) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c6) 40%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, var(--ink) 15%, transparent 85%);
+  animation: floor 3.2s linear infinite;
+}
+@keyframes floor {
+  to { background-position: 0 64px; }
+}
+
+/* Nav: dark glass */
+.navWrap {
+  background: color-mix(in srgb, var(--space) 62%, transparent);
+  border-bottom-color: var(--line);
+}
+
+/* Type: glowing headline, vibrant gradient, HUD readouts in mono */
+.h1 {
+  text-shadow: 0 0 48px color-mix(in srgb, var(--c6) 30%, transparent);
+}
+.gradientText {
+  background-image: linear-gradient(100deg, var(--c4), var(--rose) 40%, var(--gold) 65%, var(--c4) 100%);
+  text-shadow: none;
+}
+.rotatorWord {
+  color: var(--c4);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--c6) 55%, transparent);
+}
+.h2 {
+  text-shadow: 0 0 30px color-mix(in srgb, var(--c6) 18%, transparent);
+}
+.eyebrow,
+.audienceTag,
+.apiNo,
+.consoleBar,
+.api,
+.tag,
+.pts,
+.tNo {
+  font-family: var(--mono);
+}
+.eyebrow,
+.audienceTag,
+.apiNo {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.eyebrow {
+  background: var(--c1);
+  border-color: var(--c2);
+  color: var(--c8);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--c6) 20%, transparent);
+}
+.statN {
+  background-image: linear-gradient(135deg, var(--c4), var(--rose));
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--c6) 35%, transparent));
+}
+
+/* Buttons: neon fill with a slow pulse; ghost buttons as glass */
+.cta {
+  animation: neon 3s ease-in-out infinite;
+}
+@keyframes neon {
+  0%, 100% { box-shadow: 0 0 18px color-mix(in srgb, var(--c6) 45%, transparent), 0 0 0 0 color-mix(in srgb, var(--c6) 0%, transparent); }
+  50% { box-shadow: 0 0 34px color-mix(in srgb, var(--c6) 70%, transparent), 0 0 0 6px color-mix(in srgb, var(--c6) 12%, transparent); }
+}
+.ghost {
+  background: color-mix(in srgb, var(--space2) 60%, transparent);
+  border-color: var(--c2);
+  backdrop-filter: blur(8px);
+}
+.ghost:hover {
+  border-color: var(--c6);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--c6) 25%, transparent);
+}
+
+/* HUD cards: square-ish corners with neon brackets */
+.stat,
+.tStep,
+.apiCard,
+.mode {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(var(--c6), var(--c6)) top left / 16px 1px no-repeat,
+    linear-gradient(var(--c6), var(--c6)) top left / 1px 16px no-repeat,
+    linear-gradient(var(--c6), var(--c6)) bottom right / 16px 1px no-repeat,
+    linear-gradient(var(--c6), var(--c6)) bottom right / 1px 16px no-repeat, var(--card);
+  backdrop-filter: blur(6px);
+}
+.bentoCard,
+.audience,
+.faqItem,
+.compare {
+  backdrop-filter: blur(6px);
+}
+.page [data-spot]:hover {
+  box-shadow: 0 0 0 1px var(--c6), 0 0 36px color-mix(in srgb, var(--c6) 28%, transparent);
+}
+.modeOn {
+  box-shadow: 0 0 0 1px var(--c6), 0 0 30px color-mix(in srgb, var(--c6) 30%, transparent);
+}
+.audienceBig {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--rose2) 22%, var(--space2)), var(--space2) 65%);
+  border-color: color-mix(in srgb, var(--rose) 45%, transparent);
+}
+
+/* Live console: a scan line passes over it */
+.console::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--c6) 4%, transparent) 3px 4px),
+    linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--c6) 10%, transparent) 50%, transparent 100%) 0 0 / 100% 30% no-repeat;
+  animation: scan 4.5s linear infinite;
+}
+@keyframes scan {
+  from { background-position: 0 0, 0 -40%; }
+  to { background-position: 0 0, 0 140%; }
+}
+.consoleFrame::before {
+  background: conic-gradient(from 0deg, var(--space3) 0 50%, var(--c6) 68%, var(--rose) 80%, var(--gold) 88%, var(--space3) 100%);
+}
+
+/* Timeline: data flowing along the line */
+.timeline::before {
+  background: linear-gradient(90deg, var(--c2), var(--c6), var(--rose), var(--c6), var(--c2)) 0 0 / 200% 100%;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c6) 50%, transparent);
+  animation: flow 3s linear infinite;
+}
+@keyframes flow {
+  to { background-position: 200% 0; }
+}
+.tNo {
+  background: linear-gradient(135deg, var(--c4), var(--rose));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c6) 40%, transparent);
+}
+
+/* Dial and ticker glow */
+.dial {
+  background: conic-gradient(var(--c6), var(--rose) calc(var(--v) * 1%), var(--c1) 0);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--c6) 35%, transparent);
+}
+.ticker {
+  border-color: var(--c2);
+  background: color-mix(in srgb, var(--space2) 55%, transparent);
+}
+.tickerDot {
+  box-shadow: 0 0 10px var(--c6);
+}
+
+/* Final call to action: a nebula */
+.finalCta {
+  color: var(--ink);
+  border: 1px solid var(--c2);
+  background: radial-gradient(600px 300px at 15% 0%, color-mix(in srgb, var(--c6) 35%, transparent), transparent),
+    radial-gradient(600px 300px at 90% 100%, color-mix(in srgb, var(--rose2) 45%, transparent), transparent), var(--space2);
+  box-shadow: 0 0 80px color-mix(in srgb, var(--c6) 18%, transparent);
+}
+.aurora {
+  background: radial-gradient(30% 40% at 30% 40%, color-mix(in srgb, var(--c6) 45%, transparent), transparent),
+    radial-gradient(30% 40% at 70% 60%, color-mix(in srgb, var(--rose2) 50%, transparent), transparent),
+    radial-gradient(25% 30% at 50% 30%, color-mix(in srgb, var(--gold) 22%, transparent), transparent);
+}
+.ctaLight {
+  background: linear-gradient(135deg, var(--c4), var(--c6) 55%, var(--c7));
+  color: var(--color-marketing-cta-ink);
+}
+.footer {
+  border-top: 1px solid var(--line);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .blobA,
   .blobB,
@@ -1092,7 +1338,12 @@
   .heroCopy > *,
   .consoleFrame::before,
   .aurora,
-  .page[data-js] [data-reveal][data-in] {
+  .page[data-js] [data-reveal][data-in],
+  .stars,
+  .mesh::after,
+  .cta,
+  .console::after,
+  .timeline::before {
     animation: none;
   }
   .page[data-js] [data-reveal]:not([data-in]) {

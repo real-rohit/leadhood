@@ -113,6 +113,7 @@ const FAQ: Array<[string, string]> = [
 export default function LeadhoodLanding() {
   return (
     <RevealRoot className={styles.page}>
+      <span className={styles.stars} aria-hidden />
       <div className={styles.mesh} aria-hidden>
         <span className={styles.blobA} />
         <span className={styles.blobB} />
@@ -122,7 +123,7 @@ export default function LeadhoodLanding() {
       <header className={styles.navWrap}>
         <nav className={styles.nav} aria-label="Leadhood">
           <Link className={styles.brand} href="/">
-            <img src="/brand/leadhood-wordmark.svg" alt="Leadhood" />
+            <img src="/brand/leadhood-wordmark-dark.svg" alt="Leadhood" />
           </Link>
           <span className={styles.navLinks}>
             <a className={styles.link} href="#who">Who it’s for</a>
