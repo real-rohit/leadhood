@@ -1205,7 +1205,7 @@
   letter-spacing: 0.08em;
 }
 .eyebrow {
-  background: var(--c1);
+  background: var(--cardSolid);
   border-color: var(--c2);
   color: var(--c8);
   box-shadow: 0 0 24px color-mix(in srgb, var(--c6) 20%, transparent);
@@ -1238,7 +1238,7 @@
 .tStep,
 .apiCard,
 .mode {
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: linear-gradient(var(--c6), var(--c6)) top left / 16px 1px no-repeat,
     linear-gradient(var(--c6), var(--c6)) top left / 1px 16px no-repeat,
     linear-gradient(var(--c6), var(--c6)) bottom right / 16px 1px no-repeat,
