@@ -61,6 +61,7 @@ phone, they're missing from Google, or they're invisible in Google's AI answers.
 | 📱 **Android** | [Download `leadhood.apk`](releases/leadhood.apk) (Android 7.0+). It opens the same live app, with the same account. Also at <https://leadhood-web.onrender.com/download/leadhood.apk>. |
 | 🔑 **Your key** | Step 1 in the app asks for **your own Scrapingdog API key**. Leadhood tests it with Scrapingdog's `/account` before saving it, and every hunt then spends your own credits. |
 | 🎬 **Demo video** | [`docs/media/leadhood-demo-2min.mp4`](docs/media/leadhood-demo-2min.mp4) (1:59): the problem, a live walk-through of the web and Android app, and how it uses Scrapingdog. Plan: [`docs/demo-video-plan.md`](docs/demo-video-plan.md). |
+| 📊 **Pitch deck + video** | [`docs/leadhood-deck.pptx`](docs/leadhood-deck.pptx) (14 slides) and [`docs/media/leadhood-pitch.mp4`](docs/media/leadhood-pitch.mp4) (3:28), in the same seven chapters: problem statement, solution, API keys used, architecture, code structure, demo, process. Plan: [`docs/pitch-video-plan.md`](docs/pitch-video-plan.md). |
 | 👀 **No key yet?** | Open the three **Demo** hunts on the Hunts screen. They are real runs we did on Scrapingdog, read-only (names of people left out). |
 
 ## Every Scrapingdog API we call, and why
