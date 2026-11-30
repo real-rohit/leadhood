@@ -37,6 +37,7 @@
     "backfill:lead-source": "tsx src/scripts/backfill-lead-source-and-form-facts.ts",
     "backfill:lead-phone-country-code": "tsx src/scripts/backfill-lead-phone-country-code.ts",
     "seed:local-test-org": "tsx src/scripts/seed-local-test-org.ts",
+    "seed:leadhood-sample": "tsx src/scripts/leadhood-sample-data.ts",
     "seed:lead-stage-exit-criteria": "tsx src/scripts/seed-lead-stage-exit-criteria.ts",
     "seed:segment-playbooks": "tsx src/scripts/seed-segment-playbooks.ts",
     "seed:classification-criteria": "tsx src/scripts/seed-nurture-segments-classification-criteria.ts",
