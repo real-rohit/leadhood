@@ -13,6 +13,7 @@
   <a href="https://leadhood-web.onrender.com"><img alt="Live app" src="https://img.shields.io/badge/Live_app-leadhood--web.onrender.com-09D0EF?style=for-the-badge"></a>
   <a href="releases/leadhood.apk"><img alt="Android APK" src="https://img.shields.io/badge/Android-Download_APK-0E3E60?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="#every-scrapingdog-api-we-call-and-why"><img alt="Built on Scrapingdog" src="https://img.shields.io/badge/Built_on-Scrapingdog-02B0D7?style=for-the-badge"></a>
+  <a href="docs/media/leadhood-demo-2min.mp4"><img alt="2-minute demo video" src="https://img.shields.io/badge/Demo-2_min_video-0E3E60?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -59,6 +60,7 @@ phone, they're missing from Google, or they're invisible in Google's AI answers.
 | 🌐 **Web app** | <https://leadhood-web.onrender.com>. Sign up with an email (no phone needed). The free server can take about a minute to wake up. |
 | 📱 **Android** | [Download `leadhood.apk`](releases/leadhood.apk) (Android 7.0+). It opens the same live app, with the same account. Also at <https://leadhood-web.onrender.com/download/leadhood.apk>. |
 | 🔑 **Your key** | Step 1 in the app asks for **your own Scrapingdog API key**. Leadhood tests it with Scrapingdog's `/account` before saving it, and every hunt then spends your own credits. |
+| 🎬 **Demo video** | [`docs/media/leadhood-demo-2min.mp4`](docs/media/leadhood-demo-2min.mp4) (1:59): the problem, a live walk-through of the web and Android app, and how it uses Scrapingdog. Plan: [`docs/demo-video-plan.md`](docs/demo-video-plan.md). |
 | 👀 **No key yet?** | Open the three **Demo** hunts on the Hunts screen. They are real runs we did on Scrapingdog, read-only (names of people left out). |
 
 ## Every Scrapingdog API we call, and why
