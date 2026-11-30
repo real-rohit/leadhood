@@ -79,11 +79,11 @@ const AUDIENCE_WORDS = ['businesses', 'clinics', 'D2C brands', 'cafés', 'enterp
 const AUDIENCES: Array<{ tag: string; title: string; text: string; points: string[] }> = [
   {
     tag: 'Small business and freelancers',
-    title: 'Your first ten clients, without a sales team',
+    title: 'Your first clients, without a sales team',
     text: 'Name a city and a kind of business. Leadhood does the digging a sales hire would, and you approve every message.',
     points: [
       'Set up with one Scrapingdog key; a Gemini or Claude key is optional',
-      'Pay for the searches you run, and cached answers cost little to re-run',
+      'Cached answers make a re-run cost few Scrapingdog credits',
       'Every opener waits for your approval',
       'Check hunts on your phone with the Android app',
     ],
@@ -220,7 +220,7 @@ export default function LeadhoodLanding() {
       <section className={styles.section} id="who">
         <h2 className={styles.h2} {...rv()}>From a one-person agency to a full sales team</h2>
         <p className={styles.sub} {...rv(1)}>
-          The same live hunt at any size. You pay Scrapingdog for the searches you run, not a fee for every seat.
+          The same live hunt at any size, from one search on a phone to a team watching a whole market.
         </p>
         <Spotlight className={styles.audiences}>
           {AUDIENCES.map((a, i) => (
