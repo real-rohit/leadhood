@@ -8,6 +8,7 @@ import { Companies } from './scenes/Companies';
 import { Brief } from './scenes/Brief';
 import { Usage } from './scenes/Usage';
 import { Closing } from './scenes/Closing';
+import { LeadhoodSubmission, SUBMISSION_FRAMES } from './submission/Submission';
 
 const size = { width: 1920, height: 1080, fps: 30 };
 
@@ -23,5 +24,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Closing" component={Closing} durationInFrames={SCENES.closing} {...size} />
     </Folder>
     <Composition id="LeadhoodDemo" component={LeadhoodDemo} durationInFrames={DEMO_FRAMES} {...size} />
+    {/* The 2-minute hackathon submission (docs/demo-video-plan.md). */}
+    <Composition id="LeadhoodSubmission" component={LeadhoodSubmission} durationInFrames={SUBMISSION_FRAMES} {...size} />
   </>
 );

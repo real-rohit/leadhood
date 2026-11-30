@@ -1,19 +1,21 @@
 import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import IORedis from 'ioredis';
 
 @Module({
   imports: [
     BullModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        connection: {
-          url: configService.get<string>('REDIS_URL')!,
-          retryStrategy: (times: number) => {
-            // Reconnect at most once every 15 seconds to prevent logs spam and CPU/IO starvation
-            return 15000;
-          },
-        },
+        // One Redis connection shared by every queue (BullMQ reuses a passed-in client; a worker
+        // makes its own blocking copy). Without this each of the ~40 queues opens its own, which
+        // is over the 50-connection limit of a small Redis such as Render's free Key Value.
+        connection: new IORedis(configService.get<string>('REDIS_URL')!, {
+          maxRetriesPerRequest: null,
+          // Reconnect at most once every 15 seconds to prevent logs spam and CPU/IO starvation
+          retryStrategy: () => 15000,
+        }),
         defaultJobOptions: {
           attempts: 3,
           backoff: {

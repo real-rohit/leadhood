@@ -11,6 +11,12 @@
     "voice": "Charon",
     "model": "gemini-3.1-flash-tts-preview"
   },
+  "s03": {
+    "text": "We checked fifteen dental clinics in Pune. Twelve were invisible to Google's AI, and none of them knew.",
+    "seconds": 7.05,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
   "s04": {
     "text": "Leadhood finds businesses ready to grow, and shows them how.",
     "seconds": 4.14,
@@ -52,5 +58,29 @@
     "seconds": 6.01,
     "voice": "Charon",
     "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s11": {
+    "text": "Your agent goes with you, on the web and on Android.",
+    "seconds": 3.74,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "s12": {
+    "text": "Nine Scrapingdog APIs, and each one answers one question about the business.",
+    "seconds": 5.65,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "s13": {
+    "text": "Answers are cached, searches are batched, the rate limit is respected, and every credit is counted.",
+    "seconds": 6.5,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "s14": {
+    "text": "Leadhood. Find businesses ready to grow, and show them how. Built on Scrapingdog.",
+    "seconds": 5.89,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
   }
 }
