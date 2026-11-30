@@ -1,205 +1,179 @@
-# Leadhood
+<p align="center">
+  <img src="frontend/public/brand/leadhood-wordmark.svg" alt="Leadhood" height="72">
+</p>
 
-**An AI agent that finds businesses ready to grow — and shows them how — built on Scrapingdog's APIs.**
+<h3 align="center">Find businesses ready to grow, and show them how.</h3>
 
-You type a hunt in plain English, such as *"D2C skincare brands in Jaipur hiring marketers"*.
-Leadhood's agent plans and runs the Scrapingdog calls it needs, then scores every company it finds
-from 0 to 100 on real buying signals. Each point links to the page it came from. It also writes an
-opening line that cites one of those signals, and nothing is sent until you approve it.
+<p align="center">
+  An AI agent that checks businesses live on Google through <b>9 Scrapingdog APIs</b>, scores each one
+  with proof, and writes a first message that offers the fix.
+</p>
 
-Leadhood is the hackathon edition of **VentaIQ**, an existing AI sales platform for Indian MSMEs.
-The rules allow a previously built project updated with the sponsor's APIs, and this repo is that
-update. Scrapingdog is the only source of web data in a hunt.
+<p align="center">
+  <a href="https://leadhood-web.onrender.com"><img alt="Live app" src="https://img.shields.io/badge/Live_app-leadhood--web.onrender.com-09D0EF?style=for-the-badge"></a>
+  <a href="releases/leadhood.apk"><img alt="Android APK" src="https://img.shields.io/badge/Android-Download_APK-0E3E60?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="#every-scrapingdog-api-we-call-and-why"><img alt="Built on Scrapingdog" src="https://img.shields.io/badge/Built_on-Scrapingdog-02B0D7?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <img src="marketing/showcase/leadhood-web-and-app.png" alt="Leadhood on the web and on Android: scored companies with their signals, and a company's research brief" width="100%">
+</p>
 
 ---
 
-## What it does
+## The problem
+
+Every morning, agencies and B2B sellers open a list of hundreds of businesses and ask: *who do I
+call, and what do I even say?* A lead list tells you a business exists. It doesn't tell you what the
+business needs or whether it's ready to act.
+
+At the same time, good businesses lose customers to gaps they can't see. Their website breaks on a
+phone, they're missing from Google, or they're invisible in Google's AI answers.
+
+**In our live demo hunt of 15 dental clinics in Pune:**
+- **0 of 15** showed up in Google's top results for *"best dental clinic in Pune"*;
+- only **3 of 15** were named by Google AI Mode, so **12 were invisible to AI-led buyers**, and none
+  of them knew.
+
+## What Leadhood does
+
+1. **You say who you want to help**, in plain words: *"Dental clinics in Pune with weak websites"*.
+2. **An AI agent researches live.** It picks each Scrapingdog call itself (Maps, Search, AI Overview,
+   AI Mode, reviews, jobs, news, LinkedIn, the website), within a credit budget. You watch every step.
+3. **Every company gets a 0–100 score.** Each point is a real finding with the page it came from:
+   a **gap you can fix** (weak website, not on Google, missing from AI answers, unhappy reviews) or a
+   **buying moment** (hiring, funding, a new branch).
+4. **A research brief and a first message** that names one real gap and offers the fix. The message
+   must cite a stored signal, so the AI can't invent a reason.
+5. **You stay in control:** *Watch*, *Approve first* (the default) or *Automatic* with a daily cap.
+   Nothing is sent until you approve it.
+6. **Monitors keep hunting** on a schedule and alert you (in the app and by email) when a new hot
+   business appears.
+
+**Hot is 40+, warm is 25+.** The best lead has both halves: a gap you can fix and a reason to act now.
+
+## Try it
 
 | | |
 |---|---|
-| **Hunt** | A plain-English hunt runs as a Claude tool-calling agent. Each Scrapingdog endpoint is one tool. You watch every step live (Server-Sent Events). |
-| **Suggest hunts** | Not sure what to hunt? Describe what you sell or give your website. Leadhood reads the site through Scrapingdog and suggests three hunts. |
-| **Intent score 0–100** | Every point is a stored signal with a type, a short text, the source URL and the Scrapingdog endpoint that found it. Signals are computed in code from Scrapingdog's answers, never invented by the AI. |
-| **Research brief** | Per company: score, signals with sources, website audit, LinkedIn size and industry, decision makers, and openers. |
-| **Signal-cited openers** | One first line per contact, citing one of that company's signal ids (checked server-side). Three modes: **Watch** (find and score only), **Approve first** (the default), **Automatic** (approved up to a daily cap). Cold email only takes approved openers. |
-| **Competitor pain** | Your competitors' 1–2 star Google reviews, so openers can speak to what their customers dislike. No reviewer names are stored. |
-| **Monitors** | A saved hunt re-runs on a schedule (BullMQ). A new company at or above your score threshold triggers an in-app notification and an email. |
-| **Scrapingdog usage** | Credits and calls per endpoint, cache hits and credits they saved, credits per lead and per hot lead. Shown for all hunts or for one. |
-| **Demo mode** | `LEADHOOD_DEMO_MODE=true` serves Scrapingdog and Claude only from the recorded cache, so the three pre-run demo hunts replay offline with no credits spent. |
+| 🌐 **Web app** | <https://leadhood-web.onrender.com>. Sign up with an email (no phone needed). The free server can take about a minute to wake up. |
+| 📱 **Android** | [Download `leadhood.apk`](releases/leadhood.apk) (Android 7.0+). It opens the same live app, with the same account. Also at <https://leadhood-web.onrender.com/download/leadhood.apk>. |
+| 🔑 **Your key** | Step 1 in the app asks for **your own Scrapingdog API key**. Leadhood tests it with Scrapingdog's `/account` before saving it, and every hunt then spends your own credits. |
+| 👀 **No key yet?** | Open the three **Demo** hunts on the Hunts screen. They are real runs we did on Scrapingdog, read-only (names of people left out). |
+
+## Every Scrapingdog API we call, and why
+
+**Our rule: no API without a reason.** Each call either adds points to the score or a fact to the
+brief. (We removed the Screenshot API for that reason: it looked nice but proved nothing new.)
+
+| Question it answers | Scrapingdog API | Path | Credits | Signal it produces |
+|---|---|---|---|---|
+| Who are the businesses? | Google Maps | `/google_maps` | 5 | No website on the listing (+15) |
+| Is their website good? | Web Scraping | `/scrape` | 1 (5 with JS) | Weak website: no mobile viewport, no description, no contact (up to +15) |
+| Can customers find them on Google? | Google Search | `/google` | 5 | Not in the top 10 for a buyer's search (+10); also finds decision makers on LinkedIn |
+| Does Google's AI answer mention them? | Google AI Overview | `/google/ai_overview` | 5 | Missing from AI answers (+10) |
+| Does Google's AI recommend them? | Google AI Mode | `/google/ai_mode` | 10 | Missing from AI answers (+10, shared cap) |
+| Are their customers unhappy? | Google Maps Reviews | `/google_maps/reviews` | 5 | Review complaints, low rating (up to +10 each); competitors' pain |
+| Are they hiring? | Google Jobs | `/google_jobs` | 5 | Hiring (+8, +15 for growth roles; cap 30) |
+| Did they raise money or open a branch? | Google News | `/google_news/v2` | 5 | Funding (+25), expansion (+15), news (+3), last 12 months only |
+| How big are they? | Company Profile | `/profile?type=company` | 10 | Right size for the seller (+5) |
+| *Is the key valid, how many credits left?* | Account | `/account` | 0 | Key test and live balance |
+
+Every path and parameter was checked against <https://www.scrapingdog.com/documentation/>.
+
+## Engineering highlights
+
+| | |
+|---|---|
+| **Agentic tool calling** | One tool per Scrapingdog endpoint, with its credit cost in the tool description; the agent plans within a per-hunt budget (default 400) and calls `finish` when done. Gemini or Claude; with no AI key, a fixed plan runs the same tools. |
+| **Response cache** | Every answer is stored under a SHA-256 of the endpoint and its sorted parameters (never the key) for 72 h. A repeat call costs 0 credits. |
+| **Batching** | One Google Search, AI Overview or AI Mode call checks up to 20 companies at once. |
+| **Rate-safe** | A process-wide semaphore keeps 4 calls in flight (the plan allows 5). Retries use exponential backoff with jitter and honour `Retry-After`. Typed errors: `bad_key`, `no_credits`, `rate_limited`. |
+| **Provenance** | Every point in the score stores its source URL and endpoint (`prospect_signals`). Openers must cite a signal id, checked on the server. |
+| **Live steps** | Each agent step is written to `hunt_events` and streamed to the browser over Server-Sent Events. |
+| **Credit metering** | Every call, live or cached, is a row in `scrapingdog_calls`. The Usage tab shows credits per API, cache hits and credits per hot lead. |
+| **Demo replay** | `LEADHOOD_DEMO_MODE=true` serves Scrapingdog and AI answers from the cache only: a live demo can't fail and costs nothing. |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  U[Web app<br/>Next.js + Mantine] -- REST + SSE --> API[NestJS API<br/>HuntController]
+  W[Web app<br/>Next.js + Mantine] -- REST + SSE --> API[NestJS API]
+  A[Android app<br/>WebView shell] --> W
   API --> HS[HuntService]
-  HS -- BullMQ job / in-process --> AG[Hunt agent loop<br/>Claude tool calling]
-  AG -- tool_use --> TB[HuntToolbox<br/>one tool per endpoint]
-  TB --> SD[ScrapingdogClient<br/>retries · timeouts · credits]
-  SD -- cache hit --> C[(scrapingdog_cache<br/>Postgres)]
+  HS -- BullMQ --> AG[Hunt agent<br/>Gemini / Claude tool calling<br/>or fixed plan]
+  AG --> TB[HuntToolbox<br/>one tool per Scrapingdog API]
+  TB --> SD[ScrapingdogClient<br/>semaphore · retries · credits]
+  SD -- cache hit --> C[(scrapingdog_cache)]
   SD -- live --> SDAPI[(api.scrapingdog.com)]
-  TB --> SIG[intent.util<br/>signals + score]
-  SIG --> DB[(prospect_companies<br/>prospect_signals<br/>hunt_events)]
-  SD --> USE[(scrapingdog_calls<br/>usage per call)]
-  HS --> OP[Openers<br/>Claude structured output<br/>cites a signal id]
-  OP --> DB
-  W[HuntWorker tick<br/>every 5 min] --> HS
-  HS --> N[Notifications + email<br/>new hot companies]
+  SD --> U[(scrapingdog_calls)]
+  TB --> SC[Signals + score<br/>intent.util]
+  SC --> DB[(prospect_companies<br/>prospect_signals<br/>hunt_events)]
+  HS --> OP[Openers that cite a signal]
+  M[Monitor tick] --> HS
+  HS --> N[Notification + email]
 ```
 
-- **Backend:** `backend/src/modules/prospecting/`
-  - `providers/scrapingdog.client.ts`: the client.
-  - `scrapingdog.service.ts`: key lookup, DB cache, usage.
-  - `hunt/`: the agent, its tools, scoring, openers, monitors, worker and controller.
-- **Choice of brain:** Claude (`ANTHROPIC_API_KEY`), or Gemini (`GEMINI_API_KEY`, free from Google AI
-  Studio) through an adapter that speaks the same tool-calling loop, or **no AI at all**: a fixed
-  hunt plan over the same Scrapingdog tools, with template openers that still cite a signal. So
-  Leadhood runs on a Scrapingdog key alone.
-- **Agent loop:** a manual tool-use loop on the Claude Messages API (`@anthropic-ai/sdk`). The tools
-  run inside this backend because they hold the Scrapingdog key, the cache and the database. Every
-  step is written to `hunt_events` and streamed to the screen.
-- **Frontend:** `frontend/src/components/prospecting/hunts/` and
-  `frontend/src/app/dashboard/prospecting/hunts/[id]`. Prospecting opens on the Hunts tab.
+| Where | What |
+|---|---|
+| `backend/src/modules/prospecting/providers/scrapingdog.client.ts` | The Scrapingdog client: endpoints, credits, cache key, semaphore, retries, errors |
+| `backend/src/modules/prospecting/hunt/` | The agent, its tools, scoring, openers, monitors, demo hunts, worker and controller |
+| `frontend/src/components/prospecting/hunts/` | Hunts screen (key step, demo hunts), live step log, companies, brief, usage |
+| `android/` | The Android app (Java, no extra libraries) |
+| `render.yaml` | One-click deploy: API, web app, Postgres and Key Value on Render's free tier |
 
-## Every Scrapingdog endpoint used, and why
+Leadhood is the hackathon edition of **VentaIQ**, an AI sales platform for Indian MSMEs. The
+Scrapingdog client, the hunt agent, scoring, openers, monitors, usage panel, demo hunts, key-first
+step, Android app and this landing page are new for the hackathon. Auth, orgs, the Prospecting lists,
+email sending and notifications come from VentaIQ. VentaIQ's other areas are hidden in Leadhood
+(set `NEXT_PUBLIC_LEADHOOD_FULL_PLATFORM=true` to see them).
 
-Each path and parameter below was checked against <https://www.scrapingdog.com/documentation/> on
-2026-11-30. Credit costs are the documented ones.
+## Run it locally
 
-| Endpoint | Path | Credits | Why Leadhood uses it |
-|---|---|---|---|
-| Google Maps Search | `GET /google_maps` | 5 | Finds the companies: name, website, phone, rating, review count and `data_id`. A missing website or a low rating is already a signal. |
-| Google Maps Reviews | `GET /google_maps/reviews` | 5 | Complaints in a company's recent reviews; also a **competitor's** unhappy customers. |
-| Web Scraping | `GET /scrape` | 1 (5 with `dynamic=true`) | Reads each website for an audit: title, description, mobile viewport, headings, contact options, structured data. Also reads your own site to suggest hunts. |
-| Google Search | `GET /google` | 5 | One search for the words a buyer would type checks up to 20 companies: who is missing from the top results. It also finds LinkedIn company pages and decision makers (`site:linkedin.com/...`). |
-| Google AI Overview | `GET /google/ai_overview` | 5 | Uses the `ai_overview.url` from the Search answer. Which companies Google's AI answer names or cites. |
-| Google AI Mode | `GET /google/ai_mode` | 10 | Asks AI Mode the buyer's question; companies it leaves out are invisible to AI-led buyers. |
-| Google Jobs | `GET /google_jobs` | 5 | Open roles. Hiring for marketing, sales or growth means budget and a need now (15 points; other roles 8). |
-| Google News | `GET /google_news/v2` | 5 | Funding (25 points), expansion and launches (15), other news (3). |
-| Company Profile | `GET /profile?type=company` | 10 | LinkedIn company size, industry and headquarters. |
-| Account | `GET /account` | 0 | The **Test** button in settings: checks the key and shows credits left. |
-
-**Using credits well**
-- A DB response cache is keyed by endpoint and params (never the key), so the same question is never
-  paid for twice.
-- Search, AI Overview and AI Mode each check up to 20 companies per call.
-- The agent sees each tool's cost and the hunt's credit budget, and deep checks only the most
-  promising companies.
-- Retries cover 429 and 5xx with backoff. 401/403 map to `bad_key`; 402 at once, and 429 after the
-  retries, map to `no_credits`.
-- Every call, live or cached, is a row in `scrapingdog_calls`.
-
-### Intent score
-
-Bands: **hot 40+**, **warm 25+**. In the live demo hunts no real company stacked more than four
-signals; 40 already means several independent reasons to talk now. Monitors alert from 40 by default.
-
-The score is the sum of signal points, with a cap per type (so no single signal can fill the score),
-capped again at 100 overall:
-
-| Signal | Points | Cap | Signal | Points | Cap |
-|---|---|---|---|---|---|
-| Hiring (growth role / other) | 15 / 8 | 30 | Not in Google top results | 10 | 10 |
-| Funding | 25 | 25 | Not in AI answers | 10 | 10 |
-| Expansion | 15 | 20 | Review complaints | 6–10 | 10 |
-| Weak website (4 per issue) | ≤ 15 | 15 | Low Google rating | 6–10 | 10 |
-| No website | 15 | 15 | Company size fits (2–500) | 5 | 5 |
-
-## What was new for the hackathon, and what came from VentaIQ
-
-**New in this repo:**
-- Scrapingdog client and service: 11 endpoints, retries, timeouts, DB cache, credit tracking, demo
-  mode.
-- Per-org Scrapingdog key with an env fallback, and the settings card with its Test button.
-- The Hunt agent (Claude tool calling, one tool per endpoint), its step log and SSE stream.
-- Signals, intent scoring and the research brief.
-- Signal-cited openers with Watch / Approve first / Automatic (daily cap) modes, and the cold-email
-  gate that only sends approved ones.
-- Monitors with notification and email alerts, the usage panel, and recorded-answer replay for an
-  offline demo.
-- Migration `0481_leadhood_scrapingdog.sql`, the rebrand, the landing page and the share preview.
-
-**From the VentaIQ base, reused:**
-- NestJS and Next.js app, auth, orgs and roles, Drizzle schema and migrations, BullMQ, notifications.
-- The Prospecting module (lists, companies, contacts, the existing opener and approval flow, email
-  checking) and the cold email sender.
-- The website-check page parser used for the audit, the i18n system and the org module switches.
-- Modules outside the story are off by default through those switches: WhatsApp groups, trading,
-  mobile app, video studio, Colony and Vastu. Their code and data are kept.
-
-## How AI coding tools were used
-
-Leadhood was built with **Claude Code**, working from one long spec prompt:
-- It made the separate repo and stripped VentaIQ's prod wiring (deploy scripts, SSH notes, prod
-  URLs, release workflows).
-- It read Scrapingdog's documentation page by page and wrote each endpoint from it.
-- It wrote the backend, the screens and the tests, ran them against a local Postgres, and committed
-  in small steps.
-
-The product itself uses Claude at runtime in three places: the hunt agent (tool calling), the opener
-writer (structured output that must cite a signal id) and the hunt suggestions. Scores never come
-from the model.
-
-## Setup
-
-Requirements: Node 22, Postgres 16 with pgvector 0.7+ (needed for `halfvec`), and Redis.
-`docker compose up -d` starts both on `localhost:5433` and `:6379`.
+Requirements: Node 22, Postgres 16 with pgvector 0.7+, Redis. `docker compose up -d` starts both on
+`localhost:5433` and `:6379`.
 
 ```bash
-git clone <this repo> leadhood && cd leadhood
-docker compose up -d                       # Postgres (pgvector) + Redis, local only
+git clone https://github.com/real-rohit/leadhood && cd leadhood
+docker compose up -d
 
 cd backend
-cp .env.example .env                       # then fill in:
-#   JWT_SECRET / JWT_REFRESH_SECRET   (openssl rand -hex 32)
-#   SCRAPINGDOG_API_KEY               (or save it per org in Prospecting → Settings)
-#   GEMINI_API_KEY or ANTHROPIC_API_KEY   (optional: without one, hunts run the fixed plan)
-npm ci
-npm run db:migrate
-npm run start:dev                          # API on http://localhost:4000
+cp .env.example .env        # set JWT_SECRET, JWT_REFRESH_SECRET (openssl rand -hex 32)
+                            # optional: GEMINI_API_KEY or ANTHROPIC_API_KEY for AI planning
+npm ci && npm run db:migrate
+LEADHOOD_SAMPLE_ORG_ID=$(node -e "console.log(crypto.randomUUID())") npm run start:dev   # :4000, loads the demo hunts
 
 cd ../frontend
 cp .env.example .env.local
-npm ci
-npx next dev --webpack                     # http://localhost:3000
+npm ci && npx next dev --webpack                                                         # :3000
 ```
 
-Behind an HTTPS proxy (some cloud sandboxes), start Node with `NODE_USE_ENV_PROXY=1` so its
-built-in `fetch` uses `HTTPS_PROXY`. Without it, Scrapingdog and Gemini calls fail as "not
-reachable", and a hunt stops after three such failures in a row.
+Sign up at <http://localhost:3000/register>, then follow **Step 1** to connect your Scrapingdog key.
+Behind an HTTPS proxy, start Node with `NODE_USE_ENV_PROXY=1`.
 
-Then sign up at `http://localhost:3000/register`. The app opens on **Prospecting → Hunts**. Add
-your Scrapingdog key under **Settings** and press **Test**.
-
-Keys are read only from `backend/.env` or the org's settings. They are encrypted at rest, never
-logged, never returned to the browser (only "saved, ending in 1234") and never committed.
-
-### Demo mode (offline)
-
-1. With demo mode off and both keys set, record the three demo hunts once:
-   ```bash
-   cd backend && npx tsc -p tsconfig.json --outDir dist-tmp
-   DISABLE_BACKGROUND_WORKERS=true node --env-file=.env dist-tmp/src/scripts/leadhood-demo-hunts.js
-   ```
-   This runs the hunts live and pins every Scrapingdog and Claude answer in the cache.
-2. Set `LEADHOOD_DEMO_MODE=true` and restart the backend.
-3. **Run again** on a demo hunt now replays from the cache: no network, no credits. A new hunt in
-   demo mode stops with a clear "not recorded" message.
+**Deploy your own:** fork, then create a Render Blueprint from `render.yaml`.
+**Android:** `cd android && gradle assembleRelease -PleadhoodUrl=https://your-host` (Android SDK 35).
 
 ## Tests
 
 ```bash
 cd backend
-npx jest src/modules/prospecting                       # unit specs
+npx jest src/modules/prospecting                                    # unit specs
 STATUS_TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/leadhood \
-  npx jest src/modules/prospecting                     # + DB specs (needs a migrated local DB)
-npx tsc --noEmit -p tsconfig.json
-cd ../frontend && npx tsc --noEmit -p tsconfig.json
+  npx jest src/modules/prospecting                                  # + DB specs on a migrated local DB
+npx tsc --noEmit -p tsconfig.json && (cd ../frontend && npx tsc --noEmit -p tsconfig.json)
 ```
 
-The hunt DB spec (`hunt/hunt.db.spec.ts`) runs a whole hunt with a scripted model and recorded
-Scrapingdog answers, and checks:
-- companies, signals with sources, scores and the step log;
-- openers citing real signal ids, and the automatic mode's daily cap;
-- the owner-only approval, and the second run hitting the cache;
-- the monitor alert and the offline demo replay.
+The hunt DB spec runs a whole hunt with a scripted model and recorded Scrapingdog answers. It checks
+the signals with sources, scores, the step log, openers that cite real signal ids, the owner-only
+approval, the cache on a second run, the monitor alert and the offline demo replay.
+
+## Built with Claude Code
+
+Leadhood was built with **Claude Code** from one spec prompt:
+- It made the separate repo and stripped VentaIQ's production wiring.
+- It read Scrapingdog's documentation page by page and wrote each endpoint from it.
+- It wrote the backend, screens, tests and Android app, and checked them against a local stack.
+
+At runtime the product uses an LLM for planning the hunt, writing openers and suggesting hunts.
+**Scores are always computed in code from Scrapingdog's answers, never by the model.**

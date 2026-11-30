@@ -95,6 +95,7 @@ export default function LeadhoodLanding() {
             <a className={styles.link} href="#how">How it works</a>
             <a className={styles.link} href="#signals">Signals</a>
             <a className={styles.link} href="#data">Data</a>
+            <a className={styles.link} href="/download/leadhood.apk" download>Android app</a>
             <a className={styles.ghost} href="/login">Sign in</a>
             <a className={styles.ctaSmall} href="/register">Start a hunt</a>
           </span>

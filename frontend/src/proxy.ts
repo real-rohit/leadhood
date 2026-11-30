@@ -147,5 +147,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Skip Next internals and static files.
-  matcher: ['/((?!_next/|i18n/|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|css|js|map|woff2?)$).*)'],
+  matcher: ['/((?!_next/|i18n/|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|css|js|map|woff2?|apk)$).*)'],
 };
