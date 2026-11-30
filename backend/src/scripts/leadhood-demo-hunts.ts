@@ -1,9 +1,10 @@
 /**
- * Leadhood demo: runs the three demo hunts live once (Scrapingdog + Claude), then pins every
+ * Leadhood demo: runs the three demo hunts live once (Scrapingdog + Claude or Gemini), then pins every
  * cached answer so they never expire. Afterwards start the backend with LEADHOOD_DEMO_MODE=true:
  * "Run again" on these hunts replays offline from the cache (no network, no credits).
  *
- * Usage (from backend/, with SCRAPINGDOG_API_KEY and ANTHROPIC_API_KEY in .env, demo mode off):
+ * Usage (from backend/, with SCRAPINGDOG_API_KEY and ANTHROPIC_API_KEY or GEMINI_API_KEY in .env, demo mode off;
+ * with only a Gemini key the agent plans with Gemini, see hunt/ai-provider.ts):
  *   npx tsc -p tsconfig.json --outDir dist-tmp
  *   DISABLE_BACKGROUND_WORKERS=true node --env-file=.env dist-tmp/src/scripts/leadhood-demo-hunts.js [--org <id>] [--only 1]
  * Options:
