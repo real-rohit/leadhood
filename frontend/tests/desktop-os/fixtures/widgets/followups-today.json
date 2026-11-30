@@ -1,0 +1,9 @@
+[
+  { "id": "fu-1", "leadId": "lead-1", "dueAt": "2026-11-11T09:00:00.000Z", "lead": { "id": "lead-1", "name": "Mahesh Granite House", "phone": "919810000011" } },
+  { "id": "fu-2", "leadId": "lead-2", "dueAt": "2026-11-12T03:00:00.000Z", "lead": { "id": "lead-2", "name": "Priya Sharma", "phone": "919810000012" } },
+  { "id": "fu-3", "leadId": "lead-2", "dueAt": "2026-11-12T05:00:00.000Z", "lead": { "id": "lead-2", "name": "Priya Sharma", "phone": "919810000012" } },
+  { "id": "fu-4", "leadId": "lead-3", "dueAt": "2026-11-12T06:30:00.000Z", "lead": { "id": "lead-3", "name": "Vikas Constructions", "phone": "919810000013" } },
+  { "id": "fu-5", "leadId": "lead-4", "dueAt": "2026-11-12T08:00:00.000Z", "lead": { "id": "lead-4", "name": "Neha Architects", "phone": "919810000014" } },
+  { "id": "fu-6", "leadId": "lead-5", "dueAt": "2026-11-12T10:15:00.000Z", "lead": { "id": "lead-5", "name": "Om Marble Traders", "phone": "919810000015" } },
+  { "id": "fu-7", "leadId": "lead-6", "dueAt": "2026-11-12T12:00:00.000Z", "lead": { "id": "lead-6", "name": "Kapoor Villa", "phone": "919810000016" } }
+]

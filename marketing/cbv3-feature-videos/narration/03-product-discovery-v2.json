@@ -1,0 +1,103 @@
+{
+ "id": "03-product-discovery-v2",
+ "title": "Product discovery v2",
+ "subtitle": "The right stone, and an honest answer when we do not have it",
+ "scenes": [
+  {
+   "id": "s00",
+   "hi": "Customer पूछता है: white marble, अठारह mm, kitchen के लिए। सही lot दिखाना, और अगर न हो तो साफ़ बताना, यही product discovery का काम है। देखते हैं version दो में क्या बदला।",
+   "en": [
+    "A customer asks for white marble, 18 mm, for a kitchen.",
+    "Show the right lot, or say clearly that we do not have it. Here is what changed in v2."
+   ]
+  },
+  {
+   "id": "s01",
+   "hi": "पहले नापा गया। दो सौ बीस test cases बनाए: एक सौ इकतालीस text, उनहत्तर photo और दस voice. आज के search को उनहत्तर दशमलव दो नंबर मिले, और बत्तीस बार उसने गलत पत्थर को सही बताकर दिखा दिया।",
+   "en": [
+    "First, a test set: 220 cases (141 text, 69 photo, 10 voice).",
+    "Today's search scored 69.2, with 32 wrong substitutions."
+   ]
+  },
+  {
+   "id": "s02",
+   "hi": "पहला सुधार: truth cards. हर lot का एक card, जिसमें पत्थर का प्रकार, रंग, finish, मोटाई, कहाँ लगता है, और price. हर बात का source लिखा होता है। AI photo पढ़कर भरता है, और owner confirm करता है।",
+   "en": [
+    "Truth cards: one card per lot with type, colour, finish, thickness, uses and price.",
+    "Each value shows its source. AI reads the photos; the owner confirms."
+   ]
+  },
+  {
+   "id": "s03",
+   "hi": "दूसरा: catalog knowledge. जो नाम customer पूछते हैं पर हमारे पास नहीं हैं, जैसे Makrana, Katni या Kota, उनकी list. हर नाम पर owner तय करता है: साफ़ मना करें, मिलता-जुलता दिखाएँ, या मँगवाने की बात करें।",
+   "en": [
+    "Catalog knowledge: names customers ask for that we do not stock, like Makrana, Katni, Kota.",
+    "For each, the owner picks: say no, offer the closest look, or offer to source it."
+   ]
+  },
+  {
+   "id": "s04",
+   "hi": "Engine v2 पहले requirement समझता है, फिर देखता है कि नाम stock से बाहर तो नहीं, फिर truth card के facts से पक्का filter करता है। जवाब एक ईमानदार क्रम में आता है: exact match, फ़र्क़ बताकर मिलता-जुलता, या कुछ नहीं मिला तो एक सवाल।",
+   "en": [
+    "Engine v2: understand the request → check not-stocked names → hard filters on truth-card facts.",
+    "Answer in honest order: exact match, close with a stated difference, or one question."
+   ]
+  },
+  {
+   "id": "s05",
+   "hi": "Text cases पर score साठ दशमलव नौ से सतहत्तर दशमलव सात हुआ। गलत substitution तैंतीस दशमलव आठ से घटकर पंद्रह प्रतिशत, और 'हमारे पास नहीं है' सही कहना सत्तावन दशमलव नौ से छियासी दशमलव आठ प्रतिशत। एक कीमत भी है: पंद्रह दशमलव पाँच प्रतिशत बार यह 'कुछ नहीं मिला' कह देता है, जहाँ कुछ मिल सकता था।",
+   "en": [
+    "Text cases: 60.9 → 77.7. Wrong substitutions 33.8% → 15.0%. Correct 'we do not have it' 57.9% → 86.8%.",
+    "The cost: 15.5% false 'nothing fits' (was 0%)."
+   ]
+  },
+  {
+   "id": "s06",
+   "hi": "AI Orchestration के Product discovery tab पर engine v2 का switch है, और एक request डालकर test करने की जगह भी। Default में यह बंद है।",
+   "en": [
+    "AI Orchestration → Product discovery: the engine v2 switch and a 'test a request' box.",
+    "Off by default."
+   ]
+  },
+  {
+   "id": "s07",
+   "hi": "Photo आने पर पहले देखा जाता है कि photo किसी product की है भी या नहीं। फिर सभी lots की photos से मिलान, और 'हमारे पास यही है' सिर्फ़ तब, जब सच में वही हो। Photo cases पर score पचासी दशमलव पाँच से अट्ठासी दशमलव सात, और गलत substitution शून्य।",
+   "en": [
+    "Photos: first check it is a product at all, then match against every lot photo.",
+    "'We have this' only when it truly is the same. Photo score 85.5 → 88.7, zero wrong substitutions."
+   ]
+  },
+  {
+   "id": "s08",
+   "hi": "Voice note और video भी इसी रास्ते से आते हैं, पर इन्हें अभी कम नापा गया है। Voice के दस cases में कोई बदलाव नहीं दिखा।",
+   "en": [
+    "Voice notes and videos use the same path, but are barely measured so far.",
+    "The 10 voice cases did not change."
+   ]
+  },
+  {
+   "id": "s09",
+   "hi": "और owner search को सिखा सकता है। Inbox में AI के हर product जवाब के नीचे एक line है: सही lot चुनिए, एक note लिखिए, और undo का समय भी मिलता है।",
+   "en": [
+    "Teach the search: under every AI product reply in the inbox,",
+    "pick the right lot, add a note, with time to undo."
+   ]
+  },
+  {
+   "id": "s10",
+   "hi": "ये corrections एक queue में आती हैं, जहाँ approve, edit या reject कर सकते हैं। सात corrections सिखाने पर score तिहत्तर दशमलव पाँच से सतहत्तर दशमलव तीन हुआ, और बाकी एक सौ चौंतीस cases में एक भी खराब नहीं हुआ।",
+   "en": [
+    "Corrections land in a queue: approve, edit or reject.",
+    "7 corrections: 73.5 → 77.3, and none of the other 134 cases got worse."
+   ]
+  },
+  {
+   "id": "s11",
+   "hi": "तो: हर lot का सच्चा card, जो नहीं है उसका साफ़ जवाब, photo से सही मिलान, और owner की सिखाई search. सब अभी test में है, और live होने से पहले फ़ैसला owner का।",
+   "en": [
+    "True cards for every lot, honest 'we do not have it', exact photo matches, and a search you can teach.",
+    "All in testing; going live is the owner's call."
+   ]
+  }
+ ]
+}

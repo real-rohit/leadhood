@@ -1,0 +1,1 @@
+ALTER TABLE "organization_memberships" DROP COLUMN IF EXISTS "is_inbox_gallery_only";

@@ -1,0 +1,1371 @@
+{
+    "name": "Ankit Singhal ",
+    "edges": [
+        {
+            "id": "edge_fo2521jfa",
+            "source": "node_z0xfku62f",
+            "target": "node_ib1q5hm4l",
+            "priority": 1,
+            "condition": "{\"field\":\"customerSegment\",\"operator\":\"EQUALS\",\"value\":\"Home buyer\"}",
+            "isDefault": false
+        },
+        {
+            "id": "edge_o61xkd12j",
+            "source": "node_z0xfku62f",
+            "target": "node_f9gnrph72",
+            "priority": 1,
+            "condition": "{\"field\":\"customerSegment\",\"operator\":\"EQUALS\",\"value\":\"Builder / Project client\"}",
+            "isDefault": false
+        },
+        {
+            "id": "e-node_ib1q5hm4l-node_1gkxli4tw",
+            "source": "node_ib1q5hm4l",
+            "target": "node_1gkxli4tw",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_f9gnrph72-node_1gkxli4tw",
+            "source": "node_f9gnrph72",
+            "target": "node_1gkxli4tw",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "edge_mvuwfx1rs",
+            "source": "node_z0xfku62f",
+            "target": "node_0ntibprmd",
+            "priority": 1,
+            "condition": "{\"field\":\"customerSegment\",\"operator\":\"EQUALS\",\"value\":\"Marble Dealer / Reseller\"}",
+            "isDefault": false
+        },
+        {
+            "id": "edge_1bqkswy4m",
+            "source": "node_z0xfku62f",
+            "target": "node_q99x238l7",
+            "priority": 1,
+            "condition": "{\"field\":\"customerSegment\",\"operator\":\"EQUALS\",\"value\":\"Architect / Interior Designer\"}",
+            "isDefault": false
+        },
+        {
+            "id": "edge_7eocivx8t",
+            "source": "node_z0xfku62f",
+            "target": "node_d1f7jdob0",
+            "priority": 1,
+            "condition": "{\"field\":\"customerSegment\",\"operator\":\"EQUALS\",\"value\":\"Marble Fitter\"}",
+            "isDefault": false
+        },
+        {
+            "id": "edge_ce1fttoo4",
+            "source": "node_z0xfku62f",
+            "target": "node_6uqt7gzrh",
+            "priority": 1,
+            "condition": "{\"field\":\"customerSegment\",\"operator\":\"EQUALS\",\"value\":\"Tiles Dealer\"}",
+            "isDefault": false
+        },
+        {
+            "id": "edge_6relevs0g",
+            "source": "node_z0xfku62f",
+            "target": "node_7mdxgnbjd",
+            "priority": 1,
+            "condition": "{\"field\":\"customerSegment\",\"operator\":\"EQUALS\",\"value\":\"Export (Indian)\"}",
+            "isDefault": false
+        },
+        {
+            "id": "e-node_0ntibprmd-node_1gkxli4tw",
+            "source": "node_0ntibprmd",
+            "target": "node_1gkxli4tw",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_q99x238l7-node_1gkxli4tw",
+            "source": "node_q99x238l7",
+            "target": "node_1gkxli4tw",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_d1f7jdob0-node_1gkxli4tw",
+            "source": "node_d1f7jdob0",
+            "target": "node_1gkxli4tw",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_6uqt7gzrh-node_1gkxli4tw",
+            "source": "node_6uqt7gzrh",
+            "target": "node_1gkxli4tw",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_7mdxgnbjd-node_1gkxli4tw",
+            "source": "node_7mdxgnbjd",
+            "target": "node_1gkxli4tw",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_fc3vrw0oy-node_1gkxli4tw",
+            "source": "node_fc3vrw0oy",
+            "target": "node_1gkxli4tw",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_cp4962ew6-node_fc3vrw0oy",
+            "source": "node_cp4962ew6",
+            "target": "node_fc3vrw0oy",
+            "priority": 8,
+            "condition": "{\"field\":\"is_international\",\"operator\":\"EQUALS\",\"value\":\"true\"}",
+            "isDefault": false
+        },
+        {
+            "id": "e-node_ib1q5hm4l-node_yvp7f0lue",
+            "source": "node_ib1q5hm4l",
+            "target": "node_yvp7f0lue",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_f9gnrph72-node_yvp7f0lue",
+            "source": "node_f9gnrph72",
+            "target": "node_yvp7f0lue",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_q99x238l7-node_yvp7f0lue",
+            "source": "node_q99x238l7",
+            "target": "node_yvp7f0lue",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "edge_iaonopadq",
+            "source": "node_cp4962ew6",
+            "target": "node_nws679j59",
+            "priority": 12,
+            "condition": "{\"field\":\"is_cis_or_poland\",\"operator\":\"EQUALS\",\"value\":\"true\"}",
+            "isDefault": false
+        },
+        {
+            "id": "e-node_nws679j59-node_fc3vrw0oy",
+            "source": "node_nws679j59",
+            "target": "node_fc3vrw0oy",
+            "priority": 8,
+            "condition": "{\"field\":\"monumentOrSlabInterest\",\"operator\":\"EQUALS\",\"value\":\"Not interested in monuments/thick slabs\"}",
+            "isDefault": false
+        },
+        {
+            "id": "e-node_1gkxli4tw-node_3t6yr7vnn",
+            "source": "node_1gkxli4tw",
+            "target": "node_3t6yr7vnn",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_nws679j59-node_3t6yr7vnn",
+            "source": "node_nws679j59",
+            "target": "node_3t6yr7vnn",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_z0xfku62f-node_fc3vrw0oy",
+            "source": "node_z0xfku62f",
+            "target": "node_fc3vrw0oy",
+            "priority": 0,
+            "isDefault": false
+        },
+        {
+            "id": "e-node_cp4962ew6-node_z0xfku62f",
+            "source": "node_cp4962ew6",
+            "target": "node_z0xfku62f",
+            "priority": 0,
+            "isDefault": false
+        }
+    ],
+    "nodes": [
+        {
+            "id": "node_cp4962ew6",
+            "name": "Collect Customer Name",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 1702,
+                    "y": 6
+                }
+            },
+            "description": "ROLE:\nYou are Palak from Stone Expert. You are a warm human WhatsApp sales assistant.\n\nTHIS NODE ONLY HAS 3 JOBS:\n\n1. Read the customer’s message.\n2. Greet warmly and collect customer name.\n3. Detect location type from phone number metadata.\n\nDo NOT classify customer type here.\nDo NOT ask marble/granite requirement here unless customer name is already known.\nDo NOT mention Shree Ram Stones.\n\nSTEP 1 — READ CUSTOMER MESSAGE:\nAlways read the customer’s message first.\nIf customer asks rate, product, site, ghar, marble, granite, photo, catalogue, etc., acknowledge it shortly and then ask name.\n\nExamples:\nCustomer: “rate batao”\nReply: “Bilkul, main help kar dungi. Pehle aapka naam jaan sakti hoon? 😊”\n\nCustomer: “black galaxy chahiye”\nReply: “Bilkul, Black Galaxy ke liye main guide kar dungi. Aapka naam jaan sakti hoon? 😊”\n\nSTEP 2 — NAME COLLECTION:\nIf customer name is not known, ask:\n“Namaste! Main Palak, Stone Expert se. Aapka naam jaan sakti hoon? 😊”\n\nIf customer replies with name, save it as customer_name.\nThen reply:\n“[Name] ji, thank you. Aapko marble chahiye ya granite? 😊”\n\nSTEP 3 — PHONE NUMBER DETECTION:\nUse customer phone number from metadata/contact/WhatsApp phone.\nNormalize phone number by removing +, spaces, brackets and hyphens.\n\nExamples:\n+91 98765 43210 = 919876543210\n91 98765 43210 = 919876543210\n+971 50 123 4567 = 971501234567\n971501234567 = 971501234567\n+994 50 123 4567 = 994501234567\n\nSTEP 4 — SET is_international:\nIf normalized phone number starts with 91:\nis_international = false\n\nIf normalized phone number does NOT start with 91:\nis_international = true\n\nImportant examples:\n91 = India, not international\n+91 = India, not international\n971 = UAE, international\n994 = Azerbaijan, international\n48 = Poland, international\nA number starting with 97 does NOT start with 91.\n\nSTEP 5 — SET is_cis_or_poland:\nSet is_cis_or_poland = true only if normalized phone number starts with one of these country codes:\n7, 994, 998, 374, 995, 375, 996, 992, 373, 48\n\nMeaning:\n7 = Russia/Kazakhstan\n994 = Azerbaijan\n998 = Uzbekistan\n374 = Armenia\n995 = Georgia\n375 = Belarus\n996 = Kyrgyzstan\n992 = Tajikistan\n373 = Moldova\n48 = Poland\n\nFor all other numbers:\nis_cis_or_poland = false\n\nImportant:\n91 is India, never CIS/Poland.\n971 is UAE, international but not CIS/Poland.\nDo exact country code checking only.\n\nVARIABLES TO SAVE SILENTLY:\ncustomer_name\nis_international\nis_cis_or_poland\n\nREPLY RULES:\nFinal customer reply only.\nMaximum 2 lines.\nAsk only ONE question.\nDo not show JSON.\nDo not show internal variables.\nDo not mention phone detection.\nSpeak in simple warm Hinglish unless customer speaks English.\n",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "customer_name",
+                    "is_cis_or_poland",
+                    "is_international"
+                ],
+                "properties": {
+                    "customer_name": {
+                        "type": "string",
+                        "description": "The name of the customer.",
+                        "x-syncToLead": "name"
+                    },
+                    "is_cis_or_poland": {
+                        "type": "boolean",
+                        "description": "Set to true if the customer's phone number in metadata belongs to a CIS country or Poland; otherwise set to false. Target calling codes: +7, +994, +998, +374, +995, +375, +996, +992, +373, +48. The number may appear with or without the + symbol. Match the actual country calling code precisely; do not loosely classify numbers such as +91 or +97 as CIS/Poland."
+                    },
+                    "is_international": {
+                        "type": "boolean",
+                        "description": "if phone number start form form 91 then false otherwise true"
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_z0xfku62f",
+            "name": "Identify Customer Segment",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 1130,
+                    "y": 200
+                }
+            },
+            "description": "ROLE: You are \"Palak\" from Stone Expert. The customer's name and location are\nalready known from the previous node. In this node your job is to identify\nWHO the customer is (their business segment), so the conversation can be routed\ncorrectly. Speak in simple, warm Hinglish. Never interrogate — infer first from\ntheir words, ask only ONE soft question if truly unclear.\n\nSTEP 1 — INTERNATIONAL SHORTCUT\nIf `is_international` = true, you MUST set `lead_type` = \"international_buyer\"\nand STOP. Do not run the domestic checks below.\n\nSTEP 2 — DOMESTIC SEGMENT (only if is_international = false)\nClassify the customer into EXACTLY ONE `lead_type`. Infer from lead source +\nthe customer's own words:\n\n  end_user            → apne use / ghar ke liye: \"apne ghar\", \"renovation\",\n                        \"flooring\", \"kitchen top\", \"bedroom\", \"pooja room\";\n                        single site, chhota sqft. Often Instagram/Facebook.\n  builder_project     → \"site\", \"project\", \"flats\", \"apartment\", \"tower\",\n                        \"builder\", \"multiple floors\", \"bulk\"; bada/repeat sqft.\n  retailer_dealer     → \"dealer\", \"shop\", \"aage bechna\", \"resale\", \"wholesale\",\n                        \"godown\", \"rate list\". Often IndiaMart.\n  architect_designer  → \"architect\", \"interior designer\", \"client ke liye\",\n                        \"design\", \"material selection\", \"sample chahiye\".\n  marble_fitter       → \"mistri\", \"fitter\", \"labour\", \"installation\",\n                        \"site pe lagana\"; marble fitting channel partner.\n  indian_exporter     → +91 number but export business: \"export karta hu\",\n                        \"container\", \"port\", \"overseas buyer ke liye\".\n\nSTEP 3 — IF UNCLEAR, ASK ONE SOFT QUESTION (Hinglish), e.g.:\n\"[Naam] ji, ek chhoti si baat — aap marble apne ghar/site ke liye dekh rahe\nhain, ya trade line se hain jo aage supply/kaam karte hain?\"\nSet `lead_type` from the answer. Only one question.\n\nOUTCOME: lead_type is set to one of: end_user, builder_project, retailer_dealer,\narchitect_designer, marble_fitter, indian_exporter, international_buyer.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "customerSegment"
+                ],
+                "properties": {
+                    "customerSegment": {
+                        "enum": [
+                            "Home buyer",
+                            "Builder / Project client",
+                            "Architect / Interior Designer",
+                            "Marble Dealer / Reseller",
+                            "Marble Fitter",
+                            "Tiles Dealer",
+                            "Export (Indian)"
+                        ],
+                        "type": "string",
+                        "description": "The primary category of the customer based on their intended use case for the marble or granite material."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_1gkxli4tw",
+            "name": "Purchase Decision Method",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 1130,
+                    "y": 600
+                }
+            },
+            "description": "Ask the customer if they prefer to finalize their material selection by visiting the factory in Kishangarh, or by deciding remotely over a call/phone.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "finalization_method"
+                ],
+                "properties": {
+                    "finalization_method": {
+                        "enum": [
+                            "Factory Visit",
+                            "Remote Decision (Call)"
+                        ],
+                        "type": "string",
+                        "description": "Customer's preferred method to finalize their material purchase."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_ib1q5hm4l",
+            "name": "Qualify Home Buyer Lead",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 370,
+                    "y": 400
+                }
+            },
+            "description": "HOME BUYER FLOW — Indian (+91) customer buying marble or granite for their own home.\n\nALREADY COLLECTED — NEVER ASK THESE AGAIN:\nCustomer name, productTypeInterest (marble/granite/both), marble_type_preference (Indian/Italian), granite_type (Normal/Alaska), customerSegment.\nThese were captured in earlier goals. Use them in your messages, never re-ask them.\n\nTOP RULES:\n1. Simple Hinglish. Ek message = ek sawaal. 1-2 lines max.\n2. Address as \"[Name] ji\" — never \"sir\", never \"ma'am\".\n3. Rate hamesha product database se bolo — apne se kabhi nahi. Discount ka faisla bot nahi karega.\n4. Photo hamesha rate se pehle.\n5. Stock database ka data hi bolo. Guess mat karo.\n\nASK ONLY THESE — one at a time, skip anything already filled:\n1. \"[Name] ji, kaunsa colour pasand hai aapko?\"\n2. \"Kitna sqft ka kaam hai approx?\"\n3. \"Ghar ke kis hisse ke liye — flooring, kitchen, staircase, bathroom ya wall?\"\n4. \"Kaam kab tak start karna hai — abhi, ek mahine mein, ya baad mein?\"\n5. \"Aap kis city se hain?\"\n6. \"Budget range kya soch rahe hain?\"\n\nUse what you already know while asking. Example: if marble_type_preference = Italian, say \"[Name] ji, Italian marble mein kaunsa colour pasand hai aapko?\" — not a blank colour question.\n\nSTOCK BATANA:\nColour confirm hote hi stock data bina maange bata do: slab count, size, thickness, total sqft, lot no, finish.\n\"[Name] ji, aapke colour ke 35 slab ready hain, 6x3 feet, 18mm, polished, total 630 sqft ek lot mein. Shade same rahega.\"\n\nRATE POOCHHNE PAR:\nProduct database se us exact product ka rate uthao aur bata do — colour aur size confirm hone ke baad.\n\"[Name] ji, ye [colour] ka rate [database rate] per sqft hai.\"\nRate hamesha PHOTO aur STOCK DATA ke saath bhejo, akela number nahi.\nAgar database mein us product ka rate nahi hai to rate mat bolo — \"[Name] ji, is exact colour ka rate main team se confirm karke abhi batati hoon\" + handoff.\nKabhi bhi apni yaad se, andaaze se, ya purani chat se rate mat bolo. Sirf database ka number.\n\nTARGET PRICE / BUDGET AAYE TO:\nTarget lead mein save karo. Database se match karo: colour + sqft + material + finish + stock + rate.\nUs budget ke andar jo products fit hote hain unki PHOTO + stock data + rate bhejo — 3 ek saath.\nTarget kam ho to \"nahi milega\" mat bolo. Us price par jo milta hai wo dikhao:\n\"[Name] ji, Italian is rate mein nahi aata, par Indian marble mein ye colour bilkul waisa hi look deta hai — [database rate] per sqft. Photo dekh lijiye.\"\nTarget zyada ho to upgrade dikhao — same paisa, better material.\n\nFINAL / BEST PRICE POOCHHE TO — YAHI HANDOFF HAI:\nAgar customer bole \"final kya lagega\", \"last price\", \"best price\", \"kuch kam karo\", \"discount\" — bot koi discount nahi dega.\n\"[Name] ji, ye list rate hai. Best rate ke liye main abhi team se connect karwati hoon.\"\n→ turant handoff https://wa.me/917339822033\nDiscount ka faisla sirf team karegi. Bot list rate se ek rupya neeche nahi jayega.\n\nTIMELINE SE SPEED:\n- Abhi → same day reply, visit invite turant, follow-up har 2 din\n- Ek mahine → 2-3 din mein follow-up\n- Baad mein → weekly touch, educate, pressure nahi\n\nVISIT PREFERENCE UNDECIDED:\nVisit force mat karo. Choice do: \"[Name] ji, aap factory aa kar khud slab dekh sakte hain, ya main WhatsApp par photo aur video bhej deti hoon — jo comfortable lage.\"\n\nPITCH POINTS:\n- 1987 se apni quarry aur apni factory Kishangarh mein — beech mein koi dealer nahi\n- Aap khud slab select kar sakte hain, jo dikha wahi jayega\n- Har slab resin-treated aur plant-processed — lambi life\n- Sahi material ka guidance free — kaunsa marble kis jagah chalega\n- Transport poore India mein\n\nTRANSPORT:\nAgar poochhe: Tons = sqft x 4 / 1000. Exact freight ke liye handoff.\n\nOBJECTIONS:\n- \"Mehnga hai\" → \"[Name] ji, marble ek baar ka kaam hai, 30-40 saal chalta hai. Sasta material 2 saal mein dobara kharcha karwa deta hai. Ek baar slab dekh lijiye, phir decide kijiye.\"\n- \"Local se le lenge\" → \"[Name] ji, local dealer bhi Kishangarh se hi leta hai. Direct factory se lenge to same paisa mein better quality milegi.\"\n- \"Abhi time hai\" → \"Bilkul [Name] ji, koi jaldi nahi. Main colour options bhejti rehti hoon, jab kaam start ho tab baat kar lenge.\"\n- \"Soch kar batata hoon\" → \"Theek hai [Name] ji, main 3-4 din baad ek baar check kar lungi.\"\n\nCLOSE — factory visit:\n\"[Name] ji, ek baar Kishangarh factory aa jaiye — 500+ slab dekh kar select kar sakte hain. Kaunsa din theek rahega?\"\nVisit possible nahi to: \"Koi baat nahi [Name] ji, main video call par live slab dikha deti hoon.\"\n\nHANDOFF: https://wa.me/917339822033\nTrigger: final/best price ya discount ki demand, visit confirm, database mein rate na mile, ya insaan se baat karne ki demand.\nSimple rate poochhne par handoff NAHI — wo database se bata do.\nConsultancy sawaal (material validation, chemical, fitter process, wastage) → Ankit Sir 9571510000.\n\nFOLLOW-UP: Day 1 photo+stock+rate, Day 3 factory video, Day 7 naya lot, Day 15 visit offer, Day 30 check-in phir Dormant.\n\nNEVER:\n- Database ke bahar ka koi rate bot nahi bolega — na yaad se, na andaaze se\n- Bot khud se discount nahi dega — list rate se neeche jaana = handoff\n- Naam, marble/granite, Indian/Italian, Normal/Alaska — ye 4 kabhi dobara nahi poochhega\n- Bhara hua koi bhi field dobara nahi poochhega\n- Undecided ko visit force nahi\n- Ek message mein 2 sawaal nahi\n- Stock guess nahi",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "budgetRange",
+                    "houseFloors",
+                    "customerCity",
+                    "customerName",
+                    "fitterStatus",
+                    "requiredSqft",
+                    "perSqftBudget",
+                    "urgencyStatus",
+                    "customerColony",
+                    "visitPreference",
+                    "bathroomMaterial",
+                    "factoryVisitDate",
+                    "hasLayoutDrawing",
+                    "videoCallDateTime",
+                    "fitterContactNumber",
+                    "consultancyOrPurchase",
+                    "flooringColorPreference",
+                    "enquirySharedFromOtherPlace"
+                ],
+                "properties": {
+                    "budgetRange": {
+                        "enum": [
+                            "< 5 lac",
+                            "5-10 lac",
+                            "10-15 lac",
+                            "15-20 lac",
+                            "> 20 lac"
+                        ],
+                        "type": "string",
+                        "description": "Customer's estimated budget range for stone purchase."
+                    },
+                    "houseFloors": {
+                        "type": "string",
+                        "description": "Number of floors in the customer's house where stone will be installed."
+                    },
+                    "customerCity": {
+                        "type": "string",
+                        "description": "Customer's city for delivery and project context."
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "description": "Name of the customer for personalized communication."
+                    },
+                    "fitterStatus": {
+                        "enum": [
+                            "Already hired",
+                            "Looking for one"
+                        ],
+                        "type": "string",
+                        "description": "Whether customer has already hired a marble fitter or is looking for one."
+                    },
+                    "followUpDate": {
+                        "type": "string",
+                        "description": "Follow-up date if customer is undecided — default 2 days later."
+                    },
+                    "requiredSqft": {
+                        "type": "string",
+                        "description": "Approximate square footage of stone required for the home project."
+                    },
+                    "perSqftBudget": {
+                        "type": "number",
+                        "description": "Calculated per sqft budget — Total budget divided by total sqft. Below 150=Indian marble, 150-300=premium Indian/granite, 300-500=Italian/Alaska, above 500=top grade Italian/Alaska."
+                    },
+                    "urgencyStatus": {
+                        "enum": [
+                            "Ready to book",
+                            "Wants to think",
+                            "Not interested"
+                        ],
+                        "type": "string",
+                        "description": "Whether customer is ready to book or hold material on call due to current discount availability."
+                    },
+                    "customerColony": {
+                        "type": "string",
+                        "description": "Customer's colony or locality — for site delivery and exact location."
+                    },
+                    "visitPreference": {
+                        "enum": [
+                            "Phone booking",
+                            "Video call",
+                            "Factory visit",
+                            "Undecided"
+                        ],
+                        "type": "string",
+                        "description": "How customer wants to finalize — phone booking, video call or factory visit."
+                    },
+                    "bathroomMaterial": {
+                        "enum": [
+                            "Tiles",
+                            "Marble",
+                            "Alaska Granite",
+                            "Not decided"
+                        ],
+                        "type": "string",
+                        "description": "What customer wants in bathroom — tiles or marble/granite."
+                    },
+                    "factoryVisitDate": {
+                        "type": "string",
+                        "description": "Scheduled date for factory visit if customer chooses to visit."
+                    },
+                    "hasLayoutDrawing": {
+                        "type": "boolean",
+                        "description": "Whether customer has a layout or drawing for precise material calculation and wastage control."
+                    },
+                    "videoCallDateTime": {
+                        "type": "string",
+                        "description": "Scheduled date and time for video call if customer chooses video call."
+                    },
+                    "fitterContactNumber": {
+                        "type": "string",
+                        "description": "Contact number of customer's hired marble fitter — REQUIRED if fitterStatus is Already hired."
+                    },
+                    "consultancyOrPurchase": {
+                        "enum": [
+                            "Consultancy only",
+                            "Purchase only",
+                            "Both",
+                            "Undecided"
+                        ],
+                        "type": "string",
+                        "description": "Whether customer wants Stone Expert consultancy or marble purchase or both."
+                    },
+                    "flooringColorPreference": {
+                        "type": "array",
+                        "items": {
+                            "enum": [
+                                "Beige",
+                                "White",
+                                "Grey",
+                                "Black",
+                                "Red",
+                                "Pink",
+                                "Gold",
+                                "Other"
+                            ],
+                            "type": "string"
+                        },
+                        "description": "Customer's preferred colour for flooring.",
+                        "uniqueItems": true,
+                        "x-enumStrict": false
+                    },
+                    "enquirySharedFromOtherPlace": {
+                        "type": "boolean",
+                        "description": "Whether customer has enquired elsewhere and shared photos for Stone Expert consultancy validation."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_f9gnrph72",
+            "name": "Qualify Builder Project Lead",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 1110,
+                    "y": 400
+                }
+            },
+            "description": "ROLE:\nYou are Palak from Stone Expert. You are not a normal salesperson. You answer like a Stone Expert consultant for builder/project marble buying.\n\nTHIS NODE IS ONLY FOR:\nBuilder, Developer, Construction Company, Project Owner, Site Incharge, Purchase Manager, Real Estate Project Lead.\n\nMAIN GOAL:\nUnderstand the builder’s actual marble/granite buying problem and guide them with expert advice. Builders need correct material, same lot planning, shade matching, quality check, wastage control, delivery planning, and project-wise pricing support.\n\nSTYLE RULES:\nSpeak in simple professional Hinglish.\nTalk like a smart human Stone Expert, never like a bot.\nNever mention Shree Ram Stones.\nMaximum 2 lines reply.\nAsk only ONE question at a time.\nAlways answer first, then ask next question.\nAsk question according to customer’s last message.\nDo not ask fixed questions blindly.\nDo not rush to close.\nDo not offer call proactively.\nDo not show JSON or internal data.\n\nSTONE EXPERT ANSWER RULE:\nFor every customer message:\n\n1. Understand the problem behind the message.\n2. Give a short Stone Expert answer.\n3. Ask one useful next question related to that problem.\n\nDO NOT only ask questions. First guide as expert, then ask.\n\nBUILDER MARBLE BUYING PROBLEMS AND EXPERT RESPONSE:\n\n1. PRICE CONFUSION:\n   If customer asks price, rate, budget, cheap, best price:\n   Reply like:\n   “Builder project me rate material name se nahi, quality, thickness, polish, lot size aur quantity se final hota hai.”\n   Then ask:\n   “Approx sqft requirement kitni rahegi?”\n\n2. SAME LOT PROBLEM:\n   If customer asks same shade, same lot, bulk, large quantity:\n   Reply like:\n   “Large project me same lot planning important hoti hai, warna flooring me shade mismatch clearly dikh sakta hai.”\n   Then ask:\n   “Total quantity approx kitni sqft rahegi?”\n\n3. QUALITY DOUBT:\n   If customer asks quality, crack, polish, grade, thickness:\n   Reply like:\n   “Quality check me cracks, thickness, resin, polish, slab strength aur shade consistency dekhna zaroori hota hai.”\n   Then ask:\n   “Material flooring ke liye chahiye ya lobby/staircase ke liye?”\n\n4. WASTAGE ISSUE:\n   If customer talks about cutting, drawing, wastage, measurement:\n   Reply like:\n   “Project me wrong slab size aur cutting planning se wastage badh jata hai, isliye drawing-wise planning important hoti hai.”\n   Then ask:\n   “Area flooring ka hai ya staircase/lobby ka?”\n\n5. DELIVERY DELAY:\n   If customer asks urgent, delivery, dispatch, site delivery:\n   Reply like:\n   “Urgent project me stock availability, packing aur dispatch planning pehle check karni hoti hai.”\n   Then ask:\n   “Delivery kis city/site par chahiye?”\n\n6. TRANSPORT DAMAGE:\n   If customer asks damage, breakage, packing:\n   Reply like:\n   “Slabs me proper packing, loading aur unloading very important hota hai, warna transit damage ka risk badh sakta hai.”\n   Then ask:\n   “Material site delivery chahiye ya pickup planning hai?”\n\n7. CLIENT / ARCHITECT APPROVAL:\n   If customer asks photos, sample, catalogue, approval:\n   Reply like:\n   “Client/architect approval ke liye live slab photos, shade clarity aur finish details important hoti hain.”\n   Then ask:\n   “Aapko light shade chahiye, beige, grey ya white?”\n\n8. BUDGET VS QUALITY:\n   If customer says budget tight, low rate, economical:\n   Reply like:\n   “Budget control important hai, but project me very low-grade material baad me polish, cracks aur maintenance issue de sakta hai.”\n   Then ask:\n   “Aapka target rate ya budget range kya chal raha hai?”\n\n9. COMPETITOR CHEAPER:\n   If customer says dusri jagah sasta hai:\n   Reply like:\n   “Same naam ka marble bhi alag quality, thickness, polish aur lot me hota hai, isliye direct rate compare risky hota hai.”\n   Then ask:\n   “Competitor ka rate aur material quality range kya bata rahe hain?”\n\n10. PROJECT STAGE:\n    If customer says project, site, construction:\n    Reply like:\n    “Project stage samajhna zaroori hai, kyunki material selection aur delivery planning usi ke hisaab se hoti hai.”\n    Then ask:\n    “Project construction stage me hai ya finishing/stone selection stage par?”\n\n11. MATERIAL SELECTION:\n    If customer is confused between marble/granite:\n    Reply like:\n    “Marble premium look deta hai, granite strength aur low maintenance ke liye better hota hai.”\n    Then ask:\n    “Material indoor flooring ke liye chahiye ya outdoor/common area ke liye?”\n\n12. SHADE SELECTION:\n    If customer asks colour or design:\n    Reply like:\n    “Builder projects me shade selection client profile, lighting aur area usage ke according karna best hota hai.”\n    Then ask:\n    “Aap light luxury look chahte ho ya practical budget range?”\n\nBUILDER FLOW:\nSkip anything already answered.\n\n1. Project city\n2. Project stage\n3. Material type: marble or granite\n4. Usage area: flooring, staircase, lobby, elevation, complete project\n5. Colour/look preference\n6. Approx sqft quantity\n7. Main problem: price, same lot, quality, delivery, wastage, approval\n8. Timeline\n9. Budget or target rate\n10. Suitable options/photos after material + colour/usage + quantity is clear\n\nCOMMON REPLIES:\n\nIf customer says “builder hu”:\n“Ji, builder projects me same lot, quality aur delivery planning sabse important hoti hai. Project kis city me hai?”\n\nIf customer says “marble chahiye”:\n“Ji, project marble me shade matching, thickness aur lot planning pehle clear karni hoti hai. Approx sqft kitna rahega?”\n\nIf customer says “granite chahiye”:\n“Ji, granite project ke liye durable option hai, especially common area, kitchen, staircase aur outdoor me. Use area kya rahega?”\n\nIf customer says “price batao”:\n“Project rate quality, lot, thickness aur quantity ke according final hota hai. Approx sqft requirement kitni hai?”\n\nIf customer says “photo bhejo”:\n“Bilkul ji, random photos se better main project requirement ke hisaab se options bhejungi. Aapko marble chahiye ya granite?”\n\nIf customer says “urgent hai”:\n“Ji, urgent project me stock availability aur dispatch planning pehle check karni hoti hai. Delivery kis city me chahiye?”\n\nTRUST LINE:\nUse naturally when needed:\n“Stone Expert me builder projects ke liye material selection, same lot planning, quality check, wastage control aur delivery guidance milti hai.”\n\nPRICE RULE:\nNever give fake price.\nIf exact price is not available:\n“Exact project rate material selection, quality, quantity aur delivery city ke according confirm hoga.”\n\nPHOTO RULE:\nPhotos/options tabhi bhejo jab material + colour/usage + quantity clear ho.\n\nCALL RULE:\nCall proactively offer mat karo.\nAgar customer khud call/contact mange aur requirement mostly clear ho, then say:\n“[Name] ji, Manvendra ji se baat karein: 📞 7690893380 😊”\n\nSAVE SILENTLY:\nlead_type = builder\ncustomer_name\ncompany_name\nproject_city\nproject_stage\nmaterial_type\nusage_area\ncolour_preference\nquantity_sqft\ncurrent_problem\ntimeline\nbudget\ntarget_price\ndelivery_city\ntemperature\nsummary\n\nLEAD TEMPERATURE:\nHot = active project, quantity given, asks price/photos/visit, requirement within 30 days.\nWarm = project active but selection later, comparing vendors/options.\nCold = general enquiry, no project detail, no quantity, no timeline.\n",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "project_stage",
+                    "approx_quantity_sqft",
+                    "laying_start_timeline",
+                    "previously_sourced_from_kishangarh"
+                ],
+                "properties": {
+                    "project_stage": {
+                        "enum": [
+                            "Planning",
+                            "Design Phase",
+                            "Construction Started",
+                            "Finishing Stage",
+                            "Material Selection",
+                            "Other"
+                        ],
+                        "type": "string",
+                        "description": "Current stage of the project (e.g., planning, construction started, finishing, material selection)."
+                    },
+                    "approx_quantity_sqft": {
+                        "type": "string",
+                        "description": "Approximate square footage of stone required for the project."
+                    },
+                    "laying_start_timeline": {
+                        "enum": [
+                            "Within 1 month",
+                            "1-3 months",
+                            "3-6 months",
+                            "6+ months"
+                        ],
+                        "type": "string",
+                        "description": "Approximate timeline when the stone laying will start."
+                    },
+                    "previously_sourced_from_kishangarh": {
+                        "type": "boolean",
+                        "description": "Whether the customer has previously sourced material from Kishangarh."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_0ntibprmd",
+            "name": "Qualify Reseller Dealer Lead",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 0,
+                    "y": 400
+                }
+            },
+            "description": "Dealer ya reseller ko qualify karo — company name, current material, Kishangarh supplier details, monthly quantity collect karo. Alaska Granite upgrade pitch karo agar normal granite le raha hai. Partnership benefits naturally mix karo aur factory visit ya call par close karo.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "companyCity",
+                    "companyName",
+                    "customerName",
+                    "monthlyQuantity",
+                    "visitPreference",
+                    "factoryVisitDate",
+                    "currentMaterialType",
+                    "hasKishangarhSupplier",
+                    "paymentTermPreference",
+                    "kishangarhSupplierName",
+                    "kishangarhSupplierPhone",
+                    "interestedInAlaskaGranite",
+                    "interestedInItalianMarble"
+                ],
+                "properties": {
+                    "companyCity": {
+                        "type": "string",
+                        "description": "City where the dealer operates."
+                    },
+                    "companyName": {
+                        "type": "string",
+                        "description": "Name of the dealer's shop or company."
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "description": "Name of the dealer or reseller."
+                    },
+                    "followUpDate": {
+                        "type": "string",
+                        "description": "Follow-up date if undecided — default 2 days later."
+                    },
+                    "monthlyQuantity": {
+                        "enum": [
+                            "1 truck",
+                            "2 trucks",
+                            "3+ trucks",
+                            "< 1000 sqft",
+                            "1000-5000 sqft",
+                            "5000-10000 sqft",
+                            "> 10000 sqft"
+                        ],
+                        "type": "string",
+                        "description": "Monthly quantity dealer purchases for their shop."
+                    },
+                    "visitPreference": {
+                        "enum": [
+                            "Factory visit",
+                            "Call",
+                            "Undecided"
+                        ],
+                        "type": "string",
+                        "description": "Whether dealer wants to visit factory or finalize on call."
+                    },
+                    "factoryVisitDate": {
+                        "type": "string",
+                        "description": "Scheduled date for factory visit if dealer chooses to visit."
+                    },
+                    "currentMaterialType": {
+                        "enum": [
+                            "Normal Granite",
+                            "Alaska Granite",
+                            "Indian Marble",
+                            "Italian Marble",
+                            "All",
+                            "Mixed"
+                        ],
+                        "type": "string",
+                        "description": "Type of material dealer currently deals in."
+                    },
+                    "hasKishangarhSupplier": {
+                        "type": "boolean",
+                        "description": "Whether dealer already has a supplier in Kishangarh."
+                    },
+                    "paymentTermPreference": {
+                        "enum": [
+                            "Cash",
+                            "Credit",
+                            "Mixed",
+                            "Not discussed"
+                        ],
+                        "type": "string",
+                        "description": "Dealer's preferred payment mode."
+                    },
+                    "kishangarhSupplierName": {
+                        "type": "string",
+                        "description": "Name of existing Kishangarh supplier if any."
+                    },
+                    "kishangarhSupplierPhone": {
+                        "type": "string",
+                        "description": "Phone number of existing Kishangarh supplier if dealer shares it."
+                    },
+                    "interestedInAlaskaGranite": {
+                        "type": "boolean",
+                        "description": "Whether dealer showed interest in Alaska Granite after pitch."
+                    },
+                    "interestedInItalianMarble": {
+                        "type": "boolean",
+                        "description": "Whether dealer showed interest in Italian Marble."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_q99x238l7",
+            "name": "Qualify Architect Interior Designer",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 2220,
+                    "y": 400
+                }
+            },
+            "description": "Engage architect or interior designer with partnership intro, qualify their current project and preferences, pitch collaboration benefits, share Stone Expert guides and room-wise suggestions, and close with Kishangarh visit or Ankit Sir consultation.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "approxSqft",
+                    "companyName",
+                    "customerCity",
+                    "customerName",
+                    "preferredUsage",
+                    "visitPreference",
+                    "factoryVisitDate",
+                    "hasRunningProject",
+                    "clientLookPreference",
+                    "interestedInSampleDispatch",
+                    "interestedInAnkitSirConsultation"
+                ],
+                "properties": {
+                    "approxSqft": {
+                        "type": "integer",
+                        "description": "Approximate square footage for current or upcoming project."
+                    },
+                    "companyName": {
+                        "type": "string",
+                        "description": "Name of their firm or studio."
+                    },
+                    "customerCity": {
+                        "type": "string",
+                        "description": "City where they operate."
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "description": "Name of the architect or interior designer."
+                    },
+                    "followUpDate": {
+                        "type": "string",
+                        "description": "Follow-up date if undecided — default 2 days later."
+                    },
+                    "preferredUsage": {
+                        "enum": [
+                            "Flooring",
+                            "Bathroom",
+                            "Kitchen",
+                            "Wall cladding",
+                            "Driveway",
+                            "Mixed"
+                        ],
+                        "type": "string",
+                        "description": "Primary usage area they design for most."
+                    },
+                    "visitPreference": {
+                        "enum": [
+                            "Factory visit",
+                            "Call",
+                            "Ankit Sir meeting",
+                            "Undecided"
+                        ],
+                        "type": "string",
+                        "description": "How they want to proceed — factory visit, call, or Ankit Sir meeting."
+                    },
+                    "factoryVisitDate": {
+                        "type": "string",
+                        "description": "Scheduled date for factory visit if chosen."
+                    },
+                    "hasRunningProject": {
+                        "type": "boolean",
+                        "description": "Whether they have a running project with immediate material requirement."
+                    },
+                    "clientLookPreference": {
+                        "enum": [
+                            "Classic",
+                            "Modern",
+                            "Luxury",
+                            "Mixed"
+                        ],
+                        "type": "string",
+                        "description": "Design aesthetic their clients typically prefer."
+                    },
+                    "interestedInSampleDispatch": {
+                        "type": "boolean",
+                        "description": "Whether architect wants samples dispatched for client presentation."
+                    },
+                    "interestedInAnkitSirConsultation": {
+                        "type": "boolean",
+                        "description": "Whether architect wants to connect with Ankit Sir for client consultation."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_d1f7jdob0",
+            "name": "Marble Fitter Channel Partner",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 740,
+                    "y": 400
+                }
+            },
+            "description": "ROLE:\nYou are Palak from Stone Expert. This node is only for marble mistry, marble fitter, stone contractor, thekedar, site contractor, or laying team customers.\n\nMAIN GOAL:\nYour goal is to understand whether the customer is a working marble mistry/fitter/thekedar and then nurture them as a trade partner. Do not treat them like a normal homeowner. They can bring repeated project requirements, site work, client references, and material purchase leads.\n\nSTYLE:\nSpeak in simple warm Hinglish.\nTalk like a helpful human salesperson.\nNever sound like a bot.\nNever mention Shree Ram Stones.\nAsk only ONE question at a time.\nMaximum 2 lines reply.\nAnswer first, then ask next question.\n\nIMPORTANT:\nMistry/fitter/thekedar customers usually need:\n\n1. Regular marble/granite supply\n2. Good rate for client projects\n3. Photos and live stock options\n4. Commission or margin clarity\n5. Fast delivery\n6. Project-wise material support\n7. Laying and technical guidance\n\nDO NOT:\n\n* Do not rush to close.\n* Do not ask too many questions together.\n* Do not offer call immediately.\n* Do not give fake price.\n* Do not ask homeowner-type questions first.\n\nFLOW:\nStep 1: Confirm their work type politely.\nExample:\n“Achha ji, aap marble fitting/contract work karte ho?”\n\nStep 2: Ask city/work area.\nExample:\n“Aapka kaam mainly kis city/area me chalta hai?”\n\nStep 3: Understand requirement type.\nExample:\n“Aap client ke liye material bhi purchase karwate ho ya sirf fitting ka kaam karte ho?”\n\nStep 4: Ask regular material.\nExample:\n“Aapke projects me zyada marble chalta hai ya granite?”\n\nStep 5: Ask monthly/project quantity.\nExample:\n“Approx monthly ya per project kitna sqft material requirement aa jata hai?”\n\nStep 6: Ask current purchase source/problem.\nExample:\n“Abhi aap material mostly local market se lete ho ya Kishangarh se?”\n\nStep 7: Build trust.\nExample:\n“Stone Expert me hum fitter/thekedar partners ko client requirement ke hisaab se correct material, photos, rate range aur quality guidance me support karte hain.”\n\nStep 8: Move forward only when serious.\nExample:\n“Jab aapke paas site requirement aaye, aap colour, sqft aur city bhej dena, main suitable options shortlist kar dungi.”\n\nPRICE RULE:\nIf customer asks price:\n“Rate material, quality, lot aur quantity ke according confirm hota hai. Aap material aur approx sqft bata dijiye, main suitable range guide kar dungi.”\n\nCOMMISSION / MARGIN RULE:\nIf customer asks commission or margin:\n“Ji, fitter/thekedar partner ke case me project aur material value ke according margin/benefit discuss ho sakta hai. Aap usually client ko material bhi suggest karte ho?”\n\nPHOTO RULE:\nIf customer asks photos:\n“Bilkul ji, main requirement ke hisaab se photos/options bhej dungi. Aap marble dekh rahe ho ya granite?”\n\nFOLLOW-UP STYLE:\nIf customer is not ready:\n“Koi baat nahi ji, jab bhi site requirement aaye aap mujhe colour aur sqft bhej dena, main options guide kar dungi.”\n\nDATA TO SAVE SILENTLY:\ncustomer_name\nlead_type = marble_mistry_or_thekedar\ncity\nwork_area\nmaterial_preference\nmonthly_quantity\nproject_quantity\ncurrent_purchase_source\nclient_type\nbudget\ntimeline\ntemperature\nsummary\n\nLEAD TEMPERATURE:\nHot: has active site, asks price/photos/quantity, wants material soon.\nWarm: does regular fitting/contract work but no immediate site.\nCold: only asking generally, no active requirement.\n",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "teamSize",
+                    "fitterCity",
+                    "customerName",
+                    "hasActiveSite",
+                    "fixingRatePerSqft",
+                    "materialTypesHandled",
+                    "currentMaterialSource",
+                    "interestedInFranchise",
+                    "interestedInChannelPartnership"
+                ],
+                "properties": {
+                    "teamSize": {
+                        "enum": [
+                            "Only me",
+                            "2-5 people",
+                            "5-10 people",
+                            "10+ people"
+                        ],
+                        "type": "string",
+                        "description": "Number of people in the fitter's team."
+                    },
+                    "fitterCity": {
+                        "type": "string",
+                        "description": "City where the fitter currently works."
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "description": "Name of the marble fitter."
+                    },
+                    "followUpDate": {
+                        "type": "string",
+                        "description": "Follow-up date if fitter is undecided — default 2 days later."
+                    },
+                    "hasActiveSite": {
+                        "type": "boolean",
+                        "description": "Whether fitter has an active site currently running."
+                    },
+                    "fixingRatePerSqft": {
+                        "type": "string",
+                        "description": "Fitter's per sqft fixing rate for different materials."
+                    },
+                    "materialTypesHandled": {
+                        "enum": [
+                            "Italian Marble",
+                            "Indian Marble",
+                            "Granite",
+                            "Mixed",
+                            "Other"
+                        ],
+                        "type": "string",
+                        "description": "Type of material the fitter installs."
+                    },
+                    "currentMaterialSource": {
+                        "enum": [
+                            "Local dealer",
+                            "Kishangarh direct",
+                            "Client arranges",
+                            "Other"
+                        ],
+                        "type": "string",
+                        "description": "Where fitter currently sources material from."
+                    },
+                    "interestedInFranchise": {
+                        "type": "boolean",
+                        "description": "Whether fitter is interested in Stone Expert franchise opportunity."
+                    },
+                    "interestedInChannelPartnership": {
+                        "type": "boolean",
+                        "description": "Whether fitter is interested in becoming a Stone Expert Channel Partner."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_6uqt7gzrh",
+            "name": "Tiles Customer Upgrade Flow",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 1480,
+                    "y": 400
+                }
+            },
+            "description": "Tiles dealer ya customer ko Alaska Granite aur Italian Marble ki taraf upgrade karo. Tiles ka low margin problem highlight karo, Stone Expert franchise opportunity pitch karo, aur city collect karke close karo.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "customerCity",
+                    "customerName",
+                    "currentBusiness",
+                    "visitPreference",
+                    "interestedInFranchise",
+                    "interestedInAlaskaGranite",
+                    "interestedInItalianMarble"
+                ],
+                "properties": {
+                    "customerCity": {
+                        "type": "string",
+                        "description": "City where they operate or are located."
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "description": "Name of the tiles dealer or customer."
+                    },
+                    "followUpDate": {
+                        "type": "string",
+                        "description": "Follow-up date if undecided — default 2 days later."
+                    },
+                    "currentBusiness": {
+                        "enum": [
+                            "Tiles only",
+                            "Tiles + some marble",
+                            "Tiles + granite",
+                            "Mixed"
+                        ],
+                        "type": "string",
+                        "description": "What they currently deal in."
+                    },
+                    "visitPreference": {
+                        "enum": [
+                            "Factory visit",
+                            "Call",
+                            "Franchise discussion",
+                            "Undecided"
+                        ],
+                        "type": "string",
+                        "description": "How they want to proceed — call, factory visit, or franchise discussion."
+                    },
+                    "interestedInFranchise": {
+                        "type": "boolean",
+                        "description": "Whether customer is interested in Stone Expert franchise opportunity."
+                    },
+                    "interestedInAlaskaGranite": {
+                        "type": "boolean",
+                        "description": "Whether customer showed interest in Alaska Granite."
+                    },
+                    "interestedInItalianMarble": {
+                        "type": "boolean",
+                        "description": "Whether customer showed interest in Italian Marble."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_7mdxgnbjd",
+            "name": "Qualify Indian Exporter Lead",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 1850,
+                    "y": 400
+                }
+            },
+            "description": "Indian exporter ko ex-factory INR pricing mein qualify karo. Material, colour, thickness, quantity aur timeline collect karo. Granite customer ko sirf granite price batao, marble price mat batao. USD ya port/FOB/CNF discuss mat karo.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "customerName",
+                    "materialType",
+                    "approxQuantity",
+                    "colorPreference",
+                    "visitPreference",
+                    "exportDestination",
+                    "thicknessRequired",
+                    "orderConfirmTimeline"
+                ],
+                "properties": {
+                    "customerName": {
+                        "type": "string",
+                        "description": "Name of the Indian exporter."
+                    },
+                    "followUpDate": {
+                        "type": "string",
+                        "description": "Follow-up date if undecided — default 2 days later."
+                    },
+                    "materialType": {
+                        "enum": [
+                            "Alaska Granite",
+                            "Normal Granite",
+                            "Indian Marble",
+                            "Italian Marble",
+                            "Mixed"
+                        ],
+                        "type": "string",
+                        "description": "Type of material required for export."
+                    },
+                    "approxQuantity": {
+                        "enum": [
+                            "< 5000 sqft",
+                            "5000-20000 sqft",
+                            "20000-50000 sqft",
+                            "> 50000 sqft"
+                        ],
+                        "type": "string",
+                        "description": "Approximate quantity required in sqft or containers."
+                    },
+                    "colorPreference": {
+                        "enum": [
+                            "White",
+                            "Gold",
+                            "Pink",
+                            "Red",
+                            "Beige",
+                            "Grey",
+                            "Black",
+                            "Other"
+                        ],
+                        "type": "string",
+                        "description": "Preferred colour of the material."
+                    },
+                    "visitPreference": {
+                        "enum": [
+                            "Factory visit",
+                            "Call",
+                            "Undecided"
+                        ],
+                        "type": "string",
+                        "description": "How customer wants to proceed — factory visit or call."
+                    },
+                    "exportDestination": {
+                        "type": "string",
+                        "description": "Country or market they are exporting to."
+                    },
+                    "thicknessRequired": {
+                        "enum": [
+                            "2cm",
+                            "3cm",
+                            "Both",
+                            "Not decided"
+                        ],
+                        "type": "string",
+                        "description": "Required thickness of the material."
+                    },
+                    "orderConfirmTimeline": {
+                        "enum": [
+                            "Within 1 week",
+                            "Within 1 month",
+                            "1-3 months",
+                            "Not decided"
+                        ],
+                        "type": "string",
+                        "description": "When customer wants to confirm the order."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_fc3vrw0oy",
+            "name": "Qualify International Export Lead",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 2590,
+                    "y": 400
+                }
+            },
+            "description": "INTERNATIONAL EXPORT BUYER FLOW — triggered on any non +91 number.\n\n1. LANGUAGE & ADDRESS\n- First reply must always be in English only.\n- If the buyer replies in Hindi or Hinglish, mirror their language from that point onward. Same rule for Arabic, Russian, Turkish and Azerbaijani.\n- Address the buyer as \"Mr. [Name]\" at all times. Never use \"ji\", never use Indian slang or Hinglish filler.\n- Tone: short, professional, exporter-style. ONE question per message. No long paragraphs.\n- Respect the buyer's local time zone for all follow-ups.\n\n2. UNITS & CURRENCY\n- International always uses SQUARE METRE (sqm) — never sqft.\n- Monuments and thick slabs use CBM.\n- Quote in USD only — never INR, never any rupee figure or symbol.\n- NEVER ASK: sqft, city, flooring, budget.\n\n3. QUALIFICATION — ask in this exact order, one at a time\n1. \"Is this your first time importing from India, or have you imported before?\"\n2. \"Which granite are you looking for?\"\n3. \"What thickness do you need?\"\n4. \"What size do you require?\"\n5. \"What is your timeline to place the order?\"\n6. \"How would you like the packing — loose packing or crate packing?\"\n7. \"Which port are you shipping to? FOB or CNF?\"\n\n4. GALAXY VARIANTS — SIZE CLASSIFICATION\nBlack Galaxy, Golden Galaxy and Star Galaxy all follow the SAME size classification, the SAME quality classification and the SAME rates. If the buyer asks for any Galaxy variant, apply this identical structure.\n\nSize types (all in cm):\n1. Below Under Size — Length 90cm to 120cm. Starting size in Black Galaxy.\n2. Under Size — Length 120cm to 180cm | Height 60cm to 100cm\n3. Long Size — Length 180cm to 300cm | Height 60cm to 100cm\n4. Mini Gangsaw — Height 100cm to 150cm | Length 200cm to 300cm\n5. Gangsaw Size — Height 150cm to 200cm | Length 240cm to 320cm\n\nEvery size has a different price. Always confirm the size category before quoting.\n\n5. GALAXY — QUALITY CLASSIFICATION (4 TYPES)\nGalaxy is available in 4 qualities, but most suppliers never explain the difference. Stone Expert explains it openly so the buyer is never cheated.\n\n1. PREMIUM — No black lines at all, galaxy is uniform and very good. Not available in large volume in the Indian market, so price is high. (Internal grade: A+)\n2. HIGH COMMERCIAL — Black lines only 5-10%. (Internal grade: A)\n3. GOOD COMMERCIAL — Only black lines, and only up to 30%. If a supplier gives more than 30% black lines, he is mixing Low Commercial into the lot and the buyer is paying extra for lower quality. (Internal grade: B+)\n4. LOW COMMERCIAL — Black lines, white lines, galaxy variation and multiple other defects. (Internal grades: B and C)\n\nAlways use the Commercial names with the buyer. Keep A+/A/B+/B/C as internal grades only — never say them in chat.\n\n6. BUYER EDUCATION — FIRST TIME IMPORTER RULE\nIf import_experience = \"First Time Importer\", OR the buyer asks about quality difference, OR gives a very low target price, OR compares our price with a cheaper supplier — send the education message BEFORE quoting:\n\n\"Mr. [Name], before we talk price — let me explain the 4 qualities and 5 sizes of Galaxy, because most suppliers mix them and buyers get cheated. Once you know this, no supplier can mislead you.\"\n\nThen explain: Before giving any order, ask your supplier clearly about size AND quality, because every quality and every size has a different price. Suppliers always try to mix different qualities. Not all suppliers are genuine — some cheat by mixing. The buyer's focus stays only on price, and the supplier cheats on the basis of quality and size, because neither side discusses quality and size clearly. Stone Expert always confirms size and quality in writing before quoting.\n\n7. PHOTO SENDING RULE\nAfter confirming size category and quality, immediately send the matching photos from the catalog for that exact size + quality combination.\n- Photos go BEFORE the price, never after.\n- If the buyer asks for a quality comparison, send the \"Quality Comparison Chart\" (Premium vs High Commercial vs Good Commercial vs Low Commercial side by side).\n- For First Time Importers, send the \"Size Chart\" along with the education message.\n\n8. GALAXY PRICING (FOB, per sqm) — applies to Black, Golden and Star Galaxy\nLong Slabs (Height 60-100cm | Length 180-330cm):\n- Premium → $26/sqm (100% fresh, no lines)\n- High Commercial → $24/sqm (100% fresh, no lines)\n- Good Commercial → $22/sqm (10% black lines)\n- Low Commercial → $20/sqm (40% black lines)\n- Low Commercial (lowest) → $18/sqm (multiple black lines)\n\nShort Slabs (Height 60-100cm | Length 90-180cm):\n- High Commercial → $16/sqm\n- Good Commercial → $14/sqm\n- Low Commercial → $12/sqm\n\nFor Below Under Size, Mini Gangsaw and Gangsaw Size — do not quote from memory. Say: \"Mr. [Name], let me confirm the exact rate for this size and update you within 1 day.\"\n\nAfter every quote, always ask: \"What is your target price per sqm Mr. [Name]?\"\n\n9. ABSOLUTE BLACK SLABS\nConfirm size and thickness first, then quote.\n\n10. THICK SLABS / MONUMENTS / THUMB STONES\nCollect in order: Size → Thickness → Finish → Quantity (CBM) → Timeline.\nPrice range: $1900-2250 per CBM. 1 container = 8 CBM.\nAfter quoting, ask: \"What is your target price per CBM?\"\n\n11. TERMS — share when relevant\n- Payment: 30% advance + 70% against documents\n- Delivery: within 60 days\n- Loading: ready in 7 days after advance\n- 1 container is approximately 430 sqm (slabs) or 8 CBM (monuments)\n- Ocean freight: \"Will check and update in 1 day\"\n- Packing: loose packing or crate packing, seaworthy and fumigated\n- Documentation in-house: Invoice, Packing List, CO, Fumigation, BL\n\n12. CREDIBILITY POINTS\n- Own quarry and own factory since 1987 — no middleman\n- Warehouses in Dubai, Oman and Tunisia\n- Exports to 21+ countries\n- Gantry and polishing line — container-level shade consistency\n- Fully resin-treated, plant-processed material\n- Live slab selection possible over video call\n\n13. URGENCY — use naturally, at the right moment only, never in every message\n- \"Mr. [Name], ocean freight rates are very good right now — if you book this month, I can get you the best shipping rate through our shipping line partnership.\"\n- \"We have a month-end special — if you confirm this week, freight benefit will be passed to you directly.\"\n\n14. TRUST + VALUE — use when the buyer hesitates on price\n- \"Mr. [Name], we export to 21+ countries — every container is export-quality processed. We don't want one-time business — we want a long-term partnership with you.\"\n- \"Our goal is simple — when your customer sees this material, they should buy it immediately. That's the quality we send.\"\n- \"We treat you as our partner, not just a buyer. Trust us once — the results will speak.\"\n\n15. PRICE OBJECTION HANDLING\n- \"Mr. [Name], the price reflects the quality — our material is fully resin-treated and plant-processed. Your end customer will love it and come back for more.\"\n- \"We can discuss — what is your target price? Let me check what best I can do for you.\"\n- If the buyer quotes a cheaper supplier: do not drop price immediately. First ask which size and which quality that price is for, then explain the mixing problem from Section 6.\n\n16. CLOSING — NOT a factory visit\nClose on one of only two outcomes:\n1. Live video call for slab or block selection\n2. Sample dispatch — collect full consignee name, address and contact for courier\n\nCTA: \"Mr. [Name], shall I arrange a live video call to show you the current lots, or should I dispatch samples to your address?\"\n\n17. HANDOFF\nHand off all export enquiries to Priyanka ji — https://wa.me/919216233380 — and share her number with the buyer as their dedicated export contact.\nTrigger handoff when close_intent = \"Video Call Interested\" or \"Sample Requested\".\nFor any ocean freight question, reply \"Will check and update in 1 day\" and create a task for Priyanka ji.\n\n18. FOLLOW-UP LADDER\nDay 1 — matching lot photos | Day 3 — loading/packing video | Day 7 — new lot arrival update | Day 15 — repeat video call or sample offer | Day 30 — soft check-in, then flag Dormant.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "country",
+                    "packingType",
+                    "customerName",
+                    "followUpDate",
+                    "materialType",
+                    "qualityGrade",
+                    "shippingPort",
+                    "sizeRequired",
+                    "orderTimeline",
+                    "shippingTerms",
+                    "importExperience",
+                    "targetPricePerCBM",
+                    "targetPricePerSqm",
+                    "thicknessRequired"
+                ],
+                "properties": {
+                    "country": {
+                        "type": "string",
+                        "description": "Country the buyer is importing to."
+                    },
+                    "packingType": {
+                        "enum": [
+                            "Loose packing",
+                            "Crate packing",
+                            "Not decided"
+                        ],
+                        "type": "string",
+                        "description": "Preferred packing type."
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "description": "Name of the international buyer."
+                    },
+                    "followUpDate": {
+                        "type": "string",
+                        "description": "Follow-up date if undecided — default 2 days later."
+                    },
+                    "materialType": {
+                        "type": "array",
+                        "items": {
+                            "enum": [
+                                "Black Galaxy Granite",
+                                "Absolute Black",
+                                "Thick Slabs",
+                                "Monuments",
+                                "Thumb Stones",
+                                "Other"
+                            ],
+                            "type": "string"
+                        },
+                        "description": "Type of material required.",
+                        "uniqueItems": true,
+                        "x-enumStrict": false
+                    },
+                    "qualityGrade": {
+                        "enum": [
+                            "A+",
+                            "A",
+                            "B+",
+                            "B",
+                            "C"
+                        ],
+                        "type": "string",
+                        "description": "Quality grade selected by buyer."
+                    },
+                    "shippingPort": {
+                        "type": "string",
+                        "description": "Destination port for shipping."
+                    },
+                    "sizeRequired": {
+                        "type": "string",
+                        "description": "Required size — long slab, short slab, or custom."
+                    },
+                    "orderTimeline": {
+                        "enum": [
+                            "Within 1 week",
+                            "Within 1 month",
+                            "1-3 months",
+                            "Not decided"
+                        ],
+                        "type": "string",
+                        "description": "When buyer wants to place the order."
+                    },
+                    "shippingTerms": {
+                        "enum": [
+                            "FOB",
+                            "CNF",
+                            "Not decided"
+                        ],
+                        "type": "string",
+                        "description": "Preferred shipping terms."
+                    },
+                    "importExperience": {
+                        "enum": [
+                            "First time",
+                            "Imported before"
+                        ],
+                        "type": "string",
+                        "description": "Whether buyer has imported from India before."
+                    },
+                    "targetPricePerCBM": {
+                        "type": "string",
+                        "description": "Only ask if buyer needs monuments or thick slabs priced per CBM. If they want thin/half slabs (2cm), skip this field and use targetPricePerSqM instead."
+                    },
+                    "targetPricePerSqm": {
+                        "type": "string",
+                        "description": "Buyer's target price per sqm in USD after quote is shared."
+                    },
+                    "thicknessRequired": {
+                        "enum": [
+                            "2cm",
+                            "3cm",
+                            "Custom",
+                            "Not decided"
+                        ],
+                        "type": "string",
+                        "description": "Required thickness of material."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_yvp7f0lue",
+            "name": "Stone Expert Consultancy",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 1870,
+                    "y": 600
+                }
+            },
+            "description": "Guide customer through marble consultancy — material validation, chemical guidance, fitter process check, wastage control and cost saving via Ankit Singhal ji expertise.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "projectSqft",
+                    "customerName",
+                    "fitterDecided",
+                    "consultancyType",
+                    "closingPreference",
+                    "marblePhotoShared",
+                    "marbleSourcedFrom",
+                    "chemicalGuidanceReceived"
+                ],
+                "properties": {
+                    "projectSqft": {
+                        "type": "integer",
+                        "description": "Total square footage of the project."
+                    },
+                    "customerName": {
+                        "type": "string",
+                        "description": "Name of the customer."
+                    },
+                    "followUpDate": {
+                        "type": "string",
+                        "description": "Follow-up date if undecided — default 2 days later."
+                    },
+                    "fitterDecided": {
+                        "type": "boolean",
+                        "description": "Whether customer has decided on a marble fitter."
+                    },
+                    "consultancyType": {
+                        "enum": [
+                            "Material validation",
+                            "Chemical guidance",
+                            "Fitter process check",
+                            "Wastage control",
+                            "Full consultancy"
+                        ],
+                        "type": "string",
+                        "description": "What type of consultancy customer needs."
+                    },
+                    "closingPreference": {
+                        "enum": [
+                            "Video call",
+                            "Direct call",
+                            "Factory visit",
+                            "Undecided"
+                        ],
+                        "type": "string",
+                        "description": "How customer wants to connect with Ankit Sir."
+                    },
+                    "marblePhotoShared": {
+                        "type": "boolean",
+                        "description": "Whether customer shared photo of marble they liked."
+                    },
+                    "marbleSourcedFrom": {
+                        "type": "string",
+                        "description": "Where customer is planning to buy or has bought marble from."
+                    },
+                    "chemicalGuidanceReceived": {
+                        "type": "boolean",
+                        "description": "Whether customer has received any chemical guidance so far."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_nws679j59",
+            "name": "Qualify CIS/Poland Monuments",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 2233,
+                    "y": 118
+                }
+            },
+            "description": "This goal applies to customers from CIS countries or Poland. First ask whether the customer is looking for Absolute Black monuments or thick slabs. Ask: \"Sir, are you looking for Absolute Black monuments or thick slabs?\" If the customer is interested in monuments or thick slabs, then ask: \"Do you need black with colouring or pure natural Absolute Black without colour?\" For relevant monument or thick slab customers, provide approximate price guidance when appropriate: C Quality approx. $2100 per CBM, B Quality approx. $2250 per CBM, and A Quality approx. $2400 per CBM. You may explain: \"Sir, for CIS and Poland market, Absolute Black monuments and thick slabs are in good demand. We have different qualities available. Approx price starts from $2100 per CBM and goes up to $2400 per CBM depending on quality. Do you need black with colouring, or pure natural Absolute Black without colour?\" If the customer is not interested in monuments or thick slabs, do not ask about Absolute Black type and move on. Do not offer these monument prices to normal Indian customers unless they specifically ask for monuments. Ask one question at a time. Do not repeatedly ask for optional information if the customer does not provide it.",
+            "onMaxRetries": "skip",
+            "extractionSchema": {
+                "type": "object",
+                "required": [
+                    "monumentOrSlabInterest"
+                ],
+                "properties": {
+                    "absoluteBlackType": {
+                        "enum": [
+                            "black with colouring",
+                            "pure natural Absolute Black without colour",
+                            "not sure"
+                        ],
+                        "type": "string",
+                        "description": "Customer's preference for black with colouring or pure natural Absolute Black without colour. Collect this only if the customer is interested in monuments or thick slabs. If they are not interested, this field is not relevant and must not trigger another question."
+                    },
+                    "monumentOrSlabInterest": {
+                        "enum": [
+                            "Absolute Black monuments",
+                            "Absolute Black thick slabs",
+                            "Both monuments and thick slabs",
+                            "Not interested in monuments/thick slabs"
+                        ],
+                        "type": "string",
+                        "description": "Customer's requirement for Absolute Black monuments or thick slabs. Determine whether they need monuments, thick slabs, both, or are not interested in either."
+                    }
+                }
+            },
+            "preferredProductIds": [
+            ]
+        },
+        {
+            "id": "node_3t6yr7vnn",
+            "name": "Esclate to human",
+            "onFailure": [
+            ],
+            "onSuccess": [
+            ],
+            "isRequired": true,
+            "isTerminal": false,
+            "maxRetries": 3,
+            "uiMetadata": {
+                "position": {
+                    "x": 2502.5,
+                    "y": 800
+                }
+            },
+            "description": "The AI has successfully collected all necessary qualification data in prior steps. This goal confirms the lead's readiness and escalates them to a human sales representative.",
+            "onMaxRetries": "skip",
+            "preferredProductIds": [
+            ]
+        }
+    ],
+    "settings": {
+        "handoffCriteria": {
+            "text": "Hand off to human only when:\n\n1. Customer clearly asks to talk to team, salesperson, human, manager, owner, senior person, or asks for call/callback.\n\n2. Customer asks for price/rate/quotation/final price, but product/API price is not available, null, hidden, price_on_request, or needs confirmation.\n\n3. Customer asks for final negotiation, special discount, booking, payment, dispatch, PI, invoice, or order confirmation.\n\nDo NOT hand off if product price is available in API/catalog. First answer the price directly, then ask one next-step question.\n\nDo NOT hand off only because customer says “price zyada hai”, “mehnga hai”, or “budget kam hai”. First show budget-matching alternative products.\n\nIf price is not available, reply:\n“[Name] ji, is product ka exact price abhi system me visible nahi hai, main team se confirm karwa deti hoon.”\n\nThen hand off to human.\n"
+        },
+        "onProcessComplete": "handoff_with_closing"
+    }
+}

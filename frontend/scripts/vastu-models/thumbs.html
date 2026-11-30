@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Thumbs</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body style="margin:0;background:#ccc"><div id="out" style="display:flex;flex-wrap:wrap;gap:2px"></div>
+<script type="module">
+// Renders a 256 px thumbnail per catalog item (3/4 front view, transparent background) and PUTs it to /thumbs/<id>.webp.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const items = await (await fetch('thumbs.json')).json();
+const only = new URLSearchParams(location.search).get('only');
+const N = 512, OUTPX = 256;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(N, N); renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const small = document.createElement('canvas'); small.width = small.height = OUTPX;
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+window.done = 0; window.failed = [];
+for (const it of items) {
+  if (only && !only.split(',').includes(it.id)) { window.done++; continue; }
+  try {
+    const g = await loader.loadAsync(it.file);
+    const scene = new THREE.Scene(); scene.environment = env;
+    const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 4, 3); scene.add(sun);
+    const holder = new THREE.Group(); g.scene.rotation.y = it.yaw * Math.PI / 180; holder.add(g.scene); scene.add(holder);
+    const box = new THREE.Box3().setFromObject(holder), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    const cam = new THREE.PerspectiveCamera(28, 1, 0.01, 200);
+    // flat things (rugs, trays) from higher up, wall items straight on, the rest from front-left and a little above
+    const flat = size.y < 0.08 * Math.max(size.x, size.z), wall = !!it.wall;
+    const dir = flat ? new THREE.Vector3(0.35, 1, 0.75) : wall ? new THREE.Vector3(0.25, 0.12, 1) : new THREE.Vector3(0.62, 0.42, 1);
+    dir.normalize();
+    // fit: distance so the bounding sphere fills the frame
+    const r = size.length() / 2, dist = r / Math.sin(THREE.MathUtils.degToRad(28 / 2)) * 0.92;
+    cam.position.copy(c).addScaledVector(dir, dist); cam.lookAt(c);
+    renderer.render(scene, cam);
+    const ctx = small.getContext('2d'); ctx.clearRect(0, 0, OUTPX, OUTPX); ctx.drawImage(renderer.domElement, 0, 0, OUTPX, OUTPX);
+    const blob = await new Promise(res => small.toBlob(res, 'image/webp', 0.86));
+    await fetch('thumbs/' + it.id + '.webp', { method: 'PUT', body: blob });
+    const img = new Image(96, 96); img.src = URL.createObjectURL(blob); img.title = it.id; document.getElementById('out').append(img);
+    g.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); [].concat(o.material).forEach(m => { for (const k in m) if (m[k]?.isTexture) m[k].dispose(); m.dispose(); }); } });
+  } catch (e) { window.failed.push(it.id + ': ' + e.message); }
+  window.done++;
+}
+</script></body></html>

@@ -1,0 +1,30 @@
+/** Screen text for measuring blog posts and fixing older ones (G10.7). Keys start with `webBlogHealth.`. */
+import { m } from './m';
+
+export const MESSAGES = m({
+  'webBlogHealth.title': { english: "Fix older posts", hinglish: "Purani posts theek karein", hindi: "पुरानी पोस्ट ठीक करें" },
+  'webBlogHealth.help': { english: "Posts that need a little work to bring visitors again.", hinglish: "Wo posts jinhe dobara visitors laane ke liye thoda kaam chahiye.", hindi: "वे पोस्ट जिन्हें फिर से विज़िटर लाने के लिए थोड़ा काम चाहिए।" },
+  'webBlogHealth.decay': { english: "Losing clicks", hinglish: "Clicks kam ho rahe hain", hindi: "क्लिक घट रहे हैं" },
+  'webBlogHealth.decayHelp': { english: "Fewer Google clicks in the last 4 weeks than the 4 before. Update the facts, prices and photos, then save.", hinglish: "Pichhle 4 hafton mein usse pehle ke 4 se kam Google clicks. Facts, price aur photos update karke save karein.", hindi: "पिछले 4 हफ़्तों में उससे पहले के 4 से कम Google क्लिक। तथ्य, कीमतें और फ़ोटो अपडेट करके सेव करें।" },
+  'webBlogHealth.decayRow': { english: "{before} → {now} clicks ({change}%)", hinglish: "{before} → {now} clicks ({change}%)", hindi: "{before} → {now} क्लिक ({change}%)" },
+  'webBlogHealth.competing': { english: "Same keyphrase", hinglish: "Ek hi keyphrase", hindi: "एक ही कीफ़्रेज़" },
+  'webBlogHealth.competingHelp': { english: "These posts aim at the same Google search, so they compete. Give each its own keyphrase, or merge them.", hinglish: "Ye posts ek hi Google search ke liye hain, isliye aapas mein competition karti hain. Har post ko alag keyphrase dein, ya inhe jodein.", hindi: "ये पोस्ट एक ही Google खोज के लिए हैं, इसलिए आपस में होड़ करती हैं। हर पोस्ट को अलग कीफ़्रेज़ दें, या उन्हें मिला दें।" },
+  'webBlogHealth.orphans': { english: "No links from other posts", hinglish: "Kisi post se link nahi", hindi: "किसी पोस्ट से लिंक नहीं" },
+  'webBlogHealth.orphansHelp': { english: "Link to these from a related post: Google and readers find them more easily.", hinglish: "Kisi milti-julti post se inka link dein: Google aur readers inhe aasaani se dhoondh paate hain.", hindi: "किसी मिलती-जुलती पोस्ट से इनका लिंक दें: Google और पाठक इन्हें आसानी से ढूंढ पाते हैं।" },
+  'webBlogHealth.postTitle': { english: "How this post is doing", hinglish: "Ye post kaisi chal rahi hai", hindi: "यह पोस्ट कैसी चल रही है" },
+  'webBlogHealth.clicks4': { english: "Google clicks, last 4 weeks", hinglish: "Google clicks, pichhle 4 hafte", hindi: "Google क्लिक, पिछले 4 हफ़्ते" },
+  'webBlogHealth.clicksByWeek': { english: "Google clicks by week", hinglish: "Har hafte Google clicks", hindi: "हर हफ़्ते Google क्लिक" },
+  'webBlogHealth.clicks': { english: "Clicks", hinglish: "Clicks", hindi: "क्लिक" },
+  'webBlogHealth.positionByWeek': { english: "Place on Google for “{keyphrase}” (1 = top)", hinglish: "“{keyphrase}” ke liye Google par jagah (1 = sabse upar)", hindi: "“{keyphrase}” के लिए Google पर स्थान (1 = सबसे ऊपर)" },
+  'webBlogHealth.place': { english: "Place", hinglish: "Jagah", hindi: "स्थान" },
+  'webBlogHealth.noGoogle': { english: "No Google numbers for this post yet. They come a few days after Google shows it.", hinglish: "Is post ke Google numbers abhi nahi. Google ke dikhane ke kuch din baad aate hain.", hindi: "इस पोस्ट के Google आंकड़े अभी नहीं। Google के दिखाने के कुछ दिन बाद आते हैं।" },
+  'webBlogHealth.notShownFor': { english: "Google has not shown this post for “{keyphrase}” yet.", hinglish: "Google ne ye post abhi “{keyphrase}” ke liye nahi dikhayi.", hindi: "Google ने यह पोस्ट अभी “{keyphrase}” के लिए नहीं दिखाई।" },
+  'webBlogHealth.sameKeyphrase': { english: "These posts have the same focus keyphrase and compete on Google:", hinglish: "In posts ka focus keyphrase same hai aur Google par competition karti hain:", hindi: "इन पोस्ट का मुख्य कीफ़्रेज़ एक है और ये Google पर होड़ करती हैं:" },
+  'webBlogHealth.links': { english: "Links: {in} in from other posts · {own} to your pages · {other} to other sites", hinglish: "Links: dusri posts se {in} · aapke pages ko {own} · dusri sites ko {other}", hindi: "लिंक: दूसरी पोस्ट से {in} · आपके पेजों को {own} · दूसरी साइटों को {other}" },
+  'webBlogHealth.noLinksIn': { english: "No other post links here yet. Add a link from a related post.", hinglish: "Abhi koi dusri post yahan link nahi karti. Kisi milti-julti post se link dein.", hindi: "अभी कोई दूसरी पोस्ट यहां लिंक नहीं करती। किसी मिलती-जुलती पोस्ट से लिंक दें।" },
+  'webBlogHealth.broken': { english: "Broken links", hinglish: "Toote links", hindi: "टूटे लिंक" },
+  'webBlogHealth.brokenHelp': { english: "Links to other sites that no longer work (checked weekly). Change or remove them.", hinglish: "Dusri sites ke links jo ab kaam nahi karte (har hafte check). Badlein ya hatayein.", hindi: "दूसरी साइटों के लिंक जो अब काम नहीं करते (हर हफ़्ते जांच)। बदलें या हटाएं।" },
+  'webBlogHealth.brokenStatus': { english: "page not found ({n})", hinglish: "page nahi mila ({n})", hindi: "पेज नहीं मिला ({n})" },
+  'webBlogHealth.brokenGone': { english: "site not reachable", hinglish: "site nahi khul rahi", hindi: "साइट नहीं खुल रही" },
+  'webBlogHealth.colLinks': { english: "Links in / out", hinglish: "Links andar / bahar", hindi: "लिंक अंदर / बाहर" },
+});

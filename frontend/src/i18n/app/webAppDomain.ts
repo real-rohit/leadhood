@@ -1,0 +1,72 @@
+/** Screen text for Leadhood on the business's own domain (white-label, Settings → App domain). Keys start with `webAppDomain.`. */
+import { m } from './m';
+
+export const MESSAGES = m({
+  'webAppDomain.nav': { english: "App domain", hinglish: "App domain", hindi: "ऐप डोमेन" },
+  'webAppDomain.page.title': { english: "Leadhood on your own domain", hinglish: "Apne domain par Leadhood", hindi: "अपने डोमेन पर Leadhood" },
+  'webAppDomain.page.intro': { english: "Your team opens Leadhood at your own address, like app.yourcompany.com, with your name, logo and colour on the login page. Only your team members can log in there, and invite, login and notification links use it.", hinglish: "Aapki team Leadhood apne address par kholti hai, jaise app.yourcompany.com, login page par aapke naam, logo aur colour ke saath. Wahan sirf aapki team ke log login kar sakte hain, aur invite, login aur notification links bhi yahi address use karte hain.", hindi: "आपकी टीम Leadhood अपने पते पर खोलती है, जैसे app.yourcompany.com, लॉगिन पेज पर आपके नाम, लोगो और रंग के साथ। वहाँ सिर्फ़ आपकी टीम के सदस्य लॉगिन कर सकते हैं, और आमंत्रण, लॉगिन और सूचना लिंक भी यही पता इस्तेमाल करते हैं।" },
+  'webAppDomain.ownerOnly': { english: "Only the owner or an admin can change the app domain.", hinglish: "App domain sirf owner ya admin badal sakte hain.", hindi: "ऐप डोमेन सिर्फ़ मालिक या एडमिन बदल सकते हैं।" },
+
+  'webAppDomain.empty.body': { english: "No app domain yet. Type the address your team should open, then add two DNS records at your domain company. Leadhood shows you exactly what to add.", hinglish: "Abhi koi app domain nahi hai. Wo address likho jo aapki team kholegi, phir apni domain company par do DNS records add karo. Leadhood aapko bilkul bata dega kya add karna hai.", hindi: "अभी कोई ऐप डोमेन नहीं है। वह पता लिखें जो आपकी टीम खोलेगी, फिर अपनी डोमेन कंपनी पर दो DNS रिकॉर्ड जोड़ें। Leadhood आपको ठीक-ठीक बताएगा क्या जोड़ना है।" },
+  'webAppDomain.empty.tip': { english: "Use a new name like app.yourcompany.com, so your website on www keeps working.", hinglish: "Naya naam jaise app.yourcompany.com use karo, taaki www wali website chalti rahe.", hindi: "नया नाम जैसे app.yourcompany.com इस्तेमाल करें, ताकि www वाली वेबसाइट चलती रहे।" },
+
+  'webAppDomain.domain.title': { english: "App domain", hinglish: "App domain", hindi: "ऐप डोमेन" },
+  'webAppDomain.domain.label': { english: "Domain", hinglish: "Domain", hindi: "डोमेन" },
+  'webAppDomain.domain.use': { english: "Use this domain", hinglish: "Ye domain use karo", hindi: "यह डोमेन इस्तेमाल करें" },
+  'webAppDomain.domain.open': { english: "Open", hinglish: "Kholo", hindi: "खोलें" },
+  'webAppDomain.domain.liveHelp': { english: "Your team can now log in at {url}. Invite, login and notification links use this address.", hinglish: "Aapki team ab {url} par login kar sakti hai. Invite, login aur notification links yahi address use karte hain.", hindi: "आपकी टीम अब {url} पर लॉगिन कर सकती है। आमंत्रण, लॉगिन और सूचना लिंक यही पता इस्तेमाल करते हैं।" },
+  'webAppDomain.domain.certsOff': { english: "Leadhood is still switching on certificates for own domains. Add the DNS records now; the domain goes live on its own once that is done.", hinglish: "Leadhood abhi apne domains ke certificates chalu kar raha hai. DNS records abhi add karo; ye hote hi domain apne aap live ho jayega.", hindi: "Leadhood अभी अपने डोमेन के प्रमाणपत्र चालू कर रहा है। DNS रिकॉर्ड अभी जोड़ें; यह होते ही डोमेन अपने आप लाइव हो जाएगा।" },
+  'webAppDomain.domain.checkedAt': { english: "Last checked {time}", hinglish: "Last check {time}", hindi: "पिछली जाँच {time}" },
+  'webAppDomain.domain.autoCheck': { english: "checking again every minute while this page is open", hinglish: "ye page khula hai to har minute dobara check ho raha hai", hindi: "यह पेज खुला है तो हर मिनट फिर से जाँच हो रही है" },
+  'webAppDomain.domain.checkNow': { english: "Check now", hinglish: "Abhi check karo", hindi: "अभी जाँचें" },
+  'webAppDomain.domain.remove': { english: "Stop using this domain", hinglish: "Ye domain band karo", hindi: "यह डोमेन बंद करें" },
+  'webAppDomain.domain.removeConfirm': { english: "Stop using {domain}? Your team goes back to the Leadhood address and links point there again.", hinglish: "{domain} band karein? Aapki team wapas Leadhood address par jayegi aur links bhi wahin jayenge.", hindi: "{domain} बंद करें? आपकी टीम वापस Leadhood पते पर जाएगी और लिंक भी वहीं जाएँगे।" },
+
+  'webAppDomain.status.waiting': { english: "Waiting for DNS", hinglish: "DNS ka intezaar", hindi: "DNS का इंतज़ार" },
+  'webAppDomain.status.certificate': { english: "Getting the security certificate", hinglish: "Security certificate aa raha hai", hindi: "सुरक्षा प्रमाणपत्र आ रहा है" },
+  'webAppDomain.status.live': { english: "Live", hinglish: "Live", hindi: "लाइव" },
+
+  'webAppDomain.steps.open': { english: "1. Open the DNS settings of your domain", hinglish: "1. Apne domain ki DNS settings kholo", hindi: "1. अपने डोमेन की DNS सेटिंग्स खोलें" },
+  'webAppDomain.steps.openHelp': { english: "Log in where you bought the domain (GoDaddy, Hostinger, BigRock, Cloudflare…) and open DNS / Manage DNS.", hinglish: "Jahan se domain liya tha wahan login karo (GoDaddy, Hostinger, BigRock, Cloudflare…) aur DNS / Manage DNS kholo.", hindi: "जहाँ से डोमेन लिया था वहाँ लॉगिन करें (GoDaddy, Hostinger, BigRock, Cloudflare…) और DNS / Manage DNS खोलें।" },
+  'webAppDomain.steps.point': { english: "2. Add a CNAME record to Leadhood", hinglish: "2. Leadhood ke liye CNAME record add karo", hindi: "2. Leadhood के लिए CNAME रिकॉर्ड जोड़ें" },
+  'webAppDomain.steps.pointApex': { english: "2. Add an A record to Leadhood", hinglish: "2. Leadhood ke liye A record add karo", hindi: "2. Leadhood के लिए A रिकॉर्ड जोड़ें" },
+  'webAppDomain.steps.apexHelp': { english: "{domain} is a main domain, so it needs an A record (a main domain can't take a CNAME). A name like app.{domain} is easier.", hinglish: "{domain} main domain hai, isliye A record chahiye (main domain par CNAME nahi lagta). app.{domain} jaisa naam aasaan hai.", hindi: "{domain} मुख्य डोमेन है, इसलिए A रिकॉर्ड चाहिए (मुख्य डोमेन पर CNAME नहीं लगता)। app.{domain} जैसा नाम आसान है।" },
+  'webAppDomain.steps.cloudflare': { english: "On Cloudflare, set the record to \"DNS only\" (grey cloud).", hinglish: "Cloudflare par record ko \"DNS only\" (grey cloud) rakho.", hindi: "Cloudflare पर रिकॉर्ड को \"DNS only\" (ग्रे क्लाउड) रखें।" },
+  'webAppDomain.steps.txt': { english: "3. Add the TXT record with your code", hinglish: "3. Apne code wala TXT record add karo", hindi: "3. अपने कोड वाला TXT रिकॉर्ड जोड़ें" },
+  'webAppDomain.steps.txtHelp': { english: "It proves the domain is yours: every business's Leadhood points to the same address.", hinglish: "Isse pata chalta hai ki domain aapka hai: har business ka Leadhood ek hi address par point karta hai.", hindi: "इससे साबित होता है कि डोमेन आपका है: हर व्यवसाय का Leadhood एक ही पते पर पॉइंट करता है।" },
+  'webAppDomain.steps.wait': { english: "4. Wait for the check", hinglish: "4. Check ka intezaar karo", hindi: "4. जाँच का इंतज़ार करें" },
+  'webAppDomain.steps.waitHelp': { english: "Leadhood checks every 10 minutes, then gets the security certificate. DNS changes can take from a few minutes to a few hours.", hinglish: "Leadhood har 10 minute check karta hai, phir security certificate leta hai. DNS badlav mein kuch minute se kuch ghante lag sakte hain.", hindi: "Leadhood हर 10 मिनट जाँचता है, फिर सुरक्षा प्रमाणपत्र लेता है। DNS बदलाव में कुछ मिनट से कुछ घंटे लग सकते हैं।" },
+
+  'webAppDomain.dns.type': { english: "Type", hinglish: "Type", hindi: "प्रकार" },
+  'webAppDomain.dns.host': { english: "Name / Host", hinglish: "Name / Host", hindi: "नाम / होस्ट" },
+  'webAppDomain.dns.value': { english: "Value / Points to", hinglish: "Value / Points to", hindi: "वैल्यू / किस पर" },
+  'webAppDomain.dns.noIp': { english: "Leadhood server address (ask Leadhood support)", hinglish: "Leadhood server address (Leadhood support se poochho)", hindi: "Leadhood सर्वर पता (Leadhood सहायता से पूछें)" },
+  'webAppDomain.dns.noTarget': { english: "Leadhood app address (ask Leadhood support)", hinglish: "Leadhood app address (Leadhood support se poochho)", hindi: "Leadhood ऐप पता (Leadhood सहायता से पूछें)" },
+  'webAppDomain.copy': { english: "Copy", hinglish: "Copy", hindi: "कॉपी" },
+  'webAppDomain.copied': { english: "Copied", hinglish: "Copy ho gaya", hindi: "कॉपी हो गया" },
+
+  'webAppDomain.brand.title': { english: "Branding", hinglish: "Branding", hindi: "ब्रांडिंग" },
+  'webAppDomain.brand.intro': { english: "What your team sees on your domain: the login page, the app header and the browser tab. Empty fields use your company name and logo.", hinglish: "Aapke domain par team kya dekhegi: login page, app header aur browser tab. Khaali fields mein aapki company ka naam aur logo aayega.", hindi: "आपके डोमेन पर टीम क्या देखेगी: लॉगिन पेज, ऐप हेडर और ब्राउज़र टैब। खाली फ़ील्ड में आपकी कंपनी का नाम और लोगो आएगा।" },
+  'webAppDomain.brand.name': { english: "Name", hinglish: "Naam", hindi: "नाम" },
+  'webAppDomain.brand.color': { english: "Main colour", hinglish: "Main colour", hindi: "मुख्य रंग" },
+  'webAppDomain.brand.colorPlaceholder': { english: "Pick a colour (empty = Leadhood colours)", hinglish: "Colour chuno (khaali = Leadhood colours)", hindi: "रंग चुनें (खाली = Leadhood रंग)" },
+  'webAppDomain.brand.logo': { english: "Logo address", hinglish: "Logo address", hindi: "लोगो पता" },
+  'webAppDomain.brand.logoHelp': { english: "An https:// image link. Empty = the logo in Settings → Organization.", hinglish: "https:// wala image link. Khaali = Settings → Organization wala logo.", hindi: "https:// वाला इमेज लिंक। खाली = Settings → Organization वाला लोगो।" },
+  'webAppDomain.brand.favicon': { english: "Browser tab icon", hinglish: "Browser tab icon", hindi: "ब्राउज़र टैब आइकन" },
+  'webAppDomain.brand.faviconHelp': { english: "An https:// image link (square). Empty = the logo.", hinglish: "https:// wala image link (square). Khaali = logo.", hindi: "https:// वाला इमेज लिंक (चौकोर)। खाली = लोगो।" },
+  'webAppDomain.brand.save': { english: "Save branding", hinglish: "Branding save karo", hindi: "ब्रांडिंग सेव करें" },
+  'webAppDomain.brand.saved': { english: "Branding saved", hinglish: "Branding save ho gayi", hindi: "ब्रांडिंग सेव हो गई" },
+  'webAppDomain.brand.preview': { english: "Login page preview", hinglish: "Login page preview", hindi: "लॉगिन पेज प्रीव्यू" },
+  'webAppDomain.brand.previewButton': { english: "Log in", hinglish: "Login karo", hindi: "लॉगिन करें" },
+  'webAppDomain.brand.logoAlt': { english: "{name} logo", hinglish: "{name} logo", hindi: "{name} लोगो" },
+
+  'webAppDomain.error.title': { english: "Could not load the app domain", hinglish: "App domain load nahi hua", hindi: "ऐप डोमेन लोड नहीं हुआ" },
+  'webAppDomain.error.body': { english: "Check your internet and try again.", hinglish: "Internet check karke dobara try karo.", hindi: "इंटरनेट जाँचकर फिर से कोशिश करें।" },
+  'webAppDomain.error.retry': { english: "Try again", hinglish: "Dobara try karo", hindi: "फिर से कोशिश करें" },
+
+  'webAppDomain.login.title': { english: "Log in to {name}", hinglish: "{name} mein login karo", hindi: "{name} में लॉगिन करें" },
+  'webAppDomain.login.membersOnly': { english: "Only {name} team members can log in here.", hinglish: "Yahan sirf {name} ki team ke log login kar sakte hain.", hindi: "यहाँ सिर्फ़ {name} की टीम के सदस्य लॉगिन कर सकते हैं।" },
+  'webAppDomain.login.poweredBy': { english: "Powered by Leadhood", hinglish: "Powered by Leadhood", hindi: "Leadhood द्वारा संचालित" },
+  'webAppDomain.invite.title': { english: "Join {name}", hinglish: "{name} join karo", hindi: "{name} से जुड़ें" },
+  'webAppDomain.invite.subtitle': { english: "Create your password to accept the invite to {name}.", hinglish: "{name} ka invite accept karne ke liye apna password banao.", hindi: "{name} का आमंत्रण स्वीकार करने के लिए अपना पासवर्ड बनाएँ।" },
+});

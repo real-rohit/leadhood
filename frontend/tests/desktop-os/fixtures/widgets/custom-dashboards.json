@@ -1,0 +1,46 @@
+{
+  "canManage": true,
+  "dashboards": [
+    {
+      "id": "d1",
+      "name": "\ud83d\udce6 Daily dispatch",
+      "description": "Blocks cut, polished and sent today, by yard.",
+      "icon": null,
+      "displayIcon": "truck",
+      "displayName": "Daily dispatch",
+      "source": "claude",
+      "visibleToRoles": [
+        "owner",
+        "admin"
+      ],
+      "visibleToUserIds": [],
+      "pinned": true,
+      "showInApp": true,
+      "version": 3,
+      "sizeBytes": 18000,
+      "createdAt": "2026-10-01T10:00:00Z",
+      "updatedAt": "2026-11-12T08:00:00Z",
+      "updatedByName": "Owner"
+    },
+    {
+      "id": "d2",
+      "name": "Leads by city",
+      "description": "Where leads come from this month.",
+      "icon": null,
+      "displayIcon": "chart-pie",
+      "displayName": "Leads by city",
+      "source": "chatgpt",
+      "visibleToRoles": [
+        "owner"
+      ],
+      "visibleToUserIds": [],
+      "pinned": false,
+      "showInApp": false,
+      "version": 1,
+      "sizeBytes": 9000,
+      "createdAt": "2026-10-05T10:00:00Z",
+      "updatedAt": "2026-11-10T08:00:00Z",
+      "updatedByName": "Owner"
+    }
+  ]
+}

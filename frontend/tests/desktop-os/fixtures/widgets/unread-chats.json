@@ -1,0 +1,68 @@
+{
+  "total": 7,
+  "items": [
+    {
+      "status": "open",
+      "channel": "whatsapp",
+      "aiStatus": "active",
+      "labels": [],
+      "assignedTo": null,
+      "id": "conv-1",
+      "unreadCount": 3,
+      "lastMessageAt": "2026-11-12T04:31:00.000Z",
+      "customerPhone": "919810000001",
+      "lead": {
+        "id": "lead-conv-1",
+        "stageId": "st-new",
+        "fieldRoles": {},
+        "name": "Rakesh Jain"
+      },
+      "customer": null,
+      "lastMessage": {
+        "content": "Bhai 2 truck Makrana white ka rate bhejo",
+        "mediaType": null
+      }
+    },
+    {
+      "status": "open",
+      "channel": "whatsapp",
+      "aiStatus": "active",
+      "labels": [],
+      "assignedTo": null,
+      "id": "conv-2",
+      "unreadCount": 1,
+      "lastMessageAt": "2026-11-12T04:12:00.000Z",
+      "customerPhone": "919810000002",
+      "lead": {
+        "id": "lead-conv-2",
+        "stageId": "st-new",
+        "fieldRoles": {},
+        "name": "Sunita Interiors"
+      },
+      "customer": null,
+      "lastMessage": {
+        "content": "",
+        "mediaType": "image"
+      }
+    },
+    {
+      "status": "open",
+      "channel": "whatsapp",
+      "aiStatus": "active",
+      "labels": [],
+      "assignedTo": null,
+      "id": "conv-3",
+      "unreadCount": 2,
+      "lastMessageAt": "2026-11-12T03:40:00.000Z",
+      "customerPhone": "919810000003",
+      "lead": null,
+      "customer": {
+        "name": "Arif Builders"
+      },
+      "lastMessage": {
+        "content": "Site visit kal 11 baje theek hai?",
+        "mediaType": null
+      }
+    }
+  ]
+}

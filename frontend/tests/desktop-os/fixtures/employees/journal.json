@@ -1,0 +1,85 @@
+{
+  "emp-riya": {
+    "rows": [
+      {
+        "id": "j-r1",
+        "seq": 1,
+        "kind": "write",
+        "group": "done",
+        "tool": "create_followup",
+        "tier": 2,
+        "runId": null,
+        "holdId": null,
+        "holdStatus": null,
+        "leadId": "lead-j-r1",
+        "leadName": "Gupta Tiles",
+        "actorKind": "employee",
+        "result": {
+          "kind": "diary.done",
+          "params": {
+            "tool": "create_followup"
+          }
+        },
+        "undone": false,
+        "undoable": true,
+        "createdAt": "2026-11-12T23:35:01.564Z"
+      },
+      {
+        "id": "j-r2",
+        "seq": 1,
+        "kind": "write",
+        "group": "done",
+        "tool": "add_lead_note",
+        "tier": 2,
+        "runId": null,
+        "holdId": null,
+        "holdStatus": null,
+        "leadId": "lead-j-r2",
+        "leadName": "Jain Stone",
+        "actorKind": "employee",
+        "result": {
+          "kind": "diary.done",
+          "params": {
+            "tool": "add_lead_note"
+          }
+        },
+        "undone": false,
+        "undoable": false,
+        "createdAt": "2026-11-12T21:35:01.564Z"
+      }
+    ],
+    "nextCursor": null
+  },
+  "emp-arjun": {
+    "rows": [],
+    "nextCursor": null
+  },
+  "emp-meera": {
+    "rows": [
+      {
+        "id": "j-m1",
+        "seq": 1,
+        "kind": "write",
+        "group": "done",
+        "tool": "add_lead_note",
+        "tier": 2,
+        "runId": null,
+        "holdId": null,
+        "holdStatus": null,
+        "leadId": "lead-j-m1",
+        "leadName": "Patel Exports",
+        "actorKind": "employee",
+        "result": {
+          "kind": "diary.done",
+          "params": {
+            "tool": "add_lead_note"
+          }
+        },
+        "undone": false,
+        "undoable": false,
+        "createdAt": "2026-11-11T19:35:01.564Z"
+      }
+    ],
+    "nextCursor": null
+  }
+}

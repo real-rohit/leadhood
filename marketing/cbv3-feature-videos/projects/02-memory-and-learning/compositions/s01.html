@@ -1,0 +1,55 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s01-all{position:absolute;inset:0;background:#F1EEE7;}
+    #s01-head{position:absolute;left:140px;top:84px;}
+    #s01-h{position:absolute;left:136px;top:122px;font-size:64px;width:1650px;line-height:1.08;}
+    #s01-d{position:absolute;left:140px;top:250px;width:1640px;height:690px;}
+    #s01-d .box{position:absolute;background:#FBFAF6;border:1.5px solid #E1DCD0;border-radius:18px;padding:22px 26px;box-shadow:0 10px 30px rgba(22,32,63,.08);}
+    #s01-d .box b{display:block;font:700 30px/1.2 Inter;color:#16203F;margin-bottom:8px;}
+    #s01-d .box p{font:400 24px/1.35 Inter;color:#5E657B;}
+    #s01-d .navy{background:#16296B;border-color:#16296B;}
+    #s01-d .navy b{color:#fff;} #s01-d .navy p{color:#C3CDEA;}
+    #s01-d .gold{border-color:#E2BF72;background:#FBF6EA;}
+    #s01-d .bad{border-color:#E8AEA3;background:#FBEDEA;}
+    #s01-d .good{border-color:#B0CFC3;background:#EAF2EF;}
+    #s01-d .arrow{position:absolute;height:4px;background:#A97B26;transform-origin:0 50%;border-radius:2px;}
+    #s01-d .arrow:after{content:"";position:absolute;right:-4px;top:-8px;border-left:16px solid #A97B26;border-top:10px solid transparent;border-bottom:10px solid transparent;}
+    #s01-d .big{font:500 120px/1 Fraunces;color:#16296B;}
+    #s01-d .tag{display:inline-block;font:600 20px Inter;padding:6px 14px;border-radius:999px;background:#E3E8F6;color:#16296B;margin:4px 6px 0 0;}
+    #s01-d .bubble{position:absolute;max-width:640px;font:400 26px/1.35 Inter;padding:14px 20px;border-radius:18px;box-shadow:0 6px 18px rgba(22,32,63,.08);}
+    #s01-d .cust{background:#fff;border:1px solid #E1DCD0;}
+    #s01-d .bot{background:#E3E8F6;border:1px solid #C3CDEA;}
+    #s01-d .x{color:#A93F30;font-weight:700;}
+    #s01-d .ok{color:#1D5747;font-weight:700;}
+    #s01-d .small{font:500 20px Inter;color:#5E657B;}
+    
+    
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+  <div id="s01-all">
+    <div id="s01-head" class="chip">Experience ledger</div>
+    <div id="s01-h" class="h">Every step of every chat, written down once</div>
+    <div id="s01-d"><div id='e0' class='box navy rv' data-at='0.0' style='left:560px;top:250px;width:520px;height:170px'><b>Experience ledger</b><p>one event stream per business</p></div><div id='e1' class='box rv' data-at='0.08' style='left:0;top:0;width:300px;height:100px'><b>AI reply</b></div><div id='e2' class='box rv' data-at='0.14' style='left:340px;top:0;width:300px;height:100px'><b>Tool call</b></div><div id='e3' class='box rv' data-at='0.20' style='left:680px;top:0;width:280px;height:100px'><b>Offer</b></div><div id='e4' class='box rv' data-at='0.26' style='left:1000px;top:0;width:300px;height:100px'><b>Hand-over</b></div><div id='e5' class='box rv' data-at='0.32' style='left:1340px;top:0;width:300px;height:100px'><b>Stage change</b></div><div id='ea' class='arrow rv' data-at='0.40' style='left:810px;top:130px;width:100px;transform:rotate(90deg)'></div><div id='e6' class='box good rv' data-at='0.60' style='left:0;top:520px;width:500px;height:120px'><b>Deal memory</b></div><div id='e7' class='box good rv' data-at='0.68' style='left:570px;top:520px;width:500px;height:120px'><b>Statistics</b></div><div id='e8' class='box good rv' data-at='0.76' style='left:1140px;top:520px;width:500px;height:120px'><b>Learning</b></div></div>
+    </div>
+<div id="s01-cap0" class="clip cap" data-start="0.60" data-duration="11.63"><span>The experience ledger: every reply, tool call, offer, hand-over and stage change becomes one event.</span></div>
+<div id="s01-cap1" class="clip cap" data-start="12.23" data-duration="5.96"><span>It feeds deal memory, statistics and learning.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s01-head",{opacity:0,y:10},{opacity:1,y:0,duration:0.4},0.1);
+tl.fromTo("#s01-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
+tl.fromTo("#s01-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s01-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},12.23);
+  tl.to("#s01-all",{opacity:0,duration:0.3,ease:"power1.in"},18.02);
+  window.__timelines["s01"] = tl;
+  </script>
+</template>

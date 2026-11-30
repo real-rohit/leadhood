@@ -1,0 +1,124 @@
+/* VentaIQ launch film — 1920×1080 stage. Warm greige palette from design/tokens.json. */
+@font-face { font-family: 'Fraunces'; font-weight: 100 900; src: url('../assets/fonts/Fraunces-var.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../assets/fonts/Inter-var.ttf') format('truetype'); }
+@font-face { font-family: 'Sora'; font-weight: 300; src: url('../assets/fonts/Sora-300.ttf') format('truetype'); }
+@font-face { font-family: 'Sora'; font-weight: 400; src: url('../assets/fonts/Sora-400.ttf') format('truetype'); }
+@font-face { font-family: 'Sora'; font-weight: 500; src: url('../assets/fonts/Sora-500.ttf') format('truetype'); }
+@font-face { font-family: 'Sora'; font-weight: 600; src: url('../assets/fonts/Sora-600.ttf') format('truetype'); }
+@font-face { font-family: 'Sora'; font-weight: 700; src: url('../assets/fonts/Sora-700.ttf') format('truetype'); }
+@font-face { font-family: 'Sora'; font-weight: 800; src: url('../assets/fonts/Sora-800.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-weight: 400; src: url('../assets/fonts/Manrope-400.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-weight: 500; src: url('../assets/fonts/Manrope-500.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-weight: 600; src: url('../assets/fonts/Manrope-600.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-weight: 700; src: url('../assets/fonts/Manrope-700.ttf') format('truetype'); }
+@font-face { font-family: 'Manrope'; font-weight: 800; src: url('../assets/fonts/Manrope-800.ttf') format('truetype'); }
+
+:root {
+  --bg: #F1EEE7;
+  --surface: #FBFAF6;
+  --navy: #16296B;
+  --navy-mid: #3A519C;
+  --gold: #A97B26;
+  --gold-bright: #C99536;
+  --gold-deep: #8A621C;
+  --text: #16203F;
+  --muted: #5E657B;
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Inter', system-ui, sans-serif;
+}
+
+html, body { margin: 0; padding: 0; background: #F1EEE7; overflow: hidden; }
+body { width: 1920px; height: 1080px; }
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--body);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.abs { position: absolute; left: 0; top: 0; }
+.layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.origin0 { transform-origin: 0 0; }
+.hidden { display: none !important; }
+canvas, img { display: block; }
+
+/* ── UI surfaces ───────────────────────────────────────────── */
+.crop { position: absolute; transform-origin: 0 0; will-change: transform, opacity; }
+.pane { border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(22, 32, 63, 0.18), 0 0 0 1px rgba(22, 32, 63, 0.1); }
+.frag { border-radius: 12px; box-shadow: 0 24px 60px rgba(22, 32, 63, 0.2), 0 0 0 1px rgba(22, 32, 63, 0.1); overflow: hidden; }
+.space { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.space > img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+.viewport {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #FBFAF6;
+  box-shadow: 0 50px 140px rgba(22, 32, 63, 0.2), 0 0 0 1px rgba(22, 32, 63, 0.1);
+}
+.viewport .rim {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(22, 32, 63, 0.06);
+}
+
+.window-bar {
+  position: absolute; height: 34px; border-radius: 14px 14px 0 0;
+  background: #E8E3D8;
+  box-shadow: 0 0 0 1px rgba(22, 32, 63, 0.1);
+  display: flex; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box;
+}
+.window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #D9D3C6; display: block; }
+.window-bar .url {
+  margin-left: 18px; flex: 0 0 auto; padding: 4px 14px; border-radius: 999px;
+  background: #FBFAF6; color: #5E657B; font: 600 13px/1 var(--body); letter-spacing: 0.01em;
+  box-shadow: inset 0 0 0 1px rgba(22, 32, 63, 0.1);
+}
+.window-bar .url b { color: var(--navy); font-weight: 700; }
+
+.phone {
+  position: absolute; border-radius: 56px; padding: 11px; box-sizing: border-box;
+  background: #141B33;
+  box-shadow: 0 60px 120px rgba(22, 32, 63, 0.28), 0 0 0 1.5px rgba(22, 32, 63, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform-origin: 50% 100%;
+}
+.phone .screen { width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #F1EEE7; position: relative; }
+.phone .screen img { width: 100%; height: 100%; }
+.phone .cam { position: absolute; top: 16px; left: 50%; width: 74px; height: 17px; margin-left: -37px; border-radius: 10px; background: #000; }
+
+/* ── Type ─────────────────────────────────────────────────── */
+.type { position: absolute; white-space: nowrap; }
+.display { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.02; color: var(--text); }
+.label { font-family: var(--display); font-weight: 500; letter-spacing: -0.012em; line-height: 1.04; color: var(--text); }
+.eyebrow { font-family: var(--body); font-weight: 600; font-size: 19px; letter-spacing: 0.3em; color: var(--navy); text-transform: uppercase; }
+.sub { font-family: var(--body); font-weight: 500; color: var(--muted); letter-spacing: -0.005em; }
+.gold { color: var(--gold); }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.03em 0.16em; margin: -0.08em -0.03em -0.16em; }
+.w > span { display: inline-block; will-change: transform; }
+
+.steps { position: absolute; font-family: var(--body); font-weight: 600; font-size: 25px; color: #9A9AA0; }
+.steps .s { display: flex; align-items: center; gap: 16px; height: 46px; }
+.steps .dot { width: 10px; height: 10px; border-radius: 50%; background: #D9D3C6; box-shadow: 0 0 0 0 rgba(213, 168, 82, 0); }
+
+.pill {
+  position: absolute; border-radius: 999px; padding: 18px 40px; white-space: nowrap;
+  font-family: var(--display); font-weight: 500; font-size: 46px; letter-spacing: -0.02em; color: var(--text);
+  background: rgba(22, 41, 107, 0.07);
+  box-shadow: inset 0 0 0 1.5px rgba(22, 41, 107, 0.6), 0 20px 60px rgba(22, 32, 63, 0.1);
+}
+
+svg.overlay { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+
+.cursor { position: absolute; width: 34px; height: 44px; transform-origin: 4px 3px; filter: drop-shadow(0 6px 10px rgba(22, 32, 63, 0.3)); }
+.ripple { position: absolute; border-radius: 50%; border: 2px solid rgba(22, 41, 107, 0.85); box-sizing: border-box; }
+
+.glint {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 248, 220, 0.0) 40%, rgba(255, 248, 220, 0.85) 50%, rgba(255, 248, 220, 0.0) 60%, transparent 65%);
+  background-size: 300% 100%; mix-blend-mode: soft-light;
+}

@@ -1,0 +1,1109 @@
+/* Desktop mode (beta) — "Kishangarh Dusk". Design plan: docs/desktop-os/design-polish.md.
+   Colours: design tokens only (--color-desk-*, --mantine-color-*). Durations and curves: motion tokens
+   (design/tokens.json → motion.desktop), all 0ms under reduced motion and the Animations switch.
+   Grid: 4/8 px. One gutter (16), one outer margin (24), a 80 px rail on each side.
+   Radius scale: dock 24 · widget 24 · window 16 · popover 12 · item 6 · chip capsule · icon superellipse. */
+
+.vq-desk {
+  /* No top bar on the desktop (owner 2026-11-13): its status items live in the bottom-left tray.
+     Phones keep a 28 px status bar (below). */
+  --desk-menubar: 0px;
+  --desk-gutter: 16px;
+  --desk-margin: 24px;
+  --desk-rail: 80px;
+  --desk-dock-bottom: 8px;
+  --desk-dock-zone: 88px;
+  /* Safe areas (owner rule): every surface keeps one generous gap from the menu bar, the
+     AI-employee strip and the dock. Widgets, employee desktops, Launchpad, windows and
+     Mission Control all read these, never their own margins. */
+  --desk-gap: 24px;
+  /* under the menu bar the gap is the generous end of the rule (owner: 24–32 px) */
+  --desk-gap-top: 32px;
+  --desk-strip-right: 80px;
+  --desk-safe-top: calc(var(--desk-menubar) + var(--desk-gap-top));
+  --desk-safe-left: calc(var(--desk-strip-right) + 16px);
+  /* content is centred in the space between the strip and the right edge */
+  --desk-safe-right: var(--desk-gap);
+  /* the scroll surface starts 12 px under the bar (the widgets' edit toolbar sits there) */
+  --desk-surface-top: calc(var(--desk-menubar) + 12px);
+  --desk-safe-bottom: calc(var(--desk-dock-zone) + 8px);
+  --r-dock: 24px;
+  --r-widget: 24px;
+  --r-window: 20px;
+  --r-pop: 12px;
+  --r-item: 6px;
+  --r-tip: 8px;
+  --e1: 0 1px 2px var(--color-desk-shadow-soft), 0 8px 24px var(--color-desk-shadow-soft);
+  --e2: 0 2px 6px var(--color-desk-shadow-soft), 0 16px 40px var(--color-desk-shadow);
+  --e3: 0 4px 12px var(--color-desk-shadow-soft), 0 32px 80px var(--color-desk-shadow-deep);
+  --font-desk: var(--font-inter, 'Inter Variable'), system-ui, -apple-system, sans-serif;
+  /* the accent follows the wallpaper (data-accent) */
+  --desk-accent: var(--mantine-color-accent-4);
+  --desk-accent-ink: var(--mantine-color-accent-2);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-desk-dusk);
+  color: var(--desk-ink);
+  font-family: var(--font-desk);
+  font-optical-sizing: auto;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+.vq-desk[data-accent='primary'] { --desk-accent: var(--mantine-color-primary-5); --desk-accent-ink: var(--mantine-color-primary-7); }
+.vq-desk[data-accent='success'] { --desk-accent: var(--mantine-color-success-3); --desk-accent-ink: var(--mantine-color-success-1); }
+.vq-desk[data-accent='warning'] { --desk-accent: var(--mantine-color-accent-3); --desk-accent-ink: var(--mantine-color-accent-1); }
+
+/* Dark appearance (default): smoked glass, ivory ink. */
+.vq-desk,
+.vq-desk[data-appearance='dark'] {
+  --desk-ink: var(--color-desk-ink-on-dark);
+  --desk-ink-dim: var(--color-desk-ink-on-dark-dim);
+  --desk-ink-faint: var(--color-desk-ink-on-dark-faint);
+  --desk-glass: var(--color-desk-glass-dark);
+  --desk-glass-strong: var(--color-desk-glass-dark-strong);
+  --desk-raised: var(--color-desk-glass-dark-raised);
+  --desk-hover: var(--color-desk-glass-dark-hover);
+  --desk-highlight: var(--color-desk-highlight-dark);
+  --desk-hairline: var(--color-desk-hairline-dark);
+  --desk-halo: var(--color-desk-shadow-deep);
+  --desk-shade: var(--color-desk-shadow);
+  --desk-field: var(--color-desk-glass-dark-raised);
+  --desk-widget: var(--color-desk-lg-widget-dark);
+  --lg-rim: var(--color-desk-lg-rim-dark);
+  --lg-warm: var(--color-desk-lg-warm-dark);
+  --lg-edge: var(--color-desk-lg-edge-dark);
+  --lg-sheen: var(--color-desk-lg-sheen-dark);
+  --lg-floor: var(--color-desk-lg-floor-dark);
+  --lg-lens: var(--color-desk-lg-lens-dark);
+  --lg-panel: var(--color-desk-lg-panel-dark);
+  --lg-depth: var(--color-desk-lg-depth-dark);
+  --lg-contact: var(--color-desk-lg-contact-dark);
+}
+/* Light appearance: frosted ivory glass, navy ink. */
+.vq-desk[data-appearance='light'] {
+  --desk-ink: var(--color-desk-ink-on-light);
+  --desk-ink-dim: var(--color-desk-ink-on-light-dim);
+  --desk-ink-faint: var(--color-desk-ink-on-light-faint);
+  --desk-glass: var(--color-desk-glass-light);
+  --desk-glass-strong: var(--color-desk-glass-light-strong);
+  --desk-raised: var(--color-desk-glass-light-raised);
+  --desk-hover: var(--color-desk-glass-light-hover);
+  --desk-highlight: var(--color-desk-highlight-light);
+  --desk-hairline: var(--color-desk-hairline-light);
+  /* soft glow behind text written straight on the wallpaper: dark under light ink, light under dark ink */
+  --desk-halo: var(--color-desk-highlight-light);
+  --desk-shade: var(--color-desk-shadow-soft);
+  --desk-field: var(--color-desk-glass-light-raised);
+  --desk-widget: var(--color-desk-lg-widget-light);
+  --lg-rim: var(--color-desk-lg-rim-light);
+  --lg-warm: var(--color-desk-lg-warm-light);
+  --lg-edge: var(--color-desk-lg-edge-light);
+  --lg-sheen: var(--color-desk-lg-sheen-light);
+  --lg-floor: var(--color-desk-lg-floor-light);
+  --lg-lens: var(--color-desk-lg-lens-light);
+  --lg-panel: var(--color-desk-lg-panel-light);
+  --lg-depth: var(--color-desk-lg-depth-light);
+  --lg-contact: var(--color-desk-lg-contact-light);
+  --desk-accent: var(--mantine-color-primary-6);
+  --desk-accent-ink: var(--mantine-color-primary-7);
+}
+
+/* Widgets and employee desktops read the app's text/status tokens: on dark glass they get light ones. */
+.vq-desk[data-appearance='dark'] .vq-space,
+.vq-desk[data-appearance='dark'] .vq-desk-drawer,
+.vq-desk[data-appearance='dark'] .vq-pop {
+  --color-text-primary: var(--color-desk-ink-on-dark);
+  --color-text-secondary: var(--color-desk-ink-on-dark-dim);
+  --color-text-muted: var(--color-desk-ink-on-dark-faint);
+  --color-text-placeholder: var(--color-desk-ink-on-dark-faint);
+  --color-text-disabled: var(--color-desk-ink-on-dark-faint);
+  --mantine-color-dimmed: var(--color-desk-ink-on-dark-faint);
+  --color-bg-subtle: var(--color-desk-glass-dark-raised);
+  --color-bg-hover: var(--color-desk-glass-dark-hover);
+  --color-bg-card: var(--color-desk-glass-dark-raised);
+  --color-border-default: var(--color-desk-hairline-dark);
+  --color-status-info-bg: var(--color-desk-on-dark-info-bg);
+  --color-status-info-fg: var(--color-desk-on-dark-info);
+  --color-status-success-bg: var(--color-desk-on-dark-success-bg);
+  --color-status-success-fg: var(--color-desk-on-dark-success);
+  --color-status-warning-bg: var(--color-desk-on-dark-warning-bg);
+  --color-status-warning-fg: var(--color-desk-on-dark-warning);
+  --color-status-danger-bg: var(--color-desk-on-dark-danger-bg);
+  --color-status-danger-fg: var(--color-desk-on-dark-danger);
+  --color-status-caution-bg: var(--color-desk-on-dark-caution-bg);
+  --color-status-caution-fg: var(--color-desk-on-dark-caution);
+  /* Mantine's light / subtle variants (badges, "Reject", chips) keep light-scheme inks: give them the on-dark set */
+  --mantine-color-danger-light: var(--color-desk-on-dark-danger-bg);
+  --mantine-color-danger-light-color: var(--color-desk-on-dark-danger);
+  --mantine-color-success-light: var(--color-desk-on-dark-success-bg);
+  --mantine-color-success-light-color: var(--color-desk-on-dark-success);
+  --mantine-color-warning-light: var(--color-desk-on-dark-warning-bg);
+  --mantine-color-warning-light-color: var(--color-desk-on-dark-warning);
+  --mantine-color-caution-light: var(--color-desk-on-dark-caution-bg);
+  --mantine-color-caution-light-color: var(--color-desk-on-dark-caution);
+  --mantine-color-info-light: var(--color-desk-on-dark-info-bg);
+  --mantine-color-info-light-color: var(--color-desk-on-dark-info);
+  --mantine-color-primary-light: var(--color-desk-glass-dark-hover);
+  --mantine-color-primary-light-color: var(--color-desk-ink-on-dark);
+  --mantine-color-gray-light: var(--color-desk-glass-dark-hover);
+  --mantine-color-gray-light-color: var(--color-desk-ink-on-dark);
+  --mantine-color-default: var(--color-desk-glass-dark-raised);
+  --mantine-color-default-color: var(--color-desk-ink-on-dark);
+  --mantine-color-default-border: var(--color-desk-hairline-dark);
+  --mantine-color-text: var(--color-desk-ink-on-dark);
+}
+
+/* The menu bar, its menus and Control Center: the same glass as the dock. */
+.vq-desk .vq-menubar-slot {
+  --color-bg-header-translucent: var(--desk-glass);
+  --color-bg-dropdown: var(--desk-glass-strong);
+  --color-bg-selected: var(--desk-hover);
+  --color-bg-hover: var(--desk-hover);
+  --color-bg-card: var(--desk-raised);
+  --color-bg-subtle: var(--desk-raised);
+  --color-border-default: var(--desk-hairline);
+  --color-text-primary: var(--desk-ink);
+  --color-text-secondary: var(--desk-ink-dim);
+  --color-text-muted: var(--desk-ink-faint);
+  --color-action-primary: var(--desk-accent);
+}
+.vq-desk[data-appearance='dark'] .vq-menubar-slot {
+  --color-text-on-primary: var(--color-desk-dusk);
+  --color-bg-disabled: var(--color-desk-glass-dark-hover);
+  --color-status-success-fg: var(--color-desk-on-dark-success);
+  --color-status-caution-fg: var(--color-desk-on-dark-caution);
+  --color-status-danger-fg: var(--color-desk-on-dark-danger);
+}
+
+/* Menus and Control Center open inside the blurred bar, where a second backdrop blur cannot work:
+   they get a near-solid fill instead, so nothing behind them shows through. */
+.vq-desk[data-appearance='dark'] .vq-menubar-slot { --color-bg-dropdown: color-mix(in srgb, var(--color-desk-dusk) 94%, transparent); }
+.vq-desk[data-appearance='light'] .vq-menubar-slot { --color-bg-dropdown: color-mix(in srgb, var(--color-desk-makrana-base) 96%, transparent); }
+.vq-desk .vq-menubar-slot [data-testid='control-center'] { background: var(--lg-panel); }
+
+/* ---------- type scale (SF-like tracking per size) ---------- */
+.vq-t-display { font-size: 40px; line-height: 44px; font-weight: 680; letter-spacing: -0.024em; }
+.vq-t-body { font-size: 15px; line-height: 20px; font-weight: 450; letter-spacing: -0.009em; }
+.vq-t-label { font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: -0.003em; }
+
+/* ---------- wallpaper ---------- */
+.vq-wallpaper {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-desk-dusk);
+  background-size: cover;
+  background-position: center;
+}
+.vq-wallpaper[data-thumb='true'] { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r-item); }
+
+/* ---------- Liquid Glass (design-polish.md §7b; sizes: --desk-glass-*, colours: --color-desk-lg-*) ----------
+   One light from the top-left. Every glass surface is the same five layers:
+   1. backdrop: lens (refraction, 3 small surfaces, Chromium) or blur + saturate(180%) vibrancy;
+   2. tint fill (--lg-lens on lens surfaces, --lg-panel where text sits);
+   3. specular rim: a soft bright inner glow on the top-left edges;
+   4. inner top highlight + a faint floor shade (the glass has thickness);
+   5. a 1 px gradient edge-light stroke (::before, bright top-left → gold → clear → dim bottom-right),
+   over soft contact + depth shadows. Max three blurred layers ever stack (tray, dock, one popover). */
+.vq-desk {
+  --lg-stack:
+    inset 2px 2px 3px -2px var(--lg-rim),
+    inset 0 14px 22px -16px var(--lg-sheen),
+    inset 0 -12px 20px -16px var(--lg-floor),
+    0 1px 2px var(--lg-contact),
+    0 10px 28px -8px var(--lg-depth),
+    0 28px 64px -20px var(--lg-depth);
+  --lg-stroke: linear-gradient(135deg, var(--lg-rim) 0%, var(--lg-warm) 16%, transparent 40%, transparent 64%, var(--lg-edge) 100%);
+  --lg-vibrancy: blur(var(--desk-glass-blur-panel)) saturate(var(--desk-glass-saturate));
+}
+.vq-glass {
+  background: var(--desk-glass);
+  -webkit-backdrop-filter: var(--lg-vibrancy);
+  backdrop-filter: var(--lg-vibrancy);
+  box-shadow: var(--lg-stack);
+}
+.vq-glass::before,
+.vq-composer2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: var(--desk-glass-rim);
+  background: var(--lg-stroke);
+  -webkit-mask: linear-gradient(var(--mantine-color-white) 0 0) content-box, linear-gradient(var(--mantine-color-white) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* The dock: a thin, clear lens. Its icons are opaque, so it can show the most wallpaper. */
+.vq-dock.vq-glass { background: var(--lg-lens); }
+html[data-vq-lens] .vq-dock.vq-glass[data-lens='on'] {
+  -webkit-backdrop-filter: url(#vq-lens-dock) blur(var(--desk-glass-blur-lens)) saturate(var(--desk-glass-saturate));
+  backdrop-filter: url(#vq-lens-dock) blur(var(--desk-glass-blur-lens)) saturate(var(--desk-glass-saturate));
+}
+
+/* ---------- desktop surface ---------- */
+.vq-space { position: absolute; inset: 0; }
+.vq-surface {
+  position: absolute;
+  top: var(--desk-surface-top);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  transition: transform var(--motion-spatial) var(--motion-curve-glide), opacity var(--motion-effects) var(--motion-curve-standard);
+}
+.vq-surface::-webkit-scrollbar { display: none; }
+/* the widgets' own safe-area padding takes the shell's tokens (the surface spans the screen) */
+.vq-desk:not([data-phone='true']) .vq-surface [data-testid='desktop-widgets'] {
+  --widgets-safe-top: calc(var(--desk-safe-top) - var(--desk-surface-top));
+  --widgets-safe-left: var(--desk-safe-left);
+  --widgets-safe-right: var(--desk-safe-right);
+  --widgets-safe-bottom: var(--desk-safe-bottom);
+}
+.vq-surface[data-dimmed='true'] { transform: scale(0.98); opacity: 0.4; }
+
+/* The agent centre (orb, greeting, composer, chips) lives in agent/agent.css. */
+
+/* ---------- dock ---------- */
+.vq-dock-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--desk-dock-bottom);
+  z-index: var(--vq-z-dock, 60);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+/* One axis (critique r2 #3): the dock centres in the same frame as the widgets, the agent column,
+   Launchpad and windows (between the AI-employee strip and the right margin), not on the raw screen. */
+/* The frame is kept symmetric about that axis but starts after the bottom-left tray
+   (--desk-tray-end, set by the shell); `safe center` lets a dock wider than the frame start at
+   the tray's edge instead of running under it (laptop widths). */
+.vq-desk:not([data-phone='true']) .vq-dock-wrap {
+  left: max(var(--desk-safe-left), calc(var(--desk-tray-end, 316px) + 12px));
+  right: max(var(--desk-safe-right), calc(var(--desk-tray-end, 316px) + 12px + var(--desk-safe-right) - var(--desk-safe-left)));
+  justify-content: safe center;
+}
+/* The Spaces dots repeat the AI-employee strip (which already marks the open desk) and took
+   160 px of the dock's line; on a computer the strip is the switcher. */
+.vq-desk:not([data-phone='true']) .vq-dock__aside { display: none; }
+.vq-dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 64px;
+  padding: 0 8px;
+  border-radius: var(--r-dock);
+  position: relative;
+  /* the shelf stays 64 px; magnified icons rise out of it from a fixed baseline */
+  box-sizing: border-box;
+}
+.vq-dock[data-menu-open='true'] .vq-tip { display: none; } /* one popover at a time (critique r2 #14) */
+.vq-dock[data-drop='true'] { box-shadow: inset 0 0 0 2px var(--desk-accent), var(--e2); }
+.vq-dock__sep {
+  align-self: center;
+  flex: none;
+  width: 1px;
+  height: 40px;
+  margin: 0 4px;
+  background: var(--desk-hairline);
+  box-shadow: 1px 0 0 color-mix(in srgb, var(--desk-highlight) 40%, transparent);
+}
+.vq-dock__slot { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; outline: none; height: 100%; padding-bottom: 8px; box-sizing: border-box; }
+.vq-dock__btn {
+  all: unset;
+  position: relative;
+  display: block;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 12px;
+  transform-origin: 50% 100%;
+}
+/* the icon tile at full magnified size, scaled down from the bottom centre (Dock.tsx) */
+.vq-dock__art {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: block;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.vq-dock__btn:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: 3px; }
+/* running-app dot: always the same place, under the baseline */
+.vq-dock__dot {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 99px;
+  background: var(--desk-ink);
+  opacity: 0.9;
+}
+.vq-dock__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-desk-ink-on-dark);
+  background: var(--mantine-color-danger-6);
+  box-shadow: 0 0 0 1.5px var(--color-desk-shadow-soft), 0 2px 6px var(--color-desk-shadow);
+}
+.vq-dock__aside { position: absolute; left: calc(100% + 8px); bottom: 0; height: 64px; display: flex; align-items: center; }
+.vq-tip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  white-space: nowrap;
+  pointer-events: none;
+  padding: 4px 10px;
+  border-radius: var(--r-tip);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: -0.003em;
+  color: var(--desk-ink);
+  background: var(--desk-glass-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(var(--desk-glass-blur-tip)) saturate(var(--desk-glass-saturate));
+  box-shadow: inset 1px 1px 0 -0.5px var(--lg-rim), inset 0 0 0 0.5px var(--desk-hairline), var(--e1);
+}
+.vq-tip[data-side='right'] { bottom: auto; top: 50%; left: calc(100% + 14px); }
+
+/* ---------- app icon: a superellipse tile (SVG mask, n = 5) ---------- */
+.vq-desk, .vq-tile {
+  --squircle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='black' d='M100 50L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90L94.9 91.9L93.5 93.5L91.9 94.9L90 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50 100L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0 50L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10L5.1 8.1L6.5 6.5L8.1 5.1L10 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50 0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z'/></svg>");
+}
+.vq-tile { position: relative; display: block; flex: none; }
+.vq-tile__shadow {
+  position: absolute;
+  inset: 14% 10% -4%;
+  -webkit-mask: var(--squircle) center / 100% 100% no-repeat;
+  mask: var(--squircle) center / 100% 100% no-repeat;
+  background: var(--color-desk-shadow-deep);
+  filter: blur(4px);
+  opacity: 0.42;
+}
+.vq-desk[data-appearance='light'] .vq-tile__shadow { opacity: 0.2; }
+.vq-icon {
+  --tone: var(--mantine-color-primary-5);
+  --tone-deep: var(--mantine-color-primary-8);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-desk-ink-on-dark);
+  -webkit-mask: var(--squircle) center / 100% 100% no-repeat;
+  mask: var(--squircle) center / 100% 100% no-repeat;
+  background: linear-gradient(180deg, var(--tone) 0%, var(--tone-deep) 100%);
+}
+.vq-tile > .vq-icon { position: absolute; inset: 0; }
+/* a plain glyph (fallback only): 54% of the tile */
+.vq-icon > svg { width: 54%; height: 54%; stroke-width: 1.75; }
+.vq-icon[data-tone='accent'] { --tone: var(--mantine-color-accent-4); --tone-deep: var(--mantine-color-accent-7); }
+.vq-icon[data-tone='success'] { --tone: var(--mantine-color-success-4); --tone-deep: var(--mantine-color-success-7); }
+.vq-icon[data-tone='neutral'] { --tone: var(--mantine-color-neutral-6); --tone-deep: var(--mantine-color-neutral-9); }
+
+/* App art (icons/AppArt.tsx): the whole tile in one SVG; the tile only masks and shadows it.
+   AppArt puts both appearances on the element (--art-*-l / --art-*-d); dark is the desk default. */
+.vq-art {
+  --art-top: var(--art-top-d);
+  --art-bottom: var(--art-bottom-d);
+  --art-glyph: var(--art-glyph-d);
+  --art-wash: var(--art-wash-d);
+  --art-bezel: var(--art-bezel-d);
+  --art-sheen: var(--color-desk-specular);
+  --art-shade: var(--color-desk-dusk);
+  position: relative; display: block; flex: none; width: 100%; height: 100%; aspect-ratio: 1;
+}
+.vq-desk[data-appearance='light'] .vq-art,
+.vq-art-light .vq-art {
+  --art-top: var(--art-top-l);
+  --art-bottom: var(--art-bottom-l);
+  --art-glyph: var(--art-glyph-l);
+  --art-wash: var(--art-wash-l);
+  --art-bezel: var(--art-bezel-l);
+}
+.vq-art__sym { color: var(--art-glyph); }
+.vq-art__bezel { stroke: var(--art-bezel); stroke-width: 0.9; opacity: 0.55; }
+.vq-art[data-look='jewel'] .vq-art__bezel { opacity: 0.42; }
+.vq-art__plate { fill: var(--art-sheen); opacity: 0.2; }
+.vq-desk[data-appearance='dark'] .vq-art__plate { opacity: 0.12; }
+.vq-art__date {
+  fill: var(--art-glyph);
+  font: var(--font-weight-semibold) 17px/1 var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.vq-art > svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.vq-icon:has(> .vq-art) { background: none; }
+/* inside a tile the art always fills it, whatever size renderIcon() was asked for */
+.vq-icon > .vq-art { width: 100% !important; height: 100% !important; }
+/* a glyph the user picked (custom dashboards), in the place of the app glyph */
+.vq-art__glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--art-glyph);
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--color-desk-dusk) 32%, transparent));
+}
+.vq-art__glyph svg { width: 52%; height: 52%; stroke-width: 1.6; }
+.vq-icon[data-shake='true'] { animation: vq-shake var(--motion-desktop-launch-bounce) var(--motion-curve-standard) backwards; }
+@keyframes vq-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-3deg); }
+  40% { transform: translateX(5px) rotate(3deg); }
+  60% { transform: translateX(-3px) rotate(-1.5deg); }
+  80% { transform: translateX(3px) rotate(1.5deg); }
+}
+
+/* poof: a five-puff cloud */
+.vq-poof { position: fixed; z-index: var(--vq-z-effects, 200); pointer-events: none; width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+.vq-poof i {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--color-desk-specular), color-mix(in srgb, var(--color-desk-ink-on-dark) 50%, transparent) 60%, transparent 72%);
+}
+.vq-poof i:nth-child(1) { left: 30%; top: 30%; }
+.vq-poof i:nth-child(2) { left: 6%; top: 22%; }
+.vq-poof i:nth-child(3) { left: 54%; top: 18%; }
+.vq-poof i:nth-child(4) { left: 16%; top: 52%; }
+.vq-poof i:nth-child(5) { left: 48%; top: 52%; }
+.vq-dock-hint {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--color-desk-ink-on-dark);
+  background: color-mix(in srgb, var(--mantine-color-danger-8) 88%, transparent);
+  box-shadow: var(--e2);
+  pointer-events: none;
+}
+
+/* ---------- dock chat popover ---------- */
+.vq-pop {
+  position: fixed;
+  z-index: var(--vq-z-chrome-popover, 70);
+  bottom: 96px;
+  left: 24px;
+  width: 384px;
+  max-height: min(520px, 70vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-widget);
+  overflow: hidden;
+  transform-origin: 24px 100%;
+  color: var(--desk-ink);
+  pointer-events: auto;
+}
+.vq-pop.vq-glass { background: var(--lg-panel); }
+.vq-pop__head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 8px; font-weight: 650; font-size: 15px; letter-spacing: -0.009em; }
+.vq-pop__head small { display: block; font-weight: 450; color: var(--desk-ink-dim); font-size: 12px; letter-spacing: 0; }
+.vq-pop__body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 8px; display: flex; flex-direction: column; gap: 8px; user-select: text; }
+.vq-pop__foot { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- launchpad ---------- */
+.vq-launchpad {
+  position: absolute;
+  inset: 0;
+  z-index: var(--vq-z-launchpad, 50);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* centred between the menu bar and the dock */
+  padding: var(--desk-safe-top) var(--desk-safe-right) var(--desk-safe-bottom) var(--desk-safe-left);
+  box-sizing: border-box;
+}
+.vq-launchpad__veil {
+  position: absolute;
+  inset: 0;
+  z-index: var(--vq-z-launchpad, 50);
+  overflow: hidden;
+  /* not 0: an invisible-but-painted layer is rasterised once at load, so the first open is smooth too */
+  opacity: 0.002;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity var(--motion-desktop-launchpad) var(--motion-curve-glide);
+}
+.vq-launchpad__veil[data-open='true'] { opacity: 1; pointer-events: auto; }
+.vq-launchpad__stone {
+  position: absolute;
+  inset: -64px;
+  background-color: var(--color-desk-dusk);
+  background-size: cover;
+  background-position: center;
+  /* the blur is baked into the SVG (Wallpaper blur), so the fade only moves opacity */
+  will-change: transform;
+}
+.vq-launchpad__veil::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--color-desk-dusk) 34%, transparent); }
+.vq-desk[data-appearance='light'] .vq-launchpad__veil::after { background: color-mix(in srgb, var(--color-desk-makrana-base) 28%, transparent); }
+.vq-launchpad__search {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 280px;
+  height: 36px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-radius: var(--r-pop);
+  background: var(--desk-raised);
+  box-shadow: inset 0 0 0 0.5px var(--desk-hairline);
+  color: var(--desk-ink-faint);
+}
+/* focused on open (an input always counts as focus-visible): a quiet accent hairline and a soft halo */
+.vq-launchpad__search:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--desk-accent) 60%, transparent), 0 0 0 3px color-mix(in srgb, var(--desk-accent) 12%, transparent); }
+.vq-launchpad__search input { all: unset; flex: 1; color: var(--desk-ink); font-size: 14px; line-height: 20px; }
+.vq-launchpad__search input::placeholder { color: var(--desk-ink-faint); }
+.vq-launchpad__grid {
+  position: relative;
+  margin-top: 24px;
+  width: min(1040px, 100%);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to bottom, var(--color-desk-specular) calc(100% - 32px), transparent);
+}
+.vq-launchpad__grid::-webkit-scrollbar { display: none; }
+.vq-launchpad__grid { padding-bottom: 64px; box-sizing: border-box; will-change: transform, opacity; }
+/* the last row scrolls fully clear of the 32 px fade and of the dock (critique r2 #10) */
+.vq-launchpad { padding-bottom: calc(var(--desk-safe-bottom) + 16px) !important; }
+/* typing filters in place: no entrance stagger, matches are simply there (critique r2 #35) */
+.vq-launchpad__grid[data-searching] .vq-launch { animation: none; }
+/* one result row centres under the search field (critique r2 #36) */
+.vq-launchpad__grid[data-searching] .vq-launchpad__apps { grid-template-columns: repeat(auto-fit, 128px); }
+.vq-launchpad__section { margin-bottom: 16px; }
+.vq-launchpad__heading {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 650;
+  letter-spacing: -0.009em;
+  color: var(--desk-ink-dim);
+  margin: 0 0 12px 24px;
+}
+.vq-launchpad__apps { display: grid; grid-template-columns: repeat(auto-fill, 128px); justify-content: center; row-gap: 8px; column-gap: 2px; }
+.vq-launch {
+  all: unset;
+  box-sizing: border-box;
+  width: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 2px;
+  border-radius: 16px;
+  cursor: default;
+  text-align: center;
+}
+.vq-launch {
+  animation: vq-icon-in var(--motion-desktop-launchpad) var(--motion-curve-glide) backwards;
+  animation-delay: min(calc(var(--i, 0) * var(--motion-desktop-icon-stagger)), var(--motion-desktop-icon-stagger-cap));
+  transition: transform var(--motion-effects-fast) var(--motion-curve-standard);
+}
+.vq-launch:active { transform: scale(0.92); }
+@keyframes vq-icon-in { from { opacity: 0.9; transform: scale(0.85); } }
+.vq-launch:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: -2px; }
+.vq-launch[data-active='true'] { background: var(--desk-raised); }
+.vq-launch__label {
+  display: block;
+  width: 112px;
+  font-size: 13px;
+  line-height: 16px;
+  /* two lines reserved for every label, so rows stay even; words are never cut mid-way */
+  height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.003em;
+  color: var(--desk-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px var(--desk-halo);
+}
+.vq-launchpad__empty { text-align: center; color: var(--desk-ink-dim); margin-top: 40px; font-size: 15px; }
+
+/* ---------- app window ---------- */
+.vq-window {
+  /* Inside a desktop window the page headings use the system sans (Apple-style titles). */
+  --mantine-font-family-headings: var(--mantine-font-family);
+  position: absolute;
+  top: calc(var(--desk-menubar) + 16px);
+  left: var(--desk-safe-left);
+  right: var(--desk-safe-right);
+  bottom: var(--desk-dock-zone);
+  z-index: var(--vq-z-windows, 30);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-window);
+  overflow: hidden;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  user-select: text;
+  /* a crafted frame: a hairline edge, a lit inner rim, and three soft layers of depth (contact,
+     near, far) instead of one heavy blur */
+  box-shadow:
+    0 0 0 0.5px color-mix(in srgb, var(--color-desk-shadow-deep) 70%, transparent),
+    inset 0 0 0 0.5px color-mix(in srgb, var(--color-desk-specular) 55%, transparent),
+    0 1px 2px var(--color-desk-shadow-soft),
+    0 14px 32px -10px var(--color-desk-shadow),
+    0 48px 110px -28px var(--color-desk-shadow-deep);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+/* Full size = the whole work area: 8 px from the edges, clear of the AI-employee strip (it sits
+   above windows and used to hide the window's left 80 px) and of the dock. */
+.vq-window[data-zoomed='true'] {
+  top: calc(var(--desk-menubar) + 8px);
+  left: calc(var(--desk-safe-left) - 8px);
+  right: max(8px, calc(var(--desk-safe-right) - 16px));
+  bottom: var(--desk-dock-zone);
+  border-radius: 14px;
+}
+.vq-desk:not([data-phone='true']):not(:has([data-testid='employee-side-dock'])):not([data-dock-pos='left']) .vq-window[data-zoomed='true'] { left: 8px; }
+.vq-window[data-hidden='true'] { visibility: hidden; }
+.vq-window__bar {
+  position: relative;
+  flex: none;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  /* porcelain toolbar: lit at the top, settling into the page, one hairline under it */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg-card) 82%, var(--color-desk-specular)), var(--color-bg-card));
+  box-shadow: inset 0 -0.5px 0 color-mix(in srgb, var(--color-border-default) 85%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-desk-specular) 70%, transparent);
+  user-select: none;
+}
+.vq-window__bar { justify-content: space-between; padding: 0 10px 0 14px; }
+.vq-window__title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--color-text-primary); }
+.vq-window__title .vq-tile { width: 24px !important; height: 24px !important; }
+.vq-window__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A page toolbar in the title bar (WindowTools.tsx): right-aligned before the window controls. */
+.vq-window__tools { flex: none; display: flex; align-items: center; gap: 6px; margin-right: 10px; min-width: 0; }
+.vq-window__tools:empty { display: none; }
+/* One control group on the right: real 32 px targets with clear glyphs (no colour dots to decode). */
+/* quiet controls: no tray behind them, round hover wells, a hairline divider before Close */
+.vq-winctl { flex: none; display: flex; align-items: center; gap: 4px; }
+.vq-winbtn[data-k='close'] { margin-left: 4px; }
+.vq-winbtn[data-k='close']::before { content: ''; position: absolute; left: -5px; top: 9px; bottom: 9px; width: 0.5px; background: var(--color-border-default); }
+.vq-winbtn {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--motion-effects-fast) var(--motion-curve-standard), color var(--motion-effects-fast) var(--motion-curve-standard);
+}
+.vq-winbtn:hover { background: var(--color-bg-hover); color: var(--color-text-primary); }
+.vq-winbtn[data-k='close']:hover { background: var(--color-status-danger-bg); color: var(--color-status-danger-fg); }
+.vq-winbtn:focus-visible { outline: 2px solid var(--color-action-focus-ring); outline-offset: 1px; }
+.vq-winbtn svg { width: 15px; height: 15px; stroke-width: 1.75; }
+.vq-winbtn:active { transform: scale(0.94); }
+.vq-window__body { flex: 1; min-height: 0; overflow: auto; position: relative; }
+/* Pages inside a window: the same components, finished like the window around them. Bordered
+   surfaces get a hairline and a faint contact shadow instead of a grey outline; fields and buttons
+   take the window's softer radius. The classic (non-desktop) pages are untouched. */
+.vq-window__body :is(.mantine-Paper-root, .mantine-Card-root)[data-with-border] {
+  border-color: color-mix(in srgb, var(--color-border-default) 70%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px var(--color-desk-shadow-soft), inset 0 1px 0 color-mix(in srgb, var(--color-desk-specular) 60%, transparent);
+}
+.vq-window__body :is(.mantine-Input-input, .mantine-Textarea-input, .mantine-Select-input) {
+  border-color: color-mix(in srgb, var(--color-border-default) 85%, transparent);
+  border-radius: 10px;
+  transition: border-color var(--motion-effects-fast) var(--motion-curve-standard), box-shadow var(--motion-effects-fast) var(--motion-curve-standard);
+}
+.vq-window__body .mantine-Input-input:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px var(--color-action-focus-ring);
+}
+.vq-window__body .mantine-Button-root { border-radius: 10px; }
+/* secondary buttons: porcelain with a hairline and a contact shadow (not a grey-blue fill) */
+.vq-window__body .mantine-Button-root:is([data-variant='light'], [data-variant='default']) {
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  border: 0;
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--color-text-primary) 18%, transparent), 0 1px 2px var(--color-desk-shadow-soft);
+  transition: background-color var(--motion-effects-fast) var(--motion-curve-standard), box-shadow var(--motion-effects-fast) var(--motion-curve-standard);
+}
+.vq-window__body .mantine-Button-root:is([data-variant='light'], [data-variant='default']):hover {
+  background: color-mix(in srgb, var(--color-bg-card) 88%, var(--color-text-primary) 4%);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--color-text-primary) 26%, transparent), 0 1px 3px var(--color-desk-shadow-soft);
+}
+.vq-window__body .mantine-Button-root:is([data-variant='light'], [data-variant='default']) .mantine-Button-section { color: var(--color-text-secondary); }
+/* primary: a touch of depth (a lit top edge) instead of a flat block */
+.vq-window__body .mantine-Button-root[data-variant='filled'] {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-desk-specular) 18%, transparent), 0 1px 2px var(--color-desk-shadow), 0 4px 12px -6px var(--color-desk-shadow);
+}
+.vq-window__body .mantine-SegmentedControl-root { border-radius: 12px; }
+/* Fill screens (DesktopShell FILL_ROUTES): edge to edge, the page owns its scrolling. */
+.vq-window__body:has(> .org-page[data-fit='fill']) { overflow: hidden; }
+.vq-window .org-page[data-fit='fill'] { --vq-fill-h: 100%; height: 100%; padding: 0; }
+/* Leads page inside a desktop window (critique #20): one 44 px control height, Add Lead on the right edge,
+   sentence-case 15/600 eyebrows, a single-line search placeholder. The classic page is untouched. */
+.vq-window .vq-leads-head { flex-wrap: wrap; row-gap: 12px; }
+.vq-window .vq-leads-toolbar { flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.vq-window .vq-leads-toolbar .mantine-Button-root { height: 40px; font-size: 14px; font-weight: 600; padding-inline: 14px; }
+.vq-window .vq-leads-toolbar .mantine-SegmentedControl-root { height: 40px; align-items: stretch; }
+.vq-window .vq-leads-toolbar .mantine-SegmentedControl-label { height: 100%; display: flex; align-items: center; font-size: 14px; font-weight: 500; }
+.vq-window .vq-leads-add { margin-inline-start: auto; }
+/* Leads first: in a window the title is the window's own, so the intro line goes and the title shrinks;
+   the total count sits under the title instead of taking toolbar width. */
+.vq-window .vq-leads-intro { display: none; }
+.vq-window .vq-leads-head .mantine-Title-root { font-size: 22px; line-height: 1.25; }
+.vq-window .vq-leads-ai .mantine-Input-input { height: 40px; }
+/* Phone width: the leads toolbar as a tidy two-column grid (view switch and Add Lead full width). */
+@media (max-width: 600px) {
+  .vq-leads-toolbar { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100%; }
+  .vq-leads-toolbar > .mantine-SegmentedControl-root,
+  .vq-leads-toolbar > .vq-leads-add { grid-column: 1 / -1; margin: 0 !important; }
+  .vq-leads-toolbar > * { min-width: 0; }
+  .vq-leads-toolbar .mantine-Button-root { width: 100%; padding-inline: 10px; height: auto !important; min-height: 40px; }
+  .vq-leads-toolbar .mantine-Button-label { white-space: normal; line-height: 1.15; text-align: center; }
+}
+.vq-window .vq-leads-eyebrow { text-transform: none !important; letter-spacing: 0 !important; font-size: 15px; font-weight: 600; }
+.vq-window .vq-leads-search input { text-overflow: ellipsis; }
+.vq-window .vq-leads-search input::placeholder { text-overflow: ellipsis; }
+.vq-window .vq-leads-newly .mantine-Badge-root { height: var(--input-height-sm, 36px); margin-top: 0; text-transform: none; justify-content: flex-start; padding-inline: 12px; font-size: 14px; }
+.vq-window__loading { display: flex; flex-direction: column; gap: 14px; padding: 24px; height: 100%; box-sizing: border-box; }
+.vq-skel__row { display: flex; gap: 12px; }
+.vq-skel {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--color-bg-subtle), var(--color-bg-hover), var(--color-bg-subtle));
+  background-size: 200% 100%;
+  /* ~1.4 s sweep, built on a token that drops to 0 under reduced motion (the loop token does not) */
+  animation: vq-skel-shine calc(var(--motion-standard-slow) * 4.4) linear infinite;
+}
+@keyframes vq-skel-shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+
+/* genie / scale minimise canvas */
+.vq-genie { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(--vq-z-genie, 65); pointer-events: none; }
+
+/* ---------- phone ---------- */
+.vq-desk[data-phone='true'] { --desk-dock-zone: 88px; --desk-rail: 16px; }
+.vq-desk[data-phone='true'] { --desk-menubar: 0px; }
+/* phones: the tray (bell, Quick settings, Leadhood menu) shows only on the Apps screen */
+.vq-desk[data-phone='true']:not([data-launchpad='true']) .vq-menubar-slot { display: none; }
+.vq-desk[data-phone='true'] .vq-menubar-slot { z-index: calc(var(--vq-z-chrome-popover, 70) + 5); }
+.vq-desk[data-phone='true'] .vq-surface { left: 16px; right: 16px; top: calc(var(--desk-menubar) + 8px); bottom: var(--desk-dock-zone); }
+.vq-tabbar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: var(--vq-z-phone-tab-bar, 80);
+  height: 68px;
+  border-radius: var(--r-dock);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+}
+/* it floats over full-screen windows and any wallpaper: the panel glass (as menus), not the thin dock lens */
+.vq-tabbar.vq-glass { background: var(--lg-panel); }
+.vq-tab {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--desk-ink-dim);
+  -webkit-tap-highlight-color: transparent;
+}
+.vq-tab:focus-visible { outline: 2px solid var(--desk-accent); border-radius: 12px; }
+.vq-tab[data-active='true'] { color: var(--desk-ink); }
+.vq-tab[data-active='true'] span { font-weight: 650; }
+.vq-tab span { max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The agent tab is one of five: same size, same baseline, with its label (critique r2 #28). */
+.vq-desk[data-phone='true'] .vq-surface {
+  /* the last row fades out above the tab bar instead of a hard cut */
+  mask-image: linear-gradient(to bottom, var(--color-desk-specular) calc(100% - 24px), transparent);
+}
+.vq-desk[data-phone='true'] .vq-agent2 { padding-top: 16px; height: auto; overflow: visible; }
+/* phones: the hero stacks from the top, so the orb is never pushed above the screen */
+.vq-desk[data-phone='true'] .vq-agent2__top { flex: none; justify-content: flex-start; }
+.vq-desk[data-phone='true'] .vq-agent2__bottom { display: none; }
+.vq-desk[data-phone='true'] .vq-window { top: 0; left: 0; right: 0; bottom: 0; border-radius: 0; z-index: var(--vq-z-chrome-popover, 70); }
+.vq-desk[data-phone='true'] .vq-launchpad {
+  z-index: calc(var(--vq-z-chrome-popover, 70) + 2);
+  padding: 76px 16px 96px;
+  /* the home screen must not read through the apps (critique r2 #29) */
+  background: color-mix(in srgb, var(--color-desk-dusk) 94%, transparent);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
+.vq-desk[data-phone='true'][data-appearance='light'] .vq-launchpad { background: color-mix(in srgb, var(--color-desk-makrana-base) 94%, transparent); }
+/* the status bar over the phone Launchpad reads the Launchpad's own fill (dusk / makrana), not the wallpaper */
+.vq-desk[data-phone='true'][data-launchpad='true'] :is(.vq-menubar-slot [data-tone], [data-testid='desktop-tray']) {
+  --mb-ink: var(--desk-ink);
+  --mb-ink-dim: var(--desk-ink-dim);
+  --mb-glass: var(--desk-glass-strong);
+  text-shadow: none;
+}
+.vq-desk[data-phone='true'] .vq-launchpad__apps { grid-template-columns: repeat(4, 1fr); column-gap: 0; row-gap: 16px; }
+.vq-desk[data-phone='true'] .vq-launch { width: auto; padding: 4px 0; }
+.vq-desk[data-phone='true'] .vq-launch__label { width: 76px; font-size: 11px; line-height: 14px; height: 28px; }
+.vq-desk[data-phone='true'] .vq-pop { position: fixed; left: 12px; right: 12px; bottom: 92px; width: auto; }
+
+/* ---------- first-run coach marks ---------- */
+.vq-coach { position: fixed; inset: 0; z-index: var(--vq-z-coach, 1300); }
+.vq-coach__ring {
+  position: fixed;
+  border-radius: var(--r-dock);
+  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--color-desk-dusk) 64%, transparent), 0 0 0 2px var(--desk-accent), 0 0 32px var(--desk-accent);
+  pointer-events: none;
+}
+.vq-coach__card {
+  position: fixed;
+  width: 440px;
+  max-width: calc(100vw - 48px);
+  padding: 18px 20px;
+  box-sizing: border-box;
+  border-radius: var(--r-widget);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  box-shadow: var(--e3);
+}
+.vq-coach__head { display: flex; align-items: center; gap: 16px; }
+.vq-coach__title { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.015em; }
+/* one type scale (critique r2 #2): title 20/600, eyebrow 13/500, body 15/400 */
+.vq-coach__step { font-size: 13px; line-height: 18px; color: var(--color-text-muted); font-weight: 500; }
+.vq-coach__body { font-size: 15px; line-height: 22px; margin: 10px 0 14px; color: var(--color-text-secondary); }
+.vq-coach__actions { display: flex; justify-content: space-between; align-items: center; }
+.vq-coach__skip, .vq-coach__next { all: unset; cursor: pointer; font-weight: 650; font-size: 15px; border-radius: 999px; padding: 10px 20px; }
+.vq-coach__skip { color: var(--color-text-muted); }
+.vq-coach__next { color: var(--color-text-on-primary); background: var(--color-action-primary); }
+.vq-coach__skip:focus-visible, .vq-coach__next:focus-visible { outline: 2px solid var(--color-action-focus-ring); outline-offset: 2px; }
+
+.vq-menubar-slot { position: absolute; top: 0; left: 0; right: 0; z-index: var(--vq-z-tray, 40); }
+/* an open menu, Quick settings or Notification Center sits above the AI-employee side dock (55),
+   which otherwise cut through the panel's left edge */
+.vq-menubar-slot:has([data-testid='notification-center'], [data-testid='control-center'], [role='menu'], [role='dialog']) { z-index: var(--vq-z-tray-open, 300); }
+.vq-side-slot { position: absolute; left: 0; top: 0; bottom: 0; z-index: var(--vq-z-side-dock, 55); pointer-events: none; display: flex; align-items: center; }
+.vq-side-slot > * { pointer-events: auto; }
+.vq-desk[data-phone='true'] .vq-de-spaces__dots { display: none; }
+
+/* Widgets on the dark desktop: the smoked tint, no live blur (the wallpaper is still; keeps the dock
+   at 60 fps on weak laptops and holds the three-blurred-layers rule). */
+.vq-desk :is(.vq-surface [data-testid='desktop-widgets'], [data-testid='desk-desktop']) { --widgets-material: var(--desk-widget); }
+.vq-desk :is(.vq-surface [data-testid='desktop-widgets'], [data-testid='desk-desktop']) [data-widget] { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Widgets: the cheap material (a pre-tinted fill, no live blur) with the same rim and edge light. */
+.vq-desk :is(.vq-surface [data-testid='desktop-widgets'], [data-testid='desk-desktop']) [data-widget] {
+  box-shadow: inset 2px 2px 3px -2px var(--lg-rim), inset 0 0 0 1px var(--desk-hairline), 0 1px 2px var(--lg-contact), 0 12px 32px -12px var(--lg-depth);
+}
+
+/* The Spaces dots docked at the dock's right end: same height, radius and glass as the dock. */
+.vq-dock__aside .vq-de-spaces__dots {
+  position: static;
+  height: 64px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  border-radius: var(--r-dock);
+  background: var(--lg-lens);
+  box-shadow: inset 0 0 0 0.5px var(--desk-hairline), var(--lg-stack);
+}
+/* Docked dots follow the desk ink, so they show on light glass too. */
+.vq-dock__aside .vq-de-spaces__dot { background: color-mix(in srgb, var(--desk-ink) 35%, transparent); }
+.vq-dock__aside .vq-de-spaces__dot.is-on { background: var(--desk-ink); }
+.vq-dock__aside .vq-de-spaces__dot:focus-visible { outline-color: var(--desk-ink); }
+/* The employee desktop's chat field and quiet text on dark glass */
+.vq-desk[data-appearance='dark'] .vq-de-desk :is(.mantine-Input-input, .mantine-Textarea-input, .mantine-TextInput-input) {
+  background: var(--desk-raised);
+  color: var(--desk-ink);
+  border-color: var(--desk-hairline);
+}
+.vq-desk[data-appearance='dark'] .vq-de-desk .mantine-Input-input::placeholder { color: var(--desk-ink-faint); }
+
+/* ---------- dashboards stack (DashboardStack.tsx): search + a grid of dashboard icons ---------- */
+.vq-stack { max-height: min(560px, 72vh); }
+.vq-stack__head { padding: 14px 14px 8px; }
+.vq-stack__search {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--desk-ink);
+  background: var(--desk-field);
+  box-shadow: inset 0 0 0 0.5px var(--desk-hairline);
+}
+.vq-stack__search::placeholder { color: var(--desk-ink-faint); }
+.vq-stack__search:focus-visible { box-shadow: inset 0 0 0 2px var(--desk-accent); }
+.vq-stack__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px 10px 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.vq-stack__item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  cursor: default;
+  transition: background-color var(--motion-effects-fast) var(--motion-curve-standard);
+}
+.vq-stack__item:hover { background: var(--desk-hover); }
+.vq-stack__item:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: -2px; }
+.vq-stack__label {
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 550;
+  text-align: center;
+  color: var(--desk-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.vq-stack__empty { grid-column: 1 / -1; margin: 16px 0; text-align: center; color: var(--desk-ink-dim); font-size: 14px; }
+.vq-stack__all {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  margin: 0 10px 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--desk-accent-ink);
+  cursor: default;
+}
+.vq-desk[data-appearance='dark'] .vq-stack__all { color: var(--desk-ink); }
+.vq-stack__all:hover { background: var(--desk-hover); }
+.vq-stack__all:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: -2px; }
+
+/* key caps (shortcuts.tsx) */
+.vq-kbd { display: inline-flex; gap: 2px; margin-left: 2px; }
+.vq-kbd kbd {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font: 600 10.5px/18px var(--mantine-font-family);
+  text-align: center;
+  color: var(--desk-ink-dim, var(--desk-ink));
+  background: color-mix(in srgb, var(--desk-ink) 9%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--desk-ink) 16%, transparent);
+}
+
+/* key caps on a filled (primary) button, and inside a hover tip */
+.vq-kbd--on-primary kbd { color: inherit; background: color-mix(in srgb, var(--color-text-on-primary) 20%, transparent); box-shadow: none; }
+.vq-tip__kbd { margin-left: 6px; }
+.vq-tip-row { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Dock → AI Agent on the bare desktop: the agent's own input lights up for a moment so the click
+   visibly lands somewhere (it used to only move the caret). */
+.vq-agent2__compose[data-summoned='true'] .vq-composer2 { animation: vq-summon calc(var(--motion-standard-slow) * 4) var(--motion-curve-standard) 1; }
+@keyframes vq-summon {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--desk-accent, var(--mantine-color-primary-5)) 70%, transparent); transform: scale(1); }
+  25% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--desk-accent, var(--mantine-color-primary-5)) 45%, transparent); transform: scale(1.035); }
+  100% { box-shadow: 0 0 0 14px transparent; transform: scale(1); }
+}
+
+/* Launchpad: the section heading stays at the top while its apps scroll (with ~120 apps in 7 sections
+   you always know where you are); a small glass pill so icons pass under it cleanly. */
+.vq-desk:not([data-phone='true']) .vq-launchpad__heading {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  width: fit-content;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--vqt-veil-halo, color-mix(in srgb, var(--color-desk-dusk) 55%, transparent));
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--vqt-veil-ink, var(--desk-ink)) 18%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  color: var(--vqt-veil-ink, var(--desk-ink));
+}
+
+/* Narrow laptop (e.g. 1067 px): tray + dock do not fit side by side. The shell sets data-dock-tight
+   and --dock-fit; the dock takes the room right of the tray and scales just enough to fit. */
+.vq-desk[data-dock-tight]:not([data-phone='true']):not([data-dock-pos]) .vq-dock-wrap {
+  left: calc(var(--desk-tray-end, 316px) + 12px);
+  right: 8px;
+  justify-content: center;
+}
+.vq-desk[data-dock-tight]:not([data-phone='true']):not([data-dock-pos]) .vq-dock { scale: var(--dock-fit, 1); transform-origin: center bottom; }
+
+/* Classic-layout bars in Desktop mode (DesktopBanners.tsx): Super Admin timer, trial, AI credits.
+   Floats under the top of the desktop; takes no space while every bar is empty. */
+.vq-banners {
+  position: fixed;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  width: min(760px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--color-bg-card);
+  box-shadow: var(--mantine-shadow-md);
+}
+.vq-banners:empty {
+  display: none;
+}
+
+/* The owner's action buttons (classic sidebar "menu" place) under the Launchpad search. */
+.vq-launchpad__actions {
+  flex: none;
+  max-width: min(720px, 100%);
+  margin-top: 8px;
+}
+.vq-launchpad__actions:empty {
+  display: none;
+}

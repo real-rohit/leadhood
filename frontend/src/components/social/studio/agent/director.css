@@ -1,0 +1,77 @@
+/*
+ * The studio director's props (DirectorFace.tsx) on top of the robot family look
+ * (desktop/face/face.css). Colours: the persona's ramp from AgentFace (--face-ramp-*) + ink / white.
+ */
+.dir-face .dir-slate { fill: var(--mantine-color-ink-8); stroke: color-mix(in srgb, var(--face-ramp-9) 40%, transparent); stroke-width: 0.8; }
+.dir-face .dir-slate-line { fill: none; stroke: color-mix(in srgb, var(--mantine-color-white) 70%, transparent); stroke-width: 1.2; stroke-linecap: round; }
+.dir-face .dir-slate-dot { fill: var(--face-ramp-4); }
+.dir-face .dir-arm-base { fill: var(--mantine-color-white); stroke: var(--mantine-color-ink-8); stroke-width: 0.8; }
+.dir-face .dir-arm-stripe { fill: var(--mantine-color-ink-8); }
+.dir-face .dir-hinge { fill: var(--face-ramp-5); }
+
+.dir-face .dir-beret-cap {
+  fill: color-mix(in srgb, var(--face-ramp-8) 55%, var(--mantine-color-ink-9));
+  stroke: color-mix(in srgb, var(--face-ramp-9) 60%, transparent);
+  stroke-width: 0.8;
+}
+.dir-face .dir-beret-band { fill: none; stroke: var(--face-ramp-5); stroke-width: 1.6; stroke-linecap: round; }
+.dir-face .dir-beret-stalk { fill: none; stroke: color-mix(in srgb, var(--face-ramp-8) 55%, var(--mantine-color-ink-9)); stroke-width: 2.2; stroke-linecap: round; }
+.dir-face:not([data-small]) .dir-beret-cap { filter: drop-shadow(0 1.5px 1.5px color-mix(in srgb, var(--mantine-color-ink-9) 30%, transparent)); }
+
+.dir-face .dir-headset-band { fill: none; stroke: var(--mantine-color-ink-7); stroke-width: 3.2; stroke-linecap: round; }
+.dir-face .dir-headset-boom { fill: none; stroke: var(--mantine-color-ink-7); stroke-width: 2; stroke-linecap: round; }
+.dir-face .dir-headset-mic { fill: var(--face-ramp-5); }
+
+.dir-face .dir-frame path { fill: none; stroke: var(--face-ramp-3); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.dir-face:not([data-small]) .dir-frame path { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--face-ramp-3) 70%, transparent)); }
+
+/* Props sit on the head; the clapper arm hinges at its left end and rests a little open. */
+.dir-face .dir-prop { transform-box: view-box; transform-origin: 50px 22px; }
+.dir-face .dir-arm {
+  transform-box: view-box;
+  transform-origin: 30.6px 9.4px;
+  transform: rotate(-12deg);
+  transition: transform var(--motion-effects-fast) var(--motion-curve-standard);
+}
+.dir-face[data-mood='idle'] .dir-prop { animation: dir-bob 4.8s ease-in-out infinite; }
+.dir-face[data-mood='thinking'] .dir-arm { transform: rotate(-20deg); }
+.dir-face[data-mood='thinking'] .dir-beret { transform: rotate(-4deg); }
+.dir-face[data-mood='working'] .dir-arm { animation: dir-tick 0.9s steps(1, end) infinite; }
+.dir-face[data-mood='working'] .dir-frame path { animation: dir-focus 1.4s ease-in-out infinite; }
+.dir-face[data-mood='success'] .dir-arm { animation: dir-clap 0.7s ease-out 1 both; }
+.dir-face[data-mood='success'] .dir-beret,
+.dir-face[data-mood='success'] .dir-headset { animation: dir-tip 0.8s ease-out 1 both; }
+
+@keyframes dir-tick {
+  0% { transform: rotate(-16deg); }
+  50% { transform: rotate(0deg); }
+}
+@keyframes dir-clap {
+  0% { transform: rotate(-12deg); }
+  35% { transform: rotate(-34deg); }
+  60% { transform: rotate(0deg); }
+  80% { transform: rotate(-6deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes dir-bob {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg); }
+}
+@keyframes dir-tip {
+  0% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(-5px) rotate(-8deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes dir-focus {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.dir-face[data-still] .dir-arm,
+.dir-face[data-still] .dir-prop,
+.dir-face[data-still] .dir-frame path { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dir-face .dir-arm,
+  .dir-face .dir-prop,
+  .dir-face .dir-frame path { animation: none; }
+}

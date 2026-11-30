@@ -1,0 +1,71 @@
+/* Language picker pill: home nav, menu sheet, footer and the other public pages (SiteLanguage). */
+
+/* ─── Language select (nav 36px pill; sheet 48px; footer reuses it) ─────── */
+
+.mkt-topbar-lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  max-width: 100%;
+}
+.mkt-topbar-lang-select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 36px;
+  max-width: 100%;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 33px 28px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 999px;
+  background: var(--mkt-secondary-bg);
+  color: var(--mkt-text);
+  font: 600 13px/1 var(--mkt-font-body);
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    background-color var(--mkt-dur-2) var(--mkt-ease-std),
+    border-color var(--mkt-dur-2) var(--mkt-ease-std);
+}
+.mkt-topbar-lang-select option {
+  background-color: var(--mkt-bg-elevated);
+  color: var(--mkt-text);
+}
+@media (hover: hover) {
+  .mkt-topbar-lang-select:hover {
+    background: var(--mkt-secondary-bg-hover);
+    border-color: var(--mkt-border-strong);
+  }
+}
+.mkt-topbar-lang-globe,
+.mkt-topbar-lang-chev {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.mkt-topbar-lang-globe {
+  inset-inline-start: 12px;
+  color: var(--mkt-text-muted);
+}
+.mkt-topbar-lang-chev {
+  inset-inline-end: 11px;
+  color: var(--mkt-text-dim);
+}
+.mkt-topbar-lang--lg {
+  display: flex;
+  width: 100%;
+}
+.mkt-topbar-lang--lg .mkt-topbar-lang-select {
+  width: 100%;
+  height: 48px;
+  padding-inline: 46px 42px;
+  font-size: 15px;
+}
+.mkt-topbar-lang--lg .mkt-topbar-lang-globe {
+  inset-inline-start: 18px;
+}
+.mkt-topbar-lang--lg .mkt-topbar-lang-chev {
+  inset-inline-end: 18px;
+}

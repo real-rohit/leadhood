@@ -1,0 +1,13 @@
+-- Migration: Add is_core_rule column to ai_behavior_rules
+-- 
+-- Concept Clarification:
+--   is_global  = SCOPE field: which agents can see this rule
+--                (NULL agent_id = all agents, specific agent_id = agent-specific)
+--                isGlobal is derived from/mirrors (agent_id IS NULL).
+--
+--   is_core_rule = INJECTION field: should this rule ALWAYS appear in the system prompt?
+--                  (true = always inject regardless of tag matching, e.g. tone, language, format rules)
+--                  (false = only inject when tag/intent matches at runtime)
+--
+--> Statement-breakpoint
+ALTER TABLE "ai_behavior_rules" ADD COLUMN IF NOT EXISTS "is_core_rule" boolean DEFAULT false NOT NULL;

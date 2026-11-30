@@ -1,0 +1,41 @@
+{
+  "_comment": "Which bottom tabs and side-menu items the mobile app shows, and which visible section opens each. The app reads a copy (mobile/assets/app_manifest.json, written by scripts/export-mobile-manifest.mjs) and the web member preview reads this file, so both always agree. anyOf: shown when the member may open any of these sections (no list = everyone). needs: an extra right.",
+  "tabs": [
+    { "id": "inbox", "label": "Inbox", "icon": "forum", "anyOf": ["inbox"] },
+    { "id": "calls", "label": "Calls", "icon": "phone", "anyOf": ["calls"] },
+    { "id": "tasks", "label": "Tasks", "icon": "task", "anyOf": ["tasks", "my-work", "operations"] },
+    { "id": "customers", "label": "Customers", "icon": "person", "anyOf": ["customers"] }
+  ],
+  "minTabs": 2,
+  "drawer": [
+    { "id": "dashboard", "label": "Dashboard", "icon": "dashboard", "anyOf": ["dashboard"] },
+    { "id": "custom-dashboards", "label": "Dashboards", "icon": "space_dashboard", "anyOf": ["custom-dashboards"] },
+    { "id": "performance", "label": "Performance", "icon": "insights", "anyOf": ["agent-reports"] },
+    { "id": "inbox", "label": "Inbox", "icon": "forum", "anyOf": ["inbox"] },
+    { "id": "calls", "label": "Calls", "icon": "phone", "anyOf": ["calls"] },
+    { "id": "call-recordings", "label": "Call recordings", "icon": "mic", "anyOf": ["calls", "settings"] },
+    { "id": "call-report", "label": "Call Report", "icon": "assessment", "anyOf": ["calls", "settings"] },
+    { "id": "tasks", "label": "Tasks", "icon": "task", "anyOf": ["tasks", "my-work", "operations"] },
+    { "id": "forms", "label": "Forms", "icon": "assignment", "anyOf": ["operations"] },
+    { "id": "broadcast", "label": "Broadcast", "icon": "campaign", "anyOf": ["followups", "leads", "agent-reports"] },
+    { "id": "customers", "label": "Customers", "icon": "person", "anyOf": ["customers"] },
+    { "id": "whatsapp-groups", "label": "WhatsApp Groups", "icon": "groups", "anyOf": ["whatsapp-groups"] },
+    { "id": "vendors", "label": "Vendors", "icon": "store", "anyOf": ["vendors"] },
+    { "id": "leads", "label": "Leads", "icon": "leaderboard", "anyOf": ["leads"] },
+    { "id": "photo-gallery", "label": "Photo Gallery", "icon": "photo", "anyOf": ["photo-gallery"] },
+    { "id": "products", "label": "Products", "icon": "inventory", "anyOf": ["products"] },
+    { "id": "marketing", "label": "Marketing Materials", "icon": "folder", "anyOf": ["marketing"], "needs": "manageMarketing" },
+    { "id": "social", "label": "Social Media", "icon": "share", "anyOf": ["social"], "needs": "manageMarketing" },
+    { "id": "notifications", "label": "Notifications", "icon": "notifications" },
+    { "id": "settings", "label": "Settings", "icon": "settings", "anyOf": ["settings"] }
+  ],
+  "landing": {
+    "inbox": { "label": "Inbox", "anyOf": ["inbox"] },
+    "dashboard": { "label": "Dashboard", "anyOf": ["dashboard"] },
+    "photo-gallery": { "label": "Photo Gallery", "anyOf": ["photo-gallery"] },
+    "leads": { "label": "Leads", "anyOf": ["leads"] },
+    "tasks": { "label": "Tasks", "anyOf": ["tasks", "my-work", "operations"] },
+    "custom-dashboards": { "label": "My dashboards", "anyOf": ["custom-dashboards"] }
+  },
+  "autoLandingOrder": ["inbox", "dashboard", "photo-gallery", "leads", "tasks"]
+}

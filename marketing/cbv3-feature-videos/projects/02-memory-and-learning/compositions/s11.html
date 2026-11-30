@@ -1,0 +1,55 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s11-all{position:absolute;inset:0;background:#F1EEE7;}
+    #s11-head{position:absolute;left:140px;top:84px;}
+    #s11-h{position:absolute;left:136px;top:122px;font-size:64px;width:1650px;line-height:1.08;}
+    #s11-d{position:absolute;left:140px;top:250px;width:1640px;height:690px;}
+    #s11-d .box{position:absolute;background:#FBFAF6;border:1.5px solid #E1DCD0;border-radius:18px;padding:22px 26px;box-shadow:0 10px 30px rgba(22,32,63,.08);}
+    #s11-d .box b{display:block;font:700 30px/1.2 Inter;color:#16203F;margin-bottom:8px;}
+    #s11-d .box p{font:400 24px/1.35 Inter;color:#5E657B;}
+    #s11-d .navy{background:#16296B;border-color:#16296B;}
+    #s11-d .navy b{color:#fff;} #s11-d .navy p{color:#C3CDEA;}
+    #s11-d .gold{border-color:#E2BF72;background:#FBF6EA;}
+    #s11-d .bad{border-color:#E8AEA3;background:#FBEDEA;}
+    #s11-d .good{border-color:#B0CFC3;background:#EAF2EF;}
+    #s11-d .arrow{position:absolute;height:4px;background:#A97B26;transform-origin:0 50%;border-radius:2px;}
+    #s11-d .arrow:after{content:"";position:absolute;right:-4px;top:-8px;border-left:16px solid #A97B26;border-top:10px solid transparent;border-bottom:10px solid transparent;}
+    #s11-d .big{font:500 120px/1 Fraunces;color:#16296B;}
+    #s11-d .tag{display:inline-block;font:600 20px Inter;padding:6px 14px;border-radius:999px;background:#E3E8F6;color:#16296B;margin:4px 6px 0 0;}
+    #s11-d .bubble{position:absolute;max-width:640px;font:400 26px/1.35 Inter;padding:14px 20px;border-radius:18px;box-shadow:0 6px 18px rgba(22,32,63,.08);}
+    #s11-d .cust{background:#fff;border:1px solid #E1DCD0;}
+    #s11-d .bot{background:#E3E8F6;border:1px solid #C3CDEA;}
+    #s11-d .x{color:#A93F30;font-weight:700;}
+    #s11-d .ok{color:#1D5747;font-weight:700;}
+    #s11-d .small{font:500 20px Inter;color:#5E657B;}
+    
+    
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080">
+  <div id="s11-all">
+    <div id="s11-head" class="chip">Phone app</div>
+    <div id="s11-h" class="h">The same controls on the phone</div>
+    <div id="s11-d"><div id='p1' class='box rv' data-at='0.02' style='left:0;top:0;width:520px;height:220px'><b>Tell your AI something</b><p>type it or say it by voice</p></div><div id='p2' class='box rv' data-at='0.14' style='left:560px;top:0;width:520px;height:220px'><b>“This reply was wrong”</b><p>long-press any AI reply in a chat</p></div><div id='p3' class='box rv' data-at='0.26' style='left:1120px;top:0;width:520px;height:220px'><b>Needs your approval</b><p>decide on the go · How it is doing · roll back</p></div><div id='p4' class='box navy rv' data-at='0.45' style='left:0;top:280px;width:1640px;height:150px'><b>Agents can see. Only the owner decides.</b><p>Also on the phone: hand-over card in the chat, Morning List</p></div><div id='p5' class='box bad rv' data-at='0.78' style='left:0;top:480px;width:1640px;height:120px'><b>Built and tested in code, not yet tried on a real phone</b></div></div>
+    </div>
+<div id="s11-cap0" class="clip cap" data-start="0.60" data-duration="8.88"><span>On the phone: tell your AI (also by voice), mark a reply wrong, decide approvals.</span></div>
+<div id="s11-cap1" class="clip cap" data-start="9.48" data-duration="8.23"><span>Agents can see; only the owner decides. Not yet tried on a real phone.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s11-head",{opacity:0,y:10},{opacity:1,y:0,duration:0.4},0.1);
+tl.fromTo("#s11-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
+tl.fromTo("#s11-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s11-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},9.48);
+  tl.to("#s11-all",{opacity:0,duration:0.3,ease:"power1.in"},17.54);
+  window.__timelines["s11"] = tl;
+  </script>
+</template>

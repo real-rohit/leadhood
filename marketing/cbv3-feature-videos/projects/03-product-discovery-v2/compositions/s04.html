@@ -1,0 +1,55 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s04-all{position:absolute;inset:0;background:#F1EEE7;}
+    #s04-head{position:absolute;left:140px;top:84px;}
+    #s04-h{position:absolute;left:136px;top:122px;font-size:64px;width:1650px;line-height:1.08;}
+    #s04-d{position:absolute;left:140px;top:250px;width:1640px;height:690px;}
+    #s04-d .box{position:absolute;background:#FBFAF6;border:1.5px solid #E1DCD0;border-radius:18px;padding:22px 26px;box-shadow:0 10px 30px rgba(22,32,63,.08);}
+    #s04-d .box b{display:block;font:700 30px/1.2 Inter;color:#16203F;margin-bottom:8px;}
+    #s04-d .box p{font:400 24px/1.35 Inter;color:#5E657B;}
+    #s04-d .navy{background:#16296B;border-color:#16296B;}
+    #s04-d .navy b{color:#fff;} #s04-d .navy p{color:#C3CDEA;}
+    #s04-d .gold{border-color:#E2BF72;background:#FBF6EA;}
+    #s04-d .bad{border-color:#E8AEA3;background:#FBEDEA;}
+    #s04-d .good{border-color:#B0CFC3;background:#EAF2EF;}
+    #s04-d .arrow{position:absolute;height:4px;background:#A97B26;transform-origin:0 50%;border-radius:2px;}
+    #s04-d .arrow:after{content:"";position:absolute;right:-4px;top:-8px;border-left:16px solid #A97B26;border-top:10px solid transparent;border-bottom:10px solid transparent;}
+    #s04-d .big{font:500 120px/1 Fraunces;color:#16296B;}
+    #s04-d .tag{display:inline-block;font:600 20px Inter;padding:6px 14px;border-radius:999px;background:#E3E8F6;color:#16296B;margin:4px 6px 0 0;}
+    #s04-d .bubble{position:absolute;max-width:640px;font:400 26px/1.35 Inter;padding:14px 20px;border-radius:18px;box-shadow:0 6px 18px rgba(22,32,63,.08);}
+    #s04-d .cust{background:#fff;border:1px solid #E1DCD0;}
+    #s04-d .bot{background:#E3E8F6;border:1px solid #C3CDEA;}
+    #s04-d .x{color:#A93F30;font-weight:700;}
+    #s04-d .ok{color:#1D5747;font-weight:700;}
+    #s04-d .small{font:500 20px Inter;color:#5E657B;}
+    
+    
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+  <div id="s04-all">
+    <div id="s04-head" class="chip">Engine v2</div>
+    <div id="s04-h" class="h">From the request to an honest answer</div>
+    <div id="s04-d"><div id='g1' class='box rv' data-at='0.0' style='left:0;top:0;width:380px;height:150px'><b>Understand</b><p>“white marble, 18 mm, kitchen”</p></div><div id='ga1' class='arrow rv' data-at='0.12' style='left:390px;top:73px;width:50px'></div><div id='g2' class='box rv' data-at='0.16' style='left:450px;top:0;width:380px;height:150px'><b>Not stocked?</b><p>check catalog knowledge first</p></div><div id='ga2' class='arrow rv' data-at='0.26' style='left:840px;top:73px;width:50px'></div><div id='g3' class='box rv' data-at='0.30' style='left:900px;top:0;width:380px;height:150px'><b>Hard filters</b><p>on truth-card facts</p></div><div id='ga3' class='arrow rv' data-at='0.40' style='left:1290px;top:73px;width:50px'></div><div id='g4' class='box navy rv' data-at='0.44' style='left:1350px;top:0;width:290px;height:150px'><b>Rank</b><p>by fit</p></div><div id='g5' class='box good rv' data-at='0.56' style='left:0;top:260px;width:390px;height:180px'><b>Exact match</b><p>“We have this”</p></div><div id='g6' class='box gold rv' data-at='0.64' style='left:416px;top:260px;width:390px;height:180px'><b>Close, with the difference</b><p>“Same look, but 20 mm”</p></div><div id='g7' class='box rv' data-at='0.72' style='left:832px;top:260px;width:390px;height:180px'><b>Nothing fits</b><p>ask one question</p></div><div id='g8' class='box bad rv' data-at='0.80' style='left:1248px;top:260px;width:392px;height:180px'><b>Not stocked</b><p>say so clearly</p></div><p id='g9' class='small rv' data-at='0.86' style='position:absolute;left:0;top:480px'>Answers in this honest order. Examples are illustrative.</p></div>
+    </div>
+<div id="s04-cap0" class="clip cap" data-start="0.60" data-duration="7.87"><span>Engine v2: understand the request → check not-stocked names → hard filters on truth-card facts.</span></div>
+<div id="s04-cap1" class="clip cap" data-start="8.47" data-duration="7.60"><span>Answer in honest order: exact match, close with a stated difference, or one question.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s04-head",{opacity:0,y:10},{opacity:1,y:0,duration:0.4},0.1);
+tl.fromTo("#s04-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
+tl.fromTo("#s04-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s04-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},8.47);
+  tl.to("#s04-all",{opacity:0,duration:0.3,ease:"power1.in"},15.90);
+  window.__timelines["s04"] = tl;
+  </script>
+</template>

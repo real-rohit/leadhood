@@ -1,0 +1,385 @@
+.viq-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 96px;
+  z-index: 2147483000;
+  width: 300px;
+  background: #fbf9f6;
+  color: #2b2722;
+  border: 1px solid #d9d2c7;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  padding: 12px;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.viq-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.viq-close {
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: #7a7166;
+}
+.viq-select {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 6px;
+  border: 1px solid #d9d2c7;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+.viq-status {
+  margin-bottom: 10px;
+  color: #5c544a;
+}
+.viq-status.viq-ok {
+  color: #2f6b3a;
+}
+.viq-status.viq-warn {
+  color: #8a5a00;
+}
+.viq-status.viq-error {
+  color: #a3302a;
+}
+.viq-actions {
+  display: flex;
+  gap: 8px;
+}
+.viq-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #3d342b;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.viq-btn.viq-secondary {
+  flex: 0 0 auto;
+  background: #e8e1d6;
+  color: #3d342b;
+}
+.viq-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.viq-mark {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fbf9f6;
+  border: 1px solid #d9d2c7;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.viq-mark:empty {
+  display: none;
+}
+.viq-mark-line {
+  flex: 1;
+}
+.viq-mark-buy {
+  color: #2f6b3a;
+  font-weight: 600;
+}
+.viq-mark-skip {
+  color: #7a7166;
+}
+.viq-mark-btn {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+}
+
+/* Live panel on the IndiaMART BuyLeads page (right side) */
+html.viq-live-open body {
+  margin-right: 320px !important;
+}
+.viq-live {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  z-index: 2147483000;
+  background: #fbf9f6;
+  border-left: 1px solid #d9d2c7;
+  box-shadow: -4px 0 16px rgba(61, 52, 43, 0.12);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #3d342b;
+  display: flex;
+}
+.viq-live.viq-live-collapsed {
+  width: 0;
+  border-left: 0;
+  box-shadow: none;
+}
+.viq-live-toggle {
+  position: absolute;
+  top: 45%;
+  left: -34px;
+  width: 34px;
+  padding: 10px 0;
+  border: 1px solid #d9d2c7;
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: #3d342b;
+  color: #fff;
+  font: 600 11px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+}
+.viq-live-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+}
+.viq-live-collapsed .viq-live-body {
+  display: none;
+}
+.viq-live-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.viq-live-status {
+  color: #7a7166;
+  margin-bottom: 6px;
+}
+.viq-live-count {
+  font-weight: 700;
+  color: #2f6b3a;
+  margin-bottom: 10px;
+}
+.viq-live-h {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #7a7166;
+  margin: 12px 0 6px;
+}
+.viq-live-bought,
+.viq-live-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.viq-live-bought li,
+.viq-live-log li {
+  padding: 6px 0;
+  border-bottom: 1px solid #ece6dc;
+  word-break: break-word;
+}
+.viq-live-time {
+  color: #9a9086;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.viq-live-reason {
+  color: #7a7166;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.viq-live-empty {
+  color: #9a9086;
+}
+.viq-live-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.viq-live-tab {
+  flex: 1;
+  border: 1px solid #ddd3c6;
+  background: #fff;
+  color: #5c544b;
+  border-radius: 6px;
+  padding: 3px 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+.viq-live-tab-on {
+  background: #3d342b;
+  border-color: #3d342b;
+  color: #fff;
+}
+.viq-live-log .viq-live-day {
+  font-weight: 700;
+  font-size: 11px;
+  color: #7a7166;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #e6ddd1;
+  padding-top: 8px;
+}
+.viq-live-click {
+  cursor: pointer;
+}
+.viq-live-click:hover {
+  background: #f1ebe2;
+}
+.viq-live-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  background: rgba(30, 24, 18, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.viq-live-modal-box {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #3d342b;
+}
+.viq-live-modal-x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: #7a7166;
+  cursor: pointer;
+}
+.viq-live-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 24px 6px 0;
+}
+.viq-live-modal-reason {
+  color: #2f6b3a;
+  margin-bottom: 12px;
+}
+.viq-live-modal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.viq-live-modal-table th,
+.viq-live-modal-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  border-bottom: 1px solid #ece6dc;
+}
+.viq-live-modal-table th {
+  width: 38%;
+  color: #7a7166;
+  font-weight: 600;
+}
+.viq-live-ok {
+  color: #2f6b3a;
+}
+.viq-live-warn {
+  color: #9a5b12;
+}
+.viq-live-error {
+  color: #a3261b;
+}
+
+/* Comment queue panel (Instagram / Facebook) */
+.viq-comment-panel {
+  width: 320px;
+  bottom: 24px;
+}
+.viq-muted {
+  color: #7a7166;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.viq-drafts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.viq-draft {
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid #d9d2c7;
+  border-radius: 6px;
+  background: #fff;
+  color: #2b2722;
+  font: inherit;
+  cursor: pointer;
+}
+.viq-draft-on {
+  border-color: #3d342b;
+  box-shadow: inset 0 0 0 1px #3d342b;
+}
+.viq-text {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  padding: 6px;
+  border: 1px solid #d9d2c7;
+  border-radius: 6px;
+  background: #fff;
+  color: #2b2722;
+  font: inherit;
+  resize: vertical;
+}
+.viq-actions-2 {
+  margin-top: 6px;
+}
+
+/* 1.9.0: capture has no box in the page any more (the VentaIQ panel shows everything). What stays
+   in the page: the BuyLead marks above, the comment / LinkedIn draft boxes, an outline on the rows
+   being read and on the next-page control about to be pressed, and one small pill while a job runs. */
+.viq-hl {
+  outline: 2px solid #c58a1a !important;
+  outline-offset: -2px;
+}
+.viq-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  max-width: 340px;
+  padding: 6px 12px;
+  border: 1px solid #d9d2c7;
+  border-radius: 999px;
+  background: #3d342b;
+  color: #fff;
+  font: 12px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.viq-pill[data-state='needs_you'],
+.viq-pill[data-state='error'] {
+  background: #a3302a;
+}
+.viq-pill[data-state='done'] {
+  background: #2f6b3a;
+}
+
+/* LinkedIn people search: "Save to Prospecting" sits on the left, away from the outreach panel. */
+.viq-panel.viq-li-save {
+  right: auto;
+  left: 16px;
+}

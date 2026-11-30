@@ -1,0 +1,146 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Inter Var"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #f7f4ec; font-family: "Inter Var", sans-serif; color: #1c1a17; overflow: hidden; }
+    .so-cap { position: absolute; left: 70px; right: 70px; top: 62px; height: 90px; }
+    .so-cap span { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: "Fraunces", serif; font-weight: 600; font-size: 66px; line-height: 90px; letter-spacing: -0.02em; color: #06102a; opacity: 0; }
+    .so-cap em { font-style: normal; color: #a97b26; }
+    #so-c1 { opacity: 1; }
+
+    /* Week planner */
+    .so-plan { position: absolute; left: 90px; top: 250px; width: 900px; height: 620px; background: #fbfaf6; border: 2px solid #e1dcd0; border-radius: 40px; box-shadow: 0 30px 60px -30px rgba(22, 32, 63, 0.35); padding: 40px 44px; }
+    .so-ptitle { font-size: 44px; font-weight: 650; color: #06102a; display: flex; justify-content: space-between; align-items: center; }
+    .so-ptitle small { font-size: 32px; color: #757a8c; font-weight: 500; }
+    .so-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; margin-top: 34px; }
+    .so-dh { text-align: center; font-size: 44px; font-weight: 650; color: #5e657b; padding-bottom: 8px; }
+    .so-slot { position: relative; height: 150px; border-radius: 20px; border: 3px dashed #d9d3c6; }
+    .so-t { position: absolute; inset: -3px; border-radius: 20px; opacity: 0; display: flex; align-items: center; justify-content: center; }
+    .so-reel { background: #e1306c; }
+    .so-post { background: #16296b; }
+    .so-stat { background: #ffffff; border: 4px solid #25d366; }
+    .so-reel::after { content: ""; border-left: 34px solid #fff; border-top: 21px solid transparent; border-bottom: 21px solid transparent; margin-left: 8px; }
+    .so-post::after { content: ""; width: 40px; height: 40px; border: 5px solid #fff; border-radius: 8px; }
+    .so-stat::after { content: ""; width: 44px; height: 44px; border-radius: 50%; border: 6px dashed #25d366; }
+    .so-legend { display: flex; gap: 40px; margin-top: 40px; justify-content: center; }
+    .so-lg { display: flex; align-items: center; gap: 14px; font-size: 44px; font-weight: 600; color: #3a4260; }
+    .so-lg i { width: 40px; height: 40px; border-radius: 10px; display: block; }
+
+    /* Posted cards */
+    .so-cardx { position: absolute; top: 200px; width: 410px; height: 690px; border-radius: 36px; overflow: hidden; background: #fbfaf6; border: 2px solid #e1dcd0; box-shadow: 0 30px 60px -30px rgba(22, 32, 63, 0.4); opacity: 0; }
+    #so-reelc { left: 96px; }
+    #so-statc { left: 574px; }
+    .so-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .so-name { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; padding: 0 26px; display: flex; align-items: center; background: linear-gradient(transparent, rgba(6, 16, 42, 0.78) 40%); color: #fff; font-size: 44px; font-weight: 700; }
+    .so-badge { position: absolute; left: 22px; top: 22px; height: 70px; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; gap: 12px; font-size: 44px; font-weight: 700; color: #fff; }
+    .so-badge.ig { background: #e1306c; }
+    .so-badge.wa { background: #1d5747; }
+    .so-ok { position: absolute; right: 22px; top: 22px; width: 70px; height: 70px; border-radius: 50%; background: #fbfaf6; color: #1d5747; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; opacity: 0; }
+    .so-ring { position: absolute; inset: 10px; border-radius: 28px; border: 6px solid #25d366; pointer-events: none; }
+    .so-cmt { position: absolute; left: 96px; top: 908px; width: 470px; background: #ffffff; border: 2px solid #e1dcd0; border-radius: 26px; padding: 18px 24px; font-size: 44px; line-height: 1.2; box-shadow: 0 20px 40px -20px rgba(22, 32, 63, 0.4); opacity: 0; }
+    .so-cmt b { display: block; font-size: 30px; color: #757a8c; font-weight: 600; margin-bottom: 4px; }
+
+    /* WhatsApp chat that the comment turns into */
+    .so-chat { position: absolute; left: 574px; top: 200px; width: 410px; height: 690px; border-radius: 36px; overflow: hidden; background: #f1eee7; border: 2px solid #e1dcd0; box-shadow: 0 30px 60px -30px rgba(22, 32, 63, 0.4); opacity: 0; }
+    .so-chead { height: 110px; background: #1d5747; color: #fff; font-size: 44px; font-weight: 700; display: flex; align-items: center; padding: 0 28px; gap: 14px; }
+    .so-chead i { width: 22px; height: 22px; border-radius: 50%; background: #25d366; display: block; }
+    .so-cb { margin: 24px 22px 0; font-size: 44px; line-height: 1.22; padding: 18px 24px; border-radius: 26px; opacity: 0; }
+    .so-cin { background: #fff; border: 2px solid #e1dcd0; margin-right: 50px; border-top-left-radius: 8px; }
+    .so-cout { background: #16296b; color: #fff; margin-left: 50px; border-top-right-radius: 8px; }
+  </style>
+  <div id="root" data-composition-id="social" data-width="1080" data-height="1080">
+    <div class="so-cap" data-layout-allow-overlap>
+      <span id="so-c1">It plans your <em>week</em>.</span>
+      <span id="so-c2">Fills every day.</span>
+      <span id="so-c3">Posts the reel and Status.</span>
+      <span id="so-c4">A comment becomes a <em>chat</em>.</span>
+    </div>
+
+    <div id="so-plan" class="so-plan">
+      <div class="so-ptitle">This week <small>Instagram · WhatsApp</small></div>
+      <div class="so-grid">
+        <div class="so-dh">M</div><div class="so-dh">T</div><div class="so-dh">W</div><div class="so-dh">T</div><div class="so-dh">F</div><div class="so-dh">S</div><div class="so-dh">S</div>
+        <div class="so-slot"><div class="so-t so-reel"></div></div>
+        <div class="so-slot"><div class="so-t so-stat"></div></div>
+        <div class="so-slot"><div class="so-t so-post"></div></div>
+        <div class="so-slot"><div class="so-t so-reel"></div></div>
+        <div class="so-slot"><div class="so-t so-stat"></div></div>
+        <div class="so-slot"><div class="so-t so-post"></div></div>
+        <div class="so-slot"><div class="so-t so-reel"></div></div>
+        <div class="so-slot"><div class="so-t so-stat"></div></div>
+        <div class="so-slot"><div class="so-t so-post"></div></div>
+        <div class="so-slot"><div class="so-t so-stat"></div></div>
+        <div class="so-slot"><div class="so-t so-reel"></div></div>
+        <div class="so-slot"><div class="so-t so-stat"></div></div>
+        <div class="so-slot"><div class="so-t so-post"></div></div>
+        <div class="so-slot"><div class="so-t so-stat"></div></div>
+      </div>
+      <div class="so-legend">
+        <div class="so-lg"><i style="background: #e1306c"></i>Reel</div>
+        <div class="so-lg"><i style="background: #16296b"></i>Post</div>
+        <div class="so-lg"><i style="background: #fff; border: 5px solid #25d366"></i>Status</div>
+      </div>
+    </div>
+
+    <div id="so-reelc" class="so-cardx">
+      <img class="so-photo" src="assets/photos/venatino-kitchen.jpg" alt="" />
+      <div class="so-name">Venatino White kitchen</div>
+      <div class="so-badge ig">Reel</div>
+      <div id="so-ok1" class="so-ok">✓</div>
+    </div>
+    <div id="so-statc" class="so-cardx">
+      <img class="so-photo" src="assets/photos/statuario-living.jpg" alt="" />
+      <div class="so-name">New Statuario</div>
+      <div class="so-ring"></div>
+      <div class="so-badge wa">Status</div>
+      <div id="so-ok2" class="so-ok">✓</div>
+    </div>
+    <div id="so-cmt" class="so-cmt"><b>Comment</b>Price for this top?</div>
+
+    <div id="so-chat" class="so-chat">
+      <div class="so-chead"><i></i>WhatsApp</div>
+      <div id="so-q" class="so-cb so-cin">Price for this top?</div>
+      <div id="so-a" class="so-cb so-cout">₹220 / sq ft. Photos coming.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ft = (s, a, b, t) => tl.fromTo(s, a, Object.assign({ immediateRender: false }, b), t);
+    const capIn = (s, t) => ft(s, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, t);
+    const capOut = (s, t) => ft(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, t);
+    const pop = (s, t) => ft(s, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, t);
+
+    // Beat 1-2: the planner fills
+    capOut("#so-c1", 1.75);
+    capIn("#so-c2", 1.87);
+    ft("#so-plan .so-t", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out", stagger: 0.07 }, 0.6);
+
+    // Beat 3: reel + Status go out
+    capOut("#so-c2", 2.9);
+    capIn("#so-c3", 3.02);
+    ft("#so-plan", { opacity: 1, scale: 1, filter: "blur(0px)" }, { opacity: 0, scale: 0.92, filter: "blur(8px)", duration: 0.35, ease: "power3.in" }, 2.85);
+    ft("#so-reelc", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.1);
+    ft("#so-statc", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.25);
+    ft("#so-ok1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 3.9);
+    ft("#so-ok2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 4.1);
+
+    // Beat 4: comment -> WhatsApp chat
+    capOut("#so-c3", 5.4);
+    capIn("#so-c4", 5.52);
+    pop("#so-cmt", 5.5);
+    ft("#so-statc", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.94, duration: 0.3, ease: "power2.in" }, 6.5);
+    ft("#so-chat", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 6.7);
+    ft("#so-cmt", { opacity: 1, x: 0, y: 0, scale: 1 }, { opacity: 0, x: 420, y: -560, scale: 0.8, duration: 0.5, ease: "power3.in" }, 6.75);
+    ft("#so-q", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out", transformOrigin: "0% 0%" }, 7.2);
+    pop("#so-a", 7.8);
+
+    // Loop back to the empty planner
+    ft("#so-reelc, #so-chat", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 9.25);
+    ft("#so-plan", { opacity: 0, scale: 0.96, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 9.5);
+    ft("#so-plan .so-t", { opacity: 1 }, { opacity: 0, duration: 0.01 }, 9.4);
+    capOut("#so-c4", 9.4);
+    capIn("#so-c1", 9.6);
+
+    window.__timelines["social"] = tl;
+  </script>
+</template>

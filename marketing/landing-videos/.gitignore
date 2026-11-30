@@ -1,0 +1,5 @@
+renders/
+.hyperframes/
+node_modules/
+*.log
+.i18n/

@@ -1,0 +1,58 @@
+{
+  "periodType": "day",
+  "periodStart": "2026-11-12",
+  "range": {
+    "from": "2026-11-12",
+    "to": "2026-11-12"
+  },
+  "metrics": [
+    "calls",
+    "tasks_completed"
+  ],
+  "agents": [
+    {
+      "userId": "user-agent-1",
+      "userName": "Test Agent",
+      "metrics": [
+        {
+          "metric": "calls",
+          "committed": 20,
+          "assigned": 20,
+          "target": 20,
+          "actual": 13,
+          "percent": 65
+        },
+        {
+          "metric": "tasks_completed",
+          "committed": 10,
+          "assigned": 10,
+          "target": 10,
+          "actual": 7,
+          "percent": 70
+        }
+      ]
+    },
+    {
+      "userId": "user-agent-2",
+      "userName": "Second Agent",
+      "metrics": [
+        {
+          "metric": "calls",
+          "committed": 20,
+          "assigned": 20,
+          "target": 20,
+          "actual": 18,
+          "percent": 90
+        },
+        {
+          "metric": "tasks_completed",
+          "committed": 10,
+          "assigned": 10,
+          "target": 10,
+          "actual": 9,
+          "percent": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s00-all{position:absolute;inset:0;background:#FBFAF6;}
+    #s00-band{position:absolute;left:0;top:0;bottom:0;width:22px;background:#16296B;}
+    #s00-col{position:absolute;left:170px;top:230px;width:1560px;display:flex;flex-direction:column;align-items:flex-start;}
+    #s00-t{font-size:112px;line-height:1.04;margin:22px 0 34px -4px;}
+    #s00-rule{width:140px;height:5px;background:#A97B26;transform-origin:0 50%;}
+    #s00-s{margin-top:30px;font:400 44px/1.3 Inter;color:#5E657B;}
+    #s00-st{margin-top:56px;display:flex;gap:14px;}
+    #s00-st span{font:600 24px Inter;color:#16296B;background:#E3E8F6;border:1px solid #C3CDEA;padding:10px 20px;border-radius:999px;}
+    #s00-brand{position:absolute;right:120px;top:90px;font:500 34px Fraunces;color:#16296B;}
+    #s00-brand b{color:#A97B26;font-weight:500;}
+    
+  </style>
+  <div id="root" data-composition-id="s00" data-width="1920" data-height="1080">
+  <div id="s00-all">
+    <div id="s00-band"></div>
+    <div id="s00-brand">Venta<b>IQ</b></div>
+    <div id="s00-col">
+    <div id="s00-k" class="chip">Feature video 1 of 5 · Chat brain v3 program</div>
+    <div id="s00-t" class="h">Chat brain v3</div>
+    <div id="s00-rule"></div>
+    <div id="s00-s">One smart AI salesperson instead of a pipeline of rules</div>
+    <div id="s00-st"><span>In testing</span><span>Off by default</span><span>Not live for customers</span></div>
+    </div>
+    </div>
+<div id="s00-cap0" class="clip cap" data-start="1.00" data-duration="8.97"><span>Meet chat brain v3: why the old chat felt weak, and how the new brain works.</span></div>
+<div id="s00-cap1" class="clip cap" data-start="9.97" data-duration="8.22"><span>Everything here is in testing. Nothing is live for customers yet.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  
+    tl.fromTo("#s00-k",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0.15);
+    tl.fromTo("#s00-t",{opacity:0,y:30},{opacity:1,y:0,duration:0.8,ease:"power3.out"},0.25);
+    tl.fromTo("#s00-rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"power2.out"},0.7);
+    tl.fromTo("#s00-s",{opacity:0,y:16},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.9);
+    tl.fromTo("#s00-st span",{opacity:0,y:10},{opacity:1,y:0,duration:0.4,stagger:0.12,ease:"power2.out"},1.4);
+    tl.fromTo("#s00-brand",{opacity:0},{opacity:1,duration:0.6},0.2);
+    
+tl.fromTo("#s00-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},1.00);
+tl.fromTo("#s00-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},9.97);
+  tl.to("#s00-all",{opacity:0,duration:0.3,ease:"power1.in"},18.02);
+  window.__timelines["s00"] = tl;
+  </script>
+</template>

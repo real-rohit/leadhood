@@ -1,0 +1,750 @@
+{
+  "now": "2026-10-09T08:06:00+05:30",
+  "me": {
+    "id": "u-ankit",
+    "email": "ankit@demo.ventaiq.in",
+    "name": "Ankit",
+    "role": "admin",
+    "organizationId": "org-demo",
+    "organizationName": "VentaIQ Demo",
+    "organizationTimezone": "Asia/Kolkata",
+    "subscription": {
+      "plan": "growth",
+      "status": "active",
+      "trialEndsAt": null,
+      "daysRemaining": null
+    },
+    "onboardingSummary": {
+      "orgComplete": true,
+      "orgSkipped": false,
+      "userComplete": true,
+      "needsOrgSetup": false,
+      "needsUserTour": false,
+      "locked": false
+    }
+  },
+  "team": [
+    {
+      "id": "u-ankit",
+      "name": "Ankit",
+      "email": "ankit@demo.ventaiq.in",
+      "role": "admin"
+    },
+    {
+      "id": "u-priyanka",
+      "name": "Priyanka",
+      "email": "priyanka@demo.ventaiq.in",
+      "role": "agent"
+    },
+    {
+      "id": "u-rahul",
+      "name": "Rahul",
+      "email": "rahul@demo.ventaiq.in",
+      "role": "agent"
+    }
+  ],
+  "stages": [
+    {
+      "id": "st-new",
+      "name": "New",
+      "kind": "open",
+      "order": 1
+    },
+    {
+      "id": "st-qualified",
+      "name": "Qualified",
+      "kind": "open",
+      "order": 2
+    },
+    {
+      "id": "st-quote",
+      "name": "Quotation sent",
+      "kind": "open",
+      "order": 3
+    },
+    {
+      "id": "st-won",
+      "name": "Won",
+      "kind": "won",
+      "order": 4
+    },
+    {
+      "id": "st-lost",
+      "name": "Lost",
+      "kind": "lost",
+      "order": 5
+    }
+  ],
+  "waInstances": [
+    {
+      "id": "wa-1",
+      "providerInstanceId": "sales-floor",
+      "name": "Sales floor",
+      "phoneNumber": "919876500000",
+      "status": "connected",
+      "provider": "doubletick"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv-ramesh",
+      "customerPhone": "919876543210",
+      "customerId": null,
+      "activeLeadId": "lead-ramesh",
+      "customer": null,
+      "assignedUserId": "u-priyanka",
+      "assigneeName": "Priyanka",
+      "assigneeEmail": "priyanka@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 2,
+      "labels": [],
+      "lastMessageAt": "2026-10-09T02:32:00.000Z",
+      "createdAt": "2026-10-08T16:44:00.000Z",
+      "updatedAt": "2026-10-09T02:32:00.000Z",
+      "aiStatus": "active",
+      "lead": {
+        "id": "lead-ramesh",
+        "name": "Ramesh Granite",
+        "email": null,
+        "phone": "919876543210",
+        "company": null,
+        "stage": "New",
+        "stageId": "st-new",
+        "stageKind": "open",
+        "priority": "high",
+        "tags": [],
+        "segment": {
+          "id": "seg-project",
+          "slug": "project-buyer",
+          "label": "Project buyer",
+          "description": ""
+        },
+        "engagementStatus": {
+          "id": "es-engaged",
+          "slug": "engaged",
+          "label": "Engaged",
+          "description": "",
+          "isTerminal": false
+        },
+        "nurtureSummary": {
+          "who": "Granite buyer for a site in Jaipur",
+          "wants": "Black Galaxy polished slabs — rates + photos",
+          "stuck": "Slab size not shared yet"
+        },
+        "nfdDueAt": "2026-10-09T06:00:00.000Z",
+        "nurtureDeliveryState": "automatic",
+        "fieldRoles": {
+          "city": {
+            "key": "city",
+            "label": "City",
+            "value": "Jaipur"
+          }
+        },
+        "leadFields": [
+          {
+            "key": "material",
+            "label": "Material",
+            "value": "Black Galaxy granite",
+            "display": "Black Galaxy granite",
+            "storage": "facts",
+            "source": "ai"
+          },
+          {
+            "key": "finish",
+            "label": "Finish",
+            "value": "Polished",
+            "display": "Polished",
+            "storage": "facts",
+            "source": "ai"
+          },
+          {
+            "key": "city",
+            "label": "City",
+            "value": "Jaipur",
+            "display": "Jaipur",
+            "role": "city",
+            "storage": "facts",
+            "source": "ai"
+          }
+        ],
+        "aiMemory": {
+          "summary": "Lead asked for Black Galaxy slabs after hours. Shared interest in polished finish. City: Jaipur. High intent — follow up with rate card in the morning.",
+          "buying_signals": 72
+        },
+        "_assignedTo": "u-priyanka"
+      },
+      "lastMessage": {
+        "id": "m5",
+        "content": "Photos + price list shared. Assigning to Priyanka for morning close.",
+        "senderType": "user",
+        "isInternal": true,
+        "createdAt": "2026-10-09T02:32:00.000Z"
+      },
+      "channel": "whatsapp",
+      "channelName": "Sales floor",
+      "lastInstanceId": "wa-1"
+    },
+    {
+      "id": "conv-sharma",
+      "customerPhone": "919800087109",
+      "customerId": null,
+      "activeLeadId": "lead-conv-sharma",
+      "customer": null,
+      "assignedUserId": "u-ankit",
+      "assigneeName": "Ankit",
+      "assigneeEmail": "ankit@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 1,
+      "labels": [],
+      "lastMessageAt": "2026-10-08T16:18:00.000Z",
+      "createdAt": "2026-10-08T16:18:00.000Z",
+      "updatedAt": "2026-10-08T16:18:00.000Z",
+      "aiStatus": "active",
+      "escalationCategory": null,
+      "lead": {
+        "id": "lead-conv-sharma",
+        "name": "Sharma Tiles",
+        "email": null,
+        "company": null,
+        "priority": "medium",
+        "tags": [],
+        "fieldRoles": {
+          "city": {
+            "key": "city",
+            "label": "City",
+            "value": "Ajmer"
+          }
+        },
+        "aiMemory": {
+          "buying_signals": 40
+        }
+      },
+      "lastMessage": {
+        "id": "conv-sharma-last",
+        "content": "Can you share the catalogue for 600×1200 tiles?",
+        "senderType": "customer",
+        "isInternal": false,
+        "createdAt": "2026-10-08T16:18:00.000Z"
+      },
+      "channel": "whatsapp",
+      "channelName": "Sales floor",
+      "lastInstanceId": "wa-1"
+    },
+    {
+      "id": "conv-kavita",
+      "customerPhone": "919800087109",
+      "customerId": null,
+      "activeLeadId": "lead-conv-kavita",
+      "customer": null,
+      "assignedUserId": "u-ankit",
+      "assigneeName": "Ankit",
+      "assigneeEmail": "ankit@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 0,
+      "labels": [],
+      "lastMessageAt": "2026-10-08T15:35:00.000Z",
+      "createdAt": "2026-10-08T15:35:00.000Z",
+      "updatedAt": "2026-10-08T15:35:00.000Z",
+      "aiStatus": "active",
+      "escalationCategory": null,
+      "lead": {
+        "id": "lead-conv-kavita",
+        "name": "Kavita Mehta",
+        "email": null,
+        "company": null,
+        "priority": "medium",
+        "tags": [],
+        "aiMemory": {
+          "buying_signals": 34
+        }
+      },
+      "lastMessage": {
+        "id": "conv-kavita-last",
+        "content": "Is Statuario marble available in 18 mm?",
+        "senderType": "customer",
+        "isInternal": false,
+        "createdAt": "2026-10-08T15:35:00.000Z"
+      },
+      "channel": "instagram",
+      "channelName": "Showroom",
+      "lastInstanceId": null
+    },
+    {
+      "id": "conv-balaji",
+      "customerPhone": "919800087109",
+      "customerId": null,
+      "activeLeadId": "lead-conv-balaji",
+      "customer": null,
+      "assignedUserId": "u-priyanka",
+      "assigneeName": "Priyanka",
+      "assigneeEmail": "priyanka@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 0,
+      "labels": [],
+      "lastMessageAt": "2026-10-08T14:02:00.000Z",
+      "createdAt": "2026-10-08T14:02:00.000Z",
+      "updatedAt": "2026-10-08T14:02:00.000Z",
+      "aiStatus": "active",
+      "escalationCategory": null,
+      "lead": {
+        "id": "lead-conv-balaji",
+        "name": "Shree Balaji Builders",
+        "email": null,
+        "company": null,
+        "priority": "medium",
+        "tags": [],
+        "fieldRoles": {
+          "city": {
+            "key": "city",
+            "label": "City",
+            "value": "Kishangarh"
+          }
+        }
+      },
+      "lastMessage": {
+        "id": "conv-balaji-last",
+        "content": "Quotation sent — let me know once you review.",
+        "senderType": "user",
+        "isInternal": false,
+        "createdAt": "2026-10-08T14:02:00.000Z"
+      },
+      "channel": "whatsapp",
+      "channelName": "Sales floor",
+      "lastInstanceId": "wa-1"
+    },
+    {
+      "id": "conv-imran",
+      "customerPhone": "919800079190",
+      "customerId": null,
+      "activeLeadId": "lead-conv-imran",
+      "customer": null,
+      "assignedUserId": "u-rahul",
+      "assigneeName": "Rahul",
+      "assigneeEmail": "rahul@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 0,
+      "labels": [],
+      "lastMessageAt": "2026-10-08T12:40:00.000Z",
+      "createdAt": "2026-10-08T12:40:00.000Z",
+      "updatedAt": "2026-10-08T12:40:00.000Z",
+      "aiStatus": "paused_by_system",
+      "escalationCategory": "handoff",
+      "lead": {
+        "id": "lead-conv-imran",
+        "name": "Imran Qureshi",
+        "email": null,
+        "company": null,
+        "priority": "medium",
+        "tags": []
+      },
+      "lastMessage": {
+        "id": "conv-imran-last",
+        "content": "Please call me after 5 pm.",
+        "senderType": "customer",
+        "isInternal": false,
+        "createdAt": "2026-10-08T12:40:00.000Z"
+      },
+      "channel": "whatsapp",
+      "channelName": "Sales floor",
+      "lastInstanceId": "wa-1"
+    },
+    {
+      "id": "conv-deepak",
+      "customerPhone": "919800087109",
+      "customerId": null,
+      "activeLeadId": "lead-conv-deepak",
+      "customer": null,
+      "assignedUserId": "u-ankit",
+      "assigneeName": "Ankit",
+      "assigneeEmail": "ankit@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 0,
+      "labels": [],
+      "lastMessageAt": "2026-10-08T12:14:00.000Z",
+      "createdAt": "2026-10-08T12:14:00.000Z",
+      "updatedAt": "2026-10-08T12:14:00.000Z",
+      "aiStatus": "active",
+      "escalationCategory": null,
+      "lead": {
+        "id": "lead-conv-deepak",
+        "name": "Deepak Traders",
+        "email": null,
+        "company": null,
+        "priority": "medium",
+        "tags": [],
+        "fieldRoles": {
+          "city": {
+            "key": "city",
+            "label": "City",
+            "value": "Udaipur"
+          }
+        }
+      },
+      "lastMessage": {
+        "id": "conv-deepak-last",
+        "content": "Sharing photos of Rajasthan Green slabs now.",
+        "senderType": "ai",
+        "isInternal": false,
+        "createdAt": "2026-10-08T12:14:00.000Z"
+      },
+      "channel": "whatsapp",
+      "channelName": "Sales floor",
+      "lastInstanceId": "wa-1"
+    },
+    {
+      "id": "conv-anjali",
+      "customerPhone": "919800087109",
+      "customerId": null,
+      "activeLeadId": "lead-conv-anjali",
+      "customer": null,
+      "assignedUserId": "u-priyanka",
+      "assigneeName": "Priyanka",
+      "assigneeEmail": "priyanka@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 0,
+      "labels": [],
+      "lastMessageAt": "2026-10-08T10:50:00.000Z",
+      "createdAt": "2026-10-08T10:50:00.000Z",
+      "updatedAt": "2026-10-08T10:50:00.000Z",
+      "aiStatus": "active",
+      "escalationCategory": null,
+      "lead": {
+        "id": "lead-conv-anjali",
+        "name": "Anjali Interiors",
+        "email": null,
+        "company": null,
+        "priority": "medium",
+        "tags": []
+      },
+      "lastMessage": {
+        "id": "conv-anjali-last",
+        "content": "Thanks! Will confirm the quantity tomorrow.",
+        "senderType": "customer",
+        "isInternal": false,
+        "createdAt": "2026-10-08T10:50:00.000Z"
+      },
+      "channel": "whatsapp",
+      "channelName": "Sales floor",
+      "lastInstanceId": "wa-1"
+    },
+    {
+      "id": "conv-vikas",
+      "customerPhone": "919800079190",
+      "customerId": null,
+      "activeLeadId": "lead-conv-vikas",
+      "customer": null,
+      "assignedUserId": "u-ankit",
+      "assigneeName": "Ankit",
+      "assigneeEmail": "ankit@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 0,
+      "labels": [],
+      "lastMessageAt": "2026-10-08T09:32:00.000Z",
+      "createdAt": "2026-10-08T09:32:00.000Z",
+      "updatedAt": "2026-10-08T09:32:00.000Z",
+      "aiStatus": "active",
+      "escalationCategory": null,
+      "lead": {
+        "id": "lead-conv-vikas",
+        "name": "Vikas Stone Works",
+        "email": null,
+        "company": null,
+        "priority": "medium",
+        "tags": [],
+        "fieldRoles": {
+          "city": {
+            "key": "city",
+            "label": "City",
+            "value": "Jodhpur"
+          }
+        },
+        "aiMemory": {
+          "buying_signals": 38
+        }
+      },
+      "lastMessage": {
+        "id": "conv-vikas-last",
+        "content": "Need delivery to the site by Friday.",
+        "senderType": "customer",
+        "isInternal": false,
+        "createdAt": "2026-10-08T09:32:00.000Z"
+      },
+      "channel": "whatsapp",
+      "channelName": "Sales floor",
+      "lastInstanceId": "wa-1"
+    },
+    {
+      "id": "conv-neha",
+      "customerPhone": "919800071271",
+      "customerId": null,
+      "activeLeadId": "lead-conv-neha",
+      "customer": null,
+      "assignedUserId": "u-rahul",
+      "assigneeName": "Rahul",
+      "assigneeEmail": "rahul@demo.ventaiq.in",
+      "status": "open",
+      "unreadCount": 0,
+      "labels": [],
+      "lastMessageAt": "2026-10-08T08:17:00.000Z",
+      "createdAt": "2026-10-08T08:17:00.000Z",
+      "updatedAt": "2026-10-08T08:17:00.000Z",
+      "aiStatus": "active",
+      "escalationCategory": null,
+      "lead": {
+        "id": "lead-conv-neha",
+        "name": "Neha Arora",
+        "email": null,
+        "company": null,
+        "priority": "medium",
+        "tags": []
+      },
+      "lastMessage": {
+        "id": "conv-neha-last",
+        "content": "Do you have Kota stone in 2 ft × 2 ft?",
+        "senderType": "customer",
+        "isInternal": false,
+        "createdAt": "2026-10-08T08:17:00.000Z"
+      },
+      "channel": "whatsapp",
+      "channelName": "Sales floor",
+      "lastInstanceId": "wa-1"
+    }
+  ],
+  "messages": {
+    "conv-ramesh": [
+      {
+        "isInternal": false,
+        "metadata": {},
+        "instanceName": "Sales floor",
+        "instanceChannel": "whatsapp",
+        "id": "m1",
+        "senderType": "customer",
+        "content": "Bhai black galaxy slab rate? 10pm order chahiye.",
+        "createdAt": "2026-10-08T16:44:00.000Z"
+      },
+      {
+        "isInternal": false,
+        "metadata": {
+          "deliveryStatus": "read"
+        },
+        "instanceName": "Sales floor",
+        "instanceChannel": "whatsapp",
+        "id": "m2",
+        "senderType": "ai",
+        "content": "Ji! Black Galaxy polished slabs available. Share size & city — I'll send rates + photos.",
+        "createdAt": "2026-10-08T16:44:09.000Z"
+      },
+      {
+        "isInternal": false,
+        "metadata": {},
+        "instanceName": "Sales floor",
+        "instanceChannel": "whatsapp",
+        "id": "m3",
+        "senderType": "customer",
+        "content": "Polished finish. Site is in Jaipur.",
+        "createdAt": "2026-10-08T16:47:00.000Z"
+      },
+      {
+        "isInternal": false,
+        "metadata": {
+          "deliveryStatus": "read"
+        },
+        "instanceName": "Sales floor",
+        "instanceChannel": "whatsapp",
+        "id": "m4",
+        "senderType": "ai",
+        "content": "Noted — polished Black Galaxy for your Jaipur site. Share the slab size you need and I will send the rate card with photos.",
+        "createdAt": "2026-10-08T16:47:11.000Z"
+      },
+      {
+        "isInternal": true,
+        "metadata": {
+          "deliveryStatus": "read"
+        },
+        "instanceName": "Sales floor",
+        "instanceChannel": "whatsapp",
+        "id": "m5",
+        "senderType": "user",
+        "content": "Photos + price list shared. Assigning to Priyanka for morning close.",
+        "createdAt": "2026-10-09T02:32:00.000Z"
+      }
+    ]
+  },
+  "leads": {
+    "lead-ramesh": {
+      "id": "lead-ramesh",
+      "name": "Ramesh Granite",
+      "email": null,
+      "phone": "919876543210",
+      "company": null,
+      "stage": "New",
+      "stageId": "st-new",
+      "stageKind": "open",
+      "priority": "high",
+      "tags": [],
+      "segment": {
+        "id": "seg-project",
+        "slug": "project-buyer",
+        "label": "Project buyer",
+        "description": ""
+      },
+      "engagementStatus": {
+        "id": "es-engaged",
+        "slug": "engaged",
+        "label": "Engaged",
+        "description": "",
+        "isTerminal": false
+      },
+      "nurtureSummary": {
+        "who": "Granite buyer for a site in Jaipur",
+        "wants": "Black Galaxy polished slabs — rates + photos",
+        "stuck": "Slab size not shared yet"
+      },
+      "nfdDueAt": "2026-10-09T06:00:00.000Z",
+      "nurtureDeliveryState": "automatic",
+      "fieldRoles": {
+        "city": {
+          "key": "city",
+          "label": "City",
+          "value": "Jaipur"
+        }
+      },
+      "leadFields": [
+        {
+          "key": "material",
+          "label": "Material",
+          "value": "Black Galaxy granite",
+          "display": "Black Galaxy granite",
+          "storage": "facts",
+          "source": "ai"
+        },
+        {
+          "key": "finish",
+          "label": "Finish",
+          "value": "Polished",
+          "display": "Polished",
+          "storage": "facts",
+          "source": "ai"
+        },
+        {
+          "key": "city",
+          "label": "City",
+          "value": "Jaipur",
+          "display": "Jaipur",
+          "role": "city",
+          "storage": "facts",
+          "source": "ai"
+        }
+      ],
+      "aiMemory": {
+        "summary": "Lead asked for Black Galaxy slabs after hours. Shared interest in polished finish. City: Jaipur. High intent — follow up with rate card in the morning.",
+        "buying_signals": 72
+      },
+      "_assignedTo": "u-priyanka",
+      "interestedProducts": []
+    }
+  },
+  "aiState": {
+    "lead-ramesh": {
+      "customerType": {
+        "label": "Project buyer",
+        "hasScript": true,
+        "needsReview": false
+      },
+      "stage": {
+        "name": "New enquiry",
+        "handoffToHuman": false
+      },
+      "buyingSignals": {
+        "score": 72,
+        "tier": "hot",
+        "hits": [
+          {
+            "intent": "Asked for price",
+            "weight": 25,
+            "at": "2026-10-08T16:44:00.000Z"
+          },
+          {
+            "intent": "Urgent order",
+            "weight": 20,
+            "at": "2026-10-08T16:44:00.000Z"
+          },
+          {
+            "intent": "Shared site city",
+            "weight": 15,
+            "at": "2026-10-08T16:47:00.000Z"
+          },
+          {
+            "intent": "Chose a finish",
+            "weight": 12,
+            "at": "2026-10-08T16:47:00.000Z"
+          }
+        ]
+      },
+      "knownInfo": [
+        {
+          "key": "material",
+          "label": "Material",
+          "value": "Black Galaxy granite",
+          "source": "ai"
+        },
+        {
+          "key": "finish",
+          "label": "Finish",
+          "value": "Polished",
+          "source": "ai"
+        },
+        {
+          "key": "city",
+          "label": "City",
+          "value": "Jaipur",
+          "source": "ai"
+        }
+      ],
+      "stillToCollect": [
+        {
+          "key": "size",
+          "label": "Slab size",
+          "source": "stage"
+        },
+        {
+          "key": "quantity",
+          "label": "Quantity",
+          "source": "stage"
+        }
+      ],
+      "template": null,
+      "stageProgress": {
+        "pendingMove": null,
+        "autoAdvance": {
+          "toStageName": "Qualified",
+          "missing": [
+            "Slab size"
+          ]
+        },
+        "exitCriteriaMissing": []
+      },
+      "lastReply": null
+    }
+  },
+  "materials": [
+    {
+      "id": "mm-rate-card",
+      "name": "Black Galaxy — rate card & slab photos",
+      "description": "",
+      "mediaType": "image",
+      "url": "",
+      "storageKey": null,
+      "fileName": "black-galaxy-rate-card.jpg",
+      "mimeType": "image/jpeg",
+      "fileSize": 1,
+      "tags": [
+        "granite"
+      ],
+      "isActive": true,
+      "sendCount": 0,
+      "lastSentAt": null,
+      "createdAt": "2026-10-08T03:30:00.000Z"
+    }
+  ]
+}

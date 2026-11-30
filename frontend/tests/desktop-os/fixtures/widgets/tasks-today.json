@@ -1,0 +1,65 @@
+[
+  {
+    "id": "t1",
+    "title": "Call back for quote",
+    "status": "open",
+    "priority": "high",
+    "dueAt": "2026-11-12T03:30:00Z",
+    "isOverdue": true,
+    "leadName": "Ramesh Traders"
+  },
+  {
+    "id": "t2",
+    "title": "Send granite photos",
+    "status": "open",
+    "priority": "medium",
+    "dueAt": "2026-11-12T05:00:00Z",
+    "isOverdue": true,
+    "leadName": "Mehta Builders"
+  },
+  {
+    "id": "t3",
+    "title": "Confirm showroom visit",
+    "status": "open",
+    "priority": "medium",
+    "dueAt": "2026-11-12T07:30:00Z",
+    "isOverdue": false,
+    "leadName": "Anita Sharma"
+  },
+  {
+    "id": "t4",
+    "title": "Share price list",
+    "status": "open",
+    "priority": "low",
+    "dueAt": "2026-11-12T09:00:00Z",
+    "isOverdue": false,
+    "leadName": "Gupta Marble"
+  },
+  {
+    "id": "t5",
+    "title": "Payment follow-up",
+    "status": "open",
+    "priority": "high",
+    "dueAt": "2026-11-12T10:30:00Z",
+    "isOverdue": false,
+    "leadName": "Singh Exports"
+  },
+  {
+    "id": "t6",
+    "title": "Check delivery date",
+    "status": "open",
+    "priority": "low",
+    "dueAt": "2026-11-12T11:00:00Z",
+    "isOverdue": false,
+    "leadName": null
+  },
+  {
+    "id": "t7",
+    "title": "Visit site with sample",
+    "status": "open",
+    "priority": "medium",
+    "dueAt": "2026-11-12T12:00:00Z",
+    "isOverdue": false,
+    "leadName": "Patel Homes"
+  }
+]

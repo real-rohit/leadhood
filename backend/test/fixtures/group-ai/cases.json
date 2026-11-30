@@ -1,0 +1,9 @@
+[
+  {"id":"clear-slip","media":"visitor-clear.png","expected":{"name":"Mohsin","city":"Jaipur","mobile":"9999999968","customer_type":"Builder"},"expectClarification":false},
+  {"id":"obscured-mobile","media":"visitor-obscured.png","expected":{"name":"Mohsin","city":"Jaipur"},"mustClarify":["mobile"],"expectClarification":true},
+  {"id":"voice-correction","media":"visitor-clear.png","audio":"city-correction-clean.wav","expected":{"city":"Ajmer","mobile":"9999999968"},"expectClarification":false},
+  {"id":"noisy-voice-correction","media":"visitor-clear.png","audio":"city-correction-noisy.wav","expected":{"city":"Ajmer","mobile":"9999999968"},"allowClarification":true},
+  {"id":"negative-weight","text":"Name Mohsin, city Ajmer, mobile 9999999968, weight -12 kg","expected":{"name":"Mohsin","city":"Ajmer"},"mustClarify":["weight"],"expectClarification":true},
+  {"id":"row-mismatch","text":"Name Mohsin, city Ajmer, mobile 9999999968. Total blocks 3. Block A length 10; Block B length 20.","mustClarify":["blocks"],"expectClarification":true},
+  {"id":"unknown-rate-unit","text":"Name Mohsin, city Ajmer, mobile 9999999968, rate 150","mustClarify":["rate"],"expectClarification":true}
+]

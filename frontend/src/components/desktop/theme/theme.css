@@ -1,0 +1,246 @@
+/* Wallpaper theme (useWallpaperTheme.ts): every desk surface takes its colours from the wallpaper.
+   The hook writes `--vqt-*` (brand ramp steps and token inks, contrast-checked in JS) on `.vq-desk`
+   and sets `data-wtheme`; until then the static look in desktop.css stays. The variables are
+   registered <color>s, so they ease over --motion-desktop-theme (0 ms under reduced motion).
+   No colour literals here: only var(--vqt-*), which come from design/tokens.json. */
+
+.vq-desk[data-wtheme] {
+  transition-property:
+    --vqt-accent, --vqt-accent-ink, --vqt-accent-contrast, --vqt-tint, --vqt-glass-strong, --vqt-hairline,
+    --vqt-selection, --vqt-orb-glow, --vqt-veil, --vqt-agent-scrim, --vqt-agent-glass, --vqt-dock-strong,
+    --vqt-dock-glass, --vqt-tray-glass, --vqt-strip-glass, --vqt-widgets-glass,
+    --vqt-dock-ink, --vqt-dock-ink-dim, --vqt-dock-ink-faint, --vqt-tray-ink, --vqt-tray-ink-dim, --vqt-tray-ink-faint,
+    --vqt-strip-ink, --vqt-strip-ink-dim, --vqt-strip-ink-faint, --vqt-widgets-ink, --vqt-widgets-ink-dim, --vqt-widgets-ink-faint,
+    --vqt-agent-ink, --vqt-agent-ink-dim, --vqt-agent-ink-faint, --vqt-veil-ink, --vqt-veil-ink-dim, --vqt-veil-ink-faint, --vqt-veil-halo,
+    --vqt-p0, --vqt-p1, --vqt-p2, --vqt-p3, --vqt-p4, --vqt-p5, --vqt-p6, --vqt-p7, --vqt-p8, --vqt-p9,
+    --vqt-p-filled, --vqt-p-hover, --vqt-p-contrast;
+  transition-duration: var(--motion-desktop-theme);
+  transition-timing-function: var(--motion-curve-standard);
+  /* desk-wide: accent, hairline, the strong glass of menus and tooltips */
+  --desk-accent: var(--vqt-accent);
+  --desk-accent-ink: var(--vqt-accent-ink);
+  --desk-hairline: var(--vqt-hairline);
+  --desk-glass-strong: var(--vqt-glass-strong);
+  --desk-widget: var(--vqt-widgets-glass);
+}
+.vq-desk[data-wtheme] ::selection { background: var(--vqt-selection); }
+
+/* ---------- dock (+ its tooltips and the Spaces dots beside it) ---------- */
+.vq-desk[data-wtheme] :is(.vq-dock, .vq-dock__aside) {
+  --desk-glass: var(--vqt-dock-glass);
+  --desk-glass-strong: var(--vqt-dock-strong);
+  --desk-ink: var(--vqt-dock-ink);
+  --desk-ink-dim: var(--vqt-dock-ink-dim);
+  --desk-ink-faint: var(--vqt-dock-ink-faint);
+}
+.vq-desk[data-wtheme] .vq-dock .vq-tip { background: var(--vqt-dock-strong); }
+
+/* ---------- tray (bottom left) and what opens from it ---------- */
+.vq-desk[data-wtheme] [data-testid='desktop-tray'] {
+  --mb-ink: var(--vqt-tray-ink);
+  --mb-ink-dim: var(--vqt-tray-ink-dim);
+  --mb-glass: var(--vqt-tray-glass);
+  --mb-edge: var(--vqt-hairline);
+  --mb-hover: color-mix(in srgb, var(--vqt-tray-ink) 12%, transparent);
+  --mb-ring: var(--vqt-tray-glass);
+  text-shadow: none;
+}
+/* menus, Quick settings and Notification Center: the tinted strong glass, the appearance's own ink */
+.vq-desk[data-wtheme] .vq-menubar-slot {
+  --color-bg-dropdown: var(--vqt-glass-strong);
+  --color-bg-selected: color-mix(in srgb, var(--vqt-accent) 16%, transparent);
+  --color-action-primary: var(--vqt-accent);
+  --color-text-on-primary: var(--vqt-accent-contrast);
+  --color-border-default: var(--vqt-hairline);
+  --color-border-focus: var(--vqt-accent);
+  --color-action-focus-ring: color-mix(in srgb, var(--vqt-accent) 30%, transparent);
+}
+
+/* ---------- AI-employee strip ---------- */
+.vq-desk[data-wtheme] .vq-side-slot {
+  --desk-glass: var(--vqt-strip-glass);
+  --desk-ink: var(--vqt-strip-ink);
+  --desk-ink-dim: var(--vqt-strip-ink-dim);
+}
+
+/* ---------- widgets ---------- */
+/* the home desktop, and the desks (drawer + desk pages) wear the same widget material and ink */
+.vq-desk[data-wtheme] :is(.vq-surface [data-testid='desktop-widgets'], [data-testid='desk-desktop']) {
+  --widgets-material: var(--vqt-widgets-glass);
+  --color-text-primary: var(--vqt-widgets-ink);
+  --color-text-secondary: var(--vqt-widgets-ink-dim);
+  --color-text-muted: var(--vqt-widgets-ink-faint);
+  --color-action-primary: var(--vqt-accent);
+  --color-text-on-primary: var(--vqt-accent-contrast);
+  --color-action-focus-ring: color-mix(in srgb, var(--vqt-accent) 35%, transparent);
+}
+
+/* ---------- agent centre: greeting, chips, composer, orb ---------- */
+.vq-desk[data-wtheme] .vq-agent2 {
+  --desk-ink: var(--vqt-agent-ink);
+  --desk-ink-dim: var(--vqt-agent-ink-dim);
+  --desk-ink-faint: var(--vqt-agent-ink-faint);
+  --desk-widget: var(--vqt-agent-glass);
+  --color-action-focus-ring: color-mix(in srgb, var(--vqt-accent) 40%, transparent);
+}
+/* a soft scrim behind the greeting, only as strong as the wallpaper under it needs (often none) */
+.vq-desk[data-wtheme] .vq-agent2__hello { position: relative; isolation: isolate; }
+.vq-desk[data-wtheme] .vq-agent2__hello::before {
+  content: '';
+  position: absolute;
+  /* wide enough that its solid part holds the whole greeting, the subline included (it faded under it) */
+  inset: -80px -128px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(farthest-side, var(--vqt-agent-scrim) 0%, var(--vqt-agent-scrim) 82%, transparent 100%);
+}
+.vq-desk[data-wtheme] .vq-agent2__bot .vq-bot-btn { --bot-halo: var(--vqt-orb-glow); }
+.vq-desk[data-wtheme] :is(.vq-agent2__compose, .vq-pop) {
+  --mantine-color-primary-3: var(--vqt-p3);
+  --mantine-color-primary-9: var(--vqt-p9);
+}
+
+/* ---------- Launchpad, Mission Control, employee desktops ---------- */
+.vq-desk[data-wtheme] .vq-launchpad__veil::after { background: var(--vqt-veil); }
+/* Launchpad text reads the veil's own tone: the veil turns dark over a dark wallpaper even in light */
+.vq-desk[data-wtheme]:not([data-phone='true']) .vq-launchpad {
+  --desk-ink: var(--vqt-veil-ink);
+  --desk-ink-dim: var(--vqt-veil-ink-dim);
+  --desk-ink-faint: var(--vqt-veil-ink-faint);
+  --desk-halo: var(--vqt-veil-halo);
+  --desk-raised: color-mix(in srgb, var(--vqt-veil-ink) 10%, transparent);
+  --desk-hairline: color-mix(in srgb, var(--vqt-veil-ink) 16%, transparent);
+}
+.vq-desk[data-wtheme][data-appearance='dark'] .vq-fx-mc__veil { background: color-mix(in srgb, var(--vqt-p9) 34%, transparent); }
+/* light: a pale veil of the ramp, so the navy labels keep their contrast */
+.vq-desk[data-wtheme][data-appearance='light'] .vq-fx-mc__veil { background: color-mix(in srgb, var(--vqt-p0) 80%, transparent); }
+/* Employee desktops sit on their own dark wallpaper, not the one the widgets glass was solved for:
+   they keep their near-solid card (employees-desktop.css) and only take the hairline. */
+.vq-desk[data-wtheme] .vq-de-widget { border-color: var(--vqt-hairline); }
+.vq-desk[data-wtheme] .vq-de-widget[data-kind='actions'] { --de-widget-tint: var(--vqt-p-filled); }
+/* the tray floats over that dark wallpaper too while an employee's Space is showing: strong glass */
+.vq-desk[data-wtheme]:has(.vq-de-spaces__space:not([aria-hidden='true']) .vq-de-desk) [data-testid='desktop-tray'] {
+  --mb-glass: var(--vqt-glass-strong);
+}
+
+/* ---------- app windows: chrome + the Mantine primary from the wallpaper's ramp ---------- */
+.vq-desk[data-wtheme] .vq-window {
+  --mantine-color-primary-0: var(--vqt-p0);
+  --mantine-color-primary-1: var(--vqt-p1);
+  --mantine-color-primary-2: var(--vqt-p2);
+  --mantine-color-primary-3: var(--vqt-p3);
+  --mantine-color-primary-4: var(--vqt-p4);
+  --mantine-color-primary-5: var(--vqt-p5);
+  --mantine-color-primary-6: var(--vqt-p6);
+  --mantine-color-primary-7: var(--vqt-p7);
+  --mantine-color-primary-8: var(--vqt-p8);
+  --mantine-color-primary-9: var(--vqt-p9);
+  --mantine-color-primary-filled: var(--vqt-p-filled);
+  --mantine-color-primary-filled-hover: var(--vqt-p-hover);
+  --mantine-color-primary-light: color-mix(in srgb, var(--vqt-p-filled) 10%, transparent);
+  --mantine-color-primary-light-hover: color-mix(in srgb, var(--vqt-p-filled) 16%, transparent);
+  --mantine-color-primary-light-color: var(--vqt-p-filled);
+  --mantine-color-primary-outline: var(--vqt-p-filled);
+  --mantine-color-primary-outline-hover: color-mix(in srgb, var(--vqt-p-filled) 6%, transparent);
+  --mantine-color-primary-text: var(--vqt-p-filled);
+  --mantine-primary-color-0: var(--vqt-p0);
+  --mantine-primary-color-1: var(--vqt-p1);
+  --mantine-primary-color-2: var(--vqt-p2);
+  --mantine-primary-color-3: var(--vqt-p3);
+  --mantine-primary-color-4: var(--vqt-p4);
+  --mantine-primary-color-5: var(--vqt-p5);
+  --mantine-primary-color-6: var(--vqt-p6);
+  --mantine-primary-color-7: var(--vqt-p7);
+  --mantine-primary-color-8: var(--vqt-p8);
+  --mantine-primary-color-9: var(--vqt-p9);
+  --mantine-primary-color-filled: var(--vqt-p-filled);
+  --mantine-primary-color-filled-hover: var(--vqt-p-hover);
+  --mantine-primary-color-light: color-mix(in srgb, var(--vqt-p-filled) 10%, transparent);
+  --mantine-primary-color-light-hover: color-mix(in srgb, var(--vqt-p-filled) 16%, transparent);
+  --mantine-primary-color-light-color: var(--vqt-p-filled);
+  --mantine-primary-color-contrast: var(--vqt-p-contrast);
+  --color-action-primary: var(--vqt-p-filled);
+  --color-action-primary-hover: var(--vqt-p-hover);
+  --color-action-primary-soft: var(--vqt-p1);
+  --color-action-primary-faint: var(--vqt-p0);
+  --color-action-focus-ring: color-mix(in srgb, var(--vqt-p-filled) 14%, transparent);
+  --color-border-focus: var(--vqt-p-filled);
+  --color-text-link: var(--vqt-p-filled);
+  box-shadow: var(--e3), 0 0 0 0.5px var(--color-desk-shadow-deep), 0 0 0 1px color-mix(in srgb, var(--vqt-p-filled) 18%, transparent);
+}
+/* the title bar takes a breath of the accent */
+.vq-desk[data-wtheme] .vq-window__bar { background: color-mix(in srgb, var(--vqt-p0) 55%, var(--color-bg-card)); }
+
+/* ---------- a region whose text tone flipped gets the matching surfaces ----------
+   derive.ts may flip a region's ink (a dark wallpaper under light appearance, or the reverse) and
+   writes data-tone-<region>. Inks alone are not enough: chips, cards, borders and status colours
+   inside the region must flip with them, or the new ink lands on the old surfaces (cream text on a
+   white chip). The light set is the app's own tokens, copied on .vq-desk before any region re-maps
+   them; the dark set is the desk's on-dark tokens (as for the dark appearance in desktop.css). */
+.vq-desk {
+  --vql-bg-subtle: var(--color-bg-subtle);
+  --vql-bg-hover: var(--color-bg-hover);
+  --vql-bg-card: var(--color-bg-card);
+  --vql-border-default: var(--color-border-default);
+  --vql-info-bg: var(--color-status-info-bg);
+  --vql-info-fg: var(--color-status-info-fg);
+  --vql-success-bg: var(--color-status-success-bg);
+  --vql-success-fg: var(--color-status-success-fg);
+  --vql-warning-bg: var(--color-status-warning-bg);
+  --vql-warning-fg: var(--color-status-warning-fg);
+  --vql-danger-bg: var(--color-status-danger-bg);
+  --vql-danger-fg: var(--color-status-danger-fg);
+  --vql-caution-bg: var(--color-status-caution-bg);
+  --vql-caution-fg: var(--color-status-caution-fg);
+}
+.vq-desk[data-wtheme][data-tone-widgets='dark'] :is(.vq-surface [data-testid='desktop-widgets'], [data-testid='desk-desktop']),
+.vq-desk[data-wtheme][data-tone-agent='dark'] .vq-agent2,
+.vq-desk[data-wtheme][data-tone-strip='dark'] .vq-side-slot {
+  --color-bg-subtle: var(--color-desk-glass-dark-raised);
+  --color-bg-hover: var(--color-desk-glass-dark-hover);
+  --color-bg-card: var(--color-desk-glass-dark-raised);
+  --color-border-default: var(--color-desk-hairline-dark);
+  --color-status-info-bg: var(--color-desk-on-dark-info-bg);
+  --color-status-info-fg: var(--color-desk-on-dark-info);
+  --color-status-success-bg: var(--color-desk-on-dark-success-bg);
+  --color-status-success-fg: var(--color-desk-on-dark-success);
+  --color-status-warning-bg: var(--color-desk-on-dark-warning-bg);
+  --color-status-warning-fg: var(--color-desk-on-dark-warning);
+  --color-status-danger-bg: var(--color-desk-on-dark-danger-bg);
+  --color-status-danger-fg: var(--color-desk-on-dark-danger);
+  --color-status-caution-bg: var(--color-desk-on-dark-caution-bg);
+  --color-status-caution-fg: var(--color-desk-on-dark-caution);
+  --desk-hairline: var(--color-desk-hairline-dark);
+  --desk-raised: var(--color-desk-glass-dark-raised);
+  --desk-hover: var(--color-desk-glass-dark-hover);
+  --desk-halo: var(--color-desk-shadow-deep);
+}
+.vq-desk[data-wtheme][data-tone-widgets='light'] :is(.vq-surface [data-testid='desktop-widgets'], [data-testid='desk-desktop']),
+.vq-desk[data-wtheme][data-tone-agent='light'] .vq-agent2,
+.vq-desk[data-wtheme][data-tone-strip='light'] .vq-side-slot {
+  --color-bg-subtle: var(--vql-bg-subtle);
+  --color-bg-hover: var(--vql-bg-hover);
+  --color-bg-card: var(--vql-bg-card);
+  --color-border-default: var(--vql-border-default);
+  --color-status-info-bg: var(--vql-info-bg);
+  --color-status-info-fg: var(--vql-info-fg);
+  --color-status-success-bg: var(--vql-success-bg);
+  --color-status-success-fg: var(--vql-success-fg);
+  --color-status-warning-bg: var(--vql-warning-bg);
+  --color-status-warning-fg: var(--vql-warning-fg);
+  --color-status-danger-bg: var(--vql-danger-bg);
+  --color-status-danger-fg: var(--vql-danger-fg);
+  --color-status-caution-bg: var(--vql-caution-bg);
+  --color-status-caution-fg: var(--vql-caution-fg);
+  --desk-hairline: var(--color-desk-hairline-light);
+  --desk-raised: var(--color-desk-glass-light-raised);
+  --desk-hover: var(--color-desk-glass-light-hover);
+  --desk-halo: var(--color-desk-highlight-light);
+}
+/* the agent centre and the employee strip: app text tokens follow their region's ink too */
+.vq-desk[data-wtheme] :is(.vq-agent2, .vq-side-slot) {
+  --color-text-primary: var(--desk-ink);
+  --color-text-secondary: var(--desk-ink-dim);
+  --color-text-muted: var(--desk-ink-faint);
+  --mantine-color-dimmed: var(--desk-ink-faint);
+}

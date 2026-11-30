@@ -1,0 +1,110 @@
+[
+ [
+  "s00",
+  "Customer पूछता है: white marble, अठारह mm, kitchen के लिए। सही lot दिखाना, और अग",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s01",
+  "पहले नापा गया। दो सौ बीस test cases बनाए: एक सौ इकतालीस text, उनहत्तर photo और द",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s02",
+  "पहला सुधार: Truth Cards. हर lot का एक card, जिसमें पत्थर का प्रकार, रंग, finish,",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s03",
+  "दूसरा: catalog knowledge. जो नाम customer पूछते हैं पर हमारे पास नहीं हैं, जैसे ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s04",
+  "Engine v2 पहले requirement समझता है, फिर देखता है कि नाम stock से बाहर तो नहीं, ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s05",
+  "Text cases पर score साठ दशमलव नौ से सतहत्तर दशमलव सात हुआ। गलत substitutions तैं",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s06",
+  "AI Orchestration के Product discovery tab पर engine v2 का switch है, और एक reque",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s07",
+  "Photo आने पर पहले देखा जाता है कि photo किसी product की है भी या नहीं। फिर सभी l",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s08",
+  "Voice note और video भी इसी रास्ते से आते हैं, पर इन्हें अभी कम नापा गया है। Voic",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s09",
+  "और owner search को सिखा सकता है। Inbox में AI के हर product जवाब के नीचे एक line",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s10",
+  "ये corrections एक queue में आती हैं, जहाँ आप approve, edit या reject कर सकते हैं",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s11",
+  "तो हर lot का सच्चा card, जो नहीं है उसका साफ़ जवाब, photo से सही मिलान, और owner",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ]
+]

@@ -1,0 +1,160 @@
+/*
+ * Member choices from Customize desktop (prefs/useApplyPrefs.ts writes the data attributes on
+ * .vq-desk). Only reads attributes: the default desktop (no attribute) looks exactly as before.
+ * Colours come from the brand ramps (Mantine palette tokens); motion from the desktop tokens.
+ */
+
+/* ---------- density: the one gap every surface reads (desktop.css safe areas) ---------- */
+.vq-desk[data-density='compact'] { --desk-gap: 14px; --desk-gap-top: 20px; --desk-gutter: 10px; }
+.vq-desk[data-density='spacious'] { --desk-gap: 36px; --desk-gap-top: 44px; --desk-gutter: 22px; }
+
+/* ---------- accent: replaces the wallpaper-derived accent below the desk root ---------- */
+.vq-desk[data-accent-choice] > * { --vqt-accent: var(--vq-pick-accent); --vqt-accent-ink: var(--vq-pick-ink); }
+.vq-desk[data-accent-choice='gold'] { --vq-pick-accent: var(--mantine-color-accent-5); --vq-pick-ink: var(--mantine-color-accent-8); }
+.vq-desk[data-accent-choice='navy'] { --vq-pick-accent: var(--mantine-color-primary-6); --vq-pick-ink: var(--mantine-color-primary-8); }
+.vq-desk[data-accent-choice='jade'] { --vq-pick-accent: var(--mantine-color-success-6); --vq-pick-ink: var(--mantine-color-success-8); }
+.vq-desk[data-accent-choice='saffron'] { --vq-pick-accent: var(--mantine-color-warning-5); --vq-pick-ink: var(--mantine-color-warning-8); }
+.vq-desk[data-accent-choice='ruby'] { --vq-pick-accent: var(--mantine-color-danger-6); --vq-pick-ink: var(--mantine-color-danger-8); }
+.vq-desk[data-accent-choice='teal'] { --vq-pick-accent: var(--mantine-color-series5-6); --vq-pick-ink: var(--mantine-color-series5-8); }
+.vq-desk[data-accent-choice='rose'] { --vq-pick-accent: var(--mantine-color-highlight-6); --vq-pick-ink: var(--mantine-color-highlight-8); }
+
+/* ---------- dock size: the whole shelf scales from its edge (magnification still measures true) ---------- */
+.vq-desk:not([data-phone='true']) .vq-dock { transform-origin: 50% 100%; }
+.vq-desk[data-dock-size='small']:not([data-phone='true']) .vq-dock { transform: scale(0.84); }
+.vq-desk[data-dock-size='large']:not([data-phone='true']) .vq-dock { transform: scale(1.16); }
+.vq-desk[data-dock-size='small'] { --desk-dock-zone: 76px; }
+.vq-desk[data-dock-size='large'] { --desk-dock-zone: 100px; }
+
+/* ---------- dock on a side: icons stack, the safe areas move with it ---------- */
+.vq-desk[data-dock-pos]:not([data-phone='true']) {
+  --desk-dock-zone: 24px;
+}
+.vq-desk[data-dock-pos='right']:not([data-phone='true']) { --desk-safe-right: calc(var(--desk-gap) + 88px); }
+.vq-desk[data-dock-pos='left']:not([data-phone='true']) { --desk-safe-left: calc(var(--desk-strip-right) + 16px + 88px); }
+.vq-desk[data-dock-pos]:not([data-phone='true']) .vq-dock-wrap {
+  top: 0;
+  bottom: 0;
+  left: auto;
+  right: 8px;
+  width: 80px;
+  align-items: center;
+  justify-content: center;
+}
+.vq-desk[data-dock-pos='left']:not([data-phone='true']) .vq-dock-wrap { left: calc(var(--desk-strip-right) + 8px); right: auto; }
+.vq-desk[data-dock-pos]:not([data-phone='true']) .vq-dock {
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  width: 64px;
+  max-height: calc(100% - 32px);
+  padding: 8px 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.vq-desk[data-dock-pos='right']:not([data-phone='true']) .vq-dock { transform-origin: 100% 50%; }
+.vq-desk[data-dock-pos='left']:not([data-phone='true']) .vq-dock { transform-origin: 0 50%; }
+.vq-desk[data-dock-pos]:not([data-phone='true']) .vq-dock__sep { width: 32px; height: 1px; }
+
+/* ---------- auto-hide: while a window is open the dock slides away; the screen edge brings it back ---------- */
+.vq-dock-hotzone { display: none; }
+.vq-desk[data-dock-autohide][data-window='true']:not([data-phone='true']) .vq-dock-hotzone {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--desk-dock-bottom));
+  height: 10px;
+  pointer-events: auto;
+}
+.vq-desk[data-dock-autohide][data-window='true'][data-dock-pos]:not([data-phone='true']) .vq-dock-hotzone {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  width: 10px;
+  left: auto;
+  right: -8px;
+}
+.vq-desk[data-dock-autohide][data-window='true'][data-dock-pos='left']:not([data-phone='true']) .vq-dock-hotzone { left: -8px; right: auto; }
+.vq-desk[data-dock-autohide]:not([data-phone='true']) .vq-dock-wrap {
+  transition: transform var(--motion-desktop-launchpad) var(--motion-curve-glide), opacity var(--motion-effects) linear;
+}
+.vq-desk[data-dock-autohide][data-window='true']:not([data-phone='true']) .vq-dock-wrap:not(:hover):not(:focus-within):not(:has([data-menu-open='true'])) {
+  transform: translateY(calc(100% + var(--desk-dock-bottom)));
+  opacity: 0;
+}
+.vq-desk[data-dock-autohide][data-window='true'][data-dock-pos='right']:not([data-phone='true']) .vq-dock-wrap:not(:hover):not(:focus-within):not(:has([data-menu-open='true'])) {
+  transform: translateX(96px);
+}
+.vq-desk[data-dock-autohide][data-window='true'][data-dock-pos='left']:not([data-phone='true']) .vq-dock-wrap:not(:hover):not(:focus-within):not(:has([data-menu-open='true'])) {
+  transform: translateX(-96px);
+}
+/* the hidden dock gives its room to the window */
+.vq-desk[data-dock-autohide][data-window='true']:not([data-phone='true']):not([data-dock-pos]) { --desk-dock-zone: 24px; }
+
+/* ---------- Customize panel ---------- */
+.vq-cz__section { display: flex; flex-direction: column; gap: 10px; }
+.vq-cz__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
+.vq-cz__row > :first-child { min-width: 0; }
+.vq-cz__swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.vq-cz__swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid var(--color-border-default);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-on-primary);
+  cursor: pointer;
+}
+.vq-cz__swatch[aria-checked='true'] { box-shadow: 0 0 0 2px var(--color-bg-page), 0 0 0 4px var(--color-action-primary); }
+.vq-cz__list { display: flex; flex-direction: column; gap: 4px; }
+.vq-cz__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+}
+.vq-cz__item[data-hidden='true'] { opacity: 0.55; }
+.vq-cz__item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vq-cz__kbd-capture {
+  min-width: 110px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--color-action-primary);
+  text-align: center;
+}
+.vq-cz__status { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- agent plan: the visible progress line of a multi-step run ---------- */
+.vq-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--desk-hairline, var(--color-bg-surface));
+}
+.vq-plan__bar { height: 4px; border-radius: 999px; background: var(--color-border-default); overflow: hidden; }
+.vq-plan__fill { height: 100%; background: var(--vqt-accent, var(--color-action-primary)); transition: width var(--motion-effects) linear; }
+.vq-plan__step { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.vq-plan__step[data-state='pending'] { opacity: 0.6; }
+.vq-plan__step[data-state='failed'] { color: var(--color-status-danger, var(--mantine-color-danger-7)); }
+.vq-plan__actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ---------- tour: the welcome card (no target) sits in the middle ---------- */
+.vq-coach__card[data-centered='true'] { left: 50% !important; top: 50% !important; translate: -50% -50%; }
+.vq-coach__progress { display: flex; gap: 4px; }
+.vq-coach__progress > span { width: 18px; height: 4px; border-radius: 999px; background: var(--color-border-default); }
+.vq-coach__progress > span[data-on='true'] { background: var(--vqt-accent, var(--color-action-primary)); }
+
+.vq-spin { animation: vq-cz-spin var(--motion-desktop-orb-spin) linear infinite; }
+@keyframes vq-cz-spin { to { transform: rotate(360deg); } }
+
+/* Customize desktop: vertical section list, label beside its icon, selected row filled. */
+.vq-cz-tab { justify-content: flex-start; height: 38px; border-radius: 8px; font-size: 14px; }
+.vq-cz-tab .mantine-Tabs-tabLabel { text-align: start; }
+.vq-cz-tab[data-active] { background: var(--mantine-color-primary-light); color: var(--mantine-color-primary-light-color); font-weight: 600; }

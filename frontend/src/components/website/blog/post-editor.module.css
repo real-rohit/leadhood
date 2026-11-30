@@ -1,0 +1,324 @@
+/* The blog text editor (G9.1; G11.1 writing canvas). Mantine colour variables only. */
+.frame {
+  background: var(--mantine-color-body);
+  min-height: 420px;
+}
+.toolbar {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  position: sticky;
+  top: calc(var(--app-shell-header-height, 60px) + 52px);
+  z-index: 3;
+  background: var(--mantine-color-body);
+}
+.content {
+  min-height: 420px;
+  padding: 20px 0 48px;
+  outline: none;
+  font-size: 18px;
+  line-height: 1.75;
+}
+.content:focus-visible {
+  outline: none;
+}
+.content h2 {
+  font-size: 24px;
+  margin: 24px 0 8px;
+}
+.content h3 {
+  font-size: 20px;
+  margin: 20px 0 6px;
+}
+.content p {
+  margin: 0 0 12px;
+}
+.content blockquote {
+  border-left: 4px solid var(--mantine-color-default-border);
+  margin: 16px 0;
+  padding-left: 14px;
+  color: var(--mantine-color-dimmed);
+}
+.content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--mantine-radius-sm);
+}
+/* G10.1: photos are figures with a caption, a size and an alignment. */
+.content figure {
+  margin: 16px auto;
+  max-width: 70%;
+}
+.content figure[data-size='wide'] {
+  max-width: 100%;
+}
+.content figure[data-size='full'] {
+  max-width: 100%;
+}
+.content figure[data-align='left'] {
+  margin-left: 0;
+}
+.content figure[data-align='right'] {
+  margin-right: 0;
+}
+.content figure img {
+  display: block;
+  width: 100%;
+}
+.content figcaption {
+  font-size: 14px;
+  color: var(--mantine-color-dimmed);
+  text-align: center;
+  margin-top: 6px;
+}
+.content :global(.ProseMirror-selectednode) img,
+.content img:global(.ProseMirror-selectednode) {
+  outline: 3px solid var(--mantine-color-blue-filled);
+}
+.details {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-default-hover);
+}
+.content a {
+  color: var(--mantine-color-anchor);
+}
+.content p:global(.is-empty)::before,
+.content h3:global(.is-empty)::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--mantine-color-dimmed);
+}
+
+/* G10.3 blocks, as the editor shows them. */
+.content h4 {
+  font-size: 17px;
+  margin: 16px 0 4px;
+}
+.content aside {
+  margin: 16px 0;
+  padding: 12px 16px 2px;
+  border-radius: var(--mantine-radius-md);
+  border-left: 4px solid var(--mantine-color-blue-filled);
+  background: var(--mantine-color-blue-light);
+}
+.content aside[data-callout='warning'] {
+  border-left-color: var(--mantine-color-orange-filled);
+  background: var(--mantine-color-orange-light);
+}
+.content aside[data-callout='note'] {
+  border-left-color: var(--mantine-color-gray-filled);
+  background: var(--mantine-color-default-hover);
+}
+.content aside[data-callout='takeaways'] {
+  border-left-color: var(--mantine-color-green-filled);
+  background: var(--mantine-color-green-light);
+}
+.content section[data-faq] {
+  margin: 8px 0 16px;
+}
+.content div[data-faq-item] {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+  padding: 8px 12px 0;
+  margin-bottom: 8px;
+}
+.content h3[data-faq-question] {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  table-layout: fixed;
+}
+.content th,
+.content td {
+  border: 1px solid var(--mantine-color-default-border);
+  padding: 6px 8px;
+  vertical-align: top;
+}
+.content th {
+  background: var(--mantine-color-default-hover);
+  text-align: left;
+}
+.content td p,
+.content th p {
+  margin: 0;
+}
+.content :global(.selectedCell) {
+  background: var(--mantine-color-blue-light);
+}
+.content div[data-youtube-video] {
+  margin: 16px 0;
+}
+.content div[data-youtube-video] iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: var(--mantine-radius-sm);
+}
+.content p[data-wa-button] a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: var(--mantine-radius-xl);
+  background: var(--mantine-color-green-filled);
+  color: var(--mantine-color-white);
+  text-decoration: none;
+  font-weight: 600;
+}
+.content div[data-gallery] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+.content div[data-gallery='2'] {
+  grid-template-columns: repeat(2, 1fr);
+}
+.content div[data-gallery] figure {
+  margin: 0;
+  max-width: 100%;
+}
+.content div[data-gallery] img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.content :global(.ProseMirror-selectednode)[data-gallery],
+.content :global(.ProseMirror-selectednode)[data-wa-button],
+.content div[data-youtube-video]:global(.ProseMirror-selectednode) {
+  outline: 3px solid var(--mantine-color-blue-filled);
+  border-radius: var(--mantine-radius-sm);
+}
+
+/* G11.1: the editor page — a slim top bar, the writing canvas, one side panel, a status bar. */
+.shell {
+  margin: calc(var(--mantine-spacing-md) * -1);
+  background: var(--mantine-color-body);
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+}
+.topBar {
+  position: sticky;
+  top: var(--app-shell-header-height, 60px);
+  z-index: 5;
+  height: 52px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-body);
+}
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+.layoutFocus {
+  grid-template-columns: minmax(0, 1fr);
+}
+.canvas {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+.panel {
+  position: sticky;
+  top: calc(var(--app-shell-header-height, 60px) + 52px);
+  align-self: start;
+  height: calc(100vh - var(--app-shell-header-height, 60px) - 52px - 41px);
+  overflow-y: auto;
+  border-left: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-default-hover);
+  padding: 12px 16px 24px;
+}
+.statusBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  height: 41px;
+  padding: 0 16px;
+  border-top: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-body);
+}
+.titleInput textarea {
+  border: 0;
+  padding: 0;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  background: transparent;
+}
+.summaryInput textarea {
+  border: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--mantine-color-dimmed);
+  background: transparent;
+}
+.cover {
+  position: relative;
+  margin-bottom: 20px;
+}
+.coverActions {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+.coverEmpty {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px dashed var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  color: var(--mantine-color-dimmed);
+}
+.coverEmpty:hover,
+.coverEmpty:focus-visible {
+  border-color: var(--mantine-primary-color-filled);
+  color: var(--mantine-color-text);
+}
+@media (max-width: 600px) {
+  .hideOnPhone {
+    display: none;
+  }
+  .canvas {
+    padding: 16px 16px 48px;
+  }
+  .titleInput textarea {
+    font-size: 28px;
+  }
+}
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    display: none;
+  }
+}
+
+/* G11.2: highlighted words and sources ([1], [2]… as the site shows them). */
+.content mark {
+  background: var(--mantine-color-yellow-light);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.content {
+  counter-reset: source;
+}
+.content sup[data-source]::after {
+  counter-increment: source;
+  content: '[' counter(source) ']';
+  color: var(--mantine-color-anchor);
+  font-size: 12px;
+  cursor: default;
+}
+.linkRow:hover {
+  background: var(--mantine-color-default-hover);
+}

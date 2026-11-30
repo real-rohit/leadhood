@@ -1,0 +1,25 @@
+name: ventaiq_agent_capture
+description: Renders real VentaIQ mobile screens with demo data for the AI Agent video.
+publish_to: 'none'
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  ventaiq_mobile:
+    path: ../../../../mobile
+  flutter_riverpod: ^2.5.1
+  dio: ^5.4.0
+  shared_preferences: ^2.2.3
+  sqflite_common_ffi: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

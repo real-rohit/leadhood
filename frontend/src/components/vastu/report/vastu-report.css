@@ -1,0 +1,39 @@
+/* Vastu report: the printable A4 page and the share-link page. */
+.vastu-report {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+}
+.vastu-report-head { border-bottom: 2px solid var(--color-border-default); padding-bottom: 12px; }
+.vastu-report-fact { min-width: 120px; }
+.vastu-report-compass { width: 100%; max-width: 360px; aspect-ratio: 1; margin: 0 auto; }
+.vastu-report-compass svg { display: block; }
+.vastu-report-issues { margin: 0; padding-left: 20px; }
+.vastu-report-foot { border-top: 1px solid var(--color-border-default); padding-top: 8px; }
+
+@page { size: A4; margin: 12mm; }
+
+@media print {
+  /* Only the report is printed: the dashboard shell and the toolbar are hidden (only on pages with a report:
+     the stylesheet stays loaded after client-side navigation). */
+  body:has(.vastu-report) * { visibility: hidden; }
+  body:has(.vastu-report) .vastu-report, body:has(.vastu-report) .vastu-report * { visibility: visible; }
+  .vastu-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .vastu-report-noprint { display: none !important; }
+  .vastu-report-section, .vastu-report-table tr, .vastu-report-issues li { break-inside: avoid; }
+  .vastu-report-compass { max-width: 70mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

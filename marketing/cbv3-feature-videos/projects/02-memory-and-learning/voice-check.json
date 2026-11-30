@@ -1,0 +1,117 @@
+[
+ [
+  "s00",
+  "इस वीडियो में देखेंगे कि नया AI अनुभव से कैसे सीखता है और हर सीख owner की मंज़ूर",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s01",
+  "सबसे पहले, experience ledger. AI का हर जवाब, हर tool call, हर offer, hand-over औ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s02",
+  "हर रात AI ख़त्म हुई chats की छोटी कहानी लिखता है: customer को क्या चाहिए था, क्य",
+  {
+   "raw": "हर रात AI ख़त्म हुई chats की छोटी कहानी लिखता है: customer को क्या चाहिए था, क्या आपत्ति थी, और बात कैसे ख़त्म हुई। सुबह Morning List बताती है कि आज किसे follow-up करना है, और क्यों। यह ख़ुद कोई message नहीं भेजता।\n\n```json\n{\n  \"filler\": false,\n  \"garbled\": [],\n  \"score\": 10\n}\n```"
+  }
+ ],
+ [
+  "s03",
+  "सीखने का रास्ता तय है। पहले सुझाव आता है, फिर पुरानी बातों से टकराव की जाँच, फिर",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s04",
+  "Train your AI page पर owner सीधे सिखा सकता है: एक instruction, किसी गलत जवाब को ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s05",
+  "What it knows tab में दिखता है कि AI अभी क्या-क्या जानता है। हर बात का source, व",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s06",
+  "Needs your approval में AI के सुझाव आते हैं। उसने क्या देखा, वह क्या बदलना चाहता",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s07",
+  "How it is doing पर live version, rollout का हिस्सा, और पूरा इतिहास है। किसने app",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s08",
+  "हर हफ़्ते Reflector जीती और हारी chats की तुलना करता है। नब्बे दिन की dry run मे",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s09",
+  "इसलिए हर सुझाव तीन tests से गुज़रता है। आधे डेटा पर सीखो और बाकी आधे पर जाँचो। उ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s10",
+  "Move chooser दो तरीकों में से चुनता है, जैसे पहले photo भेजें या पहले text, rate",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s11",
+  "Phone app में भी यही सुविधाएँ हैं: AI को कुछ बताना, आवाज़ से भी, किसी जवाब को गल",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s12",
+  "तो हर अनुभव दर्ज, हर रात की कहानी, सुबह की list, और ऐसी सीख जो test पास करे और o",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ]
+]

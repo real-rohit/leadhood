@@ -1,0 +1,124 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Inter Var"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #f7f4ec; font-family: "Inter Var", sans-serif; color: #1c1a17; overflow: hidden; }
+    .fu-cap { position: absolute; left: 70px; right: 70px; top: 62px; height: 90px; }
+    .fu-cap span { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: "Fraunces", serif; font-weight: 600; font-size: 66px; line-height: 90px; letter-spacing: -0.02em; color: #06102a; opacity: 0; }
+    .fu-cap em { font-style: normal; color: #a97b26; }
+    #fu-c1 { opacity: 1; }
+
+    .fu-card { position: absolute; left: 140px; top: 196px; width: 800px; height: 836px; background: #fbfaf6; border: 2px solid #e1dcd0; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(22, 32, 63, 0.35); }
+    .fu-head { position: absolute; left: 0; right: 0; top: 0; height: 132px; display: flex; align-items: center; gap: 24px; padding: 0 36px; background: #fbfaf6; border-bottom: 2px solid #e1dcd0; z-index: 2; }
+    .fu-av { width: 80px; height: 80px; border-radius: 50%; background: #f4e7c6; color: #7a5714; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .fu-name { font-size: 44px; font-weight: 650; color: #06102a; letter-spacing: -0.01em; }
+    .fu-subs { position: relative; width: 420px; height: 40px; margin-top: 2px; }
+    .fu-sub { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 30px; color: #5e657b; display: flex; align-items: center; gap: 10px; }
+    .fu-sub i { width: 16px; height: 16px; border-radius: 50%; background: #bdb8ae; display: block; }
+    #fu-online { opacity: 0; color: #1d5747; font-weight: 600; }
+    #fu-online i { background: #25d366; }
+    .fu-pill { position: absolute; right: 36px; top: 32px; height: 68px; padding: 0 26px; border-radius: 999px; background: #d5e5de; color: #1d5747; font-size: 40px; font-weight: 700; display: flex; align-items: center; opacity: 0; }
+
+    .fu-body { position: absolute; left: 0; right: 0; top: 132px; bottom: 0; background: #f1eee7; overflow: hidden; }
+    .fu-scroll { position: absolute; left: 0; right: 0; top: 0; padding: 30px 36px; display: flex; flex-direction: column; gap: 24px; }
+    .fu-chip { align-self: center; background: #e8e3d8; color: #3a4260; font-size: 34px; font-weight: 600; padding: 8px 24px; border-radius: 999px; }
+    .fu-day { align-self: center; background: #8a621c; color: #fff; font-size: 40px; font-weight: 700; padding: 8px 28px; border-radius: 999px; opacity: 0; }
+    .fu-b { max-width: 620px; font-size: 44px; line-height: 1.24; padding: 22px 30px; border-radius: 30px; }
+    .fu-in { align-self: flex-start; background: #ffffff; border: 2px solid #e1dcd0; border-top-left-radius: 8px; }
+    .fu-old { color: #757a8c; }
+    .fu-photo { display: block; width: 100%; height: 230px; margin-top: 16px; border-radius: 18px; object-fit: cover; object-position: 50% 40%; }
+    .fu-out { align-self: flex-end; background: #16296b; color: #ffffff; border-top-right-radius: 8px; opacity: 0; }
+    #fu-reply { opacity: 0; border-color: #5f9a86; box-shadow: 0 0 0 6px rgba(95, 154, 134, 0.18); }
+
+    .fu-toast { position: absolute; left: 170px; top: 880px; width: 740px; height: 110px; border-radius: 24px; background: #ffffff; display: flex; align-items: center; border: 2px solid #e1dcd0; border-left: 14px solid #1d5747; padding: 18px 30px; opacity: 0; box-shadow: 0 24px 50px -24px rgba(22, 32, 63, 0.45); }
+    .fu-tt { font-size: 44px; font-weight: 700; color: #06102a; }
+    .fu-ts { font-size: 30px; color: #5e657b; margin-top: 4px; }
+  </style>
+  <div id="root" data-composition-id="followups" data-width="1080" data-height="1080">
+    <div class="fu-cap" data-layout-allow-overlap>
+      <span id="fu-c1">A lead goes <em>quiet</em>.</span>
+      <span id="fu-c2">Day 1: a gentle nudge.</span>
+      <span id="fu-c3">Day 3: something new.</span>
+      <span id="fu-c4">Day 7: a clear ask.</span>
+      <span id="fu-c5">The quiet lead <em>replies</em>.</span>
+    </div>
+
+    <div class="fu-card">
+      <div class="fu-head">
+        <div class="fu-av">RB</div>
+        <div>
+          <div class="fu-name">Rahul Builders</div>
+          <div class="fu-subs" data-layout-allow-overlap>
+            <div id="fu-seen" class="fu-sub"><i></i>Last reply 6 days ago</div>
+            <div id="fu-online" class="fu-sub"><i></i>online</div>
+          </div>
+        </div>
+        <div id="fu-pill" class="fu-pill">Replied</div>
+      </div>
+      <div class="fu-body">
+        <div id="fu-scroll" class="fu-scroll">
+          <div class="fu-chip">6 days ago</div>
+          <div class="fu-b fu-in fu-old">Send me the rates, I'll check.</div>
+          <div id="fu-d1" class="fu-day">Day 1</div>
+          <div id="fu-m1" class="fu-b fu-out">Here is the rate card you asked for.</div>
+          <div id="fu-d3" class="fu-day">Day 3</div>
+          <div id="fu-m3" class="fu-b fu-out">New Statuario slabs just arrived:<img class="fu-photo" src="assets/photos/statuario-yard-2.jpg" alt="" /></div>
+          <div id="fu-d7" class="fu-day">Day 7</div>
+          <div id="fu-m7" class="fu-b fu-out">Shall I hold 40 slabs for your site?</div>
+          <div id="fu-reply" class="fu-b fu-in">Yes, hold them. Call me.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="fu-toast" class="fu-toast"><div class="fu-tt">Follow-up scheduled</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ft = (s, a, b, t) => tl.fromTo(s, a, Object.assign({ immediateRender: false }, b), t);
+    const capIn = (s, t) => ft(s, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, t);
+    const capOut = (s, t) => ft(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, t);
+    const pop = (s, t) => ft(s, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, t);
+    const chip = (s, t) => ft(s, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, t);
+    const scroll = (from, to, t) => ft("#fu-scroll", { y: from }, { y: to, duration: 0.55, ease: "power3.inOut" }, t);
+
+    // Day 1
+    capOut("#fu-c1", 1.5);
+    capIn("#fu-c2", 1.62);
+    chip("#fu-d1", 1.7);
+    pop("#fu-m1", 1.95);
+    ft("#fu-toast", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.4);
+    ft("#fu-toast", { opacity: 1, y: 0 }, { opacity: 0, y: 30, duration: 0.25, ease: "power2.in" }, 3.4);
+
+    // Day 3
+    capOut("#fu-c2", 3.6);
+    capIn("#fu-c3", 3.72);
+    scroll(0, -150, 3.6);
+    chip("#fu-d3", 3.85);
+    pop("#fu-m3", 4.1);
+
+    // Day 7
+    capOut("#fu-c3", 5.4);
+    capIn("#fu-c4", 5.52);
+    scroll(-150, -630, 5.4);
+    chip("#fu-d7", 5.65);
+    pop("#fu-m7", 5.9);
+
+    // The reply
+    capOut("#fu-c4", 7.0);
+    capIn("#fu-c5", 7.12);
+    scroll(-630, -810, 7.0);
+    pop("#fu-reply", 7.35);
+    ft("#fu-seen", { opacity: 1 }, { opacity: 0, duration: 0.2 }, 7.4);
+    ft("#fu-online", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 7.5);
+    ft("#fu-pill", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 7.6);
+
+    // Loop back to the first frame
+    ft("#fu-d1, #fu-m1, #fu-d3, #fu-m3, #fu-d7, #fu-m7, #fu-reply, #fu-pill, #fu-online", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.in" }, 9.3);
+    ft("#fu-seen", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 9.5);
+    scroll(-810, 0, 9.35);
+    capOut("#fu-c5", 9.4);
+    capIn("#fu-c1", 9.6);
+
+    window.__timelines["followups"] = tl;
+  </script>
+</template>

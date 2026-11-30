@@ -1,0 +1,249 @@
+// Furniture catalog (Leadhood only): every item a user can pick in the Interior Design library. An item is either a
+// built-in procedural model of a vastu kind (lib/furniture.ts) or a real model (lib/furnitureModels.ts, NVIDIA
+// Omniverse assets converted to GLB). `kind` is the item's vastu role (rules, BOQ, furnishing) — decor without a
+// rule of its own takes the closest one. Thumbnails live in /vastu-models/thumbs/<id>.webp when made.
+
+import { FURNITURE, type FurnitureKind } from './furniture';
+import { REAL_MODELS, REAL_MODELS_BASE, type RealModelId } from './furnitureModels';
+
+export type CatalogCategory =
+  | 'sofas' | 'chairs' | 'tables' | 'beds' | 'storage' | 'dining' | 'kitchen' | 'appliances' | 'lighting'
+  | 'decor' | 'rugs' | 'plants' | 'bath' | 'office' | 'pooja' | 'outdoor';
+
+export const CATALOG_CATEGORIES: CatalogCategory[] = [
+  'sofas', 'chairs', 'tables', 'beds', 'storage', 'dining', 'kitchen', 'appliances', 'lighting', 'decor', 'rugs', 'plants', 'bath', 'office', 'pooja', 'outdoor',
+];
+
+export interface CatalogItem {
+  id: string;
+  name: string;
+  category: CatalogCategory;
+  /** Vastu role: placement rules, furnishing, BOQ counts. */
+  kind: FurnitureKind;
+  /** Footprint and height, metres (width x, depth z, height y; front faces +z). */
+  size: { w: number; d: number; h: number };
+  /** Real model to draw, else the built-in model of `kind`. */
+  model: RealModelId | null;
+  /** Hangs on a wall `lift` metres above the floor (mirror, TV, wall lamp). */
+  wall?: boolean;
+  lift?: number;
+  /** Room types it suits (for suggestions), and search words. */
+  rooms: string[];
+  tags: string[];
+  /** Thumbnail URL when one has been made. */
+  thumb?: string;
+}
+
+const BUILTIN_CATEGORY: Record<FurnitureKind, CatalogCategory> = {
+  bed: 'beds', wardrobe: 'storage', safe: 'storage', mirror: 'decor', sofa: 'sofas', tv: 'appliances', dining: 'dining',
+  plant: 'plants', counter: 'kitchen', stove: 'kitchen', fridge: 'appliances', mandir: 'pooja', desk: 'office',
+  washer: 'appliances', shoerack: 'storage', wc: 'bath', basin: 'bath', shower: 'bath',
+};
+
+/** Real models that stand on their own as library items, with their vastu role and category. */
+const REAL_ITEMS: { model: RealModelId; name: string; category: CatalogCategory; kind: FurnitureKind; wall?: boolean; lift?: number; tags: string[] }[] = [
+  { model: 'arnold', name: 'Arnold 3-seater sofa', category: 'sofas', kind: 'sofa', tags: ['sofa', 'couch', 'fabric'] },
+  { model: 'armchair', name: 'Appleseed armchair', category: 'chairs', kind: 'sofa', tags: ['chair', 'armchair'] },
+  { model: 'coffeeTable', name: 'Make coffee table', category: 'tables', kind: 'plant', tags: ['coffee table', 'centre table'] },
+  { model: 'endTable', name: 'Ellendale side table', category: 'tables', kind: 'plant', tags: ['side table', 'end table'] },
+  { model: 'tableLamp', name: 'Jackson table lamp', category: 'lighting', kind: 'plant', tags: ['lamp', 'light'] },
+  { model: 'rug', name: 'Area rug 15 × 10 ft', category: 'rugs', kind: 'plant', tags: ['rug', 'carpet'] },
+  { model: 'tv', name: 'Wall TV 65 inch', category: 'appliances', kind: 'tv', wall: true, lift: 1.0, tags: ['tv', 'television'] },
+  { model: 'mediaConsole', name: 'Soulard TV console', category: 'storage', kind: 'tv', tags: ['tv unit', 'console'] },
+  { model: 'vase', name: 'Brass vase', category: 'decor', kind: 'plant', tags: ['vase', 'brass'] },
+  { model: 'plant', name: 'Yucca plant', category: 'plants', kind: 'plant', tags: ['plant', 'yucca'] },
+  { model: 'diningTable', name: 'Des Peres dining table', category: 'dining', kind: 'dining', tags: ['dining table'] },
+  { model: 'diningChair', name: 'Jennings dining chair', category: 'dining', kind: 'dining', tags: ['chair', 'dining chair'] },
+  { model: 'chandelier', name: 'Crystal chandelier', category: 'lighting', kind: 'plant', tags: ['chandelier', 'light'] },
+  { model: 'desk', name: 'Study desk', category: 'office', kind: 'desk', tags: ['desk', 'table'] },
+  { model: 'deskChair', name: 'Desk chair', category: 'office', kind: 'desk', tags: ['chair', 'office chair'] },
+  { model: 'bookshelf', name: 'Ferguson bookshelf', category: 'storage', kind: 'desk', tags: ['bookshelf', 'shelf'] },
+  { model: 'deskLamp', name: 'Theory desk lamp', category: 'lighting', kind: 'plant', tags: ['lamp', 'desk lamp'] },
+  { model: 'fridge', name: 'Double-door fridge', category: 'appliances', kind: 'fridge', tags: ['fridge', 'refrigerator'] },
+  { model: 'stove', name: 'Range cooker', category: 'kitchen', kind: 'stove', tags: ['stove', 'cooker', 'oven'] },
+  { model: 'ceilingFan', name: 'Ceiling fan', category: 'appliances', kind: 'plant', tags: ['fan'] },
+  { model: 'mirror', name: 'Round mirror', category: 'decor', kind: 'mirror', wall: true, lift: 1.2, tags: ['mirror'] },
+  { model: 'console', name: 'Afton console table', category: 'tables', kind: 'plant', tags: ['console', 'table'] },
+  // library items, generated by scripts/vastu-models/gen.py — BEGIN
+  { model: 'maplewoodSofa', name: 'Maplewood 3-seater sofa', category: 'sofas', kind: 'sofa', tags: ['sofa', 'couch', 'grey', 'fabric'] },
+  { model: 'maplewoodLoveseat', name: 'Maplewood loveseat', category: 'sofas', kind: 'sofa', tags: ['loveseat', 'sofa', '2 seater', 'grey'] },
+  { model: 'crestwoodSofa', name: 'Crestwood Chesterfield sofa', category: 'sofas', kind: 'sofa', tags: ['sofa', 'chesterfield', 'leather', 'tufted'] },
+  { model: 'crestwoodLoveseat', name: 'Crestwood Chesterfield loveseat', category: 'sofas', kind: 'sofa', tags: ['loveseat', 'chesterfield', 'leather'] },
+  { model: 'appleseedLoveseat', name: 'Appleseed loveseat', category: 'sofas', kind: 'sofa', tags: ['loveseat', 'sofa', 'white', 'fabric'] },
+  { model: 'lemaySectional', name: 'Lemay L-shaped sectional', category: 'sofas', kind: 'sofa', tags: ['sectional', 'l shape', 'corner sofa', 'sofa'] },
+  { model: 'molineSofa', name: 'Moline leather sofa', category: 'sofas', kind: 'sofa', tags: ['sofa', 'leather', 'black', 'wood'] },
+  { model: 'zagCorner', name: 'Zag modular sofa corner', category: 'sofas', kind: 'sofa', tags: ['modular', 'sectional', 'corner', 'leather'] },
+  { model: 'zagMiddle', name: 'Zag modular sofa seat', category: 'sofas', kind: 'sofa', tags: ['modular', 'sectional', 'seat', 'leather'] },
+  { model: 'zagOttoman', name: 'Zag modular ottoman', category: 'sofas', kind: 'sofa', tags: ['modular', 'ottoman', 'pouf', 'leather'] },
+  { model: 'kettleBooth', name: 'Kettle high-back booth', category: 'sofas', kind: 'sofa', tags: ['booth', 'high back', 'sofa'] },
+  { model: 'maplewoodChair', name: 'Maplewood club chair', category: 'chairs', kind: 'sofa', tags: ['armchair', 'club chair', 'grey'] },
+  { model: 'crestwoodChair', name: 'Crestwood Chesterfield armchair', category: 'chairs', kind: 'sofa', tags: ['armchair', 'chesterfield', 'leather'] },
+  { model: 'lidoChair', name: 'Lido lounge chair', category: 'chairs', kind: 'sofa', tags: ['lounge chair', 'yellow', 'chrome'] },
+  { model: 'meramecChair', name: 'Meramec wooden armchair', category: 'chairs', kind: 'sofa', tags: ['armchair', 'wood', 'cushion'] },
+  { model: 'sappingtonChair', name: 'Sappington shell chair', category: 'chairs', kind: 'sofa', tags: ['lounge chair', 'shell', 'plywood'] },
+  { model: 'bevoLounge', name: 'Bevo lounge chair', category: 'chairs', kind: 'sofa', tags: ['lounge chair', 'recliner', 'leather'] },
+  { model: 'bevoOttoman', name: 'Bevo ottoman', category: 'chairs', kind: 'sofa', tags: ['ottoman', 'footrest', 'leather'] },
+  { model: 'whitecliffOttoman', name: 'Whitecliff ottoman', category: 'chairs', kind: 'sofa', tags: ['ottoman', 'pouf', 'mustard'] },
+  { model: 'petiteChair', name: 'Petite tub chair', category: 'chairs', kind: 'sofa', tags: ['tub chair', 'teal', 'accent chair'] },
+  { model: 'raveChair', name: 'Rave lounge chair', category: 'chairs', kind: 'sofa', tags: ['lounge chair', 'leather', 'grey'] },
+  { model: 'monarchChair', name: 'Monarch accent chair', category: 'chairs', kind: 'sofa', tags: ['accent chair', 'wood', 'woven'] },
+  { model: 'birchHighback', name: 'Birch high-back chair', category: 'chairs', kind: 'sofa', tags: ['high back', 'wing chair', 'grey'] },
+  { model: 'midtownCoffee', name: 'Midtown coffee table', category: 'tables', kind: 'plant', tags: ['coffee table', 'centre table', 'white'] },
+  { model: 'appleseedCoffee', name: 'Appleseed coffee table', category: 'tables', kind: 'plant', tags: ['coffee table', 'centre table', 'wood', 'iron'] },
+  { model: 'appleseedEnd', name: 'Appleseed side table', category: 'tables', kind: 'plant', tags: ['side table', 'end table', 'wood'] },
+  { model: 'appleseedConsole', name: 'Appleseed console table', category: 'tables', kind: 'plant', tags: ['console', 'sofa table', 'wood'] },
+  { model: 'ellisvilleConsole', name: 'Ellisville console', category: 'tables', kind: 'plant', tags: ['console', 'shelf', 'wood', 'metal'] },
+  { model: 'eurekaConsole', name: 'Eureka console', category: 'tables', kind: 'plant', tags: ['console', 'shelf'] },
+  { model: 'festusSide', name: 'Festus side table', category: 'tables', kind: 'plant', tags: ['side table', 'wood', 'drum'] },
+  { model: 'capriceGlass', name: 'Caprice glass table', category: 'tables', kind: 'plant', tags: ['glass table', 'table'] },
+  { model: 'pingPong', name: 'Table tennis table', category: 'tables', kind: 'plant', tags: ['table tennis', 'ping pong', 'game'] },
+  { model: 'billiard', name: 'Billiard table', category: 'tables', kind: 'plant', tags: ['billiard', 'pool table', 'game'] },
+  { model: 'daybed', name: 'Daybed', category: 'beds', kind: 'bed', tags: ['daybed', 'bed', 'divan'] },
+  { model: 'claytonShelf', name: 'Clayton tower shelf', category: 'storage', kind: 'desk', tags: ['shelf', 'bookshelf', 'white'] },
+  { model: 'costelloShelf', name: 'Costello cube shelf', category: 'storage', kind: 'desk', tags: ['shelf', 'cubbies', 'wood'] },
+  { model: 'delmarShelf', name: 'Delmar wall shelf', category: 'storage', kind: 'desk', tags: ['shelf', 'curved', 'white'] },
+  { model: 'fentonShelf', name: 'Fenton zigzag shelf', category: 'storage', kind: 'desk', tags: ['shelf', 'bookshelf'] },
+  { model: 'ladueShelf', name: 'Ladue ladder shelf', category: 'storage', kind: 'desk', tags: ['ladder shelf', 'bookshelf'] },
+  { model: 'rockhillCabinet', name: 'Rockhill bookcase', category: 'storage', kind: 'desk', tags: ['bookcase', 'cabinet', 'dark'] },
+  { model: 'tetriminoShelf', name: 'Tetrimino wall shelf', category: 'storage', kind: 'desk', tags: ['wall shelf', 'shelf'] },
+  { model: 'cornerShelf', name: 'Corner shelf', category: 'storage', kind: 'desk', tags: ['corner shelf', 'shelf'] },
+  { model: 'dogtownShelf', name: 'Dogtown wall shelf', category: 'storage', kind: 'desk', tags: ['wall shelf', 'shelf', 'pipe'] },
+  { model: 'creveCoeurTv', name: 'Creve Coeur TV unit', category: 'storage', kind: 'tv', tags: ['tv unit', 'media console', 'black'] },
+  { model: 'huntleighTv', name: 'Huntleigh TV unit', category: 'storage', kind: 'tv', tags: ['tv unit', 'media console', 'wood'] },
+  { model: 'manchesterTv', name: 'Manchester TV unit', category: 'storage', kind: 'tv', tags: ['tv unit', 'media console', 'open'] },
+  { model: 'whitehomeCabinet', name: 'Whitehome tall cabinet', category: 'storage', kind: 'wardrobe', tags: ['cabinet', 'tall unit', 'wardrobe', 'oak'] },
+  { model: 'blackCabinet', name: 'Tall black bookcase', category: 'storage', kind: 'wardrobe', tags: ['bookcase', 'tall', 'black'] },
+  { model: 'shelfUnitLarge', name: 'Open shelf unit, 3 shelves', category: 'storage', kind: 'desk', tags: ['shelf unit', 'open', 'white'] },
+  { model: 'shelfUnitSmall', name: 'Open shelf unit, 2 shelves', category: 'storage', kind: 'desk', tags: ['shelf unit', 'low', 'white'] },
+  { model: 'shelfUnitTall', name: 'Narrow tall shelf unit', category: 'storage', kind: 'desk', tags: ['shelf unit', 'narrow', 'white'] },
+  { model: 'openStorage', name: 'Open storage cube', category: 'storage', kind: 'desk', tags: ['storage', 'open', 'white'] },
+  { model: 'storageCube', name: 'Storage cube, 4 shelves', category: 'storage', kind: 'desk', tags: ['storage', 'cube', 'white'] },
+  { model: 'partition', name: 'Partition screen', category: 'storage', kind: 'plant', tags: ['partition', 'screen', 'divider'] },
+  { model: 'desPeresChair', name: 'Des Peres dining chair', category: 'dining', kind: 'dining', tags: ['dining chair', 'upholstered'] },
+  { model: 'eastRuralTable', name: 'East Rural dining table', category: 'dining', kind: 'dining', tags: ['dining table', 'wood', 'white'] },
+  { model: 'eastRuralChair', name: 'East Rural dining chair', category: 'dining', kind: 'dining', tags: ['dining chair', 'white', 'ladder back'] },
+  { model: 'eastRuralBench', name: 'East Rural dining bench', category: 'dining', kind: 'dining', tags: ['bench', 'dining bench'] },
+  { model: 'jenningsTable', name: 'Jennings trestle dining table', category: 'dining', kind: 'dining', tags: ['dining table', 'trestle', 'wood'] },
+  { model: 'jenningsBench', name: 'Jennings dining bench', category: 'dining', kind: 'dining', tags: ['bench', 'dining bench'] },
+  { model: 'whittershinsTable', name: 'Whittershins round marble table', category: 'dining', kind: 'dining', tags: ['round table', 'marble', 'dining table'] },
+  { model: 'sedieChair', name: 'Sedie dining chair', category: 'dining', kind: 'dining', tags: ['dining chair', 'white', 'plastic'] },
+  { model: 'wireChair', name: 'Wire chair', category: 'dining', kind: 'dining', tags: ['chair', 'wire', 'white'] },
+  { model: 'arrayChair', name: 'Array wooden chair', category: 'dining', kind: 'dining', tags: ['chair', 'wood'] },
+  { model: 'barStool', name: 'Wooden bar stool', category: 'dining', kind: 'dining', tags: ['bar stool', 'counter stool', 'wood'] },
+  { model: 'mapleBarStool', name: 'Maple bar stool', category: 'dining', kind: 'dining', tags: ['bar stool', 'red'] },
+  { model: 'clineTable', name: 'Cline long table', category: 'dining', kind: 'dining', tags: ['table', 'long table', 'trestle'] },
+  { model: 'fruitBowl', name: 'Fruit bowl', category: 'dining', kind: 'plant', tags: ['fruit', 'bowl', 'decor'] },
+  { model: 'wallOven', name: 'Built-in wall oven', category: 'appliances', kind: 'stove', tags: ['oven', 'built in', 'steel'] },
+  { model: 'drawerMicrowave', name: 'Drawer microwave', category: 'appliances', kind: 'stove', tags: ['microwave', 'steel'] },
+  { model: 'dishwasher', name: 'Dishwasher', category: 'appliances', kind: 'counter', tags: ['dishwasher', 'steel'] },
+  { model: 'kitchenTap', name: 'Kitchen tap', category: 'kitchen', kind: 'counter', tags: ['tap', 'faucet'] },
+  { model: 'griddle', name: 'Griddle', category: 'kitchen', kind: 'stove', tags: ['griddle', 'tawa'] },
+  { model: 'cuttingBoard', name: 'Cutting board', category: 'kitchen', kind: 'counter', tags: ['chopping board', 'wood'] },
+  { model: 'castIronPan', name: 'Cast-iron pan', category: 'kitchen', kind: 'stove', tags: ['pan', 'kadhai', 'cookware'] },
+  { model: 'drumFloorLamp', name: 'Drum floor lamp', category: 'lighting', kind: 'plant', tags: ['floor lamp', 'light'] },
+  { model: 'arcFloorLamp', name: 'Arc floor lamp', category: 'lighting', kind: 'plant', tags: ['floor lamp', 'arc', 'light'] },
+  { model: 'brassFloorLamp', name: 'Brass floor lamp', category: 'lighting', kind: 'plant', tags: ['floor lamp', 'brass'] },
+  { model: 'vintageFloorLamp', name: 'Vintage floor lamp', category: 'lighting', kind: 'plant', tags: ['floor lamp', 'vintage'] },
+  { model: 'candiceFloorLamp', name: 'Candice tripod floor lamp', category: 'lighting', kind: 'plant', tags: ['floor lamp', 'tripod'] },
+  { model: 'dylanLamp', name: 'Dylan reading lamp', category: 'lighting', kind: 'plant', tags: ['floor lamp', 'reading lamp'] },
+  { model: 'colbertLamp', name: 'Colbert arc lamp', category: 'lighting', kind: 'plant', tags: ['lamp', 'arc'] },
+  { model: 'ashleyLamp', name: 'Ashley task lamp', category: 'lighting', kind: 'plant', tags: ['desk lamp', 'task lamp'] },
+  { model: 'blackTableLamp', name: 'Black table lamp', category: 'lighting', kind: 'plant', tags: ['table lamp', 'black'] },
+  { model: 'bubbleLamp', name: 'Bubble glass table lamp', category: 'lighting', kind: 'plant', tags: ['table lamp', 'glass'] },
+  { model: 'isabelleLamp', name: 'Isabelle table lamp', category: 'lighting', kind: 'plant', tags: ['table lamp', 'drum shade'] },
+  { model: 'cramerLamp', name: 'Cramer dome table lamp', category: 'lighting', kind: 'plant', tags: ['table lamp', 'dome', 'blue'] },
+  { model: 'mechantLamp', name: 'Mechant ceramic table lamp', category: 'lighting', kind: 'plant', tags: ['table lamp', 'ceramic', 'blue'] },
+  { model: 'spiralChandelier', name: 'Spiral glass chandelier', category: 'lighting', kind: 'plant', tags: ['chandelier', 'glass', 'pendant'] },
+  { model: 'bronzeLantern', name: 'Bronze lantern', category: 'lighting', kind: 'plant', tags: ['lantern', 'candle'] },
+  { model: 'wallCandle', name: 'Wall candle sconce', category: 'lighting', kind: 'plant', wall: true, lift: 1.5, tags: ['wall light', 'sconce', 'candle'] },
+  { model: 'antiqueMirror', name: 'Antique tiled mirror', category: 'decor', kind: 'mirror', wall: true, lift: 0.9, tags: ['mirror', 'antique'] },
+  { model: 'primeVase', name: 'Prime black vase', category: 'decor', kind: 'plant', tags: ['vase', 'black'] },
+  { model: 'japanVase', name: 'Japanese ginger jar', category: 'decor', kind: 'plant', tags: ['vase', 'jar', 'painted'] },
+  { model: 'cellVase', name: 'Cell vase', category: 'decor', kind: 'plant', tags: ['vase', 'blue', 'white'] },
+  { model: 'earthenwareVase', name: 'Earthenware vase', category: 'decor', kind: 'plant', tags: ['vase', 'clay'] },
+  { model: 'glassVase', name: 'Recycled glass vase', category: 'decor', kind: 'plant', tags: ['vase', 'glass'] },
+  { model: 'urnVase', name: 'Antique urn', category: 'decor', kind: 'plant', tags: ['urn', 'vase', 'black'] },
+  { model: 'footedBowl', name: 'Footed bowl', category: 'decor', kind: 'plant', tags: ['bowl', 'white'] },
+  { model: 'decorBowl', name: 'Decorative bowl', category: 'decor', kind: 'plant', tags: ['bowl', 'glazed'] },
+  { model: 'goldenBowl', name: 'Golden bowl', category: 'decor', kind: 'plant', tags: ['bowl', 'gold'] },
+  { model: 'woodenTray', name: 'Wooden tray', category: 'decor', kind: 'plant', tags: ['tray', 'wood'] },
+  { model: 'marbleBust', name: 'Marble bust', category: 'decor', kind: 'plant', tags: ['bust', 'statue', 'marble'] },
+  { model: 'dancersSculpture', name: 'Dancers sculpture', category: 'decor', kind: 'plant', tags: ['sculpture', 'statue'] },
+  { model: 'elephantSculpture', name: 'Wooden elephant', category: 'decor', kind: 'plant', tags: ['elephant', 'sculpture', 'wood'] },
+  { model: 'obelisk', name: 'Obelisk', category: 'decor', kind: 'plant', tags: ['obelisk', 'sculpture'] },
+  { model: 'geoSphere', name: 'Geo sphere', category: 'decor', kind: 'plant', tags: ['sphere', 'sculpture', 'wood'] },
+  { model: 'wallClock', name: 'Wall clock', category: 'decor', kind: 'plant', wall: true, lift: 1.8, tags: ['clock', 'wall clock'] },
+  { model: 'bigWallClock', name: 'Oversized wall clock', category: 'decor', kind: 'plant', wall: true, lift: 1.5, tags: ['clock', 'wall clock'] },
+  { model: 'mantelClock', name: 'Mantel clock', category: 'decor', kind: 'plant', tags: ['clock', 'table clock'] },
+  { model: 'industrialClock', name: 'Industrial table clock', category: 'decor', kind: 'plant', tags: ['clock', 'table clock'] },
+  { model: 'alarmClock', name: 'Retro alarm clock', category: 'decor', kind: 'plant', tags: ['clock', 'alarm'] },
+  { model: 'grandfatherClock', name: 'Grandfather clock', category: 'decor', kind: 'plant', tags: ['clock', 'floor clock'] },
+  { model: 'framedPrint', name: 'Framed print', category: 'decor', kind: 'plant', wall: true, lift: 1.4, tags: ['picture', 'frame', 'art'] },
+  { model: 'abstractPainting', name: 'Abstract painting', category: 'decor', kind: 'plant', wall: true, lift: 1.3, tags: ['painting', 'canvas', 'art'] },
+  { model: 'stillLife', name: 'Still life painting', category: 'decor', kind: 'plant', wall: true, lift: 1.4, tags: ['painting', 'art'] },
+  { model: 'gildedPainting', name: 'Gilded frame painting', category: 'decor', kind: 'plant', wall: true, lift: 1.3, tags: ['painting', 'gold frame', 'art'] },
+  { model: 'woodWallArt', name: 'Wooden wall art', category: 'decor', kind: 'plant', wall: true, lift: 1.3, tags: ['wall art', 'wood'] },
+  { model: 'bullWallArt', name: 'Bull wall sculpture', category: 'decor', kind: 'plant', wall: true, lift: 1.4, tags: ['wall art', 'sculpture'] },
+  { model: 'bookStack', name: 'Book row', category: 'decor', kind: 'plant', tags: ['books'] },
+  { model: 'encyclopedia', name: 'Encyclopedia set', category: 'decor', kind: 'plant', tags: ['books'] },
+  { model: 'magazines', name: 'Magazine stack', category: 'decor', kind: 'plant', tags: ['magazines'] },
+  { model: 'candleStand', name: 'Wooden candle stand', category: 'decor', kind: 'plant', tags: ['candle', 'candle stand'] },
+  { model: 'buddha', name: 'Buddha statue', category: 'pooja', kind: 'mandir', tags: ['buddha', 'statue', 'pooja'] },
+  { model: 'blueRug', name: 'Blue trellis rug', category: 'rugs', kind: 'plant', tags: ['rug', 'carpet', 'blue'] },
+  { model: 'leafyPlant', name: 'Leafy bush in a pot', category: 'plants', kind: 'plant', tags: ['plant', 'bush'] },
+  { model: 'peaceLily', name: 'Peace lily', category: 'plants', kind: 'plant', tags: ['plant', 'lily'] },
+  { model: 'terracottaPot', name: 'Terracotta pot', category: 'plants', kind: 'plant', tags: ['pot', 'planter'] },
+  { model: 'succulentTall', name: 'Aloe in a pot', category: 'plants', kind: 'plant', tags: ['succulent', 'aloe', 'plant'] },
+  { model: 'succulent', name: 'Succulent in a pot', category: 'plants', kind: 'plant', tags: ['succulent', 'plant'] },
+  { model: 'anzaPlanter', name: 'Anza stone planter', category: 'outdoor', kind: 'plant', tags: ['planter', 'stone'] },
+  { model: 'anzaTallPlanter', name: 'Anza tall planter', category: 'outdoor', kind: 'plant', tags: ['planter', 'tall'] },
+  { model: 'gardenPlanter', name: 'Garden planter', category: 'outdoor', kind: 'plant', tags: ['planter', 'concrete'] },
+  { model: 'troughPlanter', name: 'Long trough planter', category: 'outdoor', kind: 'plant', tags: ['planter', 'trough'] },
+  { model: 'flutedPlanter', name: 'Fluted tall planter', category: 'outdoor', kind: 'plant', tags: ['planter', 'fluted'] },
+  { model: 'chippedPlanter', name: 'Chipped white planter', category: 'outdoor', kind: 'plant', tags: ['planter', 'white'] },
+  { model: 'bollardLight', name: 'Bollard light', category: 'outdoor', kind: 'plant', tags: ['bollard', 'garden light'] },
+  { model: 'pathLight', name: 'Path light', category: 'outdoor', kind: 'plant', tags: ['path light', 'garden light'] },
+  { model: 'outdoorSconce', name: 'Outdoor wall light', category: 'outdoor', kind: 'plant', wall: true, lift: 2.0, tags: ['wall light', 'sconce'] },
+  { model: 'gardenSpot', name: 'Garden spotlight', category: 'outdoor', kind: 'plant', tags: ['spotlight', 'garden light'] },
+  { model: 'stoneLantern', name: 'Stone pagoda lantern', category: 'outdoor', kind: 'plant', tags: ['lantern', 'pagoda', 'stone'] },
+  { model: 'moai', name: 'Garden Moai head', category: 'outdoor', kind: 'plant', tags: ['statue', 'garden'] },
+  { model: 'outdoorSpeaker', name: 'Outdoor speaker', category: 'outdoor', kind: 'plant', wall: true, lift: 2.2, tags: ['speaker'] },
+  { model: 'firePit', name: 'Fire pit table', category: 'outdoor', kind: 'plant', tags: ['fire pit', 'fire table'] },
+  { model: 'willowBench', name: 'Willow bench', category: 'outdoor', kind: 'plant', tags: ['bench', 'wood', 'steel'] },
+  { model: 'patioChair', name: 'Dellwood patio chair', category: 'outdoor', kind: 'dining', tags: ['patio', 'chair', 'cast iron'] },
+  { model: 'patioTable', name: 'Dellwood patio dining table', category: 'outdoor', kind: 'dining', tags: ['patio', 'table', 'cast iron'] },
+  { model: 'patioSideTable', name: 'Dellwood patio side table', category: 'outdoor', kind: 'plant', tags: ['patio', 'side table'] },
+  { model: 'patioOttoman', name: 'Dellwood patio ottoman', category: 'outdoor', kind: 'plant', tags: ['patio', 'ottoman'] },
+  { model: 'lDesk', name: 'L-shaped desk', category: 'office', kind: 'desk', tags: ['desk', 'l shape', 'workstation'] },
+  { model: 'workTable', name: 'Work table', category: 'office', kind: 'desk', tags: ['desk', 'table', 'green'] },
+  { model: 'glassDesk', name: 'Gilbert glass desk', category: 'office', kind: 'desk', tags: ['desk', 'glass'] },
+  { model: 'lateralFile', name: 'Lateral file cabinet', category: 'office', kind: 'safe', tags: ['file cabinet', 'drawers'] },
+  { model: 'lockedCabinet', name: 'Locking storage cabinet', category: 'office', kind: 'safe', tags: ['cabinet', 'locker'] },
+  // library items — END
+];
+
+export const FURNITURE_CATALOG: CatalogItem[] = [
+  ...(Object.keys(FURNITURE) as FurnitureKind[]).map(k => {
+    const f = FURNITURE[k];
+    return {
+      id: `builtin-${k}`, name: f.label, category: BUILTIN_CATEGORY[k], kind: k, size: { w: f.w, d: f.d, h: f.h }, model: null,
+      ...(f.wall ? { wall: true, lift: f.lift } : {}), rooms: [], tags: [k, f.label.toLowerCase()],
+    } satisfies CatalogItem;
+  }),
+  ...REAL_ITEMS.map(r => {
+    const m = REAL_MODELS[r.model];
+    return {
+      id: `nv-${r.model}`, name: r.name, category: r.category, kind: r.kind, size: { w: m.w, d: m.d, h: m.h }, model: r.model,
+      ...(r.wall ? { wall: true, lift: r.lift } : {}), rooms: m.rooms, tags: r.tags, thumb: `${REAL_MODELS_BASE}/thumbs/nv-${r.model}.webp`,
+    } satisfies CatalogItem;
+  }),
+];
+
+export const catalogItem = (id: string | undefined | null): CatalogItem | null => (id ? FURNITURE_CATALOG.find(i => i.id === id) ?? null : null);
+
+/** Items matching a search (name / tags / category words), optionally in one category. */
+export function searchCatalog(q: string, category: CatalogCategory | null = null): CatalogItem[] {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return FURNITURE_CATALOG.filter(i => (!category || i.category === category)
+    && words.every(w => i.name.toLowerCase().includes(w) || i.tags.some(t => t.includes(w)) || i.category.includes(w)));
+}

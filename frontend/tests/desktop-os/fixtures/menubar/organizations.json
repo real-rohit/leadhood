@@ -1,0 +1,1 @@
+{ "organizations": [ { "id": "org-demo", "name": "Demo Marble House", "role": "owner", "isDefault": true }, { "id": "org-two", "name": "Demo Granite Works", "role": "admin" } ] }

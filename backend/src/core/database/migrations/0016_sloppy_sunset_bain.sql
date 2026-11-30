@@ -1,0 +1,3 @@
+ALTER TABLE "instagram_instances" ADD COLUMN "ai_mode" varchar(50) DEFAULT 'active' NOT NULL;--> statement-breakpoint
+ALTER TABLE "instagram_instances" ADD COLUMN "agent_id" uuid;--> statement-breakpoint
+ALTER TABLE "instagram_instances" ADD CONSTRAINT "instagram_instances_agent_id_ai_agent_profiles_id_fk" FOREIGN KEY ("agent_id") REFERENCES "public"."ai_agent_profiles"("id") ON DELETE set null ON UPDATE no action;

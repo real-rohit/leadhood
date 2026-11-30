@@ -1,0 +1,75 @@
+{
+  "publishedAt": "2026-10-18T11:29:50.153Z",
+  "files": [
+    {
+      "file": "VentaIQ_Launch_1080p60_Master.mp4",
+      "bytes": 31726720,
+      "sha256": "558a71d3178fd68299d75a55206ab55ab4d9e833f6a57a9baed855c554949fe9",
+      "key": "marketing/launch-video/558a71d3178fd682/VentaIQ_Launch_1080p60_Master.mp4",
+      "url": "https://media.ventaiq.in/marketing/launch-video/558a71d3178fd682/VentaIQ_Launch_1080p60_Master.mp4"
+    },
+    {
+      "file": "VentaIQ_Launch_1080p60_Web.mp4",
+      "bytes": 9852760,
+      "sha256": "c206bfa6d9bb4b2d74b0d1ce340e2264c9f2873d172633321a99a158e1d9fd1c",
+      "key": "marketing/launch-video/c206bfa6d9bb4b2d/VentaIQ_Launch_1080p60_Web.mp4",
+      "url": "https://media.ventaiq.in/marketing/launch-video/c206bfa6d9bb4b2d/VentaIQ_Launch_1080p60_Web.mp4"
+    },
+    {
+      "file": "VentaIQ_Launch_1080p60_Web_NoSound.mp4",
+      "bytes": 9240656,
+      "sha256": "4f2ce57ce00e041ab208cc4a2402c88d1924597b98953263ea4268c608d77679",
+      "key": "marketing/launch-video/4f2ce57ce00e041a/VentaIQ_Launch_1080p60_Web_NoSound.mp4",
+      "url": "https://media.ventaiq.in/marketing/launch-video/4f2ce57ce00e041a/VentaIQ_Launch_1080p60_Web_NoSound.mp4"
+    },
+    {
+      "file": "VentaIQ_Launch_1080p60_Web_Voiceover.mp4",
+      "bytes": 9843396,
+      "sha256": "e327a7b918002537faba31203653ecd3165c3b8f6927ed0d1046c5f618bd6c98",
+      "key": "marketing/launch-video/e327a7b918002537/VentaIQ_Launch_1080p60_Web_Voiceover.mp4",
+      "url": "https://media.ventaiq.in/marketing/launch-video/e327a7b918002537/VentaIQ_Launch_1080p60_Web_Voiceover.mp4"
+    },
+    {
+      "file": "audio/mix_-14LUFS.flac",
+      "bytes": 3416844,
+      "sha256": "dd8caae9b79764ade7eaa33142c706cfedd2a62024632b88b0a4c428b3db2512",
+      "key": "marketing/launch-video/dd8caae9b79764ad/audio/mix_-14LUFS.flac",
+      "url": "https://media.ventaiq.in/marketing/launch-video/dd8caae9b79764ad/audio/mix_-14LUFS.flac"
+    },
+    {
+      "file": "audio/mix_voiceover_-14LUFS.flac",
+      "bytes": 3297760,
+      "sha256": "3289a23844676ca949f7607b806cc5d6f465ea5f3dd91cca376b4f2017b21770",
+      "key": "marketing/launch-video/3289a23844676ca9/audio/mix_voiceover_-14LUFS.flac",
+      "url": "https://media.ventaiq.in/marketing/launch-video/3289a23844676ca9/audio/mix_voiceover_-14LUFS.flac"
+    },
+    {
+      "file": "audio/music.flac",
+      "bytes": 3211045,
+      "sha256": "752e44cfb0023239a66795ff183c737782773154adcf6309b8fb4e84f5f9276d",
+      "key": "marketing/launch-video/752e44cfb0023239/audio/music.flac",
+      "url": "https://media.ventaiq.in/marketing/launch-video/752e44cfb0023239/audio/music.flac"
+    },
+    {
+      "file": "audio/sfx.flac",
+      "bytes": 2865749,
+      "sha256": "bced7b77c517a8fd607c1d2667d5dcd17b2e5956409bf775fc406275e159b206",
+      "key": "marketing/launch-video/bced7b77c517a8fd/audio/sfx.flac",
+      "url": "https://media.ventaiq.in/marketing/launch-video/bced7b77c517a8fd/audio/sfx.flac"
+    },
+    {
+      "file": "audio/vo.flac",
+      "bytes": 1077420,
+      "sha256": "0b5035d3e69d42b31c953c98975636fe56b403099dd409047f77a0fbd9e8e6d9",
+      "key": "marketing/launch-video/0b5035d3e69d42b3/audio/vo.flac",
+      "url": "https://media.ventaiq.in/marketing/launch-video/0b5035d3e69d42b3/audio/vo.flac"
+    },
+    {
+      "file": "preview/VentaIQ_Launch_preview_540p30.mp4",
+      "bytes": 1785016,
+      "sha256": "441a980fc3b033778225c495067dd306a31b0eaa63597faf15c14e69a7ccae2b",
+      "key": "marketing/launch-video/441a980fc3b03377/preview/VentaIQ_Launch_preview_540p30.mp4",
+      "url": "https://media.ventaiq.in/marketing/launch-video/441a980fc3b03377/preview/VentaIQ_Launch_preview_540p30.mp4"
+    }
+  ]
+}

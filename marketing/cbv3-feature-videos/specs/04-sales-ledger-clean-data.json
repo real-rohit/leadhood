@@ -1,0 +1,319 @@
+{
+ "n": 4,
+ "scenes": {
+  "s00": {
+   "type": "title"
+  },
+  "s01": {
+   "type": "stats",
+   "kicker": "Dry run on today's data (read only)",
+   "heading": "Sales were scattered and mostly without amounts",
+   "items": [
+    {
+     "label": "Likely sales found",
+     "after": "818",
+     "note": "from purchases, proformas and sale forms",
+     "tone": 1
+    },
+    {
+     "label": "…with an amount",
+     "after": "2",
+     "note": "of 818",
+     "tone": 1,
+     "good": false
+    },
+    {
+     "label": "Won leads with no purchase, proforma or sale form",
+     "after": "177",
+     "note": "of 812 Won leads",
+     "tone": 1,
+     "good": false
+    }
+   ]
+  },
+  "s02": {
+   "type": "screen",
+   "heading": "Sales → List",
+   "shots": [
+    {
+     "shot": "v4/01-sales-list.png",
+     "route": "/dashboard/sales",
+     "focus": [
+      {
+       "box": [
+        467,
+        185,
+        1256,
+        450
+       ],
+       "label": "Every sale with value and source"
+      }
+     ]
+    },
+    {
+     "shot": "v4/04-sale-drawer.png",
+     "route": "/dashboard/sales",
+     "focus": [
+      {
+       "box": [
+        1480,
+        0,
+        440,
+        850
+       ],
+       "label": "Sale with its source entry"
+      }
+     ]
+    }
+   ]
+  },
+  "s03": {
+   "type": "screen",
+   "heading": "Sales → Totals",
+   "shots": [
+    {
+     "shot": "v4/02-sales-totals-salesperson.png",
+     "route": "/dashboard/sales",
+     "focus": [
+      {
+       "box": [
+        467,
+        475,
+        1255,
+        232
+       ],
+       "label": "Totals per salesperson"
+      }
+     ]
+    }
+   ]
+  },
+  "s04": {
+   "type": "diagram",
+   "kicker": "Linking a sale to its lead",
+   "heading": "From a group message to the right lead",
+   "html": "<div id='w1' class='bubble cust rv' data-at='0.0' style='left:0;top:20px;width:560px'><span class='small'>Demo Sales Group</span><br/>Sold 450 sq ft Statuario to Rohit Demo, Jaipur. ₹1.2 lakh.</div><div id='wa' class='arrow rv' data-at='0.12' style='left:600px;top:80px;width:90px'></div><div id='w2' class='box navy rv' data-at='0.16' style='left:720px;top:0;width:420px;height:170px'><b>Matcher</b><p>finds the lead</p></div><div id='w3' class='box rv' data-at='0.26' style='left:1180px;top:0;width:460px;height:70px;padding:14px 22px'><b style='font-size:24px;margin:0'>1 · Phone number</b></div><div id='w4' class='box rv' data-at='0.32' style='left:1180px;top:84px;width:460px;height:70px;padding:14px 22px'><b style='font-size:24px;margin:0'>2 · Name + city</b></div><div id='w5' class='box rv' data-at='0.38' style='left:1180px;top:168px;width:460px;height:70px;padding:14px 22px'><b style='font-size:24px;margin:0'>3 · Salesperson, lot in chat</b></div><div id='w6' class='box good rv' data-at='0.50' style='left:720px;top:290px;width:920px;height:150px'><b>Linked, with a plain reason</b><p>“Same phone as lead Rohit Demo (+91 90000 00061)” · example with invented details</p></div><div id='w7' class='box gold rv' data-at='0.74' style='left:0;top:480px;width:1640px;height:150px;display:flex;align-items:center;gap:30px'><span class='big' style='font-size:96px'>148</span><p style='font:600 30px Inter;color:#5A400E'>of 171 old form entries would link with high confidence (dry run) · 10 likely · 4 possible · 9 none</p></div>"
+  },
+  "s05": {
+   "type": "screen",
+   "heading": "Sales → Unlinked",
+   "shots": [
+    {
+     "shot": "v4/05-unlinked-candidates.png",
+     "route": "/dashboard/sales/unlinked",
+     "focus": [
+      {
+       "box": [
+        467,
+        300,
+        1256,
+        415
+       ],
+       "label": "Plain reason for each match"
+      }
+     ]
+    },
+    {
+     "shot": "v4/06-old-records.png",
+     "route": "/dashboard/sales/unlinked",
+     "focus": [
+      {
+       "box": [
+        467,
+        390,
+        1256,
+        480
+       ],
+       "label": "Old entries matched by phone"
+      }
+     ]
+    },
+    {
+     "shot": "v4/07-merge-leads.png",
+     "route": "/dashboard/sales/unlinked",
+     "focus": [
+      {
+       "box": [
+        467,
+        480,
+        1255,
+        60
+       ],
+       "label": "Merge history with Undo"
+      }
+     ]
+    }
+   ]
+  },
+  "s06": {
+   "type": "screen",
+   "heading": "Settings → Sales",
+   "shots": [
+    {
+     "shot": "v4/08-settings-sales-autowon.png",
+     "route": "/dashboard/settings/sales",
+     "focus": [
+      {
+       "box": [
+        724,
+        330,
+        760,
+        80
+       ],
+       "label": "Mark Won by itself: off by default"
+      }
+     ]
+    },
+    {
+     "shot": "v4/11-lead-sales-card.png",
+     "route": "/dashboard/leads/…",
+     "focus": [
+      {
+       "box": [
+        451,
+        763,
+        851,
+        230
+       ],
+       "label": "Proposal: Confirm Won"
+      }
+     ]
+    }
+   ]
+  },
+  "s07": {
+   "type": "screen",
+   "heading": "Sales → To confirm",
+   "shots": [
+    {
+     "shot": "v4/03-sales-to-confirm.png",
+     "route": "/dashboard/sales",
+     "focus": [
+      {
+       "box": [
+        449,
+        557,
+        1205,
+        94
+       ],
+       "label": "Estimate with its basis"
+      }
+     ]
+    },
+    {
+     "shot": "v4/17-whatsapp-group-sales.png",
+     "route": "/dashboard/whatsapp-groups",
+     "focus": [
+      {
+       "box": [
+        823,
+        245,
+        888,
+        797
+       ],
+       "label": "Group bot asks once"
+      }
+     ]
+    },
+    {
+     "shot": "v4/10-settings-sale-values.png",
+     "route": "/dashboard/settings/sales",
+     "focus": [
+      {
+       "box": [
+        724,
+        353,
+        758,
+        561
+       ],
+       "label": "Sale values settings"
+      }
+     ]
+    }
+   ]
+  },
+  "s08": {
+   "type": "screen",
+   "heading": "Data health → Checks",
+   "shots": [
+    {
+     "shot": "v4/12-data-health-checks.png",
+     "route": "/dashboard/data-health",
+     "focus": [
+      {
+       "box": [
+        467,
+        273,
+        1068,
+        560
+       ],
+       "label": "Checks with counts"
+      }
+     ]
+    },
+    {
+     "shot": "v4/13-data-health-duplicates.png",
+     "route": "/dashboard/data-health",
+     "focus": [
+      {
+       "box": [
+        467,
+        336,
+        1068,
+        288
+       ],
+       "label": "Same phone, two leads"
+      }
+     ]
+    }
+   ]
+  },
+  "s09": {
+   "type": "screen",
+   "heading": "Data health → Clean lists · Found in notes",
+   "shots": [
+    {
+     "shot": "v4/14-clean-lists-city.png",
+     "route": "/dashboard/data-health",
+     "focus": [
+      {
+       "box": [
+        467,
+        470,
+        1068,
+        365
+       ],
+       "label": "Spellings mapped to one city"
+      }
+     ]
+    },
+    {
+     "shot": "v4/15-found-in-notes.png",
+     "route": "/dashboard/data-health",
+     "focus": [
+      {
+       "box": [
+        467,
+        340,
+        1068,
+        600
+       ],
+       "label": "Found in notes"
+      }
+     ]
+    }
+   ]
+  },
+  "s10": {
+   "type": "recap",
+   "heading": "Sales ledger and clean data",
+   "lines": [
+    "One record for every sale, linked to lead and customer",
+    "Sales from groups and forms matched with plain reasons",
+    "Amounts estimated, then confirmed in one tap",
+    "Checks and clean lists keep the data tidy"
+   ],
+   "status": "Off by default, in testing. Auto-Won is a setting (off); the owner notification is still to be built."
+  }
+ }
+}

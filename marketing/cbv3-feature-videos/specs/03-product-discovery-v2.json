@@ -1,0 +1,300 @@
+{
+ "n": 3,
+ "scenes": {
+  "s00": {
+   "type": "title"
+  },
+  "s01": {
+   "type": "stats",
+   "kicker": "Discovery test set · 220 cases (141 text, 69 photo, 10 voice)",
+   "heading": "Where today's search stands",
+   "items": [
+    {
+     "label": "Score today (out of 100)",
+     "after": "69.2",
+     "note": "right product first 66.7% · in top 3 77.6%",
+     "tone": 1
+    },
+    {
+     "label": "Wrong substitutions",
+     "after": "32",
+     "note": "a different stone shown as if it were the match",
+     "tone": 1,
+     "good": false
+    },
+    {
+     "label": "Correct “we do not have it”",
+     "after": "72.6%",
+     "note": "when the stone is not stocked",
+     "tone": 1,
+     "good": false
+    }
+   ],
+   "foot": "Labels were written by AI and are not yet checked by a person; runs vary by about ±2.5 points."
+  },
+  "s02": {
+   "type": "screen",
+   "heading": "Products → Truth cards",
+   "shots": [
+    {
+     "shot": "v3/01-truth-review.png",
+     "route": "/dashboard/products/truth-cards",
+     "focus": [
+      {
+       "box": [
+        460,
+        420,
+        1240,
+        640
+       ],
+       "label": "AI-read values to confirm"
+      }
+     ]
+    },
+    {
+     "shot": "v3/04-product-truth-card-confirmed.png",
+     "route": "/dashboard/products/…",
+     "focus": [
+      {
+       "box": [
+        470,
+        330,
+        1440,
+        700
+       ],
+       "label": "Truth card with sources"
+      }
+     ]
+    }
+   ]
+  },
+  "s03": {
+   "type": "screen",
+   "heading": "Products → Catalog knowledge",
+   "shots": [
+    {
+     "shot": "v3/09-ck-test-phrase.png",
+     "route": "/dashboard/products/catalog-knowledge",
+     "focus": [
+      {
+       "box": [
+        600,
+        330,
+        980,
+        140
+       ],
+       "label": "Not stocked · other names · fit rules"
+      },
+      {
+       "box": [
+        600,
+        440,
+        980,
+        250
+       ],
+       "label": "Test a phrase"
+      }
+     ]
+    }
+   ]
+  },
+  "s04": {
+   "type": "diagram",
+   "kicker": "Engine v2",
+   "heading": "From the request to an honest answer",
+   "html": "<div id='g1' class='box rv' data-at='0.0' style='left:0;top:0;width:380px;height:150px'><b>Understand</b><p>“white marble, 18 mm, kitchen”</p></div><div id='ga1' class='arrow rv' data-at='0.12' style='left:390px;top:73px;width:50px'></div><div id='g2' class='box rv' data-at='0.16' style='left:450px;top:0;width:380px;height:150px'><b>Not stocked?</b><p>check catalog knowledge first</p></div><div id='ga2' class='arrow rv' data-at='0.26' style='left:840px;top:73px;width:50px'></div><div id='g3' class='box rv' data-at='0.30' style='left:900px;top:0;width:380px;height:150px'><b>Hard filters</b><p>on truth-card facts</p></div><div id='ga3' class='arrow rv' data-at='0.40' style='left:1290px;top:73px;width:50px'></div><div id='g4' class='box navy rv' data-at='0.44' style='left:1350px;top:0;width:290px;height:150px'><b>Rank</b><p>by fit</p></div><div id='g5' class='box good rv' data-at='0.56' style='left:0;top:260px;width:390px;height:180px'><b>Exact match</b><p>“We have this”</p></div><div id='g6' class='box gold rv' data-at='0.64' style='left:416px;top:260px;width:390px;height:180px'><b>Close, with the difference</b><p>“Same look, but 20 mm”</p></div><div id='g7' class='box rv' data-at='0.72' style='left:832px;top:260px;width:390px;height:180px'><b>Nothing fits</b><p>ask one question</p></div><div id='g8' class='box bad rv' data-at='0.80' style='left:1248px;top:260px;width:392px;height:180px'><b>Not stocked</b><p>say so clearly</p></div><p id='g9' class='small rv' data-at='0.86' style='position:absolute;left:0;top:480px'>Answers in this honest order. Examples are illustrative.</p>"
+  },
+  "s05": {
+   "type": "stats",
+   "kicker": "Text cases (141) · engine v2 with the rules checker",
+   "heading": "Fewer wrong stones, more honest answers",
+   "items": [
+    {
+     "label": "Score",
+     "before": "60.9",
+     "after": "77.7",
+     "note": "right product first 61.2% → 74.8%"
+    },
+    {
+     "label": "Wrong substitutions",
+     "before": "33.8%",
+     "after": "15.0%",
+     "note": "lower is better"
+    },
+    {
+     "label": "Correct “we do not have it”",
+     "before": "57.9%",
+     "after": "86.8%",
+     "note": "not-stocked requests"
+    }
+   ],
+   "foot": "The cost: a false “nothing fits” in 15.5% of text cases (was 0%). Rules checker costs $0 per search; p50 0.4 s."
+  },
+  "s06": {
+   "type": "screen",
+   "heading": "AI Orchestration → Product discovery",
+   "shots": [
+    {
+     "shot": "v3/10-orch-engine-v2.png",
+     "route": "/dashboard/ai-orchestration?tab=product-discovery",
+     "focus": [
+      {
+       "box": [
+        470,
+        70,
+        1250,
+        450
+       ],
+       "label": "Engine v2 on · facts-only checker"
+      }
+     ]
+    },
+    {
+     "shot": "v3/11-orch-engine-v2-test.png",
+     "route": "/dashboard/ai-orchestration?tab=product-discovery",
+     "focus": [
+      {
+       "box": [
+        470,
+        225,
+        1250,
+        650
+       ],
+       "label": "Needs, filters, honest verdicts"
+      }
+     ]
+    }
+   ]
+  },
+  "s07": {
+   "type": "stats",
+   "kicker": "Photo cases (69)",
+   "heading": "Photo search: only “same” may say “we have this”",
+   "items": [
+    {
+     "label": "Score",
+     "before": "85.5",
+     "after": "88.7",
+     "note": "today's engine → new photo path"
+    },
+    {
+     "label": "Wrong substitutions",
+     "before": "8.7%",
+     "after": "0",
+     "note": "on photo cases"
+    },
+    {
+     "label": "Right lot in top 3",
+     "before": "92.3%",
+     "after": "94.9%",
+     "note": "right lot first is lower: 82.1% → 74.4%"
+    }
+   ],
+   "foot": "A photo that is not a product is never searched. p95 time 17.2 s → 4.0 s. About $0.0005 per photo."
+  },
+  "s08": {
+   "type": "screen",
+   "heading": "Photo, voice note and video (new search)",
+   "shots": [
+    {
+     "shot": "v3/12-orch-photo-voice-video.png",
+     "route": "/dashboard/ai-orchestration?tab=product-discovery",
+     "focus": [
+      {
+       "box": [
+        470,
+        120,
+        1300,
+        700
+       ],
+       "label": "Built, barely measured"
+      }
+     ]
+    }
+   ]
+  },
+  "s09": {
+   "type": "screen",
+   "heading": "Inbox · teach the search",
+   "shots": [
+    {
+     "shot": "v3/14-inbox-feedback-row.png",
+     "route": "/dashboard/inbox",
+     "focus": [
+      {
+       "box": [
+        1200,
+        190,
+        700,
+        850
+       ],
+       "label": "Feedback under the AI reply"
+      }
+     ]
+    },
+    {
+     "shot": "v3/15-inbox-product-picker.png",
+     "route": "/dashboard/inbox",
+     "focus": [
+      {
+       "box": [
+        1300,
+        150,
+        560,
+        620
+       ],
+       "label": "Pick the right lot"
+      }
+     ]
+    }
+   ]
+  },
+  "s10": {
+   "type": "screen",
+   "heading": "Train your AI → Product search",
+   "shots": [
+    {
+     "shot": "v3/18-train-search-queue.png",
+     "route": "/dashboard/ai-training?tab=search",
+     "focus": [
+      {
+       "box": [
+        470,
+        120,
+        1300,
+        520
+       ],
+       "label": "Approve, edit or reject"
+      }
+     ]
+    },
+    {
+     "shot": "v3/17-train-search-summary.png",
+     "route": "/dashboard/ai-training?tab=search",
+     "focus": [
+      {
+       "box": [
+        470,
+        300,
+        1250,
+        280
+       ],
+       "label": "What search learned this week"
+      }
+     ]
+    }
+   ]
+  },
+  "s11": {
+   "type": "recap",
+   "heading": "Product discovery v2",
+   "lines": [
+    "A truth card for every lot, with sources",
+    "An honest “we do not have it” for names we do not stock",
+    "Photo search that only says “same” when it is",
+    "A search the owner can teach, with undo"
+   ],
+   "status": "Text 60.9 → 77.7 · photo 85.5 → 88.7 · teaching 73.5 → 77.3. Off by default; going live is the owner's call."
+  }
+ }
+}

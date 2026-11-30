@@ -1,0 +1,101 @@
+[
+ [
+  "s00",
+  "कौन-सी lead सच में ख़रीदार बनी और कितने की sale हुई? अब तक यह जवाब बिखरा हुआ था।",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s01",
+  "पुरानी data की जाँच में आठ सौ अठारह संभावित sales मिलीं, पर रकम सिर्फ दो में लिख",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 9
+  }
+ ],
+ [
+  "s02",
+  "अब हर sale का एक record बनता है: proforma से, trade deal से, या उन forms से जिन्",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s03",
+  "Totals tab पर period, salesperson, customer, product family और lead source के हि",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s04",
+  "बहुत सी sales WhatsApp groups और forms में लिखी जाती हैं। Matcher पहले phone से ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s05",
+  "जो पक्का न जुड़े, वह Unlinked में आता है, और owner एक click में जोड़ देता है। दो",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s06",
+  "Owner का फ़ैसला है कि जुड़ी हुई sale lead को अपने-आप Won करे और owner को बताए। C",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s07",
+  "रक़म भी पकड़ी जाती है। Quantity गुणा product या आख़िरी proforma का rate, यह एक अ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s08",
+  "Data health page पर checks हैं: एक ही phone की duplicate leads, बिना history के ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s09",
+  "Clean lists में city के दो हज़ार दो सौ बाईस अलग spellings को सही नामों में बदलने",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s10",
+  "तो हर sale एक जगह, सही lead से जुड़ी, रक़म के साथ, और data जो साफ़ रहे। यही आगे ",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ]
+]

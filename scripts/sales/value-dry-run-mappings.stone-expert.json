@@ -1,0 +1,14 @@
+{
+  "cf32612a-b3f6-464c-89c5-6a05ba6b5ee7": {
+    "name": "New Form For Dispatch to customer",
+    "mapping": { "customerName": "name_of_new_client", "phone": "client_contact_number", "product": "quality", "lotRef": "block_number", "family": "categorys", "quantity": "square_feet_at_dispatch", "fixedUnit": "sqft", "date": "dispatch_kab_hoga", "salesperson": "kisne_sold_karwaya", "city": "city", "status": "dispatched", "fixedCurrency": "INR" }
+  },
+  "26b06c18-ea2a-4f17-9052-6fd0f3831a3c": {
+    "name": "WhatsApp Sales · Pending dispatch details",
+    "mapping": { "customerName": "name_of_new_client", "phone": "client_contact_number", "product": "quality", "lotRef": "block_number", "family": "categorys", "quantity": "square_feet_reported", "fixedUnit": "sqft", "date": "dispatch_kab_hoga", "city": "city", "status": "booked", "fixedCurrency": "INR" }
+  },
+  "6a8337cb-3015-4488-aef9-967add63df63": {
+    "name": "Order Booking (SRS Orders)",
+    "mapping": { "customerName": "customer_name", "phone": "customer_phone", "product": "material", "lotRef": "block_number", "quantity": "quantity", "unit": "quantity__unit", "amount": "pi_amount", "city": "customer_city", "status": "booked", "fixedCurrency": "INR" }
+  }
+}

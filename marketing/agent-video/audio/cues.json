@@ -1,0 +1,668 @@
+{
+ "duration": 100.6,
+ "cues": [
+  {
+   "t": 0.2,
+   "kind": "swell",
+   "gain": 1,
+   "dur": 1.2
+  },
+  {
+   "t": 0.5,
+   "kind": "vo",
+   "gain": 1,
+   "id": "hook"
+  },
+  {
+   "t": 1,
+   "kind": "word",
+   "gain": 0.7
+  },
+  {
+   "t": 2.6,
+   "kind": "word",
+   "gain": 0.6
+  },
+  {
+   "t": 6.2,
+   "kind": "whoosh",
+   "gain": 0.6,
+   "dur": 0.4
+  },
+  {
+   "t": 6.4,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 6.5,
+   "kind": "vo",
+   "gain": 1,
+   "id": "edition1"
+  },
+  {
+   "t": 9.3,
+   "kind": "scroll",
+   "gain": 0.4,
+   "dur": 0.8
+  },
+  {
+   "t": 9.7,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 13.6,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 13.8,
+   "kind": "vo",
+   "gain": 1,
+   "id": "edition2"
+  },
+  {
+   "t": 14.2,
+   "kind": "scroll",
+   "gain": 0.4,
+   "dur": 0.8
+  },
+  {
+   "t": 16.7,
+   "kind": "scroll",
+   "gain": 0.4,
+   "dur": 0.8
+  },
+  {
+   "t": 19.9,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 19.9,
+   "kind": "rise",
+   "gain": 0.8
+  },
+  {
+   "t": 20.4,
+   "kind": "vo",
+   "gain": 1,
+   "id": "edition3"
+  },
+  {
+   "t": 23.25,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.32,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.39,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.4,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 23.46,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.5,
+   "kind": "vo",
+   "gain": 1,
+   "id": "think"
+  },
+  {
+   "t": 23.53,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.6,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.67,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.74,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.81,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.88,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 23.95,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 24.02,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 24.09,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 24.16,
+   "kind": "key",
+   "gain": 0.3
+  },
+  {
+   "t": 24.45,
+   "kind": "send",
+   "gain": 0.8
+  },
+  {
+   "t": 24.6,
+   "kind": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 25.5,
+   "kind": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 26.4,
+   "kind": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 27.4,
+   "kind": "pop",
+   "gain": 0.9
+  },
+  {
+   "t": 28.2,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 28.2,
+   "kind": "pop",
+   "gain": 0.7
+  },
+  {
+   "t": 30.5,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 30.6,
+   "kind": "vo",
+   "gain": 1,
+   "id": "lead1"
+  },
+  {
+   "t": 31.4,
+   "kind": "shimmer",
+   "gain": 0.6,
+   "dur": 0.5
+  },
+  {
+   "t": 35.6,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 35.6,
+   "kind": "click",
+   "gain": 1
+  },
+  {
+   "t": 35.6,
+   "kind": "vo",
+   "gain": 1,
+   "id": "lead2"
+  },
+  {
+   "t": 38.95,
+   "kind": "click",
+   "gain": 1
+  },
+  {
+   "t": 39,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 39.9,
+   "kind": "success",
+   "gain": 0.9
+  },
+  {
+   "t": 41.6,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 41.9,
+   "kind": "vo",
+   "gain": 1,
+   "id": "auto1"
+  },
+  {
+   "t": 42.5,
+   "kind": "click",
+   "gain": 1
+  },
+  {
+   "t": 43.15,
+   "kind": "tick",
+   "gain": 0.35
+  },
+  {
+   "t": 43.24,
+   "kind": "tick",
+   "gain": 0.35
+  },
+  {
+   "t": 43.33,
+   "kind": "tick",
+   "gain": 0.35
+  },
+  {
+   "t": 43.42,
+   "kind": "tick",
+   "gain": 0.35
+  },
+  {
+   "t": 43.51,
+   "kind": "tick",
+   "gain": 0.35
+  },
+  {
+   "t": 43.6,
+   "kind": "tick",
+   "gain": 0.35
+  },
+  {
+   "t": 43.69,
+   "kind": "tick",
+   "gain": 0.35
+  },
+  {
+   "t": 46.6,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 50,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 50,
+   "kind": "vo",
+   "gain": 1,
+   "id": "auto2"
+  },
+  {
+   "t": 50.2,
+   "kind": "click",
+   "gain": 1
+  },
+  {
+   "t": 50.95,
+   "kind": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 51.65,
+   "kind": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 52.4,
+   "kind": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 52.4,
+   "kind": "success",
+   "gain": 1
+  },
+  {
+   "t": 52.45,
+   "kind": "confetti",
+   "gain": 0.8,
+   "dur": 1.2
+  },
+  {
+   "t": 55.2,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 55.3,
+   "kind": "vo",
+   "gain": 1,
+   "id": "share"
+  },
+  {
+   "t": 55.6,
+   "kind": "click",
+   "gain": 1
+  },
+  {
+   "t": 58.4,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 58.5,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 59.5,
+   "kind": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 61.8,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 61.9,
+   "kind": "vo",
+   "gain": 1,
+   "id": "slip"
+  },
+  {
+   "t": 62.9,
+   "kind": "click",
+   "gain": 1
+  },
+  {
+   "t": 63.1,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 63.7,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 64.3,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 64.3,
+   "kind": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 66.6,
+   "kind": "click",
+   "gain": 1
+  },
+  {
+   "t": 66.75,
+   "kind": "success",
+   "gain": 1
+  },
+  {
+   "t": 66.8,
+   "kind": "confetti",
+   "gain": 0.7,
+   "dur": 1
+  },
+  {
+   "t": 68.45,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 68.52,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 68.59,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 68.6,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 68.66,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 68.7,
+   "kind": "vo",
+   "gain": 1,
+   "id": "owner1"
+  },
+  {
+   "t": 68.73,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 68.8,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 68.87,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 68.94,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 69.01,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 69.08,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 69.15,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 69.22,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 69.29,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 69.36,
+   "kind": "key",
+   "gain": 0.28
+  },
+  {
+   "t": 69.5,
+   "kind": "send",
+   "gain": 0.7
+  },
+  {
+   "t": 69.6,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 70.3,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 71,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 72.4,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 72.4,
+   "kind": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 74.1,
+   "kind": "click",
+   "gain": 1
+  },
+  {
+   "t": 75,
+   "kind": "success",
+   "gain": 0.9
+  },
+  {
+   "t": 76.2,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 76.4,
+   "kind": "vo",
+   "gain": 1,
+   "id": "owner2"
+  },
+  {
+   "t": 77.2,
+   "kind": "scroll",
+   "gain": 0.4,
+   "dur": 0.9
+  },
+  {
+   "t": 81.2,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 81.2,
+   "kind": "vo",
+   "gain": 1,
+   "id": "owner3"
+  },
+  {
+   "t": 81.5,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 83,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 84.2,
+   "kind": "alarm",
+   "gain": 0.55
+  },
+  {
+   "t": 85.3,
+   "kind": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 86.8,
+   "kind": "vo",
+   "gain": 1,
+   "id": "owner4"
+  },
+  {
+   "t": 87,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 88.6,
+   "kind": "whoosh",
+   "gain": 0.4,
+   "dur": 0.3
+  },
+  {
+   "t": 88.7,
+   "kind": "word",
+   "gain": 0.5
+  },
+  {
+   "t": 90.9,
+   "kind": "logo",
+   "gain": 1
+  },
+  {
+   "t": 91.1,
+   "kind": "vo",
+   "gain": 1,
+   "id": "close1"
+  },
+  {
+   "t": 91.5,
+   "kind": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 92.8,
+   "kind": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 94.6,
+   "kind": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 98.7,
+   "kind": "swell",
+   "gain": 0.8,
+   "dur": 1.5
+  },
+  {
+   "t": 98.75,
+   "kind": "vo",
+   "gain": 1,
+   "id": "close2"
+  }
+ ]
+}

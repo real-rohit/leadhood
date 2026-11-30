@@ -1,0 +1,49 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s12-all{position:absolute;inset:0;background:#0D1A47;}
+    #s12-head{position:absolute;left:170px;top:110px;color:#E2BF72;}
+    #s12-h{position:absolute;left:166px;top:150px;font-size:76px;color:#FBFAF6;width:1600px;}
+    #s12-list{position:absolute;left:170px;top:300px;width:1580px;}
+    .s12-li{display:flex;align-items:flex-start;gap:22px;font:500 36px/1.3 Inter;color:#EEF1F9;margin-bottom:24px;}
+    .s12-li i{flex:none;width:40px;height:40px;border-radius:50%;background:#A97B26;color:#fff;font:700 24px/40px Inter;text-align:center;font-style:normal;margin-top:2px;}
+    #s12-st{position:absolute;left:170px;top:820px;font:500 26px/1.4 Inter;color:#97A6D6;width:1580px;}
+    #s12-brand{position:absolute;right:120px;top:100px;font:500 34px Fraunces;color:#FBFAF6;}
+    #s12-brand b{color:#E2BF72;font-weight:500;}
+    
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
+  <div id="s12-all">
+    <div id="s12-brand">Venta<b>IQ</b></div>
+    <div id="s12-head" class="chip">Recap</div>
+    <div id="s12-h" class="h">An AI that learns, with your say</div>
+    <div id="s12-list"><div id="s12-li0" class="s12-li"><i>✓</i><span>Every step recorded in the experience ledger</span></div><div id="s12-li1" class="s12-li"><i>✓</i><span>A short story of every finished chat, and a Morning List</span></div><div id="s12-li2" class="s12-li"><i>✓</i><span>Train, What it knows, Needs your approval, How it is doing</span></div><div id="s12-li3" class="s12-li"><i>✓</i><span>Lessons pass three tests and need the owner&#x27;s approval</span></div></div>
+    <div id="s12-st">Built, switched off, in testing. Nothing here runs on live customer chats yet.</div>
+    </div>
+<div id="s12-cap0" class="clip cap" data-start="0.60" data-duration="4.72"><span>Every experience recorded, nightly stories, a morning list,</span></div>
+<div id="s12-cap1" class="clip cap" data-start="5.32" data-duration="5.91"><span>and lessons that go live only after tests and the owner&#x27;s approval.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s12-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.15);
+tl.fromTo("#s12-head",{opacity:0},{opacity:1,duration:0.4},0.1);
+tl.fromTo("#s12-brand",{opacity:0},{opacity:1,duration:0.5},0.2);
+tl.fromTo("#s12-li0",{opacity:0,x:-20},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.90);
+tl.fromTo("#s12-li1",{opacity:0,x:-20},{opacity:1,x:0,duration:0.45,ease:"power3.out"},2.67);
+tl.fromTo("#s12-li2",{opacity:0,x:-20},{opacity:1,x:0,duration:0.45,ease:"power3.out"},4.43);
+tl.fromTo("#s12-li3",{opacity:0,x:-20},{opacity:1,x:0,duration:0.45,ease:"power3.out"},6.19);
+tl.fromTo("#s12-st",{opacity:0},{opacity:1,duration:0.5},8.66);
+tl.fromTo("#s12-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s12-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},5.32);
+  tl.to("#s12-all",{opacity:0,duration:0.3,ease:"power1.in"},11.06);
+  window.__timelines["s12"] = tl;
+  </script>
+</template>

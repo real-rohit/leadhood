@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Company form</title></head>
+<body>
+  <h1>Company details</h1>
+  <div id="root"></div>
+  <p id="result"></p>
+  <script>
+    // ?case= same (default) | moved | removed | otherform: the page an approval comes back to (§13.7).
+    const c = new URLSearchParams(location.search).get('case') || 'same';
+    const submit = '<button id="submit">Submit</button>';
+    const fields =
+      c === 'otherform'
+        ? '<label for="email">Email</label><input id="email" name="email">'
+        : '<label for="name">Company name</label><input id="name" name="company">' +
+          '<label for="pwd">Password</label><input id="pwd" name="password" type="password">';
+    const body = c === 'moved' ? submit + fields : c === 'removed' ? fields : fields + submit;
+    document.getElementById('root').innerHTML = '<form id="f" action="/save">' + body + '</form>';
+    document.getElementById('f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('result').textContent = 'Submitted: ' + (document.getElementById('name')?.value || '');
+    });
+  </script>
+</body>
+</html>

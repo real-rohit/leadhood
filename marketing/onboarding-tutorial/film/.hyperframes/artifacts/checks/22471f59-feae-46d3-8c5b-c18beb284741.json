@@ -1,0 +1,412 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 15
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 6,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13.129,
+        "selector": "#s00-drift",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -21.37,
+          "top": -20.03,
+          "right": 1969.86,
+          "bottom": 1100.03,
+          "width": 1991.23,
+          "height": 1120.07
+        },
+        "containerSelector": "#s00 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 21.37,
+          "right": 49.86,
+          "top": 20.03,
+          "bottom": 20.03
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s00.html",
+        "bbox": {
+          "x": -21.37,
+          "y": -20.03,
+          "width": 1991.23,
+          "height": 1120.07
+        },
+        "firstSeen": 13.129,
+        "lastSeen": 13.129,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.129
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39.388,
+        "selector": "#s02-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 614.87,
+          "top": 133.52,
+          "right": 1848.47,
+          "bottom": 902.17,
+          "width": 1233.6,
+          "height": 768.64
+        },
+        "containerSelector": "#s02-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 26.13,
+          "right": 29.47,
+          "top": 21.48,
+          "bottom": 13.17
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s02-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s02.html",
+        "bbox": {
+          "x": 614.87,
+          "y": 133.52,
+          "width": 1233.6,
+          "height": 768.64
+        },
+        "firstSeen": 39.388,
+        "lastSeen": 39.388,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.388
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 65.647,
+        "selector": "#s03-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 463.83,
+          "top": 9.37,
+          "right": 2018.79,
+          "bottom": 978.25,
+          "width": 1554.96,
+          "height": 968.88
+        },
+        "containerSelector": "#s03-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 177.17,
+          "right": 199.79,
+          "top": 145.63,
+          "bottom": 89.25
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s03-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s03.html",
+        "bbox": {
+          "x": 463.83,
+          "y": 9.37,
+          "width": 1554.96,
+          "height": 968.88
+        },
+        "firstSeen": 65.647,
+        "lastSeen": 65.647,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          65.647
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 91.906,
+        "selector": "#s05-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 566.92,
+          "top": 94.11,
+          "right": 1902.54,
+          "bottom": 926.32,
+          "width": 1335.62,
+          "height": 832.21
+        },
+        "containerSelector": "#s05-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 74.08,
+          "right": 83.54,
+          "top": 60.89,
+          "bottom": 37.32
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s05-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s05.html",
+        "bbox": {
+          "x": 566.92,
+          "y": 94.11,
+          "width": 1335.62,
+          "height": 832.21
+        },
+        "firstSeen": 91.906,
+        "lastSeen": 91.906,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          91.906
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 118.165,
+        "selector": "#s06-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 467.98,
+          "top": 12.79,
+          "right": 2014.11,
+          "bottom": 976.16,
+          "width": 1546.13,
+          "height": 963.38
+        },
+        "containerSelector": "#s06-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 173.02,
+          "right": 195.11,
+          "top": 142.21,
+          "bottom": 87.16
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s06-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s06.html",
+        "bbox": {
+          "x": 467.98,
+          "y": 12.79,
+          "width": 1546.13,
+          "height": 963.38
+        },
+        "firstSeen": 118.165,
+        "lastSeen": 118.165,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          118.165
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 223.201,
+        "selector": "#s13-drift",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -9.39,
+          "top": -8.8,
+          "right": 1941.91,
+          "bottom": 1088.8,
+          "width": 1951.3,
+          "height": 1097.6
+        },
+        "containerSelector": "#s13 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 9.39,
+          "right": 21.91,
+          "top": 8.8,
+          "bottom": 8.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s13.html",
+        "bbox": {
+          "x": -9.39,
+          "y": -8.8,
+          "width": 1951.3,
+          "height": 1097.6
+        },
+        "firstSeen": 223.201,
+        "lastSeen": 223.201,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          223.201
+        ]
+      }
+    ],
+    "duration": 236.33,
+    "samples": [
+      13.129,
+      39.388,
+      65.647,
+      91.906,
+      118.165,
+      144.424,
+      170.683,
+      196.942,
+      223.201
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.64:1; WCAG AA requires 3:1.",
+        "text": "Shuru se end tak, step by step.",
+        "fg": "rgb(251,250,246)",
+        "bg": "rgb(198,198,198)",
+        "ratio": 1.64,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(109,109,107)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s00.html",
+        "bbox": {
+          "x": 676.59375,
+          "y": 976.714111328125,
+          "width": 566.796875,
+          "height": 68.1875
+        },
+        "time": 13.129,
+        "times": [
+          13.129
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      13.129,
+      65.647,
+      118.165,
+      170.683,
+      223.201
+    ],
+    "checked": 18,
+    "passed": 17
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.3949999999999818,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

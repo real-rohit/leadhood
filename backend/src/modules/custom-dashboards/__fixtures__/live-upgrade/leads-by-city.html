@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Leads by city</title>
+<style>body{font-family:Inter,sans-serif;margin:0;padding:20px;background:#f7f5f2;color:#2b2b2b}h1{font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.card{background:#fff;border-radius:12px;padding:14px}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}</style>
+</head><body>
+<h1>Leads by city</h1>
+<div class="grid" id="cities"></div>
+<h2>Latest leads</h2>
+<table><thead><tr><th>Name</th><th>City</th><th>Stage</th><th>Priority</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+async function load(){
+  const res = await window.ventaiq.callTool("search_leads", { limit: 200 });
+  const leads = res.leads || res.items || [];
+  const byCity = {};
+  leads.forEach(function(l){ var c = (l.fieldRoles && l.fieldRoles.city) || "Unknown"; byCity[c] = (byCity[c] || 0) + 1; });
+  document.getElementById("cities").innerHTML = Object.keys(byCity).map(function(c){ return '<div class="card"><b>' + c + '</b><div>' + byCity[c] + ' leads</div></div>'; }).join("");
+  document.getElementById("rows").innerHTML = leads.slice(0, 30).map(function(l){ return '<tr><td>' + l.name + '</td><td>' + ((l.fieldRoles && l.fieldRoles.city) || '') + '</td><td>' + (l.stageName || '') + '</td><td>' + (l.priority || '') + '</td></tr>'; }).join("");
+}
+load();
+setInterval(load, 60000);
+</script></body></html>

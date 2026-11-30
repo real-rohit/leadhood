@@ -1,0 +1,22 @@
+/* Vastu doctor tab: remedy cards, plan labels and the printable remedies report. */
+.vastu-doctor-remedy { cursor: pointer; transition: border-color 120ms ease; }
+.vastu-doctor-remedy:hover { border-color: var(--mantine-color-violet-4); }
+.vastu-doctor-remedy.active { border-color: var(--mantine-color-violet-6); box-shadow: 0 0 0 1px var(--mantine-color-violet-6); }
+.vastu-doctor-devta { fill: var(--mantine-color-dark-7); paint-order: stroke; stroke: var(--color-bg-card); stroke-width: 3px; }
+.vastu-doctor-mark-lbl { fill: var(--mantine-color-dark-8); paint-order: stroke; stroke: var(--color-bg-card); stroke-width: 4px; }
+.vastu-doctor-marker { cursor: pointer; }
+
+/* Print view: only shown while printing from the doctor tab. */
+.vastu-doctor-print { display: none; }
+
+@media print {
+  body:has(.vastu-doctor-print) > *:not(:has(.vastu-doctor-print)) { display: none !important; }
+  body:has(.vastu-doctor-print) .vastu-doctor-print {
+    display: block !important;
+    padding: 0;
+    color: var(--color-text-primary);
+    background: var(--color-bg-card);
+  }
+  .vastu-doctor-print .vastu-doctor-item { break-inside: avoid; }
+  .vastu-doctor-print * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

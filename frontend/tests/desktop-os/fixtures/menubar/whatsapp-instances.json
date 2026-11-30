@@ -1,0 +1,1 @@
+[{"id":"wa-1","name":"Sales","status":"CONNECTED","provider":"evolution","providerInstanceId":"evo-wa-1","phoneNumber":null},{"id":"wa-2","name":"Support","status":"CONNECTED","provider":"evolution","providerInstanceId":"evo-wa-2","phoneNumber":null},{"id":"wa-3","name":"Factory","status":"DISCONNECTED","provider":"evolution","providerInstanceId":"evo-wa-3","phoneNumber":null}]

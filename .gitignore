@@ -1,0 +1,28 @@
+
+# Redis dump (never commit)
+dump.rdb
+*.rdb
+# V4 replay raw exports (never commit)
+crm v4/replay/private/
+# Local STT conversion scratch (ggml bins are multi-GB)
+tmp/
+# Build/QA screenshots are working files, not source
+marketing/site-redesign/shots/
+# Local prod-data backups from ops scripts (customer data, never commit)
+backups/
+# Local test tokens (scripts/dev/local-login.mjs)
+scripts/dev/.local-tokens.json
+
+# Local disk storage (dev only; production uses the bucket)
+backend/uploads/
+# Local compile output for test servers (CLAUDE.md: tsc --outDir ./dist-tmp)
+backend/dist-tmp/
+extensions/dist/
+scripts/i18n/missing.json
+
+# Local env files (keys live here, never committed)
+.env
+.env.local
+**/.env
+**/.env.local
+!**/.env.example

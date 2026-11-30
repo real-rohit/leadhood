@@ -1,0 +1,8 @@
+# Keep Drizzle migration SQL as LF so hashes match Linux/CI and drizzle.__drizzle_migrations
+backend/src/core/database/migrations/**/*.sql text eol=lf
+backend/src/core/database/migrations/meta/** text eol=lf
+# Byte-compared by specs (color-grading LUTs, caption bundle): keep LF on Windows checkouts too
+backend/src/modules/video-studio/render/luts/*.cube text eol=lf
+backend/src/modules/video-studio/captions/captions-runtime.generated.ts text eol=lf
+backend/src/modules/ai-employees/policy/tool-tiers.ts text eol=lf
+docs/ai/CHAT_BRAIN_V3_TRACKER.md merge=union

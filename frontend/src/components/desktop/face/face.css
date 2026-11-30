@@ -1,0 +1,262 @@
+/*
+ * The agent / AI employee robot (AgentFace.tsx). Colours from the palette ramps only (the robot's
+ * hue + neutral / ink): light = porcelain shell, dark = graphite shell; the visor stays dark in
+ * both so the LED eyes (ramp 2-3) always glow. Motion from tokens; still under reduced motion.
+ */
+.vq-face {
+  display: block;
+  overflow: visible;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
+  --bot-shell-top: color-mix(in srgb, var(--face-ramp-0) 45%, var(--mantine-color-white));
+  --bot-shell-bottom: color-mix(in srgb, var(--face-ramp-2) 40%, var(--mantine-color-neutral-2));
+  --bot-shell-edge: color-mix(in srgb, var(--face-ramp-6) 26%, transparent);
+  --bot-visor-top: color-mix(in srgb, var(--face-ramp-9) 35%, var(--mantine-color-ink-8));
+  --bot-visor-bottom: color-mix(in srgb, var(--face-ramp-9) 20%, var(--mantine-color-ink-9));
+  --bot-led: var(--face-ramp-2);
+  --bot-led-glow: color-mix(in srgb, var(--face-ramp-3) 70%, transparent);
+  --bot-ear: var(--face-ramp-5);
+  --bot-cheek: color-mix(in srgb, var(--mantine-color-danger-3) 40%, transparent);
+  --bot-shadow: color-mix(in srgb, var(--mantine-color-ink-9) 22%, transparent);
+}
+[data-mantine-color-scheme='dark'] .vq-face,
+.vq-desk[data-appearance='dark'] .vq-face {
+  --bot-shell-top: color-mix(in srgb, var(--face-ramp-6) 22%, var(--mantine-color-ink-1));
+  --bot-shell-bottom: color-mix(in srgb, var(--face-ramp-8) 26%, var(--mantine-color-ink-4));
+  --bot-shell-edge: color-mix(in srgb, var(--face-ramp-3) 40%, transparent);
+  --bot-gloss: color-mix(in srgb, var(--mantine-color-white) 45%, transparent);
+  --bot-visor-top: var(--mantine-color-ink-9);
+  --bot-visor-bottom: color-mix(in srgb, var(--mantine-color-ink-9) 70%, var(--face-ramp-9));
+  --bot-ear: var(--face-ramp-4);
+  --bot-shadow: color-mix(in srgb, var(--mantine-color-ink-9) 55%, transparent);
+}
+.vq-desk[data-appearance='light'] .vq-face {
+  --bot-shell-top: color-mix(in srgb, var(--face-ramp-0) 45%, var(--mantine-color-white));
+  --bot-shell-bottom: color-mix(in srgb, var(--face-ramp-2) 40%, var(--mantine-color-neutral-2));
+  --bot-shell-edge: color-mix(in srgb, var(--face-ramp-6) 26%, transparent);
+  --bot-visor-top: color-mix(in srgb, var(--face-ramp-9) 35%, var(--mantine-color-ink-8));
+  --bot-visor-bottom: color-mix(in srgb, var(--face-ramp-9) 20%, var(--mantine-color-ink-9));
+  --bot-ear: var(--face-ramp-5);
+  --bot-shadow: color-mix(in srgb, var(--mantine-color-ink-9) 22%, transparent);
+  --bot-gloss: color-mix(in srgb, var(--mantine-color-white) 80%, transparent);
+}
+.vq-bot { cursor: inherit; touch-action: manipulation; }
+
+/* body parts */
+.vq-bot__shell { stroke: var(--bot-shell-edge); stroke-width: 1.2; }
+.vq-face:not([data-small]) .vq-bot__shell { filter: drop-shadow(0 3px 5px color-mix(in srgb, var(--face-ramp-9) 22%, transparent)); }
+.vq-bot__gloss { fill: none; stroke: var(--bot-gloss, color-mix(in srgb, var(--mantine-color-white) 80%, transparent)); stroke-width: 3.2; stroke-linecap: round; }
+.vq-bot__visor { stroke: color-mix(in srgb, var(--face-ramp-9) 40%, transparent); stroke-width: 1; }
+.vq-bot__visor-shine { fill: none; stroke: color-mix(in srgb, var(--mantine-color-white) 16%, transparent); stroke-width: 3; stroke-linecap: round; }
+.vq-bot__ear { fill: var(--bot-ear); stroke: color-mix(in srgb, var(--face-ramp-9) 22%, transparent); stroke-width: 1; }
+.vq-bot__ear-led { fill: var(--face-ramp-1); opacity: 0.8; }
+.vq-bot__cheek { fill: var(--bot-cheek); }
+.vq-bot__bolt { fill: var(--mantine-color-warning-4); }
+.vq-bot__stem { fill: none; stroke: var(--bot-ear); stroke-width: 2.6; stroke-linecap: round; }
+.vq-face[data-small] .vq-bot__stem { stroke-width: 4; }
+.vq-bot__bulb { fill: var(--face-ramp-3); stroke: var(--bot-ear); stroke-width: 1; }
+.vq-face:not([data-small]) .vq-bot__bulb { filter: drop-shadow(0 0 3px var(--bot-led-glow)); }
+.vq-bot__shadow { fill: var(--bot-shadow); }
+
+/* LED face on the visor */
+.vq-bot__eye { fill: var(--bot-led); transition: height var(--motion-effects-fast) var(--motion-curve-standard), y var(--motion-effects-fast) var(--motion-curve-standard); }
+.vq-bot__glint { fill: var(--mantine-color-white); opacity: 0.85; }
+.vq-bot__arc { fill: none; stroke: var(--bot-led); stroke-width: 3.6; stroke-linecap: round; }
+.vq-bot__mouth { fill: none; stroke: var(--bot-led); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.92; }
+.vq-bot__mouth-fill { fill: var(--bot-led); }
+.vq-bot__dots circle { fill: var(--bot-led); }
+.vq-bot__brows path { fill: none; stroke: var(--bot-led); stroke-width: 2.4; stroke-linecap: round; opacity: 0.9; }
+.vq-bot__goggle circle,
+.vq-bot__goggle path { fill: none; stroke: var(--bot-ear); stroke-width: 2.2; stroke-linecap: round; }
+.vq-bot__scan { fill: color-mix(in srgb, var(--face-ramp-3) 35%, transparent); }
+.vq-face:not([data-small]) .vq-bot__gaze,
+.vq-face:not([data-small]) .vq-bot__mouth,
+.vq-face:not([data-small]) .vq-bot__mouth-fill,
+.vq-face:not([data-small]) .vq-bot__dots { filter: drop-shadow(0 0 2.5px var(--bot-led-glow)); }
+.vq-bot__zzz path { fill: none; stroke: var(--face-ramp-4); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vq-bot__sparkles path { fill: var(--mantine-color-warning-3); }
+
+/* progress ring (working) + "needs you" glow */
+.vq-face__ring {
+  fill: none;
+  stroke: var(--face-ramp-4);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.9;
+  transition: stroke-dasharray var(--motion-effects) var(--motion-curve-standard);
+}
+.vq-face__alert {
+  fill: none;
+  stroke: var(--mantine-color-warning-5);
+  stroke-width: 3;
+  opacity: 0.75;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mantine-color-warning-5) 35%, transparent));
+  animation: vq-face-breathe var(--motion-loop-breathe) var(--motion-curve-standard) infinite;
+}
+.vq-face[data-mood='alert'] .vq-bot__bulb { fill: var(--mantine-color-warning-4); animation: vq-bot-blink calc(var(--motion-loop-breathe) / 3) var(--motion-curve-standard) infinite; }
+.vq-face[data-mood='listening'] .vq-bot__ear-led,
+.vq-face[data-mood='speaking'] .vq-bot__ear-led { fill: var(--face-ramp-2); animation: vq-face-breathe calc(var(--motion-loop-breathe) / 3) var(--motion-curve-standard) infinite; }
+
+/* Life: transform boxes so every part turns around its own centre / base. */
+.vq-bot__float,
+.vq-bot__talk,
+.vq-bot__dots circle,
+.vq-bot__zzz path { transform-box: fill-box; transform-origin: center; }
+.vq-bot__head { transform-box: fill-box; transform-origin: 50% 70%; }
+.vq-bot__antenna { transform-box: fill-box; }
+/* breathing bob (full motion only), quicker when working, slower asleep */
+.vq-face[data-loops] .vq-bot__float { animation: vq-bot-bob var(--motion-loop-breathe) var(--motion-curve-standard) infinite; }
+.vq-face[data-loops][data-mood='working'] .vq-bot__float { animation-duration: calc(var(--motion-loop-breathe) / 2); }
+.vq-face[data-loops][data-mood='sleep'] .vq-bot__float { animation: vq-bot-sleep calc(var(--motion-loop-breathe) * 1.4) var(--motion-curve-standard) infinite; }
+.vq-face[data-loops] .vq-bot__shadow { transform-box: fill-box; transform-origin: center; animation: vq-bot-shadow var(--motion-loop-breathe) var(--motion-curve-standard) infinite; }
+.vq-face[data-loops][data-mood='thinking'] .vq-bot__antenna { animation: vq-bot-swirl var(--motion-desktop-orb-spin) var(--motion-curve-standard) infinite alternate; }
+.vq-face[data-loops][data-mood='success'] .vq-bot__float { animation: vq-bot-hop var(--motion-desktop-launch-bounce) var(--motion-curve-standard) 2; }
+.vq-bot__talk { animation: vq-bot-talk var(--motion-desktop-cursor-move-min) var(--motion-curve-standard) infinite alternate; }
+.vq-bot__dots circle { animation: vq-bot-dot calc(var(--motion-loop-breathe) / 3) var(--motion-curve-standard) infinite; }
+.vq-bot__dots circle:nth-child(2) { animation-delay: calc(var(--motion-loop-breathe) / 18); }
+.vq-bot__dots circle:nth-child(3) { animation-delay: calc(var(--motion-loop-breathe) / 9); }
+.vq-bot__scan { animation: vq-bot-scan calc(var(--motion-loop-breathe) / 2) var(--motion-curve-standard) infinite alternate; }
+.vq-bot__zzz path { animation: vq-bot-z var(--motion-loop-breathe) var(--motion-curve-standard) infinite; }
+.vq-bot__zzz path:nth-child(2) { animation-delay: calc(var(--motion-loop-breathe) / 2); }
+/* moments */
+.vq-face[data-moment='nod'] .vq-bot__float { animation: vq-face-nod var(--motion-desktop-launch-bounce) var(--motion-curve-standard); }
+.vq-face[data-moment='perk'] .vq-bot__float { animation: vq-bot-hop var(--motion-desktop-launch-bounce) var(--motion-curve-standard); }
+.vq-face[data-moment='boop'] .vq-bot__float { animation: vq-bot-boop var(--motion-desktop-launch-bounce) var(--motion-curve-standard); }
+
+@keyframes vq-bot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.2px); } }
+@keyframes vq-bot-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.86); opacity: 0.7; } }
+@keyframes vq-bot-sleep { 0%, 100% { transform: translateY(1px) scale(0.985); } 50% { transform: translateY(2px) scale(0.995); } }
+@keyframes vq-bot-hop { 0%, 100% { transform: translateY(0) scale(1); } 25% { transform: translateY(1.5px) scale(1.04, 0.95); } 55% { transform: translateY(-7px) scale(0.98, 1.03); } 80% { transform: translateY(0) scale(1.02, 0.98); } }
+@keyframes vq-bot-boop { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.08, 0.9); } 65% { transform: scale(0.97, 1.04); } }
+@keyframes vq-bot-swirl { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes vq-bot-talk { from { transform: scale(0.8, 0.6); } to { transform: scale(1.1, 1.5); } }
+@keyframes vq-bot-dot { 0%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-2.5px); opacity: 1; } }
+@keyframes vq-bot-scan { from { transform: translateX(0); } to { transform: translateX(48px); } }
+@keyframes vq-bot-z { 0% { transform: translate(0, 4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(4px, -6px); opacity: 0; } }
+@keyframes vq-bot-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes vq-face-nod { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(3px); } 70% { transform: translateY(-1px); } }
+@keyframes vq-face-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }
+
+/* Still (reduced motion): expressions only. */
+.vq-face[data-still] *,
+.vq-face[data-still] { animation: none !important; transition: none !important; }
+
+/* The robot as the agent's own button (hero, chat avatar, dock chat head, floating mini) */
+.vq-bot-btn {
+  all: unset;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.vq-bot-btn:focus-visible { outline: 2px solid var(--color-action-focus-ring); outline-offset: 4px; }
+/* a soft halo in the robot's colour behind the big one */
+.vq-bot-btn[data-halo]::before {
+  content: '';
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--bot-halo, var(--mantine-color-primary-4)) 32%, transparent) 0, transparent 68%);
+  pointer-events: none;
+}
+.vq-bot-btn > .vq-face { position: relative; }
+
+/* Floating mini robot: when the big one scrolls out of view (or is clipped), it docks here. */
+.vq-bot-mini {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(var(--desk-dock-zone, 88px) + 12px);
+  z-index: 85;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--desk-widget, var(--color-bg-surface)) 92%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 10px 30px -12px var(--desk-shade, var(--color-border-default)), inset 0 0 0 1px var(--desk-hairline, var(--color-border-default));
+}
+.vq-desk[data-phone='true'] .vq-bot-mini { left: auto; right: 16px; width: 48px; height: 48px; }
+
+
+/* Presence pill (tray / near the orb) */
+.vq-presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(520px, 100%);
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: inherit;
+  background: color-mix(in srgb, var(--vqt-accent, var(--mantine-color-primary-6)) 10%, transparent);
+}
+.vq-presence__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vq-presence[data-mood='alert'] { background: color-mix(in srgb, var(--mantine-color-warning-4) 18%, transparent); }
+
+/* Away summary + nudge cards under the greeting. Own class: a bare .vq-card here leaked into every
+   AI Agent page card (assistant.css uses .vq-card too) and squeezed them into a 560px row. */
+.vq-card--life {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 560px;
+  margin: 8px auto 0;
+  padding: 10px 12px;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 14px;
+  background: color-mix(in srgb, var(--color-bg-surface) 80%, transparent);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.vq-card__body { flex: 1; min-width: 0; }
+.vq-card__title { font-weight: 600; margin-bottom: 2px; }
+.vq-card__actions { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.vq-card__x { margin-left: auto; opacity: 0.6; background: none; border: 0; cursor: pointer; color: inherit; }
+.vq-card__x:hover { opacity: 1; }
+
+/* Live action cards (what, for whom, undo) */
+.vq-acts { position: fixed; right: 20px; bottom: calc(var(--desk-dock-zone, 88px) + 12px); display: flex; flex-direction: column; gap: 8px; z-index: var(--vq-z-agent-acts, 90); pointer-events: none; }
+.vq-act {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 360px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  font-size: 13px;
+  background: var(--color-bg-surface);
+  box-shadow: 0 8px 28px -12px var(--color-border-default), inset 0 0 0 1px var(--color-border-default);
+}
+.vq-act__text { flex: 1; min-width: 0; }
+.vq-act__who { opacity: 0.7; font-size: 12px; }
+.vq-act[data-kind='error'] { box-shadow: 0 8px 28px -12px var(--color-border-default), inset 0 0 0 1px var(--mantine-color-warning-4); }
+
+/* Push to talk: the live transcript under the composer */
+.vq-ptt { margin: 6px auto 0; max-width: 560px; font-size: 14px; opacity: 0.85; text-align: center; min-height: 20px; }
+.vq-ptt[data-on] { opacity: 1; }
+
+/* An AI employee's face inside its dock disc (the disc keeps its own colour and ring) */
+.vq-de-face__disc--live { display: grid; place-items: center; }
+.vq-de-face__disc--live .vq-face { width: 100%; height: 100%; }
+
+/* The face next to an AI employee message (EmployeeThread) */
+.vq-emp-msg__face { display: inline-flex; margin-bottom: 2px; }
+
+/* Inside an AI employee's coloured dock disc: the ramp's lightest step, so the face reads. */
+.vq-desk .vq-de-face__disc--live .vq-face,
+.vq-de-face__disc--live .vq-face { --face-ink: var(--face-ramp-0); }
+
+/* Laptop widths: the tray and the dock share one line, so the pill keeps only Veda's face (the
+   line stays in its tooltip / aria-label); the dock never runs off the screen. */
+@media (max-width: 1365px) {
+  .vq-desk:not([data-phone='true']) .vq-presence__text { display: none; }
+  /* …but above Veda's input there is room: keep the line, else the pill is an empty strip. */
+  .vq-desk .vq-agent2 .vq-presence__text { display: inline; }
+}

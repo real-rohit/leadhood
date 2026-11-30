@@ -1,0 +1,31 @@
+/** Screen text for photos in blog posts (G10.1). Every key starts with `webBlogPhoto.`. */
+import { m } from './m';
+
+export const MESSAGES = m({
+  'webBlogPhoto.upload': { english: "Upload from computer or phone", hinglish: "Computer ya phone se upload karein", hindi: "कंप्यूटर या फ़ोन से अपलोड करें" },
+  'webBlogPhoto.uploadCover': { english: "Upload a cover photo", hinglish: "Cover photo upload karein", hindi: "कवर फ़ोटो अपलोड करें" },
+  'webBlogPhoto.dropHint': { english: "You can also drag photos into the text, or paste them. They are saved to your photo library.", hinglish: "Photos ko text mein drag ya paste bhi kar sakte hain. Ye aapki photo library mein save ho jaati hain.", hindi: "फ़ोटो को टेक्स्ट में खींचकर या पेस्ट करके भी डाल सकते हैं। ये आपकी फ़ोटो लाइब्रेरी में सेव हो जाती हैं।" },
+  'webBlogPhoto.uploading': { english: "Uploading {name}…", hinglish: "{name} upload ho rahi hai…", hindi: "{name} अपलोड हो रही है…" },
+  'webBlogPhoto.uploaded': { english: "Photo added and saved to your library.", hinglish: "Photo jud gayi aur library mein save ho gayi.", hindi: "फ़ोटो जुड़ गई और लाइब्रेरी में सेव हो गई।" },
+  'webBlogPhoto.details': { english: "Photo details", hinglish: "Photo details", hindi: "फ़ोटो की जानकारी" },
+  'webBlogPhoto.altMissing': { english: "Add alt text: Google and screen readers need it", hinglish: "Alt text likhein: Google aur screen readers ko chahiye", hindi: "Alt टेक्स्ट लिखें: Google और स्क्रीन रीडर को चाहिए" },
+  'webBlogPhoto.alt': { english: "Alt text", hinglish: "Alt text", hindi: "Alt टेक्स्ट" },
+  'webBlogPhoto.altHelp': { english: "What the photo shows, in a few words. Use your main search words if they fit naturally.", hinglish: "Photo mein kya dikhta hai, kuch shabdon mein. Main search words fit hon to daalein.", hindi: "फ़ोटो में क्या दिखता है, कुछ शब्दों में। मुख्य खोज शब्द सहज रूप से आएं तो डालें।" },
+  'webBlogPhoto.title': { english: "Title", hinglish: "Title", hindi: "शीर्षक" },
+  'webBlogPhoto.caption': { english: "Caption", hinglish: "Caption", hindi: "कैप्शन" },
+  'webBlogPhoto.captionHelp': { english: "Shown under the photo.", hinglish: "Photo ke neeche dikhta hai.", hindi: "फ़ोटो के नीचे दिखता है।" },
+  'webBlogPhoto.description': { english: "Description", hinglish: "Description", hindi: "विवरण" },
+  'webBlogPhoto.descriptionHelp': { english: "Kept with the photo in your WordPress media library.", hinglish: "WordPress media library mein photo ke saath rehta hai.", hindi: "WordPress मीडिया लाइब्रेरी में फ़ोटो के साथ रहता है।" },
+  'webBlogPhoto.size': { english: "Size", hinglish: "Size", hindi: "आकार" },
+  'webBlogPhoto.sizeNormal': { english: "Normal", hinglish: "Normal", hindi: "सामान्य" },
+  'webBlogPhoto.sizeWide': { english: "Wide", hinglish: "Wide", hindi: "चौड़ा" },
+  'webBlogPhoto.sizeFull': { english: "Full width", hinglish: "Full width", hindi: "पूरी चौड़ाई" },
+  'webBlogPhoto.align': { english: "Position", hinglish: "Position", hindi: "जगह" },
+  'webBlogPhoto.alignLeft': { english: "Left", hinglish: "Left", hindi: "बाएं" },
+  'webBlogPhoto.alignCenter': { english: "Centre", hinglish: "Centre", hindi: "बीच में" },
+  'webBlogPhoto.alignRight': { english: "Right", hinglish: "Right", hindi: "दाएं" },
+  'webBlogPhoto.coverAlt': { english: "Cover alt text", hinglish: "Cover alt text", hindi: "कवर Alt टेक्स्ट" },
+  'webBlogPhoto.coverBroken': { english: "This photo can't be loaded. Pick or upload another one.", hinglish: "Ye photo load nahi ho rahi. Doosri chunein ya upload karein.", hindi: "यह फ़ोटो लोड नहीं हो रही। दूसरी चुनें या अपलोड करें।" },
+  'webBlogPhoto.sentPhotos': { english: "{n} photo(s) added to your WordPress media library.", hinglish: "{n} photo WordPress media library mein jud gayi.", hindi: "{n} फ़ोटो WordPress मीडिया लाइब्रेरी में जुड़ गईं।" },
+  'webBlogPhoto.sentPhotosFeatured': { english: "{n} photo(s) added to your website's media library, with the cover as the featured image.", hinglish: "{n} photo website ki media library mein jud gayi, cover featured image bani.", hindi: "{n} फ़ोटो वेबसाइट की मीडिया लाइब्रेरी में जुड़ गईं, कवर फ़ीचर्ड इमेज बनी।" },
+});

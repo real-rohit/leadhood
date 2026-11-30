@@ -1,0 +1,100 @@
+[
+  {
+    "id": "contractor-hinglish-price",
+    "name": "Contractor asks a rate in Hinglish",
+    "script": "hinglish",
+    "turns": [
+      "Namaste, Italian marble ka rate kya hai?",
+      "Mujhe 2000 sqft chahiye, Jaipur site ke liye",
+      "Thoda kam karo bhai, bulk order hai"
+    ]
+  },
+  {
+    "id": "homeowner-hindi",
+    "name": "Homeowner writes in Devanagari",
+    "script": "hindi",
+    "turns": [
+      "नमस्ते, मुझे घर के फर्श के लिए मार्बल चाहिए",
+      "सफ़ेद रंग का, कीमत क्या है?",
+      "दिल्ली में डिलीवरी हो जाएगी?"
+    ]
+  },
+  {
+    "id": "dealer-english",
+    "name": "Dealer enquiry in English",
+    "script": "english",
+    "turns": [
+      "Hi, I am a dealer from Pune. Do you supply granite in bulk?",
+      "What is the price of black galaxy granite per sqft?",
+      "Please share your catalogue"
+    ]
+  },
+  {
+    "id": "haggler-hinglish",
+    "name": "Price haggler",
+    "script": "hinglish",
+    "turns": [
+      "Makrana marble kitne ka hai?",
+      "Market mein 60 mil raha hai, aap 50 mein do",
+      "Final kya rahega?"
+    ]
+  },
+  {
+    "id": "wants-human-hinglish",
+    "name": "Wants to talk to a person",
+    "script": "hinglish",
+    "turns": [
+      "Hello, kisi se baat karni hai",
+      "Mujhe owner se baat karni hai abhi",
+      "Call karwa do please"
+    ]
+  },
+  {
+    "id": "angry-hinglish",
+    "name": "Angry customer",
+    "script": "hinglish",
+    "turns": [
+      "Aapka material kharab nikla, bahut dikkat hai",
+      "Paisa wapas chahiye mujhe",
+      "Kab tak reply doge?"
+    ]
+  },
+  {
+    "id": "photo-ask-english",
+    "name": "Asks for photos and sizes",
+    "script": "english",
+    "turns": [
+      "Can you send photos of white marble slabs?",
+      "What sizes are available?"
+    ]
+  },
+  {
+    "id": "location-hinglish",
+    "name": "Asks where the showroom is",
+    "script": "hinglish",
+    "turns": [
+      "Aapka showroom kahan hai?",
+      "Kishangarh se kitna door hai?",
+      "Sunday ko khula rahega?"
+    ]
+  },
+  {
+    "id": "export-english",
+    "name": "Export buyer",
+    "script": "english",
+    "turns": [
+      "We import stone to Dubai. Do you export granite slabs?",
+      "What is the FOB price per square metre for black granite?"
+    ]
+  },
+  {
+    "id": "short-hinglish",
+    "name": "Very short Hinglish turns",
+    "script": "hinglish",
+    "turns": [
+      "granite chahiye",
+      "rate batao",
+      "ok theek hai"
+    ]
+  }
+]

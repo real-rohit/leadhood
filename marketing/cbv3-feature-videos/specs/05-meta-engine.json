@@ -1,0 +1,276 @@
+{
+ "n": 5,
+ "scenes": {
+  "s00": {
+   "type": "title"
+  },
+  "s01": {
+   "type": "screen",
+   "heading": "Settings → Meta Ads → Conversions API",
+   "shots": [
+    {
+     "shot": "v5/01-capi-sales-matching.png",
+     "route": "/dashboard/settings/meta-ads",
+     "focus": [
+      {
+       "box": [
+        740,
+        72,
+        787,
+        825
+       ],
+       "label": "Each sale sent as a Purchase"
+      }
+     ]
+    }
+   ]
+  },
+  "s02": {
+   "type": "stats",
+   "kicker": "Dry run, last 90 days",
+   "heading": "Why sale values were missing",
+   "items": [
+    {
+     "label": "Sales with an amount",
+     "after": "1",
+     "note": "of 209 sales",
+     "tone": 1,
+     "good": false
+    },
+    {
+     "label": "Click-to-WhatsApp chats without a click id",
+     "after": "333",
+     "note": "of 498 (Meta sent none)",
+     "tone": 1,
+     "good": false
+    },
+    {
+     "label": "Sales with no lead at all",
+     "after": "87",
+     "note": "of 209",
+     "tone": 1,
+     "good": false
+    }
+   ],
+   "foot": "The sales ledger and amount capture fix the source. Meta's 7-day rule is respected: late outcomes are counted, never sent."
+  },
+  "s03": {
+   "type": "screen",
+   "heading": "Signal health · What Meta knows",
+   "shots": [
+    {
+     "shot": "v5/02-signal-health.png",
+     "route": "/dashboard/settings/meta-ads",
+     "focus": [
+      {
+       "box": [
+        744,
+        153,
+        780,
+        384
+       ],
+       "label": "Signal health"
+      }
+     ]
+    },
+    {
+     "shot": "v5/12-lead-what-meta-knows.png",
+     "route": "/dashboard/leads/…",
+     "focus": [
+      {
+       "box": [
+        1300,
+        0,
+        620,
+        400
+       ],
+       "label": "What Meta knows"
+      }
+     ]
+    }
+   ]
+  },
+  "s04": {
+   "type": "screen",
+   "heading": "Campaign wizard → Goal",
+   "shots": [
+    {
+     "shot": "v5/10-wizard-goal-step.png",
+     "route": "/dashboard/meta-ads",
+     "focus": [
+      {
+       "box": [
+        575,
+        175,
+        770,
+        350
+       ],
+       "label": "Stage picker, recommended stage"
+      }
+     ]
+    },
+    {
+     "shot": "v5/11-wizard-readiness.png",
+     "route": "/dashboard/meta-ads",
+     "focus": [
+      {
+       "box": [
+        585,
+        485,
+        750,
+        225
+       ],
+       "label": "Readiness checklist"
+      }
+     ]
+    }
+   ]
+  },
+  "s05": {
+   "type": "screen",
+   "heading": "Ads manager → Move to better goals",
+   "shots": [
+    {
+     "shot": "v5/09-move-to-better-goals.png",
+     "route": "/dashboard/meta-ads",
+     "focus": [
+      {
+       "box": [
+        472,
+        90,
+        1246,
+        550
+       ],
+       "label": "Move to better goals"
+      }
+     ]
+    }
+   ]
+  },
+  "s06": {
+   "type": "screen",
+   "heading": "Settings → Meta Ads → Meta audiences",
+   "shots": [
+    {
+     "shot": "v5/05-meta-audiences.png",
+     "route": "/dashboard/settings/meta-ads",
+     "focus": [
+      {
+       "box": [
+        744,
+        201,
+        780,
+        605
+       ],
+       "label": "Audiences from real buyers"
+      }
+     ]
+    }
+   ]
+  },
+  "s07": {
+   "type": "screen",
+   "heading": "Meta Ads → What your ads teach us",
+   "shots": [
+    {
+     "shot": "v5/06-ads-teach-report.png",
+     "route": "/dashboard/meta-ads",
+     "focus": [
+      {
+       "box": [
+        472,
+        317,
+        1246,
+        182
+       ],
+       "label": "What went with qualified leads"
+      }
+     ]
+    },
+    {
+     "shot": "v5/07-ads-teach-creatives.png",
+     "route": "/dashboard/meta-ads",
+     "focus": [
+      {
+       "box": [
+        472,
+        259,
+        1246,
+        422
+       ],
+       "label": "Tags and results per ad"
+      }
+     ]
+    },
+    {
+     "shot": "v5/08-ads-teach-proposals.png",
+     "route": "/dashboard/meta-ads",
+     "focus": [
+      {
+       "box": [
+        472,
+        254,
+        1246,
+        278
+       ],
+       "label": "New ad ideas from sales"
+      }
+     ]
+    }
+   ]
+  },
+  "s08": {
+   "type": "screen",
+   "heading": "Settings → Meta Ads → Meta pixel on your pages",
+   "shots": [
+    {
+     "shot": "v5/04-pixel-card.png",
+     "route": "/dashboard/settings/meta-ads",
+     "focus": [
+      {
+       "box": [
+        744,
+        201,
+        780,
+        643
+       ],
+       "label": "Consent first"
+      }
+     ]
+    },
+    {
+     "shot": "v5/03-pixel-health.png",
+     "route": "/dashboard/settings/meta-ads",
+     "focus": [
+      {
+       "box": [
+        744,
+        91,
+        780,
+        403
+       ],
+       "label": "Counted once"
+      }
+     ]
+    }
+   ]
+  },
+  "s09": {
+   "type": "diagram",
+   "kicker": "Still being built",
+   "heading": "M4: the daily engine loop",
+   "html": "<div id='q1' class='box gold rv' data-at='0.0' style='left:0;top:0;width:1640px;height:160px'><b>Not built yet: the daily loop and its page</b><p>Reads results every day, proposes or applies budget moves, reports each change.</p></div><div id='q2' class='small rv' data-at='0.35' style='position:absolute;left:0;top:210px'>SAFETY CAPS SET BY THE PLANNER UNTIL THE OWNER SETS OTHERS</div><div id='q3' class='box rv' data-at='0.40' style='left:0;top:250px;width:390px;height:200px'><b>1 change</b><p>per ad set per day</p></div><div id='q4' class='box rv' data-at='0.48' style='left:416px;top:250px;width:390px;height:200px'><b>Max 20%</b><p>up or down per change</p></div><div id='q5' class='box rv' data-at='0.56' style='left:832px;top:250px;width:390px;height:200px'><b>Owner's ceiling</b><p>total daily budget never above it</p></div><div id='q6' class='box rv' data-at='0.64' style='left:1248px;top:250px;width:392px;height:200px'><b>Undo</b><p>every change reported to the owner</p></div>"
+  },
+  "s10": {
+   "type": "recap",
+   "heading": "Meta engine, so far",
+   "lines": [
+    "Sales sent as Purchase events, with their value",
+    "Campaign goals aimed at buyers, with a readiness check",
+    "Audiences built from real buyers, hashed",
+    "Creative learning and a consent-based pixel"
+   ],
+   "status": "Off behind flags. Nothing has been sent to Meta yet. The daily engine loop (M4) is still being built."
+  }
+ }
+}

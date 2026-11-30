@@ -1,0 +1,128 @@
+[
+ {
+  "id": "s00",
+  "shot": null,
+  "title": "Naye customer ka onboarding",
+  "sub": "AI Agent ke saath, 10 minute mein",
+  "say": "Namaste! Is video mein dekhenge ki naye customer ka VentaIQ setup AI Agent ke saath kaise karwana hai. Shuru se end tak, step by step.",
+  "voiceSec": 9.49,
+  "verified": true
+ },
+ {
+  "id": "s01",
+  "shot": "01-signup",
+  "title": "Step 1: Account banao",
+  "sub": "Naam, email, WhatsApp number, password, business ka naam",
+  "say": "Sabse pehle customer ka account banao. Naam, email, WhatsApp number, password, aur business ka naam bharo, phir Create workspace dabao.",
+  "voiceSec": 10.05,
+  "verified": true
+ },
+ {
+  "id": "s02",
+  "shot": "02-agent-whatsapp-question",
+  "title": "Step 2: Agent khud shuru karta hai",
+  "sub": "Pehla sawaal: kaunsa WhatsApp?",
+  "say": "Account bante hi AI Agent khul jaata hai aur setup khud shuru kar deta hai. Pehla sawaal: customer ka WhatsApp official hai ya unofficial?",
+  "voiceSec": 8.93,
+  "verified": true
+ },
+ {
+  "id": "s03",
+  "shot": "03-number-name",
+  "title": "Unofficial number",
+  "sub": "Number ka naam chuno",
+  "say": "Unofficial chuna, toh agent number ka ek naam poochta hai. Business ka naam wala button daba do.",
+  "voiceSec": 5.73,
+  "verified": false
+ },
+ {
+  "id": "s04",
+  "shot": "04-qr-card",
+  "title": "QR chat mein hi aata hai",
+  "sub": "WhatsApp → Linked devices → Link a device → Scan",
+  "say": "Ab chat mein hi QR code aa jaata hai. Customer ke phone pe WhatsApp kholo, Linked devices, Link a device, aur yeh code scan karo.",
+  "voiceSec": 7.84,
+  "verified": true
+ },
+ {
+  "id": "s05",
+  "shot": "05-pairing",
+  "title": "Usi phone se setup?",
+  "sub": "Use phone number instead → code daalo",
+  "say": "Agar customer usi phone se setup kar raha hai, toh QR scan nahi hoga. Use phone number instead dabao, number daalo, aur jo code aaye woh WhatsApp mein daal do.",
+  "voiceSec": 10.04,
+  "verified": true
+ },
+ {
+  "id": "s06",
+  "shot": "06-doubletick-form",
+  "title": "Official number: DoubleTick",
+  "sub": "API key sirf is form mein — chat mein kabhi nahi",
+  "say": "Agar number official hai, DoubleTick pe, toh chat mein ek form aata hai. API key aur number isi form mein bharo. API key kabhi chat mein mat likhna.",
+  "voiceSec": 9.57,
+  "verified": true
+ },
+ {
+  "id": "s07",
+  "shot": "07-connected",
+  "title": "Connected!",
+  "sub": "Card khud agent ko bata deta hai",
+  "say": "Connect hote hi card khud agent ko bata deta hai, aur agent agla step shuru kar deta hai. Aapko kuch alag se nahi bolna.",
+  "voiceSec": 7.56,
+  "verified": true
+ },
+ {
+  "id": "s08",
+  "shot": "08-business-saved",
+  "title": "Step 3: Business ki details",
+  "sub": "Kya bechte ho, kahan ho, customer kaun hain, rate",
+  "say": "Ab business ki details ek hi message mein bol do: kya bechte ho, kis shehar mein ho, customer kaun hain, aur rate range. Agent khud save kar leta hai.",
+  "voiceSec": 8.65,
+  "verified": true
+ },
+ {
+  "id": "s09",
+  "shot": "09-salesperson-saved",
+  "title": "Step 4: AI salesperson",
+  "sub": "Naam, bhasha, timing, kya promise na kare",
+  "say": "Phir AI salesperson set karo: WhatsApp pe uska naam, bhasha, kaam ka time, aur kya promise nahi karna, jaise final price ya discount.",
+  "voiceSec": 10.41,
+  "verified": true
+ },
+ {
+  "id": "s10",
+  "shot": "10-products-saved",
+  "title": "Step 5: Products",
+  "sub": "Category, naam, size, rate — ek saath",
+  "say": "Ab products. Categories aur products rate ke saath ek saath likh do. Price list ki photo bhi bhej sakte ho, agent padh lega.",
+  "voiceSec": 7.36,
+  "verified": true
+ },
+ {
+  "id": "s11",
+  "shot": "11-followups",
+  "title": "Step 6: Pipeline aur follow-ups",
+  "sub": "Agent suggest karta hai — aap haan ya badlo",
+  "say": "Pipeline aur follow-ups agent khud suggest karta hai. Jo number woh andaaze se de, uspe haan bolo, ya sahi number bata do.",
+  "voiceSec": 7.53,
+  "verified": true
+ },
+ {
+  "id": "s12",
+  "shot": "13-finished",
+  "title": "Step 7: Finish",
+  "sub": "Kya set hua, kya baaki — sab saaf",
+  "say": "End mein bolo, setup finish karo. Agent batata hai kya set ho gaya, aur kya baad mein karna hai.",
+  "voiceSec": 6.57,
+  "verified": true
+ },
+ {
+  "id": "s13",
+  "shot": null,
+  "title": "Yaad rakhein",
+  "sub": "",
+  "say": "Teen baatein yaad rakhein. API key kabhi chat mein nahi. Har jawab chhota aur saaf rakho. Aur onboarding ke dauran AI ka koi bill nahi lagta. Bas, setup ready!",
+  "voiceSec": 11.41,
+  "verified": true
+ }
+]

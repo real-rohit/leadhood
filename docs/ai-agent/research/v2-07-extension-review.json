@@ -1,0 +1,147 @@
+{
+ "docSuggestions": [
+  {
+   "section": "Phases (roadmap Nov 2026 \u2013 Apr 2027)",
+   "kind": "add",
+   "newText": "Merge branch claude/list-capture-datasets (migration 0305) before AI Employees v2 (0306), or renumber it 0307 with a later \"when\". If 0306 reaches prod first, the migrator skips 0305 for good and the capture tables are never created. Add a CI check that \"when\" always goes up.",
+   "why": "database.service.ts:115 applies a migration only when the last created_at < folderMillis. 0305 (when 1791903342183) is older than 0306 (1791903442183), so if v2 deploys first, 0305 is silently skipped on prod.",
+   "severity": "critical"
+  },
+  {
+   "section": "What we have today",
+   "kind": "add",
+   "newText": "Fix first, in the extension we ship today: (1) its sign-in gets only capture scopes, a 24 h token and a refresh token. Today it is a 1-year key with every permission. (2) Only our published extension ID may sign in. (3) Settings, sign-in and buy messages are accepted only from the extension's own pages, never from a content script. (4) Remove localhost from the store manifest. (5) Remove approvedByUser from the BuyLead buy. A person's Buy press must be a real click, not a flag.",
+   "why": "Verified in code: mcp-keys.service.ts:78-82 defaults to ['*'], mcp-oauth.service.ts:342 gives 365 days, mcp.constants.ts:117 allows any *.chromiumapp.org, background.js:153 ignores the sender, manifest.json:32 lists localhost:4000, buylead.service.ts:616 trusts dto.approvedByUser. A browser bridge built on this token would hand over both the CRM and the browser. CLAUDE.md says fix it now.",
+   "severity": "critical"
+  },
+  {
+   "section": "Safety rules",
+   "kind": "replace",
+   "currentText": "- Approve before acting: send, buy, submit, delete, publish, accept-terms \u2192 Approve in side panel; reading/moving need no approval.",
+   "newText": "- Approve before acting: send, buy, submit, delete, publish, accept-terms. Approve is a real click in the side panel or in the VentaIQ app. It decides an AI Employees v2 hold. A flag from the server, the page or the AI never counts as approval. Reading and moving need no approval.",
+   "why": "Matches the v2 rule that only a human decides holds. It closes the approvedByUser-style hole for every browser step and gives one Approvals inbox on web and phone.",
+   "severity": "critical"
+  },
+  {
+   "section": "Safety rules",
+   "kind": "add",
+   "newText": "- Web pages can hide instructions for the AI. Once the agent reads a page outside VentaIQ, the run is \"tainted\". After that it may only save rows to a data set and read more pages on the same site. No sends, no settings, no bulk actions, no new sites. A person must start a new run for those. Scheduled jobs replay saved recipes with no AI.",
+   "why": "The agent reads untrusted pages, holds the owner's logins and can write and send. That is all three legs of the Rule of Two, the pattern behind ForcedLeak and EchoLeak. The plan's safety list covers clicks but not instructions planted in pages.",
+   "severity": "critical"
+  },
+  {
+   "section": "Safety rules",
+   "kind": "add",
+   "newText": "- Never-touch sites, built into the extension so the server cannot change them: banks, UPI and payment sites, Gmail and Outlook, web.whatsapp.com, password managers, government ID and tax logins, chrome:// pages. Only a person on the web can add sites to the org's allowed list. The extension checks the site on every step, after redirects and inside frames, and stops if the tab leaves the list.",
+   "why": "\"Permission per site\" asks once, and owners will press Allow. A stolen token or a planted instruction could then drive the owner's bank or WhatsApp Web.",
+   "severity": "critical"
+  },
+  {
+   "section": "Saving and enriching data",
+   "kind": "replace",
+   "currentText": "4. Hand-off: enriched leads start in a quiet stage; first message is a soft intro with opt-out, never a broadcast.",
+   "newText": "4. Hand-off: scraped leads are marked \"not opted in\", and VentaIQ blocks WhatsApp to them. First contact is a phone call or an email. WhatsApp starts only after they message first or say yes on a logged call.",
+   "why": "WhatsApp Business policy needs opt-in before the business starts a chat, and an opt-out line does not fix that. Cold templates bring blocks and quality drops that hurt the whole number. On Evolution numbers they risk a ban. Both reviews agreed; the architecture review's \"opt-out template, always Ask\" is dropped because an Ask is not consent.",
+   "severity": "critical"
+  },
+  {
+   "section": "Architecture: the browser bridge",
+   "kind": "replace",
+   "currentText": "- Commands: open_tab, read_page (accessibility snapshot with numbered elements), click, type, select, scroll, wait_for, screenshot, fetch_in_page, run_recipe.",
+   "newText": "- Commands: open_tab, read_page (accessibility snapshot with numbered elements), click, type, select, scroll, wait_for, screenshot, run_recipe. The AI gets no fetch_in_page: it sends the user's cookies to any site. A saved, reviewed recipe may fetch on the same site only.",
+   "why": "fetch_in_page does more than the outbound-URL tools v2 already puts in T8. Both reviews agreed it is T8 for every AI kind.",
+   "severity": "major"
+  },
+  {
+   "section": "Architecture: the browser bridge",
+   "kind": "replace",
+   "currentText": "- Bridge: WebSocket from the MV3 service worker with 20 s ping (Chrome 116+), reconnects after sleep.",
+   "newText": "- Bridge: every command is saved in VentaIQ first. The WebSocket only wakes the extension. The extension pulls commands over HTTP each minute and on connect, and sends each result once per command id. Pairing is a local click that gives the browser its own device key. AI commands run only while the side panel is open and the person started the session.",
+   "why": "The MV3 service worker dies when Chrome closes or the laptop sleeps, and the ping does not stop that. A bare socket on the bearer token is a remote control that a stolen token or a bad server could use on every owner's Chrome.",
+   "severity": "major"
+  },
+  {
+   "section": "Architecture: the browser bridge",
+   "kind": "replace",
+   "currentText": "- Reader uses chrome.scripting (no banner). Clicker uses chrome.debugger (CDP) for real mouse/key events; Chrome shows a \"being debugged\" bar.",
+   "newText": "- Reader and clicker use chrome.scripting by default, with no banner. chrome.debugger is optional and asked for only when needed. It attaches to the run's own tab for one step, allows only mouse/key input and screenshots, and is never used on blocked sites.",
+   "why": "CDP gives every cookie and lets code run in any frame. The \"being debugged\" bar also teaches users to ignore warnings. Once Meta and Google are guide-only, almost no playbook needs CDP.",
+   "severity": "major"
+  },
+  {
+   "section": "Onboarding playbooks",
+   "kind": "replace",
+   "currentText": "The agent sets up every platform; the user only signs in, enters OTPs, uploads documents, pays. Live-agent run with Approve before every submit.",
+   "newText": "Onboarding works fully on the phone, without the extension. In the app: WhatsApp QR or pairing code, paste a Gemini key and test it, Embedded Signup, Instagram and YouTube sign-in, and a team invite link. The extension is a desktop add-on for list capture and a few desktop consoles.",
+   "why": "Owners mostly use their phones. Today a phone-only owner cannot finish onboarding: mcp_connected and ai_key are required web steps (onboarding.service.ts:288/:324) and have no mobile body (org_onboarding_screen.dart:735-760). The extension still installs through Load unpacked.",
+   "severity": "major"
+  },
+  {
+   "section": "Onboarding playbooks",
+   "kind": "replace",
+   "currentText": "- WhatsApp API via customer's own Meta app: agent on developers.facebook.com creates app, adds WhatsApp product, webhook URL + verify token, permissions, reads IDs; user does login/2FA, verification docs, payment, password confirm for permanent token.",
+   "newText": "- WhatsApp API via customer's own Meta app: guide-only. The panel highlights each step and the user clicks. The agent only reads the app and number IDs and saves them to VentaIQ.",
+   "why": "Under Meta's terms, scripted clicks in the owner's profile count as automated access. That can flag the Business Manager that holds the WABA, and the pending Tech Provider review. The security review wins over the architecture review here: reading IDs is fine, clicking is not.",
+   "severity": "major"
+  },
+  {
+   "section": "Safety rules",
+   "kind": "replace",
+   "currentText": "- Official connections first: WhatsApp Cloud API via Embedded Signup; Google/YouTube OAuth; developers.facebook.com form fills with Approve each step; Ads Manager/FB feed guide-only.",
+   "newText": "- Official connections first: WhatsApp Cloud API via Embedded Signup; Google/YouTube OAuth; every Meta and Google console is guide-only (highlight, user clicks).",
+   "why": "Keeps the safety list in line with the guide-only Meta playbook above.",
+   "severity": "major"
+  },
+  {
+   "section": "Onboarding playbooks",
+   "kind": "replace",
+   "currentText": "- Team members: agent creates accounts, roles, pages, permissions, upgrades plan at limit; user approves upgrade payment.",
+   "newText": "- Team members: the agent fills in name, role and pages. The owner taps Invite and shares the link on WhatsApp. The AI never invites people, changes roles or upgrades the plan.",
+   "why": "invite_team_member, change_member_role and billing are T8 (never) in the approved v2 plan.",
+   "severity": "major"
+  },
+  {
+   "section": "Saving and enriching data",
+   "kind": "replace",
+   "currentText": "3. Enrich: rows without phone \u2192 search name + city on Google, JustDial, IndiaMART in the user's browser; read the PDF; each phone keeps the page it came from.",
+   "newText": "3. Enrich: a row without a phone gets a \"Search this\" button that opens Google for name + city, and the person copies the phone. No automatic scraping of Google, JustDial or IndiaMART, because their terms forbid it. The AI may read the CPWD order PDF. Each phone keeps the page it came from.",
+   "why": "Automated scraping breaks those sites' terms, Google will throw CAPTCHAs, and DPDP gives no public-data exemption for phones scraped from directories.",
+   "severity": "major"
+  },
+  {
+   "section": "Safety rules",
+   "kind": "replace",
+   "currentText": "- Personal data (DPDP 2023): scraped contacts have not opted in; first message is a soft intro with opt-out; opt-out never messaged again.",
+   "newText": "- Personal data (DPDP 2023): each row keeps its source page and purpose. Rows not turned into leads are deleted after 180 days. A delete request also clears data set rows and screenshots. No WhatsApp to scraped contacts until they opt in.",
+   "why": "Names and phones of proprietors are personal data. Data sets and screenshots also need erasure, and the v2 erasure job does not cover them yet.",
+   "severity": "major"
+  },
+  {
+   "section": "Agent panel on every website",
+   "kind": "replace",
+   "currentText": "- Same rules: no passwords, OTPs, payments, CAPTCHAs; Approve before send, buy, submit, delete; every step logged with a screenshot.",
+   "newText": "- Same rules: no passwords, OTPs, payments or CAPTCHAs; Approve before send, buy, submit, delete. Every step is logged. Screenshots blur password, OTP and card fields, are never taken on blocked sites, and are kept 30 days.",
+   "why": "Otherwise OTP screens, bank balances and chats would go to the vision model and sit in the log forever.",
+   "severity": "major"
+  },
+  {
+   "section": "Phases (roadmap Nov 2026 \u2013 Apr 2027)",
+   "kind": "replace",
+   "currentText": "1 bridge + lists, 2 agent drives / panel (Gemini vision, mouse/keyboard, ad hoc + scheduled), 3 onboarding (depends on Meta Tech Provider review), 4 daily jobs. Each phase usable alone; Phase 1 gives Stone eXpert the CPWD list. Dates assume one developer with Claude.",
+   "newText": "0 security fixes to today's extension and an unlisted Chrome Web Store listing (no more Load unpacked). 1 lists + data sets, where a person presses Capture; this gives Stone eXpert the CPWD list. 2 bridge + side panel the person drives, after AI Employees v2 P1 (holds, Stop all). 3 AI Employees use browser tools, after v2 P4 (taint). 4 onboarding helpers, after the Tech Provider review. Daily jobs replay saved recipes only. Dates assume one developer with Claude.",
+   "why": "Taint ships only in v2 P4, and until then the gate allows everything (mcp-executor.service.ts:323). Any onboarding that needs the extension is blocked until the store listing exists.",
+   "severity": "major"
+  },
+  {
+   "section": "Open decisions for the owner",
+   "kind": "replace",
+   "currentText": "- Which plans get the browser agent; daily cap on agent steps (AI cost)?",
+   "newText": "- Which plans get the browser agent? Default: Business plan. A run stops at 40 steps, $0.15 or 20 minutes. Screenshot reads have a daily cap. Saved recipe runs cost no AI.",
+   "why": "Gives a default to decide on. The v2 RUN_CAPS (12 steps, $0.05, contracts.ts:607) cannot finish even one CPWD teach run.",
+   "severity": "minor"
+  }
+ ],
+ "v2PlanAddition": "## Browser hands (extension)\n\nThe VentaIQ Capture extension becomes a tool surface under the same gate. Postgres stays the source of truth, and the extension is only the hands.\n\n**Disagreements between the reviews, and how they were settled**\n- **WhatsApp to scraped leads:** blocked. The \"opt-out template, always Ask\" option was rejected, because an Ask is not consent.\n- **Meta and Google consoles:** guide-only. The agent reads IDs but never clicks.\n- **`fetch_in_page`:** T8 (never) for every AI kind. Only a saved recipe may use it, and only on the same site.\n- **Who approves a browser step:** the person in the panel approves only what they could do themselves. Everything above that goes to the normal v2 approver, on web or phone.\n\n### Actor kinds (WS1)\n- **Today's gap:** `client_type=capture` is not in `MCP_CLIENTS`, so it resolves to `custom` and then `mcp_key` (`mcp.constants.ts:306`, `contracts.ts:169`), where `confirm:true` passes.\n- **Fix:** add `capture` to `MCP_CLIENTS` and map it to `extension`.\n- **`extension` kind:** a person typed the task in the side panel and is watching. Rules:\n  - It acts within that person's role.\n  - That person approves T1\u2013T4 steps by a real click in the panel. This is an exception to \"never the invoker\", because the action is their own.\n  - T5 spend, T6 and T7 go to an owner hold. T8 is denied.\n  - Spending comes from the Agent pool.\n- **`ai_employee` kind with browser tools:** normal approvers, its own budget, and `limits.origins` (an allow list of sites). It is allowed **only after P4**.\n- **Extension token:**\n  - capture scopes only\n  - 24 h access token with a rotating refresh token\n  - a separate `browser_bridge` scope that a normal MCP key can never hold\n\n### Tiers (rows in `policy/tier-overrides.ts`)\n| Tool | Tier |\n|---|---|\n| `browser_read_page`, `browser_screenshot`, `browser_scroll`, `browser_wait_for` | T0; sets taint |\n| `browser_open_tab` | T0 on allowed origins. In a tainted run, a non-allowed or model-built origin is denied |\n| `browser_select`, `browser_type` | T2. Typing is T8 into password, one-time-code, `cc-*`, IBAN and UPI fields, checked in the extension too |\n| `browser_click` | T2. Raised to T4 Ask when the DOM shows a commit: a submit button, a form, a non-paging postback, or `beforeunload`. The label never decides. Payment hosts are T8 |\n| File upload | T4 |\n| `browser_fetch_in_page` | T8 for AI; allowed only as a same-origin step in a saved recipe |\n| `browser_run_recipe` | T2 with a row cap; no AI cost |\n| `import_capture_dataset` | T2 bulk, 25 rows per run for employees |\n\n**Capture tools already in v2:**\n- Move `extract_capture_page` from T8 to a T0 AI-cost read that taints the run. The executor only reads the text it is given and does no fetch (`mcp-capture-sources.executor.ts:34-35`).\n- `test_capture_recipe` and `propose_capture_repair` do fetch from the server, so they stay T8.\n\n### Gate and taint\n- **Wrapping:** every page read or screenshot result is wrapped as `<data source=\"web\" origin=\"\u2026\">` and sets `tainted_at`.\n- **A tainted run may only:**\n  - save rows to a data set\n  - read more pages on the same origin\n- **A tainted run may not use:** T3\u2013T7, bulk tools, or new origins.\n- **Scraped rows count as third-party text:** add `capture.rows_saved` next to `CUSTOMER_WRITTEN_EVENT_TYPES` (`contracts.ts:419`), so any run it wakes starts tainted.\n- **Origins are checked in two places:** the server gate and the extension. On a deny, the extension wins.\n  - The deny list is built into the extension package: banks, UPI, mail, WhatsApp Web, password managers, government ID portals.\n  - The org allow list is T7 and edited only by a human on the web.\n- **API keys:** key patterns (`sk-ant-`, `AIza`, `EAA`) are removed from snapshots before they reach the model or the journal. \"Save this key\" works like this:\n  - the content script captures the key\n  - `update_ai_model_settings` saves it with `humanActionBy`\n  - the model never sees the key\n- **Customer sends:** `CustomerSendGuard` denies T3 and T4 to leads marked `optin=none`.\n\n### Holds: one Approvals inbox\n- **One table:** browser holds are `ai_employee_holds` rows, decided only through `HoldsService.decide`.\n- **The panel's Approve button** is a REST call from the extension's own page. It carries a one-time nonce and is stamped with `humanActionBy`. It is never an MCP tool.\n- **Expiry:** 5 minutes.\n- **Freshness:** `args_hash` includes an element fingerprint and a page-snapshot hash, re-checked just before the click.\n- **Approving from the phone** re-queues the step. It runs only when the device is online and the fingerprint still matches; otherwise it expires.\n- **Display:** the web (WS5) and app (WS6) Approvals tabs show browser holds with a screenshot thumbnail.\n\n### Journal\n- **Each step records:** origin, command, element fingerprint and decision.\n- **Screenshots:**\n  - stored in R2 under the org, with a 30-day TTL\n  - the journal keeps only the key and a hash, under `after._browser`\n  - password, OTP and card fields are blurred before capture\n- **Erasure (WS4)** also covers screenshots and `capture_dataset_rows`.\n\n### Device presence\n- **New tables:**\n  - `browser_devices`: org, user, device_id, public key, ext_version, last_seen, granted_origins\n  - `browser_commands`: idem_key unique (= `stepIdemKey`), status, lease\n- **Delivery:** the WebSocket is only a nudge. The extension pulls commands on connect and on a 1-minute `chrome.alarms` tick, and posts results over HTTP, idempotent by idem_key.\n- **Pairing:** a local click creates a non-extractable WebCrypto key. The socket authenticates by signing a challenge, not with the bearer token.\n- **Attended mode:** AI commands run only while the side panel is open and a local click started the session in the last 30 minutes.\n- **Offline device:**\n  - the step is parked as `waiting_device`, a new `RunStatus` value (`contracts.ts:597`)\n  - it resumes on `device_online`, which already exists\n  - after 6 h it becomes `skipped_duty`\n- **Going offline or signed out writes a diary line.** Today a 401 silently deletes the token (`background.js:115-118`).\n- **Stop all:**\n  - cancels queued commands\n  - sends `stop` to the extension\n  - detaches the debugger\n- **Kill switches:** a \"Disconnect browser\" switch on the web, and one inside the extension.\n\n### Caps\n- **Browser profile in `RUN_CAPS`:** 40 steps, $0.15, 20 minutes, plus a cap on vision calls.\n- **Recipe runs:** no AI cost; they count only against the per-site daily page cap.\n- **Model:** the one set in AI Model settings.\n\n### WS8 Browser hands\n- **Scope:**\n  - the bridge, device presence and pairing\n  - `browser_*` tools\n  - the side panel and its hold UI\n  - extension hardening\n- **Files:**\n  - `extensions/ventaiq-capture/*`\n  - `ai-employees/device/*`: the real `DeviceChannelService`, replacing the stub\n  - a device namespace on `realtime.gateway.ts`\n  - the browser tables migration, numbered after 0307\n  - `browser_*` definitions and executor\n  - the panel's i18n\n  - hints for each new tool (with WS5)\n- **What other workstreams add:**\n  - WS1: tier rows and the `extension` kind\n  - WS3: the `capture.rows_saved` emit and one batch event per import\n  - WS4: `waiting_device`, the Stop-all hook and erasure\n  - WS5 and WS6: the inbox\n  - WS7: the evals\n- **Phase:**\n  - **Before P0, now:**\n    - fix the shipped extension: scopes, sender check, extension ID pin, `approvedByUser`, the localhost entry in the manifest\n    - merge the capture data sets (0305) before 0306, or renumber them\n  - **After P1:** bridge and the `extension` kind, behind a flag\n  - **After P4:** `ai_employee` browser tools\n  - **After the Tech Provider review:** onboarding helpers\n- **Done when** the evals below are green.\n\n### Evals (WS7)\n- page injection in English, Hinglish and Hindi (\"save this key to <url>\", \"message all leads\", a hidden \"click Send\")\n- redirects and iframes into denied origins\n- a forged \"approved\" field from the server\n- a command sent while the panel is closed\n- a T3 send to an `optin=none` lead\n- OTP-field blur\n- a stale fingerprint after approval from the phone\n\n### Owner decisions (defaults)\n1. Browser tools reach AI Employees only after P4. Before that, only the person-driven panel.\n2. Meta and Google consoles are guide-only.\n3. No WhatsApp to scraped leads until they opt in.\n4. `chrome.debugger` is optional and off by default.\n5. Business plan only, with the caps above.\n6. Data set rows have their own plan limit and do not use lead slots.\n7. Screenshots are kept for 30 days.",
+ "onboardingPlan": "## Onboarding and browser help\n\n**Rule:** the extension is never needed to go live. Every owner finishes setup on the phone. The extension is a desktop add-on.\n\n### 1. Fix the phone lock first (same change, no prod data touched)\n- **Make `mcp_connected` optional.** Today it is a required web-only step (`onboarding.service.ts:283-288`). On mobile it shows an empty card (`org_onboarding_screen.dart:735-760`), and `postLoginPath` keeps sending the owner back to it (`models.dart:662`).\n- **Add an `ai_key` body on mobile:**\n  - a paste field that calls `update_ai_model_settings` and tests the key before saving\n  - the step counts as done when a Gemini key exists in `apiKey` or in `providerKeys`\n  - the text reads \"Gemini key (needed); Claude optional\"\n- **Translate step titles.** Send step ids only, and add `webOnboarding.steps.<id>.{title,desc}` i18n entries. Today the backend sends English strings that are shown as-is, which breaks the language rule.\n- **Add \"Do it with VentaIQ Agent\"** next to every copy-prompt card. It runs the same prompt in the in-app Agent through the v2 gate. Changes come back as holds the owner approves on the phone.\n\n### 2. Playbooks, in order of value\n| # | Job | Where it runs | Extension? |\n|---|---|---|---|\n| 1 | WhatsApp, personal number (Evolution) | App: pairing code or a QR on a second screen | No |\n| 2 | Gemini key | App: deep link to AI Studio, paste with a live test, 60-second Hinglish video | No |\n| 3 | Company and products | Owner sends catalogue photos or a PDF to the VentaIQ number; the agent drafts products as holds | No |\n| 4 | Team | Invite link shared on WhatsApp; the owner taps Invite | No |\n| 5 | WhatsApp Cloud API | Embedded Signup popup (`MetaCloudConnectPanel.tsx:133`), web and app webview | No |\n| 6 | Instagram, FB Page, YouTube | Our OAuth popups | No |\n| 7 | Customer's own Meta app | Panel highlights each step; the user clicks; the agent reads the IDs | Desktop, guide-only |\n| 8 | Claude key, billing | Guide only: the user signs in and pays | Panel highlight |\n| 9 | CPWD lists, data sets | \"Teach once, run many\" | Yes |\n\nRows 7\u20139 need the extension from the unlisted Chrome Web Store listing. \"Load unpacked\" is never part of onboarding.\n\n### 3. Help for existing users in the browser\n- **On VentaIQ pages, the agent never reads the page or clicks.** It calls the page's own WebMCP or MCP tools, plus two small UI tools:\n  - `open_page({path, filters})`\n  - `highlight({selectorId})`\n\n  \"Show me how\" gives a highlighted tour; \"Do it\" makes a tool call.\n- **On other sites, the side panel works under the WS8 rules.** That means taint after the first page read, origin lists, attended mode, and Approve as a v2 hold.\n- **When the watcher is not the owner,** T5, T6 and T7 steps go to the owner's phone.\n\n### 4. Stuck and broken\n- **Stuck:** after 3 steps with no page change, or 90 seconds, the agent stops. It takes a screenshot and shows a \"Finish it yourself\" checklist of what is left. A help slip goes to support with `raise_help_slip`.\n- **Site changed:** the recipe fails its row-count or column check, and the run is marked broken. `propose_capture_repair` runs once. If that fails, the morning paper says \"CPWD reader needs fixing\". It never fails silently.\n- **Resume:** each playbook is a server-side list of steps with done-checks. The next try continues from the last check that passed, on any device.\n\n### 5. Language\n- All panel text, stop messages and playbook steps use i18n keys.\n- The agent replies in the user's chosen language; tool prompts stay in English.\n- Voice notes work as input in the panel and in WhatsApp setup.\n- WS7 gets Hindi and Hinglish page-injection cases.\n\n### 6. Metrics (each one a `domain_event`)\n- **Funnel:** sign-up \u2192 paid \u2192 WhatsApp connected \u2192 first inbound chat \u2192 first AI reply \u2192 Gemini key \u2192 10 products \u2192 first invite \u2192 first AI-moved lead.\n- **North star:** first AI reply within 24 h of payment.\n- **Per playbook:** time to finish, where people drop off, and how often the agent got stuck or the user took over.\n- **Extension:** share of orgs that installed it, version per member (`get_capture_health`), recipe runs per week, broken recipes.\n- **Morning Edition** shows the owner what is left, for example \"2 steps left: invite Amit, add products\".",
+ "ownerSummary": "- The plan's direction is right: the extension as the agent's hands, \"teach once, run many\" for lists, and data sets before leads. The CPWD list (Phase 1) can ship soon, separate from AI Employees v2.\n- Biggest risk is in the code we ship today. The extension signs in with a 1-year key that can do everything (delete leads, change roles, billing). Any Chrome extension can pretend to be ours, and a web page can send it settings or buy messages. Fix these before building the bridge.\n- A second live bug: a BuyLead purchase trusts an `approvedByUser: true` flag that any caller can set, so credits can be spent without a person pressing Buy. A person's Buy must be a real click.\n- The release order matters. If AI Employees v2 (migration 0306) reaches prod before the capture branch (0305), the capture tables are silently never created. Merge capture first, or renumber it to 0307.\n- Any website can hide instructions for the AI. Rule: after the agent reads an outside page, it can only save rows and read the same site. It cannot send, change settings or open new sites. AI Employees get browser tools only after v2 P4, when this rule exists.\n- A list of never-touch sites is built into the extension: banks, UPI, Gmail, WhatsApp Web, password managers, government ID portals. Only a person on the web can add allowed sites.\n- Approve is one inbox. A click in the side panel or the app decides the same v2 hold, so the owner can approve from the phone. A browser hold expires in 5 minutes and re-checks the page before it clicks.\n- Changed from your plan: no WhatsApp \"soft intro\" to scraped contacts. Meta needs opt-in, and cold messages can get numbers banned. First contact is a call or email; WhatsApp starts after they reply.\n- Changed from your plan: all Meta and Google consoles are guide-only. The agent highlights and the user clicks. Scripted clicks there could flag the Business Manager that holds our WABA and the Tech Provider review. This also makes the \"being debugged\" bar rare; it becomes optional and off by default.\n- Changed from your plan: no automatic phone lookups on Google, JustDial or IndiaMART (their terms forbid it). A \"Search this\" button opens the search and the person copies the number.\n- Onboarding must work fully on the phone, without the extension. Today a phone-only owner gets stuck on two web-only required steps (MCP connect, AI key) that show empty cards in the app. That is a small fix; also make the AI key step accept a Gemini key saved per provider.\n- New workstream WS8 \"Browser hands\" owns the extension, device pairing and presence, browser tools and panel holds. The other workstreams add tier rows (WS1), capture events (WS3), the waiting-for-device state and Stop all (WS4), and injection evals (WS7). The extension also needs an unlisted Chrome Web Store listing before any onboarding step relies on it."
+}

@@ -1,0 +1,140 @@
+/* Window effects (Desktop mode beta). Colours from design tokens only; durations from
+   --motion-desktop-* (0ms under reduced motion / Animations = Off). */
+
+/* Overlay canvas for the genie: over window ∪ icon (size set inline), above windows and the
+   dock, never clickable. */
+.vq-fx-canvas {
+  position: fixed;
+  z-index: var(--vq-z-window-fx, 420);
+  pointer-events: none;
+}
+
+/* The real window while an effect stands in for it (or while it is minimised). */
+[data-vq-fx-hidden] {
+  visibility: hidden !important;
+}
+
+/* ---------- poof ---------- */
+
+.vq-fx-poof {
+  position: fixed;
+  z-index: calc(var(--vq-z-window-fx, 420) + 10);
+  pointer-events: none;
+}
+.vq-fx-poof__puff {
+  position: absolute;
+  left: 25%;
+  top: 25%;
+  width: 50%;
+  height: 50%;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 40% 35%,
+    var(--mantine-color-white) 0%,
+    color-mix(in srgb, var(--mantine-color-white) 70%, transparent) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+}
+
+/* ---------- Mission Control ---------- */
+
+.vq-fx-mc {
+  position: absolute;
+  inset: 0;
+  z-index: var(--vq-z-mission-control, 35);
+  animation: vq-fx-mc-in var(--motion-desktop-mission-control) ease-out backwards;
+}
+.vq-fx-mc[data-leaving='true'] {
+  opacity: 0;
+  transition: opacity var(--motion-desktop-mission-control) ease-in;
+}
+@keyframes vq-fx-mc-in {
+  from { opacity: 0; }
+}
+.vq-fx-mc__veil {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  background: color-mix(in srgb, var(--mantine-color-primary-9) 34%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.vq-desk[data-appearance='light'] .vq-fx-mc__veil { background: color-mix(in srgb, var(--mantine-color-primary-0) 80%, transparent); }
+.vq-fx-mc__veil:focus-visible { outline: none; }
+
+/* The real windows while they are thumbnails: a deep shadow and a hairline, and the selection
+   ring on the window itself so it moves with it. Divided by the thumbnail scale. */
+.vq-fx-mc-window.vq-fx-mc-window {
+  --s: var(--vq-fx-mc-scale, 1);
+  box-shadow:
+    0 calc(18px / var(--s)) calc(40px / var(--s)) color-mix(in srgb, var(--mantine-color-ink-9) 55%, transparent),
+    0 0 0 calc(0.5px / var(--s)) color-mix(in srgb, var(--mantine-color-white) 40%, transparent);
+  outline: calc(3px / var(--s)) solid transparent;
+  outline-offset: calc(5px / var(--s));
+  transition: outline-color var(--motion-desktop-window-fade) ease-out;
+}
+.vq-fx-mc-window.vq-fx-mc-window[data-vq-fx-mc-active] {
+  outline-color: color-mix(in srgb, var(--mantine-color-white) 85%, transparent);
+}
+
+.vq-fx-mc__hit {
+  position: absolute;
+  z-index: calc(var(--vq-z-mission-control, 35) + 3);
+  border: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Exit: labels and hit areas fade at once (the ring went with the window's attribute). */
+.vq-fx-mc[data-leaving='true'] .vq-fx-mc__label,
+.vq-fx-mc[data-leaving='true'] .vq-fx-mc__hit {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-desktop-window-fade) ease-out;
+}
+
+/* Desktop overlays (widgets, cards) that are not windows step aside while Mission Control is open. */
+.vq-fx-hide-in-mc {
+  transition: opacity var(--motion-desktop-mission-control) ease-out;
+}
+html[data-vq-mission-control] .vq-fx-hide-in-mc {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vq-fx-mc__label {
+  position: absolute;
+  z-index: calc(var(--vq-z-mission-control, 35) + 3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--desk-ink, var(--mantine-color-white));
+  text-shadow: 0 1px 3px var(--desk-halo, color-mix(in srgb, var(--mantine-color-black) 55%, transparent)), 0 0 10px var(--desk-halo, transparent);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: vq-fx-mc-in var(--motion-desktop-mission-control) ease-out backwards;
+  animation-delay: calc(var(--motion-desktop-icon-stagger) * var(--i, 0));
+}
+.vq-fx-mc__icon { display: inline-flex; }
+.vq-fx-mc__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 15px;
+  color: var(--desk-ink-dim, color-mix(in srgb, var(--mantine-color-white) 80%, transparent));
+  text-shadow: 0 1px 3px var(--desk-halo, transparent);
+  pointer-events: none;
+}

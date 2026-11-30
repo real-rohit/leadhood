@@ -1,0 +1,1 @@
+ALTER TABLE "whatsapp_instances" ADD COLUMN "ai_mode" varchar(50) DEFAULT 'active' NOT NULL;

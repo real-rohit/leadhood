@@ -1,0 +1,112 @@
+{
+  "manifest_version": 3,
+  "name": "VentaIQ Capture",
+  "version": "1.12.0",
+  "description": "Chat with VentaIQ beside any website: capture lists, find phone numbers, save suppliers and leads, buy BuyLeads with AI.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApt6w1TIQ7dua2HrzAvYwNC8knfZOxfhrWmq2IVBdXfxPl0Y7mQxKw2pUKn8koUS1kkWc92Xh7mykcRMqA3dyzz2JH95eNRtZO6Yg8QBqMTW8EtyK4A85vajTYNXVnOYw1aRt1HY3Z+of91FX47TrgRBQkmv0pv7EGJW6oQSnV75OfhbYDiBFvzOSIDY4lO2oM1zubhIIbEVULpjaNF4ncIIv7QYinh4fTO4YlBDFWlVfI5kQ+bA6uJZ1Bj5iwL3weAs/VC/yA1bjzzsmTQsmAB/77LJVNXXhuntYeO+3d48bSM6Wk07yzl58ltA0omGPgHKwaskpFrDJ619GOZShgQIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "VentaIQ Capture"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "identity",
+    "alarms",
+    "scripting",
+    "activeTab",
+    "sidePanel"
+  ],
+  "optional_permissions": [
+    "debugger"
+  ],
+  "host_permissions": [
+    "https://www.stonecontact.com/*",
+    "https://seller.indiamart.com/*",
+    "https://www.instagram.com/*",
+    "https://www.facebook.com/*",
+    "https://web.facebook.com/*",
+    "https://api.ventaiq.ai/*",
+    "https://www.linkedin.com/*",
+    "https://api.ventaiq.si/*",
+    "https://api.ventaiq.in/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://seller.indiamart.com/bltxn*"
+      ],
+      "js": [
+        "sites/indiamart-visible.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.stonecontact.com/*"
+      ],
+      "js": [
+        "sites/stonecontact.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://seller.indiamart.com/*"
+      ],
+      "js": [
+        "sites/indiamart.js",
+        "indiamart-content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*"
+      ],
+      "js": [
+        "social-comment.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "js": [
+        "sites/linkedin-search.js",
+        "linkedin.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
+}

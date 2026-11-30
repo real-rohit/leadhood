@@ -1,0 +1,30 @@
+/** Screen text for the sign-up Onboarding card on Leadhood's own sign-up leads. Every key starts with `webSignupOnboarding.`. */
+import { m } from './m';
+
+export const MESSAGES = m({
+  'webSignupOnboarding.title': { english: "Onboarding", hinglish: "Onboarding", hindi: "ऑनबोर्डिंग" },
+  'webSignupOnboarding.subtitle': { english: "Setup progress in their own Leadhood workspace", hinglish: "Unke apne Leadhood workspace mein setup kitna hua", hindi: "उनके अपने Leadhood वर्कस्पेस में सेटअप की प्रगति" },
+  'webSignupOnboarding.steps': { english: "{done} of {total} steps done", hinglish: "{total} mein se {done} steps ho gaye", hindi: "{total} में से {done} चरण पूरे" },
+  'webSignupOnboarding.required': { english: "Required: {done}/{total}", hinglish: "Zaroori: {done}/{total}", hindi: "ज़रूरी: {done}/{total}" },
+  'webSignupOnboarding.next': { english: "Next step", hinglish: "Agla step", hindi: "अगला चरण" },
+  'webSignupOnboarding.allDone': { english: "All steps done", hinglish: "Saare steps ho gaye", hindi: "सभी चरण पूरे" },
+  'webSignupOnboarding.whatsapp': { english: "WhatsApp", hinglish: "WhatsApp", hindi: "WhatsApp" },
+  'webSignupOnboarding.connected': { english: "Connected", hinglish: "Connected", hindi: "जुड़ा है" },
+  'webSignupOnboarding.notConnected': { english: "Not connected", hinglish: "Connect nahi hua", hindi: "नहीं जुड़ा" },
+  'webSignupOnboarding.products': { english: "Products", hinglish: "Products", hindi: "प्रोडक्ट" },
+  'webSignupOnboarding.aiKey': { english: "AI key", hinglish: "AI key", hindi: "AI key" },
+  'webSignupOnboarding.set': { english: "Set", hinglish: "Lag gayi", hindi: "लगी है" },
+  'webSignupOnboarding.notSet': { english: "Not set", hinglish: "Nahi lagi", hindi: "नहीं लगी" },
+  'webSignupOnboarding.plan': { english: "Plan", hinglish: "Plan", hindi: "प्लान" },
+  'webSignupOnboarding.paid': { english: "Paid", hinglish: "Paid", hindi: "भुगतान हुआ" },
+  'webSignupOnboarding.trial': { english: "Trial", hinglish: "Trial", hindi: "ट्रायल" },
+  'webSignupOnboarding.expired': { english: "Trial ended", hinglish: "Trial khatam", hindi: "ट्रायल खत्म" },
+  'webSignupOnboarding.trialEnds': { english: "Trial ends", hinglish: "Trial khatam hoga", hindi: "ट्रायल खत्म होगा" },
+  'webSignupOnboarding.lastActive': { english: "Owner last active", hinglish: "Owner last active", hindi: "मालिक आखिरी बार सक्रिय" },
+  'webSignupOnboarding.lastStep': { english: "Last step done", hinglish: "Aakhri step kab hua", hindi: "आखिरी चरण कब हुआ" },
+  'webSignupOnboarding.never': { english: "Not yet", hinglish: "Abhi nahi", hindi: "अभी नहीं" },
+  'webSignupOnboarding.refresh': { english: "Refresh", hinglish: "Refresh", hindi: "रीफ़्रेश" },
+  'webSignupOnboarding.updated': { english: "Checked {time}", hinglish: "{time} check kiya", hindi: "{time} जाँचा" },
+  'webSignupOnboarding.empty': { english: "Not checked yet. Press Refresh.", hinglish: "Abhi check nahi hua. Refresh dabao.", hindi: "अभी जाँचा नहीं गया। रीफ़्रेश दबाएँ।" },
+  'webSignupOnboarding.refreshFailed': { english: "Could not refresh the onboarding progress.", hinglish: "Onboarding progress refresh nahi ho paya.", hindi: "ऑनबोर्डिंग प्रगति रीफ़्रेश नहीं हो सकी।" },
+});

@@ -1,0 +1,1 @@
+ALTER TABLE "organization_memberships" ADD COLUMN IF NOT EXISTS "is_inbox_gallery_only" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,53 @@
+{
+  "emp-riya": {
+    "limitUsd": 1,
+    "spentTodayUsd": 0.22,
+    "spentWeekUsd": 1.1,
+    "limitInr": 84,
+    "spentTodayInr": 18,
+    "spentWeekInr": 92,
+    "maxInr": 840,
+    "inrPerUsd": 84,
+    "quietHours": {
+      "from": "21:00",
+      "to": "09:00"
+    },
+    "perEmployeePerDay": 50,
+    "perEmployeePerDayEvolution": 30,
+    "sentToday": 18
+  },
+  "emp-arjun": {
+    "limitUsd": 1,
+    "spentTodayUsd": 0.4,
+    "spentWeekUsd": 2,
+    "limitInr": 84,
+    "spentTodayInr": 34,
+    "spentWeekInr": 168,
+    "maxInr": 840,
+    "inrPerUsd": 84,
+    "quietHours": {
+      "from": "21:00",
+      "to": "09:00"
+    },
+    "perEmployeePerDay": 50,
+    "perEmployeePerDayEvolution": 30,
+    "sentToday": 34
+  },
+  "emp-meera": {
+    "limitUsd": 1,
+    "spentTodayUsd": 0,
+    "spentWeekUsd": 0,
+    "limitInr": 84,
+    "spentTodayInr": 0,
+    "spentWeekInr": 0,
+    "maxInr": 840,
+    "inrPerUsd": 84,
+    "quietHours": {
+      "from": "21:00",
+      "to": "09:00"
+    },
+    "perEmployeePerDay": 50,
+    "perEmployeePerDayEvolution": 30,
+    "sentToday": 0
+  }
+}

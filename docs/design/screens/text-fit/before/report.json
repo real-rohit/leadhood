@@ -1,0 +1,762 @@
+{
+ "1920x1080 home": [],
+ "1920x1080 launchpad": [],
+ "1920x1080 control-center": [],
+ "1920x1080 notifications": [],
+ "1920x1080 desk-drawer": [],
+ "1920x1080 widgets-small": [],
+ "1920x1080 widgets-medium": [],
+ "1920x1080 widgets-large": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1920x1080 widgets-xlarge": [],
+ "1440x900 home": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1440x900 launchpad": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1440x900 control-center": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1440x900 notifications": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1440x900 desk-drawer": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1440x900 widgets-small": [],
+ "1440x900 widgets-medium": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1440x900 widgets-large": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  }
+ ],
+ "1440x900 widgets-xlarge": [],
+ "1280x720 home": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  }
+ ],
+ "1280x720 launchpad": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  }
+ ],
+ "1280x720 control-center": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  }
+ ],
+ "1280x720 notifications": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  }
+ ],
+ "1280x720 desk-drawer": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  }
+ ],
+ "1280x720 widgets-small": [],
+ "1280x720 widgets-medium": [
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:tasks #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:calendar #desktop-widgets .widgets_more__G7oE3",
+   "text": "+1 more",
+   "how": "clipped by widget:calendar #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:needsYou #desktop-widgets .widgets_more__G7oE3",
+   "text": "+2 more",
+   "how": "clipped by widget:needsYou #desktop-widgets .widgets_list__VwkHu"
+  }
+ ],
+ "1280x720 widgets-large": [
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  }
+ ],
+ "1280x720 widgets-xlarge": [],
+ "1024x768 home": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1024x768 launchpad": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1024x768 control-center": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1024x768 notifications": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1024x768 desk-drawer": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1024x768 widgets-small": [],
+ "1024x768 widgets-medium": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  }
+ ],
+ "1024x768 widgets-large": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  }
+ ],
+ "1024x768 widgets-xlarge": [],
+ "tablet-768x1024 home": [
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  }
+ ],
+ "tablet-768x1024 launchpad": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "clipped by widget:factory #desktop-widgets"
+  }
+ ],
+ "tablet-768x1024 widgets-small": [],
+ "tablet-768x1024 widgets-medium": [
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:tasks #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:calendar #desktop-widgets .widgets_more__G7oE3",
+   "text": "+1 more",
+   "how": "clipped by widget:calendar #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:needsYou #desktop-widgets .widgets_more__G7oE3",
+   "text": "+2 more",
+   "how": "clipped by widget:needsYou #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "clipped by widget:factory #desktop-widgets"
+  }
+ ],
+ "tablet-768x1024 widgets-large": [
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Sunita Interiors",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  }
+ ],
+ "tablet-768x1024 widgets-xlarge": [],
+ "phone-390x844 home": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "clipped by widget:factory #desktop-widgets"
+  }
+ ],
+ "phone-390x844 launchpad": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "clipped by widget:factory #desktop-widgets"
+  }
+ ],
+ "phone-390x844 widgets-small": [],
+ "phone-390x844 widgets-medium": [
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:tasks #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:calendar #desktop-widgets .widgets_more__G7oE3",
+   "text": "+1 more",
+   "how": "clipped by widget:calendar #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:needsYou #desktop-widgets .widgets_more__G7oE3",
+   "text": "+2 more",
+   "how": "clipped by widget:needsYou #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "clipped by widget:factory #desktop-widgets"
+  }
+ ],
+ "phone-390x844 widgets-large": [
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Sunita Interiors",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  }
+ ],
+ "phone-390x844 widgets-xlarge": [
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "clipped by widget:factory #desktop-widgets"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Low stock",
+   "how": "ellipsis"
+  }
+ ],
+ "phone-360x740 home": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Blocked",
+   "how": "ellipsis"
+  }
+ ],
+ "phone-360x740 launchpad": [
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Blocked",
+   "how": "ellipsis"
+  }
+ ],
+ "phone-360x740 widgets-small": [],
+ "phone-360x740 widgets-medium": [
+  {
+   "where": "widget:funnel #desktop-widgets .widgets_funnelName__iXfsY",
+   "text": "Showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Call back for quote",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Send granite photos",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:tasks #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:calendar #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Anita Sharma",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:calendar #desktop-widgets .widgets_more__G7oE3",
+   "text": "+1 more",
+   "how": "clipped by widget:calendar #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #desktop-widgets .widgets_more__G7oE3",
+   "text": "+4 more",
+   "how": "clipped by widget:unreadChats #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:needsYou #needs-row .widgets_rowTitle__dsw1n",
+   "text": "Gupta Developers",
+   "how": "clipped by widget:needsYou #needs-row .widgets_rowTitle__dsw1n"
+  },
+  {
+   "where": "widget:needsYou #desktop-widgets .widgets_more__G7oE3",
+   "text": "+2 more",
+   "how": "clipped by widget:needsYou #desktop-widgets .widgets_list__VwkHu"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Blocked",
+   "how": "ellipsis"
+  }
+ ],
+ "phone-360x740 widgets-large": [
+  {
+   "where": "widget:funnel #desktop-widgets .widgets_funnelName__iXfsY",
+   "text": "Showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Call back for quote",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Send granite photos",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Payment follow-up",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Visit site with sample",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:calendar #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Anita Sharma",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:dashboard #desktop-widgets",
+   "text": "Daily dispatch",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Sunita Interiors",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:needsYou #needs-row .widgets_rowTitle__dsw1n",
+   "text": "Gupta Developers",
+   "how": "clipped by widget:needsYou #needs-row .widgets_rowTitle__dsw1n"
+  }
+ ],
+ "phone-360x740 widgets-xlarge": [
+  {
+   "where": "widget:funnel #desktop-widgets .widgets_funnelName__iXfsY",
+   "text": "Showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Call back for quote",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Send granite photos",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Confirm showroom visit",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Payment follow-up",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:tasks #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Visit site with sample",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:calendar #desktop-widgets .widgets_rowTitle__dsw1n",
+   "text": "Anita Sharma",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:dashboard #desktop-widgets",
+   "text": "Daily dispatch",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Rakesh Jain",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:unreadChats #unread-row .widgets_rowTitle__dsw1n",
+   "text": "Arif Builders",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:needsYou #needs-row .widgets_rowTitle__dsw1n",
+   "text": "Gupta Developers",
+   "how": "clipped by widget:needsYou #needs-row .widgets_rowTitle__dsw1n"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Slips due",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Blocked",
+   "how": "ellipsis"
+  },
+  {
+   "where": "widget:factory #desktop-widgets",
+   "text": "Low stock",
+   "how": "ellipsis"
+  }
+ ]
+}

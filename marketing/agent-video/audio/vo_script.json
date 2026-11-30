@@ -1,0 +1,91 @@
+{
+  "voice": "Rishi",
+  "rate": 178,
+  "lines": [
+    {
+      "id": "hook",
+      "beat": "1 Hook",
+      "text": "Meet the VentaIQ AI Agent. Your team's co-pilot — it makes sure nothing is missed."
+    },
+    {
+      "id": "edition1",
+      "beat": "2 Morning Edition",
+      "text": "Every morning, each member gets a ready-made Morning Edition — starting with the boss's instruction, and a voice note."
+    },
+    {
+      "id": "edition2",
+      "beat": "2 Morning Edition",
+      "text": "Then today's plan, the customers waiting for a reply, the day's pulse, and yesterday's recap."
+    },
+    {
+      "id": "edition3",
+      "beat": "2 Morning Edition",
+      "text": "The same page is waiting on the phone."
+    },
+    {
+      "id": "think",
+      "beat": "3 Live thinking",
+      "text": "Just ask — and watch it work, step by step."
+    },
+    {
+      "id": "lead1",
+      "beat": "4 One lead at a time",
+      "text": "It works your leads one at a time, and tells you why this one, now."
+    },
+    {
+      "id": "lead2",
+      "beat": "4 One lead at a time",
+      "text": "Tap Call, read the brief, then tap how it went. Saved — with tomorrow's follow-up set."
+    },
+    {
+      "id": "auto1",
+      "beat": "5 Autopilot",
+      "text": "Or say: do my work. Autopilot prepares replies in the customer's own language, follow-ups, calls and reminders."
+    },
+    {
+      "id": "auto2",
+      "beat": "5 Autopilot",
+      "text": "Check them, then approve all — with one tap."
+    },
+    {
+      "id": "share",
+      "beat": "6 Reply draft + products",
+      "text": "It drafts smart replies, and opens the product picker with the right designs already selected."
+    },
+    {
+      "id": "slip",
+      "beat": "7 Slip to form",
+      "text": "Photograph a paper slip, and the form fills itself — every row. Check it, and submit."
+    },
+    {
+      "id": "owner1",
+      "beat": "8 Owner power",
+      "text": "Owners just say it: give the UAE leads to Ankit, and tell him to call today. One confirm — done."
+    },
+    {
+      "id": "owner2",
+      "beat": "8 Owner power",
+      "text": "Give instructions with a voice note. See who saw them, and who finished."
+    },
+    {
+      "id": "owner3",
+      "beat": "8 Owner power",
+      "text": "Agent Watch keeps nudging: first a push, then an alarm, then the manager."
+    },
+    {
+      "id": "owner4",
+      "beat": "8 Owner power",
+      "text": "And the team board and impact page show what really changed."
+    },
+    {
+      "id": "close1",
+      "beat": "9 Close",
+      "text": "Off by default, switched on per member. Runs on Gemini Flash-Lite — about twenty-five paise per chat turn."
+    },
+    {
+      "id": "close2",
+      "beat": "9 Close",
+      "text": "VentaIQ AI Agent."
+    }
+  ]
+}

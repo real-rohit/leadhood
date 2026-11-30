@@ -1,0 +1,1025 @@
+/* Desktop OS menu bar. Colours: var(--color-*) / Mantine theme tokens only. Motion: var(--motion-*) tokens only.
+   Proportions follow the macOS Sequoia / Tahoe menu bar: 13 px text, 22 px hit targets inside the
+   bar, 16 px glyphs, menus 6 px radius with 5 px padding and an inset 4 px selection, 22 px rows. */
+
+.bar {
+  /* Light tone (bright wallpaper): dark text on clear glass. */
+  --mb-ink: var(--color-text-primary);
+  --mb-ink-dim: var(--color-text-secondary);
+  --mb-glass: color-mix(in srgb, var(--color-bg-card) 42%, transparent);
+  --mb-hover: color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+  --mb-edge: color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  --mb-ring: var(--color-bg-card);
+
+  position: sticky;
+  top: 0;
+  z-index: var(--vq-z-desktop-panel, 300);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  background: var(--mb-glass);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: inset 0 -0.5px 0 var(--mb-edge);
+  color: var(--mb-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--mantine-font-family);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.08px;
+  line-height: 1;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    color var(--motion-effects) var(--motion-curve-standard),
+    background-color var(--motion-effects) var(--motion-curve-standard);
+}
+
+/* Dark tone (dark wallpaper): white text, the glass darkens a little like macOS. */
+.bar[data-tone='dark'] {
+  --mb-ink: var(--mantine-color-white);
+  --mb-ink-dim: color-mix(in srgb, var(--mantine-color-white) 72%, transparent);
+  --mb-glass: color-mix(in srgb, var(--mantine-color-ink-9) 24%, transparent);
+  --mb-hover: color-mix(in srgb, var(--mantine-color-white) 18%, transparent);
+  --mb-edge: color-mix(in srgb, var(--mantine-color-white) 10%, transparent);
+  --mb-ring: var(--mantine-color-ink-9);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--mantine-color-ink-9) 25%, transparent);
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+}
+
+.left {
+  gap: 0;
+}
+
+/* Status items: one rhythm, 4 px between 28 px-wide targets. */
+.right {
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.menus {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.menuWrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.trigger {
+  height: 22px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.trigger[data-first] {
+  padding: 0 10px 0 8px;
+}
+
+.trigger:hover,
+.trigger[data-open] {
+  background: var(--mb-hover);
+}
+
+.item:focus-visible {
+  outline: none;
+}
+
+.trigger:focus-visible,
+.status:focus-visible,
+.ccRow:focus-visible,
+.slider:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.appName {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- menus (macOS: instant open, fade out on close) */
+
+.dropdown,
+.mDropdown {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  min-width: 232px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 0.5px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  background: color-mix(in srgb, var(--color-bg-dropdown) 96%, transparent);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 0.5px 0 color-mix(in srgb, var(--mantine-color-white) 40%, transparent),
+    0 10px 32px color-mix(in srgb, var(--color-overlay-scrim) 22%, transparent),
+    0 1px 3px color-mix(in srgb, var(--color-overlay-scrim) 16%, transparent);
+  display: flex;
+  flex-direction: column;
+  z-index: var(--vq-z-floating, 1100);
+  color: var(--color-text-primary);
+  text-shadow: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--mantine-font-family);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.dropdown[data-leaving] {
+  pointer-events: none;
+  animation: menuOut var(--motion-effects) var(--motion-curve-exit);
+}
+
+@keyframes menuOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.submenu {
+  left: calc(100% - 4px);
+  min-width: 260px;
+  max-width: 360px;
+}
+
+.item,
+.mItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 22px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.item[data-active],
+.mItem[data-hovered] {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-primary);
+}
+
+.item[aria-disabled] {
+  color: var(--color-text-muted);
+}
+
+.itemCheck {
+  display: inline-flex;
+  justify-content: center;
+  flex: 0 0 12px;
+}
+
+.itemIcon {
+  display: inline-flex;
+  justify-content: center;
+  flex: 0 0 16px;
+  opacity: 0.85;
+}
+
+.itemLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shortcut {
+  margin-inline-start: 24px;
+  color: inherit;
+  opacity: 0.55;
+  font: inherit;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.subChevron {
+  margin-inline-start: 16px;
+  opacity: 0.7;
+}
+
+.separator {
+  height: 1px;
+  margin: 5px 9px;
+  background: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.section {
+  padding: 5px 8px 3px 22px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* Mantine language menu wears the same material. */
+.mDropdown {
+  position: absolute;
+  padding: 5px !important;
+}
+
+.mItem {
+  padding: 0 8px 0 4px !important;
+  font-size: 13px !important;
+}
+
+/* ---- status items */
+
+.status {
+  height: 22px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.status:hover,
+.status[aria-expanded='true'] {
+  background: var(--mb-hover);
+}
+
+/* Agent: the sparkle glyph with its state dot tucked at the lower right, optically centred. */
+.agentDot {
+  width: 6px;
+  height: 6px;
+  margin-inline-start: -7px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: var(--mb-ink-dim);
+  box-shadow: 0 0 0 1.5px var(--mb-glass);
+}
+
+.agentDot[data-state='idle'] {
+  background: var(--color-status-success-fg);
+}
+
+.agentDot[data-state='working'] {
+  background: var(--color-action-primary);
+  animation: agentPulse var(--motion-loop-breathe) var(--motion-curve-standard) infinite;
+}
+
+.bar[data-tone='dark'] .agentDot[data-state='working'] {
+  background: var(--mantine-color-accent-3);
+}
+
+@keyframes agentPulse {
+  50% {
+    box-shadow: 0 0 0 4px var(--color-action-focus-ring);
+    opacity: 0.6;
+  }
+}
+
+/* AI credits: a battery like the macOS one (body + nub). */
+.meter {
+  position: relative;
+  width: 24px;
+  height: 11px;
+  border-radius: 3.5px;
+  border: 1px solid color-mix(in srgb, var(--mb-ink) 45%, transparent);
+  padding: 1.5px;
+  display: inline-flex;
+}
+
+.meter::after {
+  content: '';
+  position: absolute;
+  right: -3.5px;
+  top: 3px;
+  width: 1.5px;
+  height: 3px;
+  border-radius: 0 1px 1px 0;
+  background: color-mix(in srgb, var(--mb-ink) 45%, transparent);
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: 1.5px;
+  background: var(--mb-ink);
+  transition: width var(--motion-standard) var(--motion-curve-standard);
+}
+
+.meter[data-tone='caution'] .meterFill {
+  background: var(--color-status-caution-fg);
+}
+
+.meter[data-tone='danger'] .meterFill {
+  background: var(--color-status-danger-fg);
+}
+
+.waIcon[data-all-on] {
+  color: inherit;
+}
+
+.count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shrink the reused NotificationBell to a status item. */
+.bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-width: 28px;
+  border-radius: 5px;
+}
+
+.bell:hover {
+  background: var(--mb-hover);
+}
+
+.bell :global(.mantine-ActionIcon-root) {
+  /* The shared bell paints its own pill (inline style) and wobbles; in the bar it is a plain glyph. */
+  --ai-size: 22px;
+  width: 28px !important;
+  height: 22px !important;
+  min-width: 28px !important;
+  min-height: 22px !important;
+  color: var(--mb-ink) !important;
+  background: transparent !important;
+  border: 0 !important;
+  animation: none !important;
+}
+
+.bell :global(.mantine-ActionIcon-root) svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+
+.bell :global(.mantine-Indicator-indicator) {
+  top: 2px !important;
+  right: 0 !important;
+  left: auto !important;
+  transform: none !important;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1.5px var(--mb-ring);
+}
+.bell :global(.mantine-Indicator-indicator)::before {
+  display: none !important;
+}
+
+.bell[data-dnd] {
+  opacity: 0.45;
+}
+
+.clock {
+  gap: 6px;
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  color: var(--mb-ink);
+}
+
+.time {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--color-bg-dropdown) 90%, transparent);
+  color: var(--color-text-primary);
+  border: 0.5px solid color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-overlay-scrim) 18%, transparent);
+}
+
+/* ---- panels (Control Center + Notification Center) */
+
+.ccScrim {
+  position: fixed;
+  inset: 28px 0 0 0;
+  z-index: calc(var(--vq-z-desktop-panel, 300) + 20);
+  background: transparent;
+}
+
+.panel {
+  position: fixed;
+  z-index: calc(var(--vq-z-desktop-panel, 300) + 30);
+  outline: none;
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--mantine-font-family);
+}
+
+.cc {
+  top: calc(28px + 8px);
+  right: 18px;
+  width: min(388px, calc(100vw - 36px));
+  padding: 12px;
+  border-radius: 22px;
+  border: 0.5px solid color-mix(in srgb, var(--mantine-color-white) 40%, transparent);
+  background: color-mix(in srgb, var(--color-bg-dropdown) 86%, transparent);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+  backdrop-filter: blur(40px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--mantine-color-white) 45%, transparent),
+    0 18px 50px color-mix(in srgb, var(--color-overlay-scrim) 28%, transparent);
+}
+
+/* ---- Liquid Glass on the desk (recipe + tokens in desktop.css / design-polish.md §7b) ---- */
+:global(.vq-desk) .cc,
+:global(.vq-desk) .ncHead,
+:global(.vq-desk) .ncWidget,
+:global(.vq-desk) .ncGroup {
+  position: relative;
+  border: 0;
+  background: var(--lg-panel);
+  -webkit-backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate));
+  backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate));
+  box-shadow: var(--lg-stack);
+}
+:global(.vq-desk) .cc { position: fixed; }
+/* Quick settings: refraction at the rim (Chromium), over the same readable tint */
+:global(html[data-vq-lens]) :global(.vq-desk) .cc[data-lens='on'] {
+  -webkit-backdrop-filter: url(#vq-lens-cc) blur(var(--desk-glass-blur-panel)) saturate(var(--desk-glass-saturate));
+  backdrop-filter: url(#vq-lens-cc) blur(var(--desk-glass-blur-panel)) saturate(var(--desk-glass-saturate));
+}
+:global(.vq-desk) .cc .module {
+  background: var(--desk-raised);
+  box-shadow: inset 1px 1px 0 -0.5px var(--lg-rim), inset 0 0 0 0.5px var(--desk-hairline);
+}
+:global(.vq-desk) .cc::before,
+:global(.vq-desk) .ncHead::before,
+:global(.vq-desk) .ncWidget::before,
+:global(.vq-desk) .ncGroup::before,
+:global(.vq-desk) .tray::before,
+:global(.vq-desk) .tray .dropdown::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--desk-glass-rim, 1px);
+  background: var(--lg-stroke);
+  -webkit-mask: linear-gradient(var(--mantine-color-white) 0 0) content-box, linear-gradient(var(--mantine-color-white) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+:global(.vq-desk) .tray .dropdown {
+  border: 0;
+  border-radius: 12px;
+  background: var(--lg-panel);
+  -webkit-backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate));
+  backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate));
+  box-shadow: var(--lg-stack);
+}
+
+/* macOS module grid: 4 columns, 12 px gutters (= the panel padding), modules 16 px radius (concentric with the panel). */
+.ccGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 64px;
+  gap: 12px;
+}
+
+.module {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-bg-card) 82%, transparent);
+  box-shadow:
+    inset 0 0.5px 0 color-mix(in srgb, var(--mantine-color-white) 55%, transparent),
+    0 1px 2px color-mix(in srgb, var(--color-overlay-scrim) 10%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-width: 0;
+}
+
+.moduleTall {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.moduleWide {
+  grid-column: span 2;
+}
+
+.moduleFull {
+  grid-column: span 2;
+  padding: 12px;
+}
+
+.moduleTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.ccRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: default;
+}
+
+.ccCircle {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+  color: var(--color-text-primary);
+  transition:
+    background-color var(--motion-effects-fast) var(--motion-curve-standard),
+    transform var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.ccRow:active .ccCircle {
+  transform: scale(0.92);
+}
+
+/* An active tile is filled with the accent, not just its circle (critique #19). */
+.module:has(.ccRow[data-on]) {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-primary);
+  transition: background-color var(--motion-effects-fast) var(--motion-curve-standard);
+}
+.ccRow[data-on] .ccCircle {
+  background: color-mix(in srgb, var(--color-text-on-primary) 22%, transparent);
+  color: var(--color-text-on-primary);
+}
+.ccRow[data-on] .ccRowSub {
+  color: color-mix(in srgb, var(--color-text-on-primary) 85%, transparent);
+}
+
+.ccRowText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ccRowLabel {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ccRowSub {
+  font-size: 13px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-text-primary) 70%, transparent);
+}
+
+/* Thick macOS slider: rounded track, white fill, icon inside on the left. */
+.slider {
+  position: relative;
+  flex-shrink: 0;
+  height: 28px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+  overflow: hidden;
+  cursor: default;
+  touch-action: none;
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sliderRow > .slider { flex: 1 1 auto; min-width: 0; }
+.sliderEndSmall,
+.sliderEndLarge {
+  flex: none;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text-secondary);
+  user-select: none;
+}
+.sliderEndSmall { font-size: 12px; }
+.sliderEndLarge { font-size: 20px; }
+.moduleValue {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.moduleTitle:has(.moduleValue) { display: flex; }
+
+.sliderFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 28px;
+  border-radius: 14px;
+  background: var(--color-bg-card);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--color-overlay-scrim) 22%, transparent);
+}
+
+.sliderKnob {
+  position: absolute;
+  inset: 0;
+}
+
+.sliderIcon {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+/* Notification Center: no panel of its own, just floating glass widgets down the right edge. */
+.nc {
+  position: fixed;
+  z-index: calc(var(--vq-z-desktop-panel, 300) + 30);
+  top: calc(28px + 8px);
+  right: 18px;
+  bottom: 12px;
+  width: min(352px, calc(100vw - 36px));
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  outline: none;
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--mantine-font-family);
+}
+
+.ncHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px 14px;
+  border-radius: 20px;
+  border: 0.5px solid color-mix(in srgb, var(--mantine-color-white) 40%, transparent);
+  background: color-mix(in srgb, var(--color-bg-dropdown) 94%, transparent);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--mantine-color-white) 45%, transparent),
+    0 10px 30px color-mix(in srgb, var(--color-overlay-scrim) 18%, transparent);
+}
+
+.ncWeekday {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: capitalize;
+}
+
+.ncDate {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+.ncWidget,
+.ncGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 0.5px solid color-mix(in srgb, var(--mantine-color-white) 40%, transparent);
+  background: color-mix(in srgb, var(--color-bg-dropdown) 94%, transparent);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+  backdrop-filter: blur(40px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--mantine-color-white) 45%, transparent),
+    0 10px 30px color-mix(in srgb, var(--color-overlay-scrim) 18%, transparent);
+}
+
+.ncCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ncCard {
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: color-mix(in srgb, var(--color-bg-card) 70%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ncCardValue {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ncCardLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.ncLine {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ncGroupTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.ncNote {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-card) 70%, transparent);
+}
+
+.ncNoteIcon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-action-primary);
+  color: var(--color-text-on-primary);
+}
+
+.ncNoteBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.ncNoteTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ncNoteTop strong {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ncNoteTop time {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.ncNoteText {
+  color: var(--color-text-secondary);
+  line-height: 1.35;
+}
+
+.ncEmpty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- org picker + lock screen */
+
+.orgRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.orgRow:hover {
+  background: var(--color-bg-hover);
+}
+
+.orgRow[data-current] {
+  background: var(--color-bg-selected);
+  font-weight: 600;
+}
+
+.lock {
+  position: fixed;
+  inset: 0;
+  z-index: var(--vq-z-lock, 1400);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--color-overlay-media-surface);
+  color: var(--color-overlay-on-media);
+}
+
+.lockTime {
+  font-size: 72px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lockDate {
+  font-size: 20px;
+  color: var(--color-overlay-on-media-muted);
+}
+
+.lockButton {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--color-overlay-on-media-subtle);
+  background: var(--color-overlay-media-raised);
+  color: var(--color-overlay-on-media);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ---- phone: slim status bar (time · app name · bell · Control Center) */
+
+.bar[data-mobile] {
+  height: 24px;
+  padding: 0 8px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bar[data-mobile] .clock {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.mobileName {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 45vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- fixture page only */
+
+.demoDesktop {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--color-action-primary-soft), var(--color-bg-page) 55%, var(--color-money-bg));
+}
+
+/* ---- tray (desktop without a top bar): bottom-left, on the dock's centre line ---- */
+.tray {
+  position: fixed;
+  top: auto;
+  left: 24px;
+  /* dock: 64 px tall, 8 px from the bottom → its centre is 40 px up; this 48 px tray centres on it */
+  bottom: calc(var(--desk-dock-bottom, 8px) + 8px);
+  height: 48px;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 0 8px;
+  border-radius: 16px;
+  font-size: 13px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--mantine-color-white) 22%, transparent),
+    inset 0 0 0 0.5px var(--mb-edge),
+    0 8px 24px color-mix(in srgb, var(--color-overlay-scrim) 18%, transparent);
+}
+.tray .status { height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; justify-content: center; }
+.tray .logo { height: 36px; width: 36px; display: grid; place-items: center; border-radius: 10px; }
+.tray .trigger { height: 36px; padding: 0; border-radius: 10px; }
+.traySep { width: 1px; height: 24px; margin: 0 4px; background: var(--mb-edge); }
+.trayClock { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 0 10px; line-height: 1.1; }
+.trayClock .time { font-size: 13px; font-weight: 600; }
+.trayClock .date { font-size: 11px; font-weight: 500; opacity: 0.8; }
+/* menus open upward from the tray */
+.tray .dropdown { top: auto; bottom: calc(100% + 10px); }
+.tray .submenu { top: auto !important; bottom: -5px; }
+
+/* panels opened from the tray rise from the bottom-left */
+.ccScrim[data-anchor='tray'] { inset: 0; }
+.cc[data-anchor='tray'] { top: auto; right: auto; left: 18px; bottom: calc(var(--desk-dock-zone, 88px) + 4px); }
+.nc[data-anchor='tray'] { top: 16px; right: auto; left: 18px; bottom: calc(var(--desk-dock-zone, 88px) + 4px); }
+
+/* the tray on the desk: Liquid Glass with the readable panel tint (status text sits on it) */
+:global(.vq-desk) .tray {
+  --mb-glass: var(--lg-panel);
+  -webkit-backdrop-filter: blur(var(--desk-glass-blur-panel)) saturate(var(--desk-glass-saturate));
+  backdrop-filter: blur(var(--desk-glass-blur-panel)) saturate(var(--desk-glass-saturate));
+  box-shadow: var(--lg-stack);
+}
+
+/* Phones: no top bar. The tray sits at the top of the Apps screen (the shell shows it only there);
+   its menus and panels open downward. */
+.tray[data-mobile] {
+  top: 12px;
+  bottom: auto;
+  left: 16px;
+  right: 16px;
+  justify-content: space-between;
+}
+.tray[data-mobile] .dropdown { top: calc(100% + 8px); bottom: auto; }
+.tray[data-mobile] .submenu { top: 0 !important; bottom: auto; }
+@media (max-width: 767px) {
+  .cc[data-anchor='tray'],
+  .nc[data-anchor='tray'] { top: 72px; left: 12px; right: 12px; bottom: auto; width: auto; }
+}
+
+/* Desktop tray menus (brand, Language, Switch business…): the 22 px / 13 px Mac menu was hard to
+   read and hit on a laptop; on the desk rows are 30 px at 14 px, with the panel radius. */
+:global(.vq-desk) .dropdown { padding: 6px; border-radius: 12px; font-size: 14px; }
+:global(.vq-desk) .dropdown .item { height: 30px; gap: 8px; padding: 0 10px 0 8px; border-radius: 7px; }
+/* a menu with no ticked rows needs no tick column */
+:global(.vq-desk) .dropdown:not(:has(.itemCheck:not(:empty))) .itemCheck { display: none; }

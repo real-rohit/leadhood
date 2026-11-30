@@ -1,0 +1,1 @@
+ALTER TABLE "process_definitions" ADD COLUMN "health_status" varchar(50) DEFAULT 'HEALTHY' NOT NULL;

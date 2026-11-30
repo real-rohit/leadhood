@@ -1,0 +1,309 @@
+import Link from 'next/link';
+import styles from './Landing.module.css';
+
+/** Steps from the live dental hunt (2026-11-30), business names replaced with letters. */
+const CONSOLE_STEPS: Array<{ text: string; api: string }> = [
+  { text: 'Google Maps: 15 dental clinics in Pune', api: 'Google Maps' },
+  { text: '“best dental clinic in Pune”: 0 of 15 in the top 10', api: 'Google Search' },
+  { text: 'AI Mode names 3 of 15 clinics', api: 'Google AI Mode' },
+  { text: 'Clinic A: no meta description, thin home page', api: 'Web Scraping' },
+  { text: 'Clinic A: 2 recent 1–2★ reviews', api: 'Maps Reviews' },
+];
+const CONSOLE_ROWS: Array<{ name: string; score: number; tags: string[] }> = [
+  { name: 'Clinic A', score: 43, tags: ['Weak website', 'Not in AI answers', 'Review complaints'] },
+  { name: 'Clinic B', score: 35, tags: ['No website', 'Not on Google'] },
+  { name: 'Clinic C', score: 20, tags: ['Not in AI answers'] },
+];
+
+const TICKER = [
+  'Hiring: Digital Marketing Manager',
+  'Missing from Google AI Mode',
+  'No meta description on the home page',
+  'Not in Google’s top 10 for its own city',
+  '2 recent 1–2★ reviews',
+  'No website on its Maps listing',
+  'Opened a new outlet this year',
+  'Raised a seed round',
+  'LinkedIn: 11–50 employees',
+  'Competitor’s customers complaining',
+];
+
+const STEPS = [
+  { title: 'Say who to find', text: '“Dental clinics in Pune with weak websites.” Or let Leadhood suggest hunts from your own website.' },
+  { title: 'The agent hunts', text: 'Gemini or Claude plans the Scrapingdog calls, one tool per API. You watch every step stream in.' },
+  { title: 'Gaps, with proof', text: 'Each company gets a 0–100 score. Every point is a gap or a buying moment, with the page it came from.' },
+  { title: 'Lead with the fix', text: 'Each first line names one real gap and how you can help. Nothing goes out until you approve it.' },
+  { title: 'Monitors keep watch', text: 'Re-run a hunt on a schedule; a new hot company sends you an alert and an email.' },
+];
+
+const SIGNALS: Array<{ name: string; pts: string; text: string; tone: 'hot' | 'warm' | 'info' }> = [
+  { name: 'Funding', pts: '+25', text: 'Recent rounds in Google News, money or round words required, under 12 months old.', tone: 'hot' },
+  { name: 'Hiring', pts: '+15', text: 'Open marketing, sales and growth roles on Google Jobs.', tone: 'hot' },
+  { name: 'Expansion', pts: '+15', text: 'New stores, outlets, plants or offices in the news.', tone: 'hot' },
+  { name: 'Weak website', pts: 'up to +15', text: 'A Web Scraping audit: title, description, mobile, contact options.', tone: 'warm' },
+  { name: 'Not in AI answers', pts: '+10', text: 'Left out of Google AI Overview and AI Mode for a buyer’s question.', tone: 'info' },
+  { name: 'Not on Google', pts: '+10', text: 'Missing from the top 10 for what customers actually search.', tone: 'info' },
+  { name: 'Review complaints', pts: 'up to +10', text: 'Recent 1–2★ Google reviews, quoted without names.', tone: 'warm' },
+  { name: 'Company size', pts: '+5', text: 'Small-to-mid teams from the LinkedIn company profile.', tone: 'info' },
+];
+
+const APIS = [
+  ['Google Maps', 'The businesses: name, website, phone, rating, reviews.'],
+  ['Web Scraping', 'Reads each website and audits it.'],
+  ['Google Search', 'Who shows up when a buyer searches; 20 companies per call.'],
+  ['Google AI Overview', 'Who Google’s AI answer names and cites.'],
+  ['Google AI Mode', 'Asks AI Mode the buyer’s question.'],
+  ['Google Jobs', 'Open roles: budget and a need, now.'],
+  ['Google News', 'Funding, launches, new outlets.'],
+  ['Company Profile', 'Size, industry and HQ from LinkedIn.'],
+  ['Google Maps Reviews', 'Complaints, and your competitors’ unhappy customers.'],
+];
+
+const COMPARE: Array<[string, string, string]> = [
+  ['Where leads come from', 'A stored database, updated on its own schedule', 'Live Google data, fetched when you hunt'],
+  ['Why a company is on the list', 'It matches a filter', 'It has gaps you can fix and signs it is ready to act'],
+  ['Can you check the reason?', 'Usually a match on filters', 'Every point links to its source page'],
+  ['First message', 'A template with {first_name}', 'A line that cites one real signal'],
+  ['What it costs', 'Seats and contact credits', 'Scrapingdog credits, counted per API, cached'],
+  ['Staying current', 'Export again later', 'Monitors re-run and alert on new hot leads'],
+];
+
+const FAQ: Array<[string, string]> = [
+  ['How does this help the businesses I find?', 'Each research brief lists what is holding the business back: a weak website, missing from Google or AI answers, unhappy reviews, with the page that shows it. Your first message offers a specific improvement instead of a generic pitch.'],
+  ['Where does the data come from?', 'From Scrapingdog’s APIs at the moment you run a hunt: Google Maps, Search, AI Overview, AI Mode, Jobs, News, Maps Reviews, LinkedIn company profiles and Web Scraping. Leadhood keeps no database of its own.'],
+  ['Does the AI make up the score?', 'No. The AI plans which checks to run. The score is computed in code from what Scrapingdog returned, and each point is a stored signal with its source URL.'],
+  ['Will it send emails on its own?', 'Not by default. Every opener waits for your approval. You can choose Watch (find and score only) or Automatic with a daily cap.'],
+  ['What does a hunt cost?', 'In our live demo, 15 dental clinics took 87 Scrapingdog credits. Answers are cached, so running the same hunt again costs little, and the usage panel shows credits per API.'],
+  ['Which AI does it use?', 'Claude or Gemini, whichever key you set. With no AI key, Leadhood runs a fixed plan on Scrapingdog alone and writes openers from templates.'],
+];
+
+export default function LeadhoodLanding() {
+  return (
+    <main className={styles.page}>
+      <div className={styles.mesh} aria-hidden>
+        <span className={styles.blobA} />
+        <span className={styles.blobB} />
+        <span className={styles.blobC} />
+      </div>
+
+      <header className={styles.navWrap}>
+        <nav className={styles.nav} aria-label="Leadhood">
+          <Link className={styles.brand} href="/">
+            <img src="/brand/leadhood-wordmark.svg" alt="Leadhood" />
+          </Link>
+          <span className={styles.navLinks}>
+            <a className={styles.link} href="#how">How it works</a>
+            <a className={styles.link} href="#signals">Signals</a>
+            <a className={styles.link} href="#data">Data</a>
+            <a className={styles.ghost} href="/login">Sign in</a>
+            <a className={styles.ctaSmall} href="/register">Start a hunt</a>
+          </span>
+        </nav>
+      </header>
+
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <span className={styles.eyebrow}>
+            <span className={styles.pulse} /> Live Google data · 9 Scrapingdog APIs
+          </span>
+          <h1 className={styles.h1}>
+            Find businesses ready to grow — <span className={styles.gradientText}>and show them how.</span>
+          </h1>
+          <p className={styles.lead}>
+            Type who you want to help. An AI agent hunts Google Maps, Search, AI answers, Jobs and News for businesses
+            with real gaps and real momentum, shows exactly what to improve with the proof, and writes an opener that
+            offers the fix.
+          </p>
+          <div className={styles.ctaRow}>
+            <a className={styles.cta} href="/register">Start a hunt</a>
+            <a className={styles.ghost} href="#how">See how it works</a>
+          </div>
+          <p className={styles.proof}>
+            Live demo: 45 companies across 3 hunts · 503 credits · every score traced to a source
+          </p>
+        </div>
+
+        <div className={styles.console} aria-label="A hunt running">
+          <div className={styles.consoleBar}>
+            <span className={styles.dots}><i /><i /><i /></span>
+            <span className={styles.consoleTitle}>Hunt · Dental clinics in Pune with weak websites</span>
+            <span className={styles.live}><span className={styles.pulse} /> live</span>
+          </div>
+          <ol className={styles.steps}>
+            {CONSOLE_STEPS.map((s, i) => (
+              <li key={s.text} className={styles.step} style={{ animationDelay: `${0.4 + i * 0.7}s` }}>
+                <span className={styles.check}>✓</span>
+                <span className={styles.stepText}>{s.text}</span>
+                <span className={styles.api}>{s.api}</span>
+              </li>
+            ))}
+          </ol>
+          <div className={styles.rows}>
+            {CONSOLE_ROWS.map((r, i) => (
+              <div key={r.name} className={styles.row} style={{ animationDelay: `${4.2 + i * 0.45}s` }}>
+                <span className={`${styles.score} ${r.score >= 40 ? styles.hot : r.score >= 25 ? styles.warm : styles.cold}`}>{r.score}</span>
+                <span className={styles.co}>{r.name}</span>
+                <span className={styles.tags}>
+                  {r.tags.map((t) => (
+                    <span key={t} className={styles.tag}>{t}</span>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.ticker} aria-label="Signals Leadhood finds">
+        <div className={styles.tickerTrack}>
+          {[...TICKER, ...TICKER].map((t, i) => (
+            <span key={i} className={styles.tickerItem}>
+              <span className={styles.tickerDot} />
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className={styles.stats}>
+        {[
+          ['9', 'Scrapingdog APIs in every hunt'],
+          ['0', 'scores made up by the AI'],
+          ['87', 'credits for 15 clinics, live'],
+          ['40+', 'is hot: several real reasons to talk now'],
+        ].map(([n, t]) => (
+          <div key={t} className={styles.stat}>
+            <div className={styles.statN}>{n}</div>
+            <div className={styles.statT}>{t}</div>
+          </div>
+        ))}
+      </section>
+
+      <section className={styles.section} id="how">
+        <h2 className={styles.h2}>From one sentence to a ranked list</h2>
+        <p className={styles.sub}>Five steps, all of them visible while they happen.</p>
+        <div className={styles.timeline}>
+          {STEPS.map((s, i) => (
+            <div key={s.title} className={styles.tStep}>
+              <span className={styles.tNo}>{i + 1}</span>
+              <div className={styles.cardTitle}>{s.title}</div>
+              <div className={styles.cardText}>{s.text}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section} id="signals">
+        <div className={styles.split}>
+          <div>
+            <h2 className={styles.h2}>Every point is something you can help fix</h2>
+            <p className={styles.sub}>
+              Scores are added up in code from what Scrapingdog returned, capped per type, so no single loud signal fills
+              the score. Hot starts at 40.
+            </p>
+            <div className={styles.dialWrap}>
+              <div className={styles.dial} style={{ ['--v' as string]: 43 }}>
+                <div className={styles.dialInner}>
+                  <span className={styles.dialN}>43</span>
+                  <span className={styles.dialL}>Hot</span>
+                </div>
+              </div>
+              <div className={styles.dialNotes}>
+                <div><b>+15</b> weak website <span>· Web Scraping</span></div>
+                <div><b>+10</b> not on Google <span>· Google Search</span></div>
+                <div><b>+10</b> not in AI answers <span>· Google AI Mode</span></div>
+                <div><b>+8</b> review complaints <span>· Maps Reviews</span></div>
+              </div>
+            </div>
+          </div>
+          <div className={styles.bento}>
+            {SIGNALS.map((s) => (
+              <div key={s.name} className={`${styles.bentoCard} ${styles[`tone_${s.tone}`]}`}>
+                <div className={styles.bentoTop}>
+                  <span className={styles.cardTitle}>{s.name}</span>
+                  <span className={styles.pts}>{s.pts}</span>
+                </div>
+                <div className={styles.cardText}>{s.text}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section} id="data">
+        <h2 className={styles.h2}>Nine Scrapingdog APIs, one hunt</h2>
+        <p className={styles.sub}>Each API is one tool the agent can call. Answers are cached and every credit is counted per API.</p>
+        <div className={styles.grid}>
+          {APIS.map(([name, what], i) => (
+            <div key={name} className={styles.apiCard}>
+              <span className={styles.apiNo}>{String(i + 1).padStart(2, '0')}</span>
+              <div className={styles.cardTitle}>{name}</div>
+              <div className={styles.cardText}>{what}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.h2}>Not another lead list</h2>
+        <p className={styles.sub}>What changes when leads come from live signals instead of a database.</p>
+        <div className={styles.compare} role="table">
+          <div className={styles.cHead} role="row">
+            <span role="columnheader" />
+            <span role="columnheader">Lead databases</span>
+            <span role="columnheader" className={styles.cUs}>Leadhood</span>
+          </div>
+          {COMPARE.map(([k, them, us]) => (
+            <div key={k} className={styles.cRow} role="row">
+              <span role="cell" className={styles.cKey}>{k}</span>
+              <span role="cell" className={styles.cThem}>{them}</span>
+              <span role="cell" className={styles.cUsCell}>{us}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.h2}>You stay in charge</h2>
+        <div className={styles.modes}>
+          {[
+            ['Watch', 'Find and score only. No openers.'],
+            ['Approve first', 'The default. Every opener waits for you.'],
+            ['Automatic', 'Approves openers up to a daily cap you set.'],
+          ].map(([t, d], i) => (
+            <div key={t} className={`${styles.mode} ${i === 1 ? styles.modeOn : ''}`}>
+              <div className={styles.cardTitle}>{t}</div>
+              <div className={styles.cardText}>{d}</div>
+            </div>
+          ))}
+        </div>
+        <p className={styles.sub} style={{ marginTop: 16 }}>
+          Your Scrapingdog key stays on the server, encrypted, and is never shown again after you save it.
+        </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.h2}>Questions</h2>
+        <div className={styles.faq}>
+          {FAQ.map(([q, a]) => (
+            <details key={q} className={styles.faqItem}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.finalCta}>
+        <h2 className={styles.finalH}>Your next customers are ready to grow. Show them how.</h2>
+        <p className={styles.finalP}>Set up in minutes with your Scrapingdog key. A Gemini or Claude key is optional.</p>
+        <div className={styles.ctaRow}>
+          <a className={styles.ctaLight} href="/register">Start a hunt</a>
+          <a className={styles.ghostLight} href="/login">Sign in</a>
+        </div>
+      </section>
+
+      <footer className={styles.footer}>Leadhood · hackathon edition, built on the VentaIQ platform and Scrapingdog</footer>
+    </main>
+  );
+}

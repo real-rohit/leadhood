@@ -1,0 +1,124 @@
+{
+  "measuredAt": "2026-11-13T02:39:40.758Z",
+  "machine": {
+    "cores": 4,
+    "note": "headless Chromium, software GL (SwiftShader) in the cloud box"
+  },
+  "runs": 10,
+  "avgFps": 60,
+  "minFps": 60,
+  "worstFrameMs": 16.8,
+  "avgFrameMs": 16.7,
+  "snapshotMsMinimize": [
+    38,
+    31,
+    39,
+    41,
+    50
+  ],
+  "traceGenieRuns": 10,
+  "tracePresentedFrames": 299,
+  "traceDroppedFrames": 0,
+  "details": [
+    {
+      "kind": "minimize",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 37.699999999953434,
+      "frames": 30,
+      "durationMs": 500.0999999999999,
+      "worstFrameMs": 16.7,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "restore",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 0,
+      "frames": 30,
+      "durationMs": 500,
+      "worstFrameMs": 16.8,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "minimize",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 31,
+      "frames": 30,
+      "durationMs": 500,
+      "worstFrameMs": 16.8,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "restore",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 0.09999999997671694,
+      "frames": 30,
+      "durationMs": 500,
+      "worstFrameMs": 16.8,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "minimize",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 38.5,
+      "frames": 30,
+      "durationMs": 500,
+      "worstFrameMs": 16.8,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "restore",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 0,
+      "frames": 30,
+      "durationMs": 500,
+      "worstFrameMs": 16.7,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "minimize",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 40.59999999997672,
+      "frames": 30,
+      "durationMs": 500,
+      "worstFrameMs": 16.8,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "restore",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 0,
+      "frames": 31,
+      "durationMs": 516.6000000000004,
+      "worstFrameMs": 16.8,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "minimize",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 49.5,
+      "frames": 30,
+      "durationMs": 500,
+      "worstFrameMs": 16.8,
+      "avgFrameMs": 16.7
+    },
+    {
+      "kind": "restore",
+      "effect": "genie",
+      "renderer": "webgl",
+      "snapshotMs": 0.09999999997671694,
+      "frames": 30,
+      "durationMs": 500,
+      "worstFrameMs": 16.8,
+      "avgFrameMs": 16.7
+    }
+  ]
+}

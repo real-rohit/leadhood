@@ -1,0 +1,49 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s10-all{position:absolute;inset:0;background:#0D1A47;}
+    #s10-head{position:absolute;left:170px;top:110px;color:#E2BF72;}
+    #s10-h{position:absolute;left:166px;top:150px;font-size:76px;color:#FBFAF6;width:1600px;}
+    #s10-list{position:absolute;left:170px;top:300px;width:1580px;}
+    .s10-li{display:flex;align-items:flex-start;gap:22px;font:500 36px/1.3 Inter;color:#EEF1F9;margin-bottom:24px;}
+    .s10-li i{flex:none;width:40px;height:40px;border-radius:50%;background:#A97B26;color:#fff;font:700 24px/40px Inter;text-align:center;font-style:normal;margin-top:2px;}
+    #s10-st{position:absolute;left:170px;top:820px;font:500 26px/1.4 Inter;color:#97A6D6;width:1580px;}
+    #s10-brand{position:absolute;right:120px;top:100px;font:500 34px Fraunces;color:#FBFAF6;}
+    #s10-brand b{color:#E2BF72;font-weight:500;}
+    
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+  <div id="s10-all">
+    <div id="s10-brand">Venta<b>IQ</b></div>
+    <div id="s10-head" class="chip">Recap</div>
+    <div id="s10-h" class="h">Meta engine, so far</div>
+    <div id="s10-list"><div id="s10-li0" class="s10-li"><i>✓</i><span>Sales sent as Purchase events, with their value</span></div><div id="s10-li1" class="s10-li"><i>✓</i><span>Campaign goals aimed at buyers, with a readiness check</span></div><div id="s10-li2" class="s10-li"><i>✓</i><span>Audiences built from real buyers, hashed</span></div><div id="s10-li3" class="s10-li"><i>✓</i><span>Creative learning and a consent-based pixel</span></div></div>
+    <div id="s10-st">Off behind flags. Nothing has been sent to Meta yet. The daily engine loop (M4) is still being built.</div>
+    </div>
+<div id="s10-cap0" class="clip cap" data-start="0.60" data-duration="9.68"><span>So far: sale signals, aiming at buyers, buyer audiences, creative learning, consent-based pixel.</span></div>
+<div id="s10-cap1" class="clip cap" data-start="10.28" data-duration="5.79"><span>All behind flags. Nothing has been sent to Meta yet.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s10-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.15);
+tl.fromTo("#s10-head",{opacity:0},{opacity:1,duration:0.4},0.1);
+tl.fromTo("#s10-brand",{opacity:0},{opacity:1,duration:0.5},0.2);
+tl.fromTo("#s10-li0",{opacity:0,x:-20},{opacity:1,x:0,duration:0.45,ease:"power3.out"},1.05);
+tl.fromTo("#s10-li1",{opacity:0,x:-20},{opacity:1,x:0,duration:0.45,ease:"power3.out"},3.66);
+tl.fromTo("#s10-li2",{opacity:0,x:-20},{opacity:1,x:0,duration:0.45,ease:"power3.out"},6.27);
+tl.fromTo("#s10-li3",{opacity:0,x:-20},{opacity:1,x:0,duration:0.45,ease:"power3.out"},8.88);
+tl.fromTo("#s10-st",{opacity:0},{opacity:1,duration:0.5},12.54);
+tl.fromTo("#s10-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s10-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},10.28);
+  tl.to("#s10-all",{opacity:0,duration:0.3,ease:"power1.in"},15.90);
+  window.__timelines["s10"] = tl;
+  </script>
+</template>

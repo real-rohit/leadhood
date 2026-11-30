@@ -1,0 +1,201 @@
+3D furniture models in this folder
+==================================
+
+The .glb files here are Derivative Models made from two NVIDIA Omniverse content packs:
+  - "Residential Assets Pack" (Residential_NVD@10012, https://d4i3qtqj3r0z5.cloudfront.net/Residential_NVD%4010012.zip)
+  - "SimReady Furniture & Misc" (SimReady_Furniture_Misc_01_NVD@10010,
+    https://d4i3qtqj3r0z5.cloudfront.net/SimReady_Furniture_Misc_01_NVD%4010010.zip) — rows marked "SimReady" below.
+Copyright (c) NVIDIA Corporation. All rights reserved.
+
+Both packs are licensed under the NVIDIA Omniverse License Agreement:
+https://docs.omniverse.nvidia.com/platform/latest/common/NVIDIA_Omniverse_License_Agreement.html
+(each pack's PACKAGE-LICENSES file points there). Under its product-specific terms the models may be modified
+into Derivative Models and distributed as part of a customer product, including as a service on our servers.
+They are used here only inside the VentaIQ Vastu house planner (3D walk mode and the Interior Design library) and
+are not offered as stand-alone assets.
+
+Changes made: converted from USD (OmniPBR / SimPBR materials) to glTF 2.0 binary, turned to Y-up metres with the
+origin at the centre of the footprint on the floor, meshes simplified and meshopt-compressed, textures resized to
+<= 1024 px (some 512 / 256 px) and stored as WebP (gltf-transform); some large normal / roughness maps were left
+out; the chandelier's bead ornamentation was removed and the round mirror and wall clock were stood upright.
+Thumbnails in thumbs/ are renders of these models. Converter: frontend/scripts/vastu-models/.
+
+Files (176 models, 50.5 MB; GLB <- source USD in the pack):
+  arnold-sofa.glb                      1309 KB  <- Furniture/Sofas/Arnold.usd
+  appleseed-armchair.glb                763 KB  <- Furniture/FurnitureSets/Appleseed/Appleseed_Chair.usd
+  make-coffee-table.glb                  64 KB  <- Furniture/CoffeeTables/Make.usd
+  ellendale-end-table.glb                44 KB  <- Furniture/EndTables/Ellendale.usd
+  jackson-table-lamp.glb                170 KB  <- Lighting/Table Lamps/Jackson.usd
+  rug.glb                                 2 KB  <- Decor/Rugs/Rug_01.usd
+  tv-wall.glb                            42 KB  <- Electronics/Televisions/TV_Wall.usd
+  soulard-media-console.glb             237 KB  <- Furniture/MediaTables/Soulard.usd
+  brass-vase.glb                        230 KB  <- Decor/Vases/BrassVase.usd
+  yucca-cane.glb                        828 KB  <- Plants/YuccaCane.usd
+  despere-dining-table.glb               82 KB  <- Furniture/DiningSets/DesPeres/DesPeres_Table.usd
+  jennings-dining-chair.glb             649 KB  <- Furniture/DiningSets/Jennings/Jennings_Chair.usd
+  chandelier.glb                        164 KB  <- Lighting/Chandeliers/chandelier_A.usd
+  desk.glb                               89 KB  <- Furniture/Desks/Desk_01.usd
+  desk-chair.glb                        306 KB  <- Furniture/Chairs/Chair_Desk.usd
+  ferguson-bookshelf.glb                170 KB  <- Furniture/Bookshelves/Ferguson.usd
+  theory-desk-lamp.glb                  103 KB  <- Lighting/Table Lamps/Theory.usd
+  fridge.glb                            858 KB  <- Appliances/Refrigerators/fridge.usd
+  stove.glb                            1218 KB  <- Appliances/Oven/stove.usd
+  ceiling-fan.glb                       107 KB  <- Appliances/Fans/CeilingFan.usd
+  round-mirror.glb                       10 KB  <- Decor/Mirrors/MirrorRound.usd
+  afton-console.glb                     319 KB  <- Furniture/SofaTables/AftonConsole.usd
+  maplewood-sofa.glb                    132 KB  <- Furniture/FurnitureSets/Maplewood/Maplewood_Sofa.usd
+  maplewood-loveseat.glb                137 KB  <- Furniture/FurnitureSets/Maplewood/Maplewood_Loveseat.usd
+  crestwood-sofa.glb                    249 KB  <- Furniture/FurnitureSets/Crestwood/Crestwood_Sofa.usd
+  crestwood-loveseat.glb                279 KB  <- Furniture/FurnitureSets/Crestwood/Crestwood_Loveseat.usd
+  appleseed-loveseat.glb                629 KB  <- Furniture/FurnitureSets/Appleseed/Appleseed_Loveseat.usd
+  lemay-sectional.glb                   444 KB  <- Furniture/Sofas/Lemay/LemaySofa_Corner.usd
+  moline-sofa.glb                       164 KB  <- Furniture/Sofas/Moline.usd
+  zag-corner.glb                         86 KB  <- SimReady zag_corner/zag_corner.usd
+  zag-middle.glb                         47 KB  <- SimReady zag_middle/zag_middle.usd
+  zag-ottoman.glb                        54 KB  <- SimReady zag_backless/zag_backless.usd
+  kettle-booth.glb                       74 KB  <- SimReady kettle_seat/kettle_seat.usd
+  maplewood-chair.glb                   123 KB  <- Furniture/FurnitureSets/Maplewood/Maplewood_Chair.usd
+  crestwood-chair.glb                   289 KB  <- Furniture/FurnitureSets/Crestwood/Crestwood_Chair.usd
+  lido-chair.glb                        319 KB  <- Furniture/Chairs/Armchair.usd
+  meramec-chair.glb                     392 KB  <- Furniture/Chairs/Meramec_Chair.usd
+  sappington-chair.glb                  193 KB  <- Furniture/Chairs/Sappington_Chair.usd
+  bevo-lounge.glb                       485 KB  <- Furniture/Chairs/Bevo.usd
+  bevo-ottoman.glb                      270 KB  <- Furniture/Chairs/Bevo_Ottoman.usd
+  whitecliff-ottoman.glb                902 KB  <- Furniture/FurnitureSets/Whitecliff/Whitecliff_Ottoman.usd
+  petite-chair.glb                       82 KB  <- SimReady petite_chair/petite_chair.usd
+  rave-chair.glb                        361 KB  <- SimReady rave/rave.usd
+  monarch-chair.glb                     346 KB  <- SimReady monarch/monarch.usd
+  birch-highback.glb                    100 KB  <- SimReady birch_highbackseat/birch_highbackseat.usd
+  midtown-coffee.glb                     12 KB  <- Furniture/CoffeeTables/Midtown.usd
+  appleseed-coffee.glb                  239 KB  <- Furniture/FurnitureSets/Appleseed/Appleseed_CoffeeTable.usd
+  appleseed-end.glb                     261 KB  <- Furniture/FurnitureSets/Appleseed/Appleseed_EndTable.usd
+  appleseed-console.glb                 180 KB  <- Furniture/FurnitureSets/Appleseed/Appleseed_SofaTable.usd
+  ellisville-console.glb                226 KB  <- Furniture/SofaTables/Ellisville.usd
+  eureka-console.glb                    182 KB  <- Furniture/SofaTables/EurekaConsole.usd
+  festus-side.glb                       158 KB  <- Furniture/EndTables/Festus01.usd
+  caprice-glass.glb                      41 KB  <- SimReady capricetable_b/capricetable_b.usd
+  ping-pong.glb                         509 KB  <- Entertainment/GameRoom/PingPong_Table.usd
+  billiard.glb                          285 KB  <- Entertainment/GameRoom/BilliardTable.usd
+  daybed.glb                            702 KB  <- Furniture/Beds/Daybed.usd
+  clayton-shelf.glb                      80 KB  <- Furniture/Bookshelves/Clayton.usd
+  costello-shelf.glb                    177 KB  <- Furniture/Bookshelves/Costello.usd
+  delmar-shelf.glb                       73 KB  <- Furniture/Bookshelves/Delmar.usd
+  fenton-shelf.glb                      153 KB  <- Furniture/Bookshelves/Fenton.usd
+  ladue-shelf.glb                        83 KB  <- Furniture/Bookshelves/Ladue.usd
+  rockhill-cabinet.glb                  235 KB  <- Furniture/Bookshelves/Rockhill.usd
+  tetrimino-shelf.glb                    64 KB  <- Furniture/Bookshelves/TetriminoShelf.usd
+  corner-shelf.glb                       91 KB  <- Decor/Shelves/CornerShelf_Square.usd
+  dogtown-shelf.glb                     402 KB  <- Furniture/Bookshelves/Dogtown.usd
+  creve-coeur-tv.glb                    153 KB  <- Furniture/MediaTables/CreveCoeur.usd
+  huntleigh-tv.glb                       49 KB  <- Furniture/MediaTables/Huntliegh.usd
+  manchester-tv.glb                     153 KB  <- Furniture/MediaTables/Manchester.usd
+  whitehome-cabinet.glb                  73 KB  <- SimReady whitehome01/whitehome01.usd
+  black-cabinet.glb                     415 KB  <- SimReady cabinet_b01/cabinet_b01.usd
+  shelf-unit-large.glb                  281 KB  <- SimReady standard_largeunit/standard_largeunit.usd
+  shelf-unit-small.glb                   77 KB  <- SimReady standard_smallunit/standard_smallunit.usd
+  shelf-unit-tall.glb                   267 KB  <- SimReady standard_halfunit/standard_halfunit.usd
+  open-storage.glb                       18 KB  <- SimReady contemporary_openstorage/contemporary_openstorage.usd
+  storage-cube.glb                       26 KB  <- SimReady contemporary_storagecube/contemporary_storagecube.usd
+  partition.glb                         194 KB  <- Furniture/Partitions/Partition_01.usd
+  des-peres-chair.glb                   257 KB  <- Furniture/DiningSets/DesPeres/DesPeres_Chair.usd
+  east-rural-table.glb                  184 KB  <- Furniture/DiningSets/EastRural/EastRural_Table.usd
+  east-rural-chair.glb                   91 KB  <- Furniture/DiningSets/EastRural/EastRural_Chair.usd
+  east-rural-bench.glb                   73 KB  <- Furniture/DiningSets/EastRural/EastRural_Bench.usd
+  jennings-table.glb                     49 KB  <- Furniture/DiningSets/Jennings/Jennings_Table.usd
+  jennings-bench.glb                    419 KB  <- Furniture/DiningSets/Jennings/Jennings_Bench.usd
+  whittershins-table.glb                264 KB  <- Furniture/Tables/Whittershins.usd
+  sedie-chair.glb                       156 KB  <- Furniture/Chairs/Sedie_Chair.usd
+  wire-chair.glb                        128 KB  <- Furniture/Chairs/Chair_Wire.usd
+  array-chair.glb                       265 KB  <- Furniture/Chairs/Chair_Array.usd
+  bar-stool.glb                        1473 KB  <- Furniture/BarStools/bar_stool.usd
+  maple-bar-stool.glb                   816 KB  <- Furniture/BarStools/MapleBarStool.usd
+  cline-table.glb                       147 KB  <- SimReady cline/cline.usd
+  fruit-bowl.glb                        453 KB  <- Kitchen/Kitchenware/StorageAndOrganization/fruit_bowl.usd
+  wall-oven.glb                         795 KB  <- Appliances/Oven/wall_oven.usd
+  drawer-microwave.glb                  547 KB  <- Appliances/Microwaves/microwave.usd
+  dishwasher.glb                       1001 KB  <- Appliances/Dishwashers/dishwasher_A.usd
+  kitchen-tap.glb                       123 KB  <- Kitchen/KitchenFaucets/faucet_03.usd
+  griddle.glb                            49 KB  <- Kitchen/Griddles/griddle_A.usd
+  cutting-board.glb                      50 KB  <- Kitchen/Kitchenware/CuttingBoards/cutting_board_A.usd
+  cast-iron-pan.glb                     167 KB  <- Kitchen/Kitchenware/Cookware/pan_A.usd
+  drum-floor-lamp.glb                   267 KB  <- Lighting/Floor Lamps/FloorLamp.usd
+  arc-floor-lamp.glb                     97 KB  <- Lighting/Floor Lamps/ArcFloorLamp.usd
+  brass-floor-lamp.glb                   55 KB  <- Lighting/Floor Lamps/BrassFloorLamp.usd
+  vintage-floor-lamp.glb                224 KB  <- Lighting/Floor Lamps/VintageFloorLamp.usd
+  candice-floor-lamp.glb                109 KB  <- Lighting/Floor Lamps/Candice.usd
+  dylan-lamp.glb                        100 KB  <- Lighting/Table Lamps/Dylan.usd
+  colbert-lamp.glb                      140 KB  <- Lighting/Table Lamps/Colbert.usd
+  ashley-lamp.glb                       129 KB  <- Lighting/Table Lamps/AshleyLamp.usd
+  black-table-lamp.glb                   69 KB  <- Lighting/Table Lamps/BlackTableLamp.usd
+  bubble-lamp.glb                       168 KB  <- Lighting/Table Lamps/BubbleLampLarge.usd
+  isabelle-lamp.glb                      88 KB  <- Lighting/Table Lamps/Isabelle.usd
+  cramer-lamp.glb                       175 KB  <- Lighting/Table Lamps/Cramer.usd
+  mechant-lamp.glb                      130 KB  <- Lighting/Table Lamps/Mechant.usd
+  spiral-chandelier.glb                  39 KB  <- Lighting/Chandeliers/Chandelier_Spiral.usd
+  bronze-lantern.glb                    310 KB  <- Decor/CandleHolders/BronzeLantern.usd
+  wall-candle.glb                       208 KB  <- Decor/CandleHolders/WallCandleSmall.usd
+  antique-mirror.glb                    535 KB  <- Decor/Mirrors/AntiqueMirror.usd
+  prime-vase.glb                        252 KB  <- Decor/Vases/Prime_Large.usd
+  japan-vase.glb                        323 KB  <- Decor/Vases/japan_vase.usd
+  cell-vase.glb                         345 KB  <- Decor/Vases/CellVase02.usd
+  earthenware-vase.glb                  267 KB  <- Decor/Vases/Earthenware01.usd
+  glass-vase.glb                        236 KB  <- Decor/Vases/RecycledGlassVase_Large.usd
+  urn-vase.glb                          417 KB  <- Decor/Vases/AntiquelVaseSmall.usd
+  footed-bowl.glb                        20 KB  <- Decor/Vases/Bowl_Footed.usd
+  decor-bowl.glb                        261 KB  <- Decor/Kitchenware/DecorativeBowl.usd
+  golden-bowl.glb                       231 KB  <- Decor/Sculptures/GoldenBowlLarge.usd
+  wooden-tray.glb                       164 KB  <- Decor/Tchotchkes/WoodenTray_Large.usd
+  marble-bust.glb                       175 KB  <- Decor/Statues/MarbleBust01.usd
+  dancers-sculpture.glb                 183 KB  <- Decor/Statues/Dancers.usd
+  elephant-sculpture.glb                170 KB  <- Decor/Sculptures/AbstractElephant.usd
+  obelisk.glb                           303 KB  <- Decor/Sculptures/ObeliskLarge.usd
+  geo-sphere.glb                        126 KB  <- Decor/Sculptures/GeoSphere_Small.usd
+  wall-clock.glb                         58 KB  <- Decor/Clocks/Clock_Hucksbee.usd
+  big-wall-clock.glb                    199 KB  <- Decor/Clocks/OversizedClock.usd
+  mantel-clock.glb                      128 KB  <- Decor/Clocks/MantelClock.usd
+  industrial-clock.glb                  534 KB  <- Decor/Clocks/Industrial_Clock.usd
+  alarm-clock.glb                       281 KB  <- Decor/Clocks/AlarmClock_Retro.usd
+  grandfather-clock.glb                 268 KB  <- Decor/Clocks/Grandfather_Clock.usd
+  framed-print.glb                       16 KB  <- Decor/Pictures/FramedPicture_Wide01.usd
+  abstract-painting.glb                 100 KB  <- Decor/Pictures/Painting_01.usd
+  still-life.glb                        189 KB  <- Decor/Pictures/StillLife01.usd
+  gilded-painting.glb                   250 KB  <- Decor/Pictures/FancyFrame01.usd
+  wood-wall-art.glb                     141 KB  <- Decor/WallSculptures/Wood_Wall_Art.usd
+  bull-wall-art.glb                     230 KB  <- Decor/WallSculptures/Bull_Sculpture.usd
+  book-stack.glb                       1820 KB  <- Decor/Books/BookStack_01.usd
+  encyclopedia.glb                      318 KB  <- Decor/Books/Encyclopedia01.usd
+  magazines.glb                         326 KB  <- Decor/Magazines/MagazineStack01.usd
+  candle-stand.glb                       68 KB  <- Decor/CandleHolders/WoodenCHLarge.usd
+  buddha.glb                            448 KB  <- Decor/Statues/BuddhaStatue.usd
+  blue-rug.glb                          426 KB  <- Decor/Rugs/Blue_Rugs.usd
+  leafy-plant.glb                       980 KB  <- Plants/Plant_01.usd
+  peace-lily.glb                        308 KB  <- Plants/Plant_02.usd
+  terracotta-pot.glb                   1280 KB  <- Plants/PlantPot.usd
+  succulent-tall.glb                    511 KB  <- Plants/Plant_Succulent_01.usd
+  succulent.glb                         526 KB  <- Plants/Plant_Succulent_02.usd
+  anza-planter.glb                      615 KB  <- Outdoors/Planters/Anza_Large.usd
+  anza-tall-planter.glb                 577 KB  <- Outdoors/Planters/Anza_Tall.usd
+  garden-planter.glb                    170 KB  <- Outdoors/Planters/GardenPlanter_Large.usd
+  trough-planter.glb                    135 KB  <- Outdoors/Planters/SquareGardenPlanter_Long.usd
+  fluted-planter.glb                     94 KB  <- Outdoors/Planters/Fluted_Tall.usd
+  chipped-planter.glb                   256 KB  <- Outdoors/Planters/ChippedPlanter_Large.usd
+  bollard-light.glb                      73 KB  <- Outdoors/Lighting/CircularBollard.usd
+  path-light.glb                        129 KB  <- Outdoors/Lighting/3-TierPathLight.usd
+  outdoor-sconce.glb                     35 KB  <- Outdoors/Lighting/WallSconce.usd
+  garden-spot.glb                       259 KB  <- Outdoors/Lighting/GardenSpotlight.usd
+  stone-lantern.glb                     519 KB  <- Outdoors/Decor/Pagota.usd
+  moai.glb                              245 KB  <- Outdoors/Decor/GardenMoai.usd
+  outdoor-speaker.glb                   241 KB  <- Electronics/Speakers/Speaker_Outdoor.usd
+  fire-pit.glb                          784 KB  <- Outdoors/FirePits/Rectangle.usd
+  willow-bench.glb                      153 KB  <- SimReady willowbench/willowbench.usd
+  patio-chair.glb                       506 KB  <- SimReady dellwood_diningchair/dellwood_diningchair.usd
+  patio-table.glb                       343 KB  <- SimReady dellwood_diningtable/dellwood_diningtable.usd
+  patio-side-table.glb                  218 KB  <- SimReady dellwood_endtable/dellwood_endtable.usd
+  patio-ottoman.glb                     395 KB  <- SimReady dellwood_ottoman/dellwood_ottoman.usd
+  l-desk.glb                            236 KB  <- SimReady l_desk/l_desk.usd
+  work-table.glb                         13 KB  <- SimReady oaktablelarge/oaktablelarge.usd
+  glass-desk.glb                         27 KB  <- SimReady gilbert/gilbert.usd
+  lateral-file.glb                      106 KB  <- SimReady contemporary_laterialfile/contemporary_laterialfile.usd
+  locked-cabinet.glb                    114 KB  <- SimReady contemporary_lockedstorage/contemporary_lockedstorage.usd
+
+NVIDIA, Omniverse and the source asset names are trademarks or names of NVIDIA Corporation; no endorsement is implied.

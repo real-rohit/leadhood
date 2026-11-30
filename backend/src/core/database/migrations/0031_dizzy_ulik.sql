@@ -1,0 +1,1 @@
+ALTER TABLE "lead_followups" ALTER COLUMN "subject" SET DATA TYPE text;

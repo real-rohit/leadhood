@@ -1,0 +1,5 @@
+/* Finale (#mkt-finale). The sunrise rises under the closing line, once. */
+.mkt-finale { position: relative; overflow: hidden; padding-block: calc(var(--mkt-section-y) * 1.1); text-align: center; }
+.mkt-finale-inner { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--mkt-s-5); }
+.mkt-finale-sub { font: 500 clamp(1.0625rem, 1rem + .3vw, 1.25rem)/1.55 var(--mkt-font-body); color: var(--mkt-text-muted); max-width: 40ch; }
+.mkt-finale-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--mkt-s-3); margin-top: var(--mkt-s-3); }

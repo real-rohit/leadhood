@@ -1,0 +1,30 @@
+/** Screen text for "Preview + edit" with the AI Employee in the Video Studio on the phone (Social → Video Studio → New video → step 3). The chat's own words come from the server and the `webStudioAgent*` keys. Every key starts with `mobileStudioAgent.`. */
+import { m } from './m';
+
+export const MESSAGES = m({
+  'mobileStudioAgent.approve': { english: "Approve", hinglish: "Approve", hindi: "मंज़ूर करें" },
+  'mobileStudioAgent.role': { english: "AI Employee", hinglish: "AI Employee", hindi: "AI कर्मचारी" },
+  'mobileStudioAgent.openChat': { english: "Edit with AI", hinglish: "AI se edit karo", hindi: "AI से एडिट करें" },
+  'mobileStudioAgent.previewEmpty': { english: "Your video plays here once it is made. Ask {name} below to make the preview.", hinglish: "Video banne ke baad yahan chalega. Preview banane ke liye neeche {name} se kahiye.", hindi: "वीडियो बनने के बाद यहाँ चलेगा। प्रीव्यू बनाने के लिए नीचे {name} से कहिए।" },
+  'mobileStudioAgent.tool.title': { english: "Change directly", hinglish: "Seedha badlo", hindi: "सीधे बदलें" },
+  'mobileStudioAgent.tool.script': { english: "Script", hinglish: "Script", hindi: "स्क्रिप्ट" },
+  'mobileStudioAgent.tool.background': { english: "Background", hinglish: "Background", hindi: "बैकग्राउंड" },
+  'mobileStudioAgent.tool.captions': { english: "Captions", hinglish: "Captions", hindi: "कैप्शन" },
+  'mobileStudioAgent.tool.music': { english: "Music", hinglish: "Music", hindi: "म्यूज़िक" },
+  'mobileStudioAgent.ask.script': { english: "Show me the script and suggest a stronger hook", hinglish: "Script dikhao aur ek behtar hook batao", hindi: "स्क्रिप्ट दिखाओ और एक बेहतर हुक बताओ" },
+  'mobileStudioAgent.quick.preview': { english: "Make the preview", hinglish: "Preview banao", hindi: "प्रीव्यू बनाओ" },
+  'mobileStudioAgent.quick.background': { english: "Change the background", hinglish: "Background badlo", hindi: "बैकग्राउंड बदलो" },
+  'mobileStudioAgent.quick.captions': { english: "Make the captions bigger", hinglish: "Caption bada karo", hindi: "कैप्शन बड़ा करो" },
+  'mobileStudioAgent.quick.music': { english: "Add music", hinglish: "Music lagao", hindi: "म्यूज़िक लगाओ" },
+  'mobileStudioAgent.quick.number': { english: "Put my number at the end", hinglish: "End me mera number daalo", hindi: "आख़िर में मेरा नंबर डालो" },
+  'mobileStudioAgent.aiPick': { english: "AI pick", hinglish: "AI pick", hindi: "AI की पसंद" },
+  'mobileStudioAgent.mic': { english: "Speak", hinglish: "Bolkar bataiye", hindi: "बोलकर बताइए" },
+  'mobileStudioAgent.reference': { english: "Add a reference video", hinglish: "Reference video jodiye", hindi: "रेफ़रेंस वीडियो जोड़ें" },
+  'mobileStudioAgent.refConfirmTitle': { english: "Edit like this video?", hinglish: "Is video jaisi editing karein?", hindi: "इस वीडियो जैसी एडिटिंग करें?" },
+  'mobileStudioAgent.refConfirmBody': { english: "The AI studies how this video is edited (pace, cuts, captions, cards, music) and edits yours the same way. Studying it uses a few credits.", hinglish: "AI dekhega ki is video ki editing kaise hui hai (speed, cuts, captions, cards, music) aur aapki video waise hi edit karega. Isme thode credits lagte hain.", hindi: "AI देखेगा कि इस वीडियो की एडिटिंग कैसे हुई है (रफ़्तार, कट, कैप्शन, कार्ड, म्यूज़िक) और आपकी वीडियो वैसे ही एडिट करेगा। इसमें थोड़े क्रेडिट लगते हैं।" },
+  'mobileStudioAgent.refUse': { english: "Use this video", hinglish: "Ye video use karein", hindi: "यह वीडियो इस्तेमाल करें" },
+  'mobileStudioAgent.refUploading': { english: "Sending the reference video…", hinglish: "Reference video bheja ja raha hai…", hindi: "रेफ़रेंस वीडियो भेजा जा रहा है…" },
+  'mobileStudioAgent.refSent': { english: "I added a reference video. Edit my video the same way.", hinglish: "Maine ek reference video joda hai. Meri video bhi waise hi edit karo.", hindi: "मैंने एक रेफ़रेंस वीडियो जोड़ा है। मेरी वीडियो भी वैसे ही एडिट करो।" },
+  'mobileStudioAgent.listening': { english: "Listening… speak now", hinglish: "Sun raha hoon… boliye", hindi: "सुन रहा हूँ… बोलिए" },
+  'mobileStudioAgent.micOff': { english: "Voice typing is not available on this phone. Please type instead.", hinglish: "Is phone pe bolkar likhna nahi chalta. Kripya type kijiye.", hindi: "इस फ़ोन पर बोलकर लिखना नहीं चलता। कृपया टाइप कीजिए।" },
+});

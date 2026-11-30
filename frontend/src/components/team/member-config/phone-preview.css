@@ -1,0 +1,118 @@
+/* Member app preview: a phone frame drawn from tokens only. */
+.vq-phone {
+  width: 220px;
+  flex: 0 0 auto;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--color-bg-inverse);
+  box-shadow: var(--shadow-lg);
+}
+
+.vq-phone-drawer {
+  width: 190px;
+}
+
+.vq-phone-screen {
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 21px;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+.vq-phone-appbar {
+  padding: 12px 12px 10px;
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.vq-phone-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.vq-phone-card,
+.vq-phone-popup {
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+}
+
+.vq-phone-popup {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-primary-faint);
+}
+
+.vq-phone-line {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-bg-subtle);
+}
+
+.vq-phone-tabs {
+  padding: 6px 4px 10px;
+  background: var(--color-bg-card);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.vq-phone-tab {
+  color: var(--color-text-muted);
+}
+
+.vq-phone-tab.is-active {
+  color: var(--color-action-primary);
+}
+
+.vq-phone-menu-item {
+  color: var(--color-text-secondary);
+}
+
+.vq-phone-menu-item:hover {
+  background: var(--color-bg-hover);
+}
+
+/* Member / template page: settings left, phone right (stacks on small screens). */
+.vq-member-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  gap: var(--mantine-spacing-lg);
+  align-items: start;
+}
+
+.vq-member-preview {
+  position: sticky;
+  top: 80px;
+}
+
+/* With the right panel beside the form, card previews live there. */
+.vq-card-inline-preview {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .vq-member-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The panel drops below the form: keep each preview next to its ticks. */
+  .vq-card-inline-preview {
+    display: block;
+  }
+
+  .vq-member-preview {
+    position: static;
+  }
+}
+
+.vq-save-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 200;
+  width: min(720px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  background: var(--color-bg-card);
+}

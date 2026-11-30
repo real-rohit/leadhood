@@ -1,0 +1,11 @@
+{
+  "range": { "from": "2026-11-11T18:30:00.000Z", "to": "2026-11-12T18:29:59.999Z" },
+  "totals": { "callsCount": 46, "recordingsCount": 30, "agentsWithCalls": 3, "totalDurationSeconds": 7260, "timedCallsCount": 40, "avgDurationSeconds": 181, "connectedCallsCount": 31, "notConnectedCallsCount": 15 },
+  "agents": [
+    { "agentId": "u-agent1", "agentName": "Test Factory One", "callsCount": 21, "recordingsCount": 14, "totalDurationSeconds": 3480, "avgDurationSeconds": 190, "timedCallsCount": 18, "connectedCallsCount": 15, "notConnectedCallsCount": 6 },
+    { "agentId": "u-agent2", "agentName": "Test Sales One", "callsCount": 17, "recordingsCount": 11, "totalDurationSeconds": 2700, "avgDurationSeconds": 175, "timedCallsCount": 15, "connectedCallsCount": 11, "notConnectedCallsCount": 6 },
+    { "agentId": "u-owner", "agentName": "Local Admin", "callsCount": 8, "recordingsCount": 5, "totalDurationSeconds": 1080, "avgDurationSeconds": 160, "timedCallsCount": 7, "connectedCallsCount": 5, "notConnectedCallsCount": 3 }
+  ],
+  "peakHours": [0,0,0,0,0,0,0,0,0,2,6,9,8,5,4,6,4,2,0,0,0,0,0,0],
+  "byDay": []
+}

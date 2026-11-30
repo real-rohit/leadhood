@@ -1,0 +1,11 @@
+# Rendered deliverables and working files (re-create with the steps in README.md)
+output/
+audio/out/
+assets/screens/
+capture/media/out/
+capture/mobile/out/
+capture/mobile/test/fixtures.json
+capture/mobile/.dart_tool/
+capture/mobile/build/
+capture/mobile/.flutter-plugins*
+capture/mobile/pubspec.lock

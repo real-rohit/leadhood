@@ -1,0 +1,136 @@
+/*
+ * U2 · AppDownloadPopup: the desktop app card (prefix .mkt-appdl-). Tokens only, except the QR tile,
+ * which stays white on every theme so phone cameras can read it. The card is hidden by default and
+ * only shown on desktop: a fine pointer and at least 1024px wide.
+ */
+
+.mkt .mkt-appdl {
+  --mkt-appdl-qr-bg: var(--color-brand-qr-bg);
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  width: 352px;
+  padding: 20px 20px 22px;
+  border-radius: var(--mkt-r-lg);
+  animation: mkt-appdl-in 480ms var(--mkt-ease-out) both;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .mkt .mkt-appdl {
+    display: flex;
+    position: fixed;
+    z-index: var(--mkt-z-dock);
+    inset-inline-end: 24px;
+    bottom: 24px;
+  }
+}
+
+@keyframes mkt-appdl-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mkt[data-motion='reduce'] .mkt .mkt-appdl {
+  animation: none;
+}
+
+.mkt .mkt-appdl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mkt .mkt-appdl-close {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-secondary-bg);
+  color: var(--mkt-text-muted);
+  cursor: pointer;
+  transition:
+    color 160ms,
+    border-color 160ms;
+}
+.mkt .mkt-appdl-close:hover {
+  color: var(--mkt-text);
+  border-color: var(--mkt-border-strong);
+}
+.mkt .mkt-appdl-close:focus-visible {
+  outline: 2px solid var(--mkt-focus);
+  outline-offset: 2px;
+}
+
+.mkt .mkt-appdl-eyebrow {
+  margin: 0;
+  font: 700 11px/1 var(--mkt-font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mkt-emphasis);
+}
+
+.mkt .mkt-appdl-title {
+  margin: -6px 0 0;
+  font: 700 22px/1.15 var(--mkt-font-display);
+  letter-spacing: -0.01em;
+  color: var(--mkt-text);
+}
+
+.mkt .mkt-appdl-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.mkt .mkt-appdl-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font: 400 14px/1.55 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+
+.mkt .mkt-appdl-qr-wrap {
+  flex: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mkt .mkt-appdl-qr {
+  padding: 8px;
+  border-radius: var(--mkt-r-sm);
+  background: var(--mkt-appdl-qr-bg);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--mkt-emphasis) 45%, transparent);
+  line-height: 0;
+}
+.mkt .mkt-appdl-qr-svg {
+  display: block;
+  width: 120px;
+  height: 120px;
+}
+
+.mkt .mkt-appdl-caption {
+  font: 600 11px/1.2 var(--mkt-font-body);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--mkt-text-muted);
+}
+
+.mkt .mkt-appdl-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -1,0 +1,56 @@
+/* Data health (S4): calm, dense rows on the --color-* tokens (light and dark). */
+.page {
+  max-width: 1100px;
+}
+
+.list {
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  background: var(--color-bg-card);
+  overflow: hidden;
+}
+
+.row + .row,
+.itemRow + .itemRow {
+  border-top: 1px solid var(--color-border-default);
+}
+
+.rowHead {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.rowHead:hover {
+  background: var(--color-bg-hover);
+}
+
+.rowBody {
+  padding: 4px 16px 14px;
+}
+
+.itemRow {
+  padding: 10px 14px;
+}
+
+.table {
+  font-size: 13px;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+.retired {
+  opacity: 0.55;
+}

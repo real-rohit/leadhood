@@ -1,0 +1,86 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s07-all{position:absolute;inset:0;background:#F1EEE7;}
+    #s07-frame{position:absolute;left:150px;top:64px;width:1620px;height:951px;background:#FBFAF6;border:1px solid #D9D3C6;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(22,32,63,0.18);}
+    #s07-bar{position:absolute;left:0;right:0;top:0;height:40px;background:#E8E3D8;display:flex;align-items:center;gap:9px;padding:0 16px;}
+    #s07-bar i{width:12px;height:12px;border-radius:50%;background:#CFC8B8;display:block;}
+    .s07-url{position:absolute;left:96px;top:7px;height:26px;padding:0 14px;border-radius:8px;background:#F7F4EC;font:500 16px/26px Inter;color:#5E657B;}
+    .s07-vp{position:absolute;left:0;top:40px;width:1620px;height:911px;overflow:hidden;}
+    .s07-cam{position:absolute;left:0;top:0;width:1620px;height:911px;transform-origin:0 0;}
+    .s07-cam img{position:absolute;left:0;top:0;width:1620px;height:911px;display:block;}
+    .s07-hl{position:absolute;border:3px solid #A97B26;border-radius:10px;box-shadow:0 0 0 2000px rgba(13,26,71,0.20);opacity:0;}
+    .s07-lab{position:absolute;opacity:0;z-index:20;}
+    .s07-lab span{display:inline-block;background:#A97B26;color:#fff;font:700 24px Inter;padding:8px 16px;border-radius:10px;white-space:nowrap;box-shadow:0 8px 22px rgba(90,64,14,.3);}
+    #s07-head{position:absolute;left:150px;top:14px;font:600 22px Inter;color:#16296B;}
+    #s07-note{position:absolute;right:150px;top:16px;font:500 18px Inter;color:#5E657B;}
+    
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+  <div id="s07-all">
+<div id="s07-head">Meta Ads → What your ads teach us</div>
+<div id="s07-note">Real screen · local demo data (fictional)</div>
+<div id="s07-frame"><div id="s07-bar"><i></i><i></i><i></i></div>
+<div id="s07-p0-url" class="s07-url">localhost:3000/dashboard/meta-ads</div>
+<div id="s07-p0" class="s07-vp"><div id="s07-p0-cam" class="s07-cam" data-layout-allow-overflow><img id="s07-p0-img" src="assets/shots/06-ads-teach-report.png" alt=""/>
+<div id="s07-p0-hl0" class="s07-hl" style="left:398.2px;top:267.5px;width:1051.3px;height:153.6px"></div>
+</div>
+</div>
+<div id="s07-p0-lab0" class="s07-lab" style="left:985px;top:335px"><span>What went with qualified leads</span></div>
+<div id="s07-p1-url" class="s07-url">localhost:3000/dashboard/meta-ads</div>
+<div id="s07-p1" class="s07-vp"><div id="s07-p1-cam" class="s07-cam" data-layout-allow-overflow><img id="s07-p1-img" src="assets/shots/07-ads-teach-creatives.png" alt=""/>
+<div id="s07-p1-hl0" class="s07-hl" style="left:398.2px;top:218.5px;width:1051.3px;height:356.1px"></div>
+</div>
+</div>
+<div id="s07-p1-lab0" class="s07-lab" style="left:1094px;top:209px"><span>Tags and results per ad</span></div>
+<div id="s07-p2-url" class="s07-url">localhost:3000/dashboard/meta-ads</div>
+<div id="s07-p2" class="s07-vp"><div id="s07-p2-cam" class="s07-cam" data-layout-allow-overflow><img id="s07-p2-img" src="assets/shots/08-ads-teach-proposals.png" alt=""/>
+<div id="s07-p2-hl0" class="s07-hl" style="left:398.2px;top:214.3px;width:1051.3px;height:234.6px"></div>
+</div>
+</div>
+<div id="s07-p2-lab0" class="s07-lab" style="left:1094px;top:266px"><span>New ad ideas from sales</span></div>
+</div>
+</div>
+<div id="s07-cap0" class="clip cap" data-start="0.60" data-duration="14.99"><span>Creative learning: tags per ad (format, hook, offer, language) and results: spend, leads, qualified rate, sales.</span></div>
+<div id="s07-cap1" class="clip cap" data-start="15.59" data-duration="8.04"><span>Only 10 of 79 ads have 20+ leads, so findings are early.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s07-frame",{opacity:0,y:24,scale:0.985},{opacity:1,y:0,scale:1,duration:0.6,ease:"power3.out"},0.05);
+tl.fromTo("#s07-head",{opacity:0,x:-14},{opacity:1,x:0,duration:0.5},0.2);
+tl.fromTo("#s07-note",{opacity:0},{opacity:1,duration:0.5},0.3);
+tl.set(["#s07-p0","#s07-p0-url"],{opacity:1},0);
+tl.to(["#s07-p0","#s07-p0-url"],{opacity:0,duration:0.45,ease:"power1.inOut"},7.93);
+tl.set("#s07-p0-cam",{x:0,y:0,scale:1},0.00);
+tl.to("#s07-p0-cam",{x:-396.5,y:0.0,scale:1.306,duration:1.10,ease:"power2.inOut"},2.86);
+tl.fromTo("#s07-p0-hl0",{opacity:0},{opacity:1,duration:0.35},3.96);
+tl.fromTo("#s07-p0-lab0",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},4.06);
+tl.to("#s07-p0-hl0",{opacity:0,duration:0.3},7.33);
+tl.to("#s07-p0-lab0",{opacity:0,duration:0.3},7.33);
+tl.fromTo(["#s07-p1","#s07-p1-url"],{opacity:0},{opacity:1,duration:0.45,ease:"power1.inOut"},7.93);
+tl.to(["#s07-p1","#s07-p1-url"],{opacity:0,duration:0.45,ease:"power1.inOut"},15.85);
+tl.set("#s07-p1-cam",{x:0,y:0,scale:1},7.93);
+tl.to("#s07-p1-cam",{x:-396.5,y:-62.4,scale:1.306,duration:1.10,ease:"power2.inOut"},10.79);
+tl.fromTo("#s07-p1-hl0",{opacity:0},{opacity:1,duration:0.35},11.89);
+tl.fromTo("#s07-p1-lab0",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},11.99);
+tl.to("#s07-p1-hl0",{opacity:0,duration:0.3},15.25);
+tl.to("#s07-p1-lab0",{opacity:0,duration:0.3},15.25);
+tl.fromTo(["#s07-p2","#s07-p2-url"],{opacity:0},{opacity:1,duration:0.45,ease:"power1.inOut"},15.85);
+tl.set("#s07-p2-cam",{x:0,y:0,scale:1},15.85);
+tl.to("#s07-p2-cam",{x:-396.5,y:0.0,scale:1.306,duration:1.10,ease:"power2.inOut"},18.72);
+tl.fromTo("#s07-p2-hl0",{opacity:0},{opacity:1,duration:0.35},19.82);
+tl.fromTo("#s07-p2-lab0",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},19.92);
+tl.fromTo("#s07-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s07-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},15.59);
+  tl.to("#s07-all",{opacity:0,duration:0.3,ease:"power1.in"},23.46);
+  window.__timelines["s07"] = tl;
+  </script>
+</template>

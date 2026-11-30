@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Daily dispatch</title>
+<style>body{font-family:Inter,sans-serif;padding:16px;background:#fff}h1{font-size:20px}.slip{border:1px solid #e5e1da;border-radius:10px;padding:10px;margin:8px 0}.status{font-weight:600}</style>
+</head><body>
+<h1>Daily dispatch</h1>
+<p id="count"></p>
+<div id="slips"></div>
+<script>
+var formId = null;
+async function load(){
+  if (!formId) {
+    const forms = await window.ventaiq.callTool("list_ops_forms", {});
+    const f = (forms.forms || []).find(function(x){ return /dispatch/i.test(x.name); });
+    formId = f && f.id;
+  }
+  if (!formId) { document.getElementById("count").textContent = "No dispatch form"; return; }
+  const today = new Date().toISOString().slice(0, 10);
+  const data = await window.ventaiq.callTool("list_ops_form_submissions", { formId: formId, from: today, to: today, limit: 100 });
+  const rows = data.submissions || [];
+  document.getElementById("count").textContent = rows.length + " slips today";
+  document.getElementById("slips").innerHTML = rows.map(function(s){ var v = s.values || {}; return '<div class="slip"><div>' + (v.truck || '') + ' — ' + (v.customer || '') + '</div><div class="status">' + (v.status || 'Pending') + '</div></div>'; }).join("");
+}
+load();
+setInterval(load, 30000);
+</script></body></html>

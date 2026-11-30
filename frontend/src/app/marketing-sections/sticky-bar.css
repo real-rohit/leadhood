@@ -1,0 +1,60 @@
+/*
+ * U1 · StickyBar — the mobile dock (DESIGN_SPEC §4.1). Prefix .mkt-dock-. Tokens only.
+ * <768px only. Hidden with translateY(140%); `visibility` flips after the slide (320ms), so a
+ * hidden dock is out of the tab order and the accessibility tree. Reduced motion: instant.
+ */
+
+.mkt-dock {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .mkt-dock {
+    position: fixed;
+    z-index: var(--mkt-z-dock);
+    inset-inline: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    height: 64px;
+    padding: 6px;
+    border-radius: 999px;
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--mkt-text) 6%, transparent),
+      0 18px 44px -14px var(--mkt-shadow);
+    transform: translateY(140%);
+    visibility: hidden;
+    transition:
+      transform 320ms var(--mkt-ease-out),
+      visibility 0s linear 320ms;
+  }
+  .mkt-dock[data-visible] {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 320ms var(--mkt-ease-out),
+      visibility 0s linear 0s;
+  }
+  /* GlowCard-style hairline */
+  .mkt-dock::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--mkt-border-strong), var(--mkt-border) 50%, var(--mkt-border));
+    -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+  }
+  .mkt-dock-demo {
+    flex: 1.4 1 0;
+    min-width: 0;
+  }
+  .mkt-dock-wa {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
