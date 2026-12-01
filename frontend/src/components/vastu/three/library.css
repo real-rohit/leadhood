@@ -1,0 +1,92 @@
+/* Interior library (3D view): docked on the right; a bottom sheet on phones. Arrange bar near the selection. */
+.vastu-lib {
+  position: absolute; top: 116px; right: 12px; bottom: 12px; width: 324px; z-index: 6;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 8px;
+  background: var(--color-bg-card); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.vastu-lib-grip { display: none; }
+.vastu-lib-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vastu-lib-actions { display: flex; align-items: center; gap: 2px; }
+.vastu-lib-tabs-wrap { flex: none; margin: 0 -12px; }
+.vastu-lib-tabs { display: flex; gap: 6px; padding: 0 12px 2px; width: max-content; }
+.vastu-lib-tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; white-space: nowrap;
+  color: var(--color-text-secondary); background: var(--color-bg-subtle); border: 1px solid transparent;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+.vastu-lib-tab:hover { color: var(--color-text-primary); background: var(--color-bg-hover); }
+.vastu-lib-tab[data-on] { color: var(--color-text-on-primary); background: var(--color-action-primary); }
+.vastu-lib-tab:focus-visible, .vastu-lib-card:focus-visible, .vastu-lib-grip:focus-visible {
+  outline: 2px solid var(--color-action-focus-ring); outline-offset: 2px;
+}
+.vastu-lib-fit { flex: none; }
+.vastu-lib-body { flex: 1; min-height: 0; }
+.vastu-lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.vastu-lib-cell { position: relative; }
+.vastu-lib-card {
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 100%; padding: 6px; border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default); background: var(--color-bg-card); cursor: grab; touch-action: pan-y;
+  user-select: none; -webkit-user-select: none; transition: border-color 120ms, box-shadow 120ms, transform 120ms;
+}
+.vastu-lib-card:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-sm); }
+.vastu-lib-card:active { cursor: grabbing; transform: scale(0.98); }
+.vastu-lib-card[data-armed] { border-color: var(--color-action-primary); box-shadow: 0 0 0 2px var(--color-action-primary-soft); }
+.vastu-lib-art {
+  display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); overflow: hidden;
+  background: var(--color-bg-subtle); color: var(--color-text-muted);
+}
+.vastu-lib-art img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.vastu-lib-name {
+  font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--color-text-primary);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em;
+}
+.vastu-lib-size { font-size: 11px; color: var(--color-text-muted); }
+.vastu-lib-extra { position: absolute; top: 10px; right: 10px; }
+.vastu-lib-hint { flex: none; text-align: center; }
+
+/* The piece following the pointer while a card is dragged. */
+.vastu-lib-avatar {
+  position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--color-text-inverse); background: var(--color-bg-inverse);
+  box-shadow: var(--shadow-md); opacity: 0.92; will-change: transform;
+}
+
+/* Floating arrange bar above the selected piece (the anchor is moved to it every frame). */
+.vastu-arrange-anchor { position: absolute; left: 0; top: 0; z-index: 4; visibility: hidden; will-change: transform; }
+.vastu-arrange {
+  display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; white-space: nowrap;
+  background: var(--color-bg-card); border: 1px solid var(--color-border-default); box-shadow: var(--shadow-lg);
+  transform: translate(-50%, -100%);
+}
+.vastu-arrange-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; font-size: 12px; font-weight: 600; padding: 0 6px 0 4px; }
+.vastu-arrange-dot { width: 8px; height: 8px; border-radius: 50%; margin-left: 8px; flex: none; }
+.vastu-arrange-dot[data-fx="good"] { background: var(--mantine-color-teal-6); }
+.vastu-arrange-dot[data-fx="ok"] { background: var(--mantine-color-yellow-6); }
+.vastu-arrange-dot[data-fx="bad"] { background: var(--mantine-color-red-6); }
+.vastu-arrange-sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--color-border-default); }
+.vastu-swatches { display: grid; grid-template-columns: repeat(5, 28px); gap: 6px; }
+.vastu-swatch-btn { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--color-border-default); }
+.vastu-swatch-btn[data-on] { border-color: var(--color-action-primary); box-shadow: 0 0 0 2px var(--color-action-primary-soft); }
+.vastu-swatch-btn:focus-visible { outline: 2px solid var(--color-action-focus-ring); outline-offset: 2px; }
+.vastu-swatch-btn.natural { background: var(--color-bg-subtle); }
+
+@media (max-width: 640px) {
+  .vastu-lib {
+    top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 46%; padding: 4px 10px 6px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0;
+  }
+  .vastu-lib:not([data-open]) { height: auto; }
+  .vastu-lib:not([data-open]) .vastu-lib-body, .vastu-lib:not([data-open]) .vastu-lib-search,
+  .vastu-lib:not([data-open]) .vastu-lib-fit, .vastu-lib:not([data-open]) .vastu-lib-hint { display: none; }
+  .vastu-lib-grip {
+    display: grid; place-items: center; align-self: center; width: 56px; height: 20px; border: 0; border-radius: 999px;
+    color: var(--color-text-muted); background: var(--color-bg-subtle);
+  }
+  .vastu-lib-tabs-wrap { margin: 0 -10px; }
+  .vastu-lib-tabs { padding: 0 10px 2px; }
+  .vastu-lib-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .vastu-lib-hint { display: none; }
+  .vastu-arrange-name { max-width: 90px; }
+  .vastu-3d[data-lib] .vastu-3d-hud { display: none; }
+}

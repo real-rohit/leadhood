@@ -1,0 +1,20 @@
+---
+description: Never delete or orphan critical product features (photo gallery, inbox, etc.) without explicit user approval
+alwaysApply: true
+---
+
+# Protect critical features
+
+Do **not** delete, move out of tree, unroute, or hide behind broken imports any of these without the user explicitly asking:
+
+- Photo Gallery — `frontend/src/app/dashboard/photo-gallery/**`, `frontend/src/services/photo-gallery.service.ts`, `mobile/lib/features/gallery/**`, nav entries in `frontend/src/app/dashboard/layout.tsx` and `mobile/lib/features/main/main_layout.dart`, API `GET /inbox/photo-gallery`
+- Call recording auto-upload / manage recordings
+- Daily target commit dialog
+- Inbox / leads / tasks core screens
+
+When merging branches or cleaning worktrees:
+
+1. Prefer merge/rebase over resetting away commits that added features.
+2. Never use force-delete of unrelated feature folders to “fix conflicts”.
+3. If a feature seems missing, check role gating (`!isAgent`) and worktree tip before assuming deletion.
+4. After large syncs, run `node scripts/assert-critical-features.mjs` (repo root).

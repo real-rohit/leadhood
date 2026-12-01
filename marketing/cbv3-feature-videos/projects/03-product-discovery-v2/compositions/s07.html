@@ -1,0 +1,50 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s07-all{position:absolute;inset:0;background:#FBFAF6;}
+    #s07-head{position:absolute;left:140px;top:84px;}
+    #s07-h{position:absolute;left:136px;top:122px;font-size:64px;width:1650px;line-height:1.08;}
+    #s07-row{position:absolute;left:140px;top:330px;display:flex;gap:40px;}
+    .s07-card{width:520px;background:#fff;border:1.5px solid #E1DCD0;border-radius:22px;padding:30px 30px 26px;box-shadow:0 14px 40px rgba(22,32,63,.08);}
+    .s07-card .lab{font:600 26px/1.25 Inter;color:#5E657B;min-height:66px;}
+    .s07-card .val{font:500 96px/1.05 Fraunces;color:#16296B;margin-top:14px;white-space:nowrap;}
+    .s07-card .val .from{color:#9A9AA0;font-size:0.62em;}
+    .s07-card .val .to.good{color:#1D5747;} .s07-card .val .to.bad{color:#A93F30;}
+    .s07-card .note{font:400 22px/1.35 Inter;color:#5E657B;margin-top:14px;}
+    #s07-foot{position:absolute;left:140px;top:800px;width:1640px;font:500 24px/1.4 Inter;color:#5E657B;}
+    
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+  <div id="s07-all">
+    <div id="s07-head" class="chip">Photo cases (69)</div>
+    <div id="s07-h" class="h">Photo search: only “same” may say “we have this”</div>
+    <div id="s07-row"><div id="s07-c0" class="s07-card"><div class="lab">Score</div><div class="val"><span class="from">85.5 → </span><span id="s07-c0-to" class="to good">88.7</span></div><div class="note">today&#x27;s engine → new photo path</div></div><div id="s07-c1" class="s07-card"><div class="lab">Wrong substitutions</div><div class="val"><span class="from">8.7% → </span><span id="s07-c1-to" class="to good">0</span></div><div class="note">on photo cases</div></div><div id="s07-c2" class="s07-card"><div class="lab">Right lot in top 3</div><div class="val"><span class="from">92.3% → </span><span id="s07-c2-to" class="to good">94.9%</span></div><div class="note">right lot first is lower: 82.1% → 74.4%</div></div></div><div id="s07-foot">A photo that is not a product is never searched. p95 time 17.2 s → 4.0 s. About $0.0005 per photo.</div>
+    </div>
+<div id="s07-cap0" class="clip cap" data-start="0.60" data-duration="8.82"><span>Photos: first check it is a product at all, then match against every lot photo.</span></div>
+<div id="s07-cap1" class="clip cap" data-start="9.42" data-duration="11.37"><span>&#x27;We have this&#x27; only when it truly is the same. Photo score 85.5 → 88.7, zero wrong substitutions.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s07-head",{opacity:0,y:10},{opacity:1,y:0,duration:0.4},0.1);
+tl.fromTo("#s07-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
+tl.fromTo("#s07-c0",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"power3.out"},1.58);
+tl.fromTo("#s07-c0-to",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},2.03);
+tl.fromTo("#s07-c1",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"power3.out"},6.82);
+tl.fromTo("#s07-c1-to",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},7.27);
+tl.fromTo("#s07-c2",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"power3.out"},12.06);
+tl.fromTo("#s07-c2-to",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},12.51);
+tl.fromTo("#s07-foot",{opacity:0},{opacity:1,duration:0.5},15.33);
+tl.fromTo("#s07-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s07-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},9.42);
+  tl.to("#s07-all",{opacity:0,duration:0.3,ease:"power1.in"},20.62);
+  window.__timelines["s07"] = tl;
+  </script>
+</template>

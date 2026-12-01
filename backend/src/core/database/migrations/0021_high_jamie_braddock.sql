@@ -1,0 +1,1 @@
+ALTER TABLE "ai_agent_profiles" ADD COLUMN "override_settings" jsonb DEFAULT '{}'::jsonb NOT NULL;

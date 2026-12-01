@@ -1,0 +1,1 @@
+ALTER TABLE "ops_forms" ADD COLUMN "deleted_at" timestamp with time zone;

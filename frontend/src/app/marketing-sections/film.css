@@ -1,0 +1,46 @@
+/* Film (#film). Click-to-load screening room; house lights handled by MarketingPage. */
+.mkt-film { padding-block: var(--mkt-section-y); }
+.mkt-film-frame { margin-top: var(--mkt-s-8); }
+.mkt-film-screen {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 9;
+  border-radius: 18px; background: var(--mkt-stage); border: 1px solid var(--mkt-stage-edge);
+  box-shadow: var(--mkt-shadow-shot);
+}
+.mkt-film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--mkt-stage); }
+.mkt-film-poster {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0;
+  background: none; cursor: pointer; color: var(--mkt-stage-text); font: inherit;
+}
+.mkt-film-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mkt-film-poster::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--mkt-stage) 72%, transparent) 100%);
+}
+.mkt-film-play {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 84px; height: 84px;
+  border-radius: 50%; background: var(--mkt-accent-fill); color: var(--mkt-accent-ink);
+  box-shadow: var(--mkt-shadow-btn); transition: transform var(--mkt-dur-2) var(--mkt-ease-std);
+}
+.mkt-film-poster:hover .mkt-film-play { transform: scale(1.05); }
+.mkt-film-label {
+  position: absolute; z-index: 1; inset-inline-start: 24px; bottom: 20px;
+  font: 600 16px/1.3 var(--mkt-font-display); color: var(--mkt-stage-text);
+}
+.mkt-film-poster:focus-visible { outline: 2px solid var(--mkt-focus); outline-offset: 3px; }
+.mkt-film-meta {
+  display: flex; flex-wrap: wrap; gap: var(--mkt-s-3) var(--mkt-s-6); align-items: baseline;
+  margin-top: var(--mkt-s-5); max-width: 62ch;
+}
+.mkt-film-duration { font: 700 13px/1 var(--mkt-font-body); letter-spacing: .12em; color: var(--mkt-accent); }
+.mkt-film-desc { font: 500 15px/1.6 var(--mkt-font-body); color: var(--mkt-text-muted); }
+.mkt-film-chapters { margin-top: var(--mkt-s-5); }
+.mkt-film-chapters ul { display: flex; flex-wrap: wrap; gap: var(--mkt-s-2); padding: 0; }
+.mkt-film-chip {
+  min-height: 44px; padding: 0 var(--mkt-s-4); border-radius: var(--mkt-r-pill); cursor: pointer;
+  border: 1px solid var(--mkt-border-strong); background: var(--mkt-secondary-bg); color: var(--mkt-text);
+  font: 600 14px/1 var(--mkt-font-body); transition: background-color var(--mkt-dur-2);
+}
+.mkt-film-chip:hover { background: var(--mkt-secondary-bg-hover); }
+.mkt-film-chip:focus-visible { outline: 2px solid var(--mkt-focus); outline-offset: 3px; }
+@media (max-width: 767px) { .mkt-film-screen { border-radius: 14px; } .mkt-film-play { width: 64px; height: 64px; } }
+@media (prefers-reduced-motion: reduce) { .mkt-film-play { transition: none; } }

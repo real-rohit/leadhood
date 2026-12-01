@@ -1,0 +1,55 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s02-all{position:absolute;inset:0;background:#F1EEE7;}
+    #s02-head{position:absolute;left:140px;top:84px;}
+    #s02-h{position:absolute;left:136px;top:122px;font-size:64px;width:1650px;line-height:1.08;}
+    #s02-d{position:absolute;left:140px;top:250px;width:1640px;height:690px;}
+    #s02-d .box{position:absolute;background:#FBFAF6;border:1.5px solid #E1DCD0;border-radius:18px;padding:22px 26px;box-shadow:0 10px 30px rgba(22,32,63,.08);}
+    #s02-d .box b{display:block;font:700 30px/1.2 Inter;color:#16203F;margin-bottom:8px;}
+    #s02-d .box p{font:400 24px/1.35 Inter;color:#5E657B;}
+    #s02-d .navy{background:#16296B;border-color:#16296B;}
+    #s02-d .navy b{color:#fff;} #s02-d .navy p{color:#C3CDEA;}
+    #s02-d .gold{border-color:#E2BF72;background:#FBF6EA;}
+    #s02-d .bad{border-color:#E8AEA3;background:#FBEDEA;}
+    #s02-d .good{border-color:#B0CFC3;background:#EAF2EF;}
+    #s02-d .arrow{position:absolute;height:4px;background:#A97B26;transform-origin:0 50%;border-radius:2px;}
+    #s02-d .arrow:after{content:"";position:absolute;right:-4px;top:-8px;border-left:16px solid #A97B26;border-top:10px solid transparent;border-bottom:10px solid transparent;}
+    #s02-d .big{font:500 120px/1 Fraunces;color:#16296B;}
+    #s02-d .tag{display:inline-block;font:600 20px Inter;padding:6px 14px;border-radius:999px;background:#E3E8F6;color:#16296B;margin:4px 6px 0 0;}
+    #s02-d .bubble{position:absolute;max-width:640px;font:400 26px/1.35 Inter;padding:14px 20px;border-radius:18px;box-shadow:0 6px 18px rgba(22,32,63,.08);}
+    #s02-d .cust{background:#fff;border:1px solid #E1DCD0;}
+    #s02-d .bot{background:#E3E8F6;border:1px solid #C3CDEA;}
+    #s02-d .x{color:#A93F30;font-weight:700;}
+    #s02-d .ok{color:#1D5747;font-weight:700;}
+    #s02-d .small{font:500 20px Inter;color:#5E657B;}
+    
+    
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+  <div id="s02-all">
+    <div id="s02-head" class="chip">What customers saw</div>
+    <div id="s02-h" class="h">The same mistakes, chat after chat</div>
+    <div id="s02-d"><div id='a1' class='box rv' style='left:0;top:0;width:800px;height:200px'><b>Every reply ends in a form question</b><p>“How many sq ft is your work?” — on almost every message</p></div><div id='a2' class='box rv' style='left:840px;top:0;width:800px;height:200px'><b>The real question is skipped</b><p>Customer: “Tiles bhi batayiye” → reply asks about granite again</p></div><div id='a3' class='box rv' style='left:0;top:230px;width:800px;height:200px'><b>Same answer twice</b><p>A price question answered with the same sentence, twice</p></div><div id='a4' class='box rv' style='left:840px;top:230px;width:800px;height:200px'><b>Forgets what was said</b><p>City given two messages earlier → “Which city are you from?”</p></div><div id='a5' class='box bad rv' data-at='0.72' style='left:0;top:470px;width:1640px;height:150px;display:flex;align-items:center;gap:40px'><span class='big' style='font-size:84px;color:#A93F30'>1,081</span><p style='font:600 32px Inter;color:#712A21'>AI mistakes logged and still open … and only <span class='x'>1</span> ever fixed.</p></div></div>
+    </div>
+<div id="s02-cap0" class="clip cap" data-start="0.60" data-duration="12.63"><span>Every reply ended in a form question; real questions were skipped; replies repeated; the city was forgotten.</span></div>
+<div id="s02-cap1" class="clip cap" data-start="13.23" data-duration="6.40"><span>1,081 mistakes were logged. Only 1 was ever fixed.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s02-head",{opacity:0,y:10},{opacity:1,y:0,duration:0.4},0.1);
+tl.fromTo("#s02-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
+tl.fromTo("#s02-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s02-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},13.23);
+  tl.to("#s02-all",{opacity:0,duration:0.3,ease:"power1.in"},19.46);
+  window.__timelines["s02"] = tl;
+  </script>
+</template>

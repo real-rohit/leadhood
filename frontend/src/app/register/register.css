@@ -1,0 +1,116 @@
+/* Workspace creation (/register): the CRM design (design/tokens.json), same card as /login. */
+.reg {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+/* ---------- left: what Leadhood is ---------- */
+.reg-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 48px 56px;
+  background: var(--color-marketing-hero-bg);
+  border-right: 1px solid var(--color-border-default);
+}
+
+.reg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.reg-aside-title {
+  margin: 0 0 20px;
+  font-family: var(--font-family-heading);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.reg-aside-title em {
+  font-style: normal;
+  color: var(--color-marketing-emphasis);
+}
+
+.reg-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.reg-points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.reg-points svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-status-success-fg);
+}
+
+.reg-shot {
+  margin: auto 0 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--color-marketing-stage);
+  border: 1px solid var(--color-marketing-stage-edge);
+}
+
+.reg-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.reg-shot figcaption {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--color-marketing-stage-muted);
+  text-align: center;
+}
+
+/* ---------- right: the form ---------- */
+.reg-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.reg-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.reg .reg-mobile-brand {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .reg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reg-aside {
+    display: none;
+  }
+
+  .reg .reg-mobile-brand {
+    display: flex;
+  }
+}

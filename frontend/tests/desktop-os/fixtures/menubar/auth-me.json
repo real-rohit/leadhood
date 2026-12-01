@@ -1,0 +1,1 @@
+{ "id": "u-demo-owner", "email": "owner@example.test", "name": "Demo Owner", "role": "owner", "organizationId": "org-demo", "organizationName": "Demo Marble House", "organizationsCount": 2, "permissions": [], "grantedPermissions": [], "appConfig": { "aiAgent": true, "aiAgentMotion": "full" } }

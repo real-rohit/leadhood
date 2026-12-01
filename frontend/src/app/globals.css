@@ -1,0 +1,612 @@
+/* All colors, shadows, radii and fonts come from design/tokens.json. */
+@import '../theme/tokens.generated.css';
+
+html {
+  height: 100%;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-vq-desk-paint],
+html[data-vq-desk-paint] body {
+  /* Desktop mode reload: the wallpaper's base colour from the first frame (see app/layout.tsx). */
+  background-color: var(--vq-first-paint);
+}
+/* The loading screen on a dark wallpaper colour: light wordmark and hint (navy "Venta" vanished). */
+html[data-vq-desk-paint='dark'] .vq-boot { --color-text-primary: var(--color-desk-ink-on-dark); --mantine-color-dimmed: var(--color-desk-ink-on-dark-dim); }
+html[data-vq-desk-paint='dark'] .vq-boot .app-brand-text { color: var(--color-desk-ink-on-dark); }
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  font-family: var(--font-family-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Headings are Fraunces 500 everywhere. ~80 <Title>s still carry inline
+   fontFamily: 'inherit' / fontWeight: 800 from the old theme; this wins
+   until those are cleaned up file by file. */
+.mantine-Title-root {
+  font-family: var(--mantine-font-family-headings) !important;
+  font-weight: 500 !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Shell surfaces (class names kept from the old glass theme; solid now). */
+.glass-panel {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-header {
+  position: fixed;
+  top: 0;
+  z-index: var(--mantine-z-index-app);
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-xs);
+}
+
+.mantine-AppShell-header.glass-header {
+  position: fixed;
+  top: 0;
+  z-index: var(--mantine-z-index-app);
+}
+
+/* API activity bar (YouTube-style): a navy segment slides along the
+   header's bottom edge while any request is pending. */
+.glass-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 35%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-action-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glass-header[data-api-busy]::after {
+  opacity: 1;
+  animation: header-api-busy 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes header-api-busy {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-header[data-api-busy]::after {
+    animation: none;
+    width: 100%;
+    opacity: 0.6;
+  }
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.app-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--color-brand-logo-bg);
+  box-shadow: 0 0 0 1px var(--color-border-default), var(--shadow-sm);
+}
+
+.app-brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.app-brand-text {
+  font-family: var(--font-family-heading);
+  font-weight: 500;
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.app-brand-text em {
+  font-style: normal;
+  color: var(--color-action-primary);
+}
+
+.app-org-pill {
+  background: var(--color-action-primary-soft);
+  color: var(--color-action-primary);
+  padding: 4px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--color-action-primary-soft);
+}
+
+/* Mantine floating layers (Select / Autocomplete / Menu) — hard backup if theme miss */
+.mantine-Combobox-dropdown,
+.mantine-Popover-dropdown,
+.mantine-Menu-dropdown,
+.mantine-Select-dropdown {
+  background: var(--color-bg-dropdown) !important;
+  border: 1px solid var(--color-border-default) !important;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ─── Kanban Board Drag & Drop and Card Hover Styles ─── */
+.kanban-column {
+  /* Most of the 19 columns sit off-screen to the right: let the browser skip their layout/paint. */
+  content-visibility: auto;
+  contain-intrinsic-size: 310px 640px;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              border-style 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kanban-column.drag-over {
+  background-color: var(--color-bg-hover) !important;
+  border-color: var(--color-action-primary) !important;
+  border-style: dashed !important;
+  border-width: 2px !important;
+}
+
+.kanban-card {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.2s ease;
+  cursor: grab;
+  position: relative;
+}
+
+.kanban-card:hover {
+  border-color: var(--color-action-primary) !important;
+  box-shadow: var(--shadow-lg) !important;
+  z-index: 10;
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+}
+
+/* Premium Hover Cards */
+.premium-card {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.premium-card:hover {
+  border-color: var(--color-action-primary) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Premium Table Rows */
+.premium-table-row {
+  transition: background-color 0.15s ease;
+}
+
+.premium-table-row:hover {
+  background-color: var(--color-bg-hover) !important;
+}
+
+/* ─── Inbox conversation list (Enterprise CRM Standard) ─── */
+/* ─── Inbox: one joined surface (list | chat | details) ─── */
+.inbox-shell {
+  border: 1px solid var(--color-border-default);
+  border-radius: 14px;
+  background: var(--color-bg-card);
+  overflow: hidden;
+}
+
+.inbox-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex-shrink: 0;
+  background: var(--color-bg-card);
+}
+
+.inbox-pane-chat {
+  flex-shrink: 1;
+}
+
+.inbox-shell .inbox-pane-list {
+  border-right: 1px solid var(--color-border-default);
+}
+
+.inbox-shell .inbox-pane-side {
+  border-left: 1px solid var(--color-border-default);
+}
+
+.inbox-status-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--color-bg-subtle);
+}
+
+.inbox-status-tabs button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.inbox-status-tabs button:hover {
+  color: var(--color-text-primary);
+}
+
+.inbox-status-tabs button.is-active {
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.inbox-status-count {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--mantine-color-primary-light);
+  color: var(--mantine-color-primary-light-color);
+}
+
+.inbox-conv-row {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border-default);
+  background: transparent;
+  transition: background 0.12s ease;
+  outline: none;
+}
+
+.inbox-conv-row:hover,
+.inbox-conv-row:focus-visible {
+  background: var(--color-bg-hover);
+}
+
+.inbox-conv-row.is-selected {
+  background: var(--color-bg-selected);
+  box-shadow: inset 3px 0 0 var(--color-action-primary);
+}
+
+.inbox-conv-row.is-attention {
+  box-shadow: inset 3px 0 0 var(--mantine-color-danger-filled);
+}
+
+.inbox-conv-row.is-paused {
+  box-shadow: inset 3px 0 0 var(--mantine-color-caution-filled);
+}
+
+.inbox-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 4px 4px 4px 6px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+  background: var(--color-bg-card);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.inbox-composer-tools {
+  display: contents;
+}
+
+/* Narrow chat (desktop window, small laptop): tools on their own row, reply box full width. */
+.inbox-composer.is-stacked {
+  flex-wrap: wrap;
+}
+
+.inbox-composer.is-stacked .inbox-composer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  flex-basis: 100%;
+  padding-bottom: 2px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.inbox-composer:focus-within {
+  border-color: var(--mantine-color-primary-5);
+  box-shadow: 0 0 0 3px var(--color-action-focus-ring);
+}
+
+.inbox-composer.is-note {
+  background: var(--color-chat-note);
+  border-color: var(--color-status-caution-border);
+}
+
+.inbox-composer.is-note:focus-within {
+  border-color: var(--color-status-caution-fg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-status-caution-fg) 12%, transparent);
+}
+
+.inbox-side-label {
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 2px;
+}
+
+.inbox-side-sections .mantine-Accordion-item {
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.inbox-side-sections .mantine-Accordion-control {
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.inbox-side-sections .mantine-Accordion-label {
+  padding: 10px 0;
+}
+
+.inbox-side-sections .mantine-Accordion-content {
+  padding: 0 16px 14px;
+}
+
+.inbox-empty-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+/* ─── Tooltip Override ─── */
+.mantine-Tooltip-tooltip {
+  background-color: var(--color-bg-tooltip) !important;
+  border: 1px solid var(--color-border-default) !important;
+  color: var(--color-text-primary) !important;
+  font-weight: 500 !important;
+}
+
+img, video, canvas {
+  max-width: 100%;
+}
+
+.org-page,
+.mantine-AppShell-main {
+  min-width: 0;
+  /* clip, not hidden: hidden makes these scroll boxes and breaks position: sticky inside. */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.org-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.org-table-wrap table {
+  min-width: 640px;
+}
+
+.dash-kpi {
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-default);
+}
+
+.inbox-meta-line {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-shell {
+  display: flex;
+  gap: var(--mantine-spacing-md);
+  min-width: 0;
+  height: 100%;
+}
+
+.settings-nav {
+  width: 240px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border-default);
+  padding-right: var(--mantine-spacing-md);
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+}
+
+.settings-nav__pick {
+  display: none;
+}
+
+.settings-body {
+  flex: 1;
+  min-width: 0;
+  padding: var(--mantine-spacing-md);
+}
+
+@media (max-width: 48em) {
+  .settings-shell {
+    flex-direction: column;
+  }
+
+  .settings-nav {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-default);
+    padding-right: 0;
+    padding-bottom: 8px;
+  }
+
+  .settings-nav__pick {
+    display: block;
+  }
+
+  .settings-nav__links {
+    display: none;
+  }
+
+  .settings-body {
+    padding: 8px 0 16px;
+  }
+
+  .org-table-wrap table {
+    min-width: 520px;
+  }
+}
+
+/* Date/time: OS picker only — software keyboard resizes the viewport and
+   makes Mantine popovers / native pickers reopen in a loop on phones. */
+@media (pointer: coarse) {
+  input[type='date'],
+  input[type='datetime-local'],
+  input[type='time'],
+  .mantine-DateInput-input,
+  .mantine-TimePicker-field {
+    caret-color: transparent;
+    font-size: 16px;
+  }
+}
+
+
+/* Task Engine: a list row that opens the task drawer (§10). */
+.te-row {
+  display: block;
+  width: 100%;
+  transition: background-color 120ms ease;
+}
+.te-row:hover:not(:disabled) {
+  background-color: var(--mantine-color-default-hover);
+}
+
+/* Red and orange on light: shade 6 is about 4.6:1 as text on white and 4.5:1 under white text, so it
+   misses on the cream cards and glass. Shade 7 keeps the hue at about 6:1 for coloured text
+   (c="warning", light badges) and for white text on filled buttons, badges and counters.
+   (The selector outranks Mantine's own :root[data-mantine-color-scheme] block.) */
+html:root[data-mantine-color-scheme='light'] {
+  --mantine-color-warning-text: var(--mantine-color-warning-7);
+  --mantine-color-danger-text: var(--mantine-color-danger-7);
+  --mantine-color-warning-filled: var(--mantine-color-warning-7);
+  --mantine-color-warning-filled-hover: var(--mantine-color-warning-8);
+  --mantine-color-danger-filled: var(--mantine-color-danger-7);
+  --mantine-color-danger-filled-hover: var(--mantine-color-danger-8);
+  /* Grey chips (outline / light badges: "Managers", "26 members", tag chips) used shade 6 (stone 6,
+     about 4.1:1 on cream). Shade 7 reads at about 5.6:1 and still looks quiet next to coloured chips. */
+  --mantine-color-neutral-outline: var(--mantine-color-neutral-7);
+  --mantine-color-neutral-light-color: var(--mantine-color-neutral-7);
+  --mantine-color-gray-outline: var(--mantine-color-gray-7);
+  --mantine-color-gray-light-color: var(--mantine-color-gray-7);
+}
+
+/* ─── Follow-ups: stat tiles + health strip (fit a laptop-size desktop window) ─── */
+.fu-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.fu-stat-tile {
+  box-shadow: inset 3px 0 0 var(--fu-accent);
+  transition: border-color 0.12s ease;
+}
+
+.fu-stat-tile:hover {
+  border-color: var(--fu-accent);
+}
+
+.fu-health-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px 16px;
+}
+
+.fu-health-stat {
+  min-width: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  outline: none;
+}
+
+.fu-health-stat[role='button']:hover,
+.fu-health-stat[role='button']:focus-visible {
+  background: var(--color-bg-hover);
+}
+
+/* Badges in table cells (status, "Hot 100", counts): a Badge's label clips, so its minimum width is
+   ~nothing and auto table layout squeezed the column until the text showed "P…" / "Ho…". Keep the
+   whole word; tables that run out of room scroll (Table.ScrollContainer) instead. */
+.mantine-Table-td .mantine-Badge-root {
+  min-width: max-content;
+}

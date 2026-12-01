@@ -1,0 +1,72 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s02-all{position:absolute;inset:0;background:#F1EEE7;}
+    #s02-frame{position:absolute;left:150px;top:64px;width:1620px;height:951px;background:#FBFAF6;border:1px solid #D9D3C6;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(22,32,63,0.18);}
+    #s02-bar{position:absolute;left:0;right:0;top:0;height:40px;background:#E8E3D8;display:flex;align-items:center;gap:9px;padding:0 16px;}
+    #s02-bar i{width:12px;height:12px;border-radius:50%;background:#CFC8B8;display:block;}
+    .s02-url{position:absolute;left:96px;top:7px;height:26px;padding:0 14px;border-radius:8px;background:#F7F4EC;font:500 16px/26px Inter;color:#5E657B;}
+    .s02-vp{position:absolute;left:0;top:40px;width:1620px;height:911px;overflow:hidden;}
+    .s02-cam{position:absolute;left:0;top:0;width:1620px;height:911px;transform-origin:0 0;}
+    .s02-cam img{position:absolute;left:0;top:0;width:1620px;height:911px;display:block;}
+    .s02-hl{position:absolute;border:3px solid #A97B26;border-radius:10px;box-shadow:0 0 0 2000px rgba(13,26,71,0.20);opacity:0;}
+    .s02-lab{position:absolute;opacity:0;z-index:20;}
+    .s02-lab span{display:inline-block;background:#A97B26;color:#fff;font:700 24px Inter;padding:8px 16px;border-radius:10px;white-space:nowrap;box-shadow:0 8px 22px rgba(90,64,14,.3);}
+    #s02-head{position:absolute;left:150px;top:14px;font:600 22px Inter;color:#16296B;}
+    #s02-note{position:absolute;right:150px;top:16px;font:500 18px Inter;color:#5E657B;}
+    
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+  <div id="s02-all">
+<div id="s02-head">Sales → List</div>
+<div id="s02-note">Real screen · local demo data (fictional)</div>
+<div id="s02-frame"><div id="s02-bar"><i></i><i></i><i></i></div>
+<div id="s02-p0-url" class="s02-url">localhost:3000/dashboard/sales</div>
+<div id="s02-p0" class="s02-vp"><div id="s02-p0-cam" class="s02-cam" data-layout-allow-overflow><img id="s02-p0-img" src="assets/shots/01-sales-list.png" alt=""/>
+<div id="s02-p0-hl0" class="s02-hl" style="left:394.0px;top:156.1px;width:1059.8px;height:379.7px"></div>
+</div>
+</div>
+<div id="s02-p0-lab0" class="s02-lab" style="left:954px;top:188px"><span>Every sale with value and source</span></div>
+<div id="s02-p1-url" class="s02-url">localhost:3000/dashboard/sales</div>
+<div id="s02-p1" class="s02-vp"><div id="s02-p1-cam" class="s02-cam" data-layout-allow-overflow><img id="s02-p1-img" src="assets/shots/04-sale-drawer.png" alt=""/>
+<div id="s02-p1-hl0" class="s02-hl" style="left:1248.8px;top:0.0px;width:371.2px;height:717.2px"></div>
+</div>
+</div>
+<div id="s02-p1-lab0" class="s02-lab" style="left:1153px;top:50px"><span>Sale with its source entry</span></div>
+</div>
+</div>
+<div id="s02-cap0" class="clip cap" data-start="0.60" data-duration="8.36"><span>Now every sale is one record: from proformas, trade deals, or forms the owner marks as sale forms.</span></div>
+<div id="s02-cap1" class="clip cap" data-start="8.96" data-duration="6.35"><span>Linked to the lead and customer, with amount, items and salesperson.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s02-frame",{opacity:0,y:24,scale:0.985},{opacity:1,y:0,scale:1,duration:0.6,ease:"power3.out"},0.05);
+tl.fromTo("#s02-head",{opacity:0,x:-14},{opacity:1,x:0,duration:0.5},0.2);
+tl.fromTo("#s02-note",{opacity:0},{opacity:1,duration:0.5},0.3);
+tl.set(["#s02-p0","#s02-p0-url"],{opacity:1},0);
+tl.to(["#s02-p0","#s02-p0-url"],{opacity:0,duration:0.45,ease:"power1.inOut"},7.73);
+tl.set("#s02-p0-cam",{x:0,y:0,scale:1},0.00);
+tl.to("#s02-p0-cam",{x:-386.9,y:0.0,scale:1.295,duration:1.10,ease:"power2.inOut"},2.77);
+tl.fromTo("#s02-p0-hl0",{opacity:0},{opacity:1,duration:0.35},3.87);
+tl.fromTo("#s02-p0-lab0",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},3.97);
+tl.to("#s02-p0-hl0",{opacity:0,duration:0.3},7.13);
+tl.to("#s02-p0-lab0",{opacity:0,duration:0.3},7.13);
+tl.fromTo(["#s02-p1","#s02-p1-url"],{opacity:0},{opacity:1,duration:0.45,ease:"power1.inOut"},7.73);
+tl.set("#s02-p1-cam",{x:0,y:0,scale:1},7.73);
+tl.to("#s02-p1-cam",{x:-123.9,y:0.0,scale:1.076,duration:1.10,ease:"power2.inOut"},10.50);
+tl.fromTo("#s02-p1-hl0",{opacity:0},{opacity:1,duration:0.35},11.60);
+tl.fromTo("#s02-p1-lab0",{opacity:0,y:8},{opacity:1,y:0,duration:0.35,ease:"back.out(2)"},11.70);
+tl.fromTo("#s02-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s02-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},8.96);
+  tl.to("#s02-all",{opacity:0,duration:0.3,ease:"power1.in"},15.14);
+  window.__timelines["s02"] = tl;
+  </script>
+</template>

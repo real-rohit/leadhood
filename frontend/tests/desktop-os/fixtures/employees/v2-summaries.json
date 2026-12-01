@@ -1,0 +1,31 @@
+{
+  "employees": [
+    {
+      "id": "emp-riya",
+      "preset": "assistant",
+      "phase": "live",
+      "shadowUntil": null,
+      "sponsorUserId": "u-owner",
+      "stoppedAt": null,
+      "pendingHolds": 0
+    },
+    {
+      "id": "emp-arjun",
+      "preset": "assistant",
+      "phase": "shadow",
+      "shadowUntil": "2026-11-17T01:35:01.564Z",
+      "sponsorUserId": "u-owner",
+      "stoppedAt": null,
+      "pendingHolds": 2
+    },
+    {
+      "id": "emp-meera",
+      "preset": "assistant",
+      "phase": "live",
+      "shadowUntil": null,
+      "sponsorUserId": "u-owner",
+      "stoppedAt": null,
+      "pendingHolds": 0
+    }
+  ]
+}

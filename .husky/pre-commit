@@ -1,0 +1,6 @@
+# Lint backend changes
+cd backend && npx lint-staged
+
+# Lint frontend changes
+cd ../frontend && npx lint-staged
+

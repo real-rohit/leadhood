@@ -1,0 +1,373 @@
+/*
+ * U1 · Nav (DESIGN_SPEC §4.1). Prefix .mkt-topbar-. Themes act through tokens only.
+ * <1024: full-width glass bar (60px) + native <dialog> sheet. ≥1024: fixed floating capsule
+ * (56px), transparent at the top, glass once [data-scrolled]. House lights slide it away.
+ * Motion: transform / opacity / clip-path only.
+ */
+
+/* The header is the fixed band (60px; 88px on desktop = 16 + 56 + 16). It lets pointer
+   events through; only the bar/capsule (and the sheet) take them. */
+.mkt-topbar {
+  position: fixed;
+  z-index: var(--mkt-z-topbar);
+  top: 0;
+  inset-inline: 0;
+  height: 60px;
+  pointer-events: none;
+}
+
+/* ─── Bar / capsule ─────────────────────────────────────────────────────── */
+
+.mkt-topbar-capsule {
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 60px;
+  padding-inline: 16px 12px;
+  visibility: visible;
+  transition:
+    transform 320ms var(--mkt-ease-out),
+    visibility 0s linear 0s;
+}
+
+/* Glass layer: its own element so the scrolled state can fade (opacity) instead of
+   transitioning background / backdrop-filter / box-shadow. */
+.mkt-topbar-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 -1px 0 var(--mkt-border),
+    0 10px 30px -18px var(--mkt-shadow);
+}
+.mkt-topbar-glass::before {
+  /* GlowCard-style gradient hairline (desktop capsule only) */
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--mkt-border-strong), var(--mkt-border) 45%, var(--mkt-border));
+  -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+  display: none;
+}
+
+/* House lights (film playing): slide out, then leave the tab order */
+.mkt[data-house-lights] .mkt-topbar-capsule {
+  transform: translateY(-140%);
+  visibility: hidden;
+  transition:
+    transform 320ms var(--mkt-ease-out),
+    visibility 0s linear 320ms;
+}
+
+/* ─── Brand ─────────────────────────────────────────────────────────────── */
+
+.mkt-topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding-inline: 6px 8px;
+  margin-inline-start: -6px;
+  border-radius: 999px;
+}
+.mkt-topbar-brand .mkt-wordmark-mark {
+  width: 30px;
+  height: 24px;
+}
+/* The brand word is always Sora (the ar stack would otherwise draw it in a system Latin) */
+.mkt-topbar-brand .mkt-wordmark,
+.mkt-topbar-sheet-brand {
+  font-family: var(--mkt-font-display);
+}
+
+/* ─── Centre links + scroll-spy pill (≥1024) ────────────────────────────── */
+
+.mkt-topbar-nav {
+  position: relative;
+  display: none;
+}
+.mkt-topbar-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.mkt-topbar-link {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--mkt-text-muted);
+  font: 600 14px/16px var(--mkt-font-body);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: color var(--mkt-dur-2) var(--mkt-ease-std);
+}
+.mkt-topbar-link[aria-current] {
+  color: var(--mkt-text);
+}
+@media (hover: hover) {
+  .mkt-topbar-link:hover {
+    color: var(--mkt-text);
+  }
+}
+
+/* The pill spans the whole nav; clip-path cuts it to the active link (--spy-x / --spy-w,
+   measured in JS), so the slide is a clip-path transition, never width/left. */
+.mkt-topbar-spy {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 32px;
+  margin-top: -16px;
+  pointer-events: none;
+  background: var(--mkt-surface-2);
+  clip-path: inset(
+    0 calc(100% - var(--spy-x, 0px) - var(--spy-w, 0px)) 0 var(--spy-x, 0px) round 999px
+  );
+  opacity: 0;
+  transition:
+    clip-path 300ms var(--mkt-ease-out),
+    opacity var(--mkt-dur-2) var(--mkt-ease-std);
+}
+.mkt-topbar-nav[data-spy] .mkt-topbar-spy {
+  opacity: 1;
+}
+.mkt-topbar-nav[data-spy-instant] .mkt-topbar-spy {
+  transition: opacity var(--mkt-dur-2) var(--mkt-ease-std);
+}
+
+/* ─── Actions ───────────────────────────────────────────────────────────── */
+
+.mkt-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.mkt-topbar-actions .mkt-topbar-desk {
+  display: none;
+}
+.mkt-topbar-login {
+  padding-inline: 12px;
+}
+
+.mkt-topbar-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--mkt-border);
+  border-radius: 999px;
+  background: var(--mkt-secondary-bg);
+  color: var(--mkt-text);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--mkt-dur-2) var(--mkt-ease-std),
+    border-color var(--mkt-dur-2) var(--mkt-ease-std);
+}
+@media (hover: hover) {
+  .mkt-topbar-icon-btn:hover {
+    background: var(--mkt-secondary-bg-hover);
+    border-color: var(--mkt-border-strong);
+  }
+}
+
+/* ─── Desktop capsule (≥1024) ───────────────────────────────────────────── */
+
+@media (min-width: 1024px) {
+  .mkt-topbar {
+    height: 88px;
+  }
+  .mkt-topbar-capsule {
+    margin: 16px auto 0;
+    width: min(1200px, 100% - 2 * var(--mkt-gutter));
+    height: 56px;
+    padding-inline: 8px 10px;
+    border-radius: 999px;
+    /* Links centred in the space between brand and actions (equal air on both sides): with a
+       wide action cluster, centring on the capsule would butt the links into the orb. */
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .mkt-topbar-brand {
+    justify-self: start;
+    margin-inline-start: 0;
+    padding-inline: 10px 12px;
+  }
+  .mkt-topbar-nav {
+    display: block;
+    justify-self: center;
+  }
+  .mkt-topbar-actions {
+    justify-self: end;
+  }
+  .mkt-topbar-actions .mkt-topbar-desk {
+    display: inline-flex;
+  }
+  .mkt-topbar-menu {
+    display: none;
+  }
+
+  /* Transparent at the top; glass + hairline + shadow once scrolled (opacity fade, 240ms) */
+  .mkt-topbar-glass {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--mkt-text) 5%, transparent),
+      0 12px 40px -12px var(--mkt-shadow);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--mkt-dur-2) var(--mkt-ease-std),
+      visibility 0s linear var(--mkt-dur-2);
+  }
+  .mkt-topbar-glass::before {
+    display: block;
+  }
+  .mkt-topbar[data-scrolled] .mkt-topbar-glass {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--mkt-dur-2) var(--mkt-ease-std),
+      visibility 0s linear 0s;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .mkt-topbar-item--wide {
+    display: none;
+  }
+}
+
+/* ─── Mobile sheet (<1024): native modal <dialog> ───────────────────────── */
+
+.mkt-topbar-sheet {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto; /* the header band is pointer-events: none */
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--mkt-text);
+  background: var(--mkt-bg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mkt-topbar-sheet::backdrop {
+  background: transparent;
+}
+.mkt-topbar-sheet[open] {
+  animation: mkt-topbar-sheet-in 420ms var(--mkt-ease-out) both;
+}
+@keyframes mkt-topbar-sheet-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.mkt-topbar-sheet-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+}
+.mkt-topbar-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding-inline-end: 0;
+}
+.mkt-topbar-sheet-brand .mkt-wordmark-mark {
+  width: 30px;
+  height: 24px;
+}
+@media (min-width: 640px) {
+  .mkt-topbar-sheet-inner {
+    width: min(100%, 640px);
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+}
+
+.mkt-topbar-sheet-nav {
+  margin-top: 20px;
+}
+.mkt-topbar-sheet-links {
+  border-top: 1px solid var(--mkt-border);
+}
+.mkt-topbar-sheet-item {
+  border-bottom: 1px solid var(--mkt-border);
+}
+.mkt-topbar-sheet[open] .mkt-topbar-sheet-item {
+  animation: mkt-topbar-sheet-item 520ms var(--mkt-ease-out) both;
+  animation-delay: calc(90ms + var(--i, 0) * 40ms);
+}
+@keyframes mkt-topbar-sheet-item {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mkt-topbar-sheet-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding-block: 10px;
+  color: var(--mkt-text);
+  font: 600 24px/1.2 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+}
+.mkt-topbar-sheet-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mkt-topbar-sheet-arrow {
+  flex: none;
+  color: var(--mkt-text-dim);
+  transition:
+    translate var(--mkt-dur-2) var(--mkt-ease-out),
+    color var(--mkt-dur-2) var(--mkt-ease-std);
+}
+@media (hover: hover) {
+  .mkt-topbar-sheet-link:hover .mkt-topbar-sheet-arrow {
+    color: var(--mkt-text);
+    translate: 3px 0;
+  }
+  .mkt--rtl .mkt-topbar-sheet-link:hover .mkt-topbar-sheet-arrow {
+    translate: -3px 0;
+  }
+}
+
+.mkt-topbar-sheet-foot {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 40px;
+}

@@ -1,0 +1,44 @@
+.wallpaper {
+  min-height: 100vh;
+  padding: 40px 32px 80px;
+  background:
+    radial-gradient(circle at 20% 15%, var(--color-series-1) 0%, transparent 45%),
+    radial-gradient(circle at 85% 30%, var(--color-series-5) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, var(--color-series-3) 0%, transparent 50%),
+    var(--color-bg-page);
+}
+
+.frame {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.agent {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.agent::after {
+  /* Stand-in for the shell's pastel agent orb (dev story only). */
+  content: '';
+  width: min(46%, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--color-bg-card) 70%, transparent) 0%, transparent 62%),
+    conic-gradient(from 200deg, var(--color-series-1), var(--color-series-5), var(--color-series-3), var(--color-series-2), var(--color-series-1));
+  opacity: 0.85;
+  filter: saturate(0.7);
+  box-shadow: 0 10px 40px color-mix(in srgb, var(--color-series-1) 35%, transparent);
+}
+
+.log {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}

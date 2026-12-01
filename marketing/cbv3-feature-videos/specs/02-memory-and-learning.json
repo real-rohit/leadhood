@@ -1,0 +1,256 @@
+{
+ "n": 2,
+ "scenes": {
+  "s00": {
+   "type": "title"
+  },
+  "s01": {
+   "type": "diagram",
+   "kicker": "Experience ledger",
+   "heading": "Every step of every chat, written down once",
+   "html": "<div id='e0' class='box navy rv' data-at='0.0' style='left:560px;top:250px;width:520px;height:170px'><b>Experience ledger</b><p>one event stream per business</p></div><div id='e1' class='box rv' data-at='0.08' style='left:0;top:0;width:300px;height:100px'><b>AI reply</b></div><div id='e2' class='box rv' data-at='0.14' style='left:340px;top:0;width:300px;height:100px'><b>Tool call</b></div><div id='e3' class='box rv' data-at='0.20' style='left:680px;top:0;width:280px;height:100px'><b>Offer</b></div><div id='e4' class='box rv' data-at='0.26' style='left:1000px;top:0;width:300px;height:100px'><b>Hand-over</b></div><div id='e5' class='box rv' data-at='0.32' style='left:1340px;top:0;width:300px;height:100px'><b>Stage change</b></div><div id='ea' class='arrow rv' data-at='0.40' style='left:810px;top:130px;width:100px;transform:rotate(90deg)'></div><div id='e6' class='box good rv' data-at='0.60' style='left:0;top:520px;width:500px;height:120px'><b>Deal memory</b></div><div id='e7' class='box good rv' data-at='0.68' style='left:570px;top:520px;width:500px;height:120px'><b>Statistics</b></div><div id='e8' class='box good rv' data-at='0.76' style='left:1140px;top:520px;width:500px;height:120px'><b>Learning</b></div>"
+  },
+  "s02": {
+   "type": "screen",
+   "heading": "Morning List",
+   "shots": [
+    {
+     "shot": "v2/08-ai-memory-cards.png",
+     "route": "/dashboard/settings/organization/ai-memory",
+     "focus": [
+      {
+       "box": [
+        725,
+        450,
+        815,
+        610
+       ],
+       "label": "Nightly write-ups, morning list"
+      }
+     ]
+    },
+    {
+     "shot": "v2/11-lead-episode-open.png",
+     "route": "/dashboard/leads/…",
+     "focus": [
+      {
+       "box": [
+        472,
+        380,
+        810,
+        270
+       ],
+       "label": "Chat written up overnight"
+      }
+     ]
+    },
+    {
+     "shot": "v2/09-morning-list.png",
+     "route": "/dashboard/leads/morning",
+     "focus": [
+      {
+       "box": [
+        467,
+        230,
+        868,
+        825
+       ],
+       "label": "Who to nudge today"
+      }
+     ]
+    }
+   ]
+  },
+  "s03": {
+   "type": "diagram",
+   "kicker": "Learning core",
+   "heading": "How a lesson becomes a new AI version",
+   "html": "<div id='l1' class='box rv' data-at='0.0' style='left:0;top:60px;width:300px;height:150px'><b>Suggestion</b><p>from you or the AI</p></div><div id='la1' class='arrow rv' data-at='0.08' style='left:310px;top:133px;width:60px'></div><div id='l2' class='box rv' data-at='0.12' style='left:380px;top:60px;width:300px;height:150px'><b>Conflict check</b><p>against what it knows</p></div><div id='la2' class='arrow rv' data-at='0.20' style='left:690px;top:133px;width:60px'></div><div id='l3' class='box rv' data-at='0.25' style='left:760px;top:60px;width:300px;height:150px'><b>Who approves</b><p>by risk tier</p></div><div id='la3' class='arrow rv' data-at='0.32' style='left:1070px;top:133px;width:60px'></div><div id='l4' class='box gold rv' data-at='0.36' style='left:1140px;top:60px;width:500px;height:150px'><b>Owner approves</b><p>approve · edit · reject</p></div><div id='l5' class='box navy rv' data-at='0.50' style='left:380px;top:330px;width:880px;height:150px'><b>New AI version</b><p>numbered, with who approved it and its test score</p></div><div id='l6' class='box good rv' data-at='0.65' style='left:180px;top:540px;width:560px;height:120px'><b>Roll out to all, or to 10%</b></div><div id='l7' class='box bad rv' data-at='0.80' style='left:900px;top:540px;width:560px;height:120px'><b>Roll back in one tap</b></div>"
+  },
+  "s04": {
+   "type": "screen",
+   "heading": "Train your AI → Train",
+   "shots": [
+    {
+     "shot": "v2/01-train.png",
+     "route": "/dashboard/ai-training?tab=train",
+     "focus": [
+      {
+       "box": [
+        467,
+        460,
+        1165,
+        355
+       ],
+       "label": "Six ways to teach"
+      }
+     ]
+    }
+   ]
+  },
+  "s05": {
+   "type": "screen",
+   "heading": "Train your AI → What it knows",
+   "shots": [
+    {
+     "shot": "v2/02-knows.png",
+     "route": "/dashboard/ai-training?tab=knows",
+     "focus": [
+      {
+       "box": [
+        467,
+        460,
+        1165,
+        610
+       ],
+       "label": "What the AI knows"
+      }
+     ]
+    },
+    {
+     "shot": "v2/03-knows-more.png",
+     "route": "/dashboard/ai-training?tab=knows",
+     "focus": [
+      {
+       "box": [
+        467,
+        830,
+        1165,
+        250
+       ],
+       "label": "Business facts"
+      }
+     ]
+    }
+   ]
+  },
+  "s06": {
+   "type": "screen",
+   "heading": "Train your AI → Needs your approval",
+   "shots": [
+    {
+     "shot": "v2/04-approvals.png",
+     "route": "/dashboard/ai-training?tab=approvals",
+     "focus": [
+      {
+       "box": [
+        480,
+        515,
+        1155,
+        390
+       ],
+       "label": "Before vs after reply"
+      }
+     ]
+    },
+    {
+     "shot": "v2/05-approvals-reflector.png",
+     "route": "/dashboard/ai-training?tab=approvals",
+     "focus": [
+      {
+       "box": [
+        480,
+        630,
+        1155,
+        250
+       ],
+       "label": "Won-vs-lost suggestion"
+      }
+     ]
+    }
+   ]
+  },
+  "s07": {
+   "type": "screen",
+   "heading": "Train your AI → How it is doing",
+   "shots": [
+    {
+     "shot": "v2/06-doing.png",
+     "route": "/dashboard/ai-training?tab=doing",
+     "focus": [
+      {
+       "box": [
+        467,
+        720,
+        1165,
+        310
+       ],
+       "label": "Versions with rollback"
+      }
+     ]
+    },
+    {
+     "shot": "v2/07-doing-results.png",
+     "route": "/dashboard/ai-training?tab=doing",
+     "focus": [
+      {
+       "box": [
+        467,
+        720,
+        1165,
+        280
+       ],
+       "label": "Results per version"
+      }
+     ]
+    }
+   ]
+  },
+  "s08": {
+   "type": "stats",
+   "kicker": "Reflector · dry run, 90 days, 935 decided chats (257 won, 678 lost)",
+   "heading": "What won chats did more often",
+   "items": [
+    {
+     "label": "Seller sent at least one photo or video",
+     "before": "10% lost",
+     "after": "35% won",
+     "note": "share of chats"
+    },
+    {
+     "label": "Asked about the need before the first price",
+     "before": "45% lost",
+     "after": "63% won",
+     "note": "share of chats"
+    },
+    {
+     "label": "Followed up after 24 h of silence",
+     "before": "40% lost",
+     "after": "65% won",
+     "note": "share of chats"
+    }
+   ],
+   "size": 54,
+   "foot": "Correlation, not proof. That is why every suggestion must pass tests before anyone can approve it."
+  },
+  "s09": {
+   "type": "diagram",
+   "kicker": "Lesson tests",
+   "heading": "Three tests before a lesson reaches you",
+   "html": "<div id='t1' class='box rv' data-at='0.02' style='left:0;top:20px;width:520px;height:300px'><b>1 · Held-out half</b><p>Learn on one half of the chats, check it on the other half.</p></div><div id='t2' class='box rv' data-at='0.20' style='left:560px;top:20px;width:520px;height:300px'><b>2 · Falsification</b><p>Look for evidence against it.</p></div><div id='t3' class='box rv' data-at='0.38' style='left:1120px;top:20px;width:520px;height:300px'><b>3 · Golden test set</b><p>Run it on the test scenarios. One new hard-limit hit rejects it.</p></div><div id='t4' class='box good rv' data-at='0.70' style='left:0;top:380px;width:800px;height:170px;display:flex;align-items:center;gap:30px'><span class='big' style='font-size:96px;color:#1D5747'>5</span><p style='font:600 30px Inter;color:#174A3C'>suggestions passed in the dry run</p></div><div id='t5' class='box bad rv' data-at='0.80' style='left:840px;top:380px;width:800px;height:170px;display:flex;align-items:center;gap:30px'><span class='big' style='font-size:96px;color:#A93F30'>1</span><p style='font:600 30px Inter;color:#712A21'>rejected (dealer freight info failed the transfer test)</p></div>"
+  },
+  "s10": {
+   "type": "diagram",
+   "kicker": "Move chooser",
+   "heading": "Try two good approaches, keep the one that works",
+   "html": "<div id='m1' class='box rv' data-at='0.02' style='left:0;top:20px;width:760px;height:200px'><b>Approach A · photos first</b><p>written by a person</p></div><div id='m2' class='box rv' data-at='0.08' style='left:880px;top:20px;width:760px;height:200px'><b>Approach B · text first</b><p>written by a person</p></div><div id='m3' class='box navy rv' data-at='0.35' style='left:420px;top:270px;width:800px;height:170px'><b>Picks per chat, learns from replies, stages, proformas and sales</b><p>new tries capped at 10% · the same chat keeps its approach</p></div><div id='m4' class='box gold rv' data-at='0.72' style='left:0;top:500px;width:1640px;height:130px;display:flex;align-items:center;gap:24px'><b style='margin:0'>Offline replay on 8,005 past chats.</b><p>Not yet used in a real chat. Past choices were not random, so results are correlations.</p></div>"
+  },
+  "s11": {
+   "type": "diagram",
+   "kicker": "Phone app",
+   "heading": "The same controls on the phone",
+   "html": "<div id='p1' class='box rv' data-at='0.02' style='left:0;top:0;width:520px;height:220px'><b>Tell your AI something</b><p>type it or say it by voice</p></div><div id='p2' class='box rv' data-at='0.14' style='left:560px;top:0;width:520px;height:220px'><b>“This reply was wrong”</b><p>long-press any AI reply in a chat</p></div><div id='p3' class='box rv' data-at='0.26' style='left:1120px;top:0;width:520px;height:220px'><b>Needs your approval</b><p>decide on the go · How it is doing · roll back</p></div><div id='p4' class='box navy rv' data-at='0.45' style='left:0;top:280px;width:1640px;height:150px'><b>Agents can see. Only the owner decides.</b><p>Also on the phone: hand-over card in the chat, Morning List</p></div><div id='p5' class='box bad rv' data-at='0.78' style='left:0;top:480px;width:1640px;height:120px'><b>Built and tested in code, not yet tried on a real phone</b></div>"
+  },
+  "s12": {
+   "type": "recap",
+   "heading": "An AI that learns, with your say",
+   "lines": [
+    "Every step recorded in the experience ledger",
+    "A short story of every finished chat, and a Morning List",
+    "Train, What it knows, Needs your approval, How it is doing",
+    "Lessons pass three tests and need the owner's approval"
+   ],
+   "status": "Built, switched off, in testing. Nothing here runs on live customer chats yet."
+  }
+ }
+}

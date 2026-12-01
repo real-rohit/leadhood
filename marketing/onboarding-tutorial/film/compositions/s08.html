@@ -1,0 +1,40 @@
+<template>
+  <style>
+  #s08{position:absolute;inset:0;background:var(--ground);overflow:hidden;}
+  
+  #s08 .panel{position:absolute;left:110px;top:150px;width:470px;}
+  #s08 .step{display:inline-block;background:var(--navy);color:#FBFAF6;font:700 30px Inter;padding:10px 22px;border-radius:999px;margin-bottom:26px;}
+  #s08 h1{font:900 58px/1.08 Inter;color:var(--ink);letter-spacing:-0.02em;margin-bottom:24px;}
+  #s08 p{font:400 31px/1.35 Inter;color:var(--muted);}
+  #s08 .frame{position:absolute;left:640px;top:110px;width:1180px;height:780px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(22,32,63,0.18);}
+  #s08 .bar{height:44px;background:#E9E5DB;display:flex;align-items:center;gap:10px;padding:0 18px;}
+  #s08 .bar i{width:13px;height:13px;border-radius:50%;background:#CFC8B8;display:block;}
+  #s08 .bar span{margin-left:16px;font:400 18px Inter;color:var(--muted);}
+  #s08 .viewport{position:absolute;top:44px;left:0;right:0;bottom:0;overflow:hidden;}
+  #s08 .viewport img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;}
+  #s08 .cap{position:absolute;left:0;right:0;bottom:46px;text-align:center;}
+  #s08 .cap span{display:inline-block;background:rgba(22,32,63,0.88);color:#FBFAF6;font:700 34px/1.3 Inter;padding:12px 28px;border-radius:14px;max-width:1500px;}
+  </style>
+  <div id="s08" data-composition-id="s08" data-width="1920" data-height="1080">
+  <div id="s08-panel" class="panel">
+    <div id="s08-step" class="step">Step 3</div>
+    <h1 id="s08-title">Business ki details</h1>
+    <p id="s08-sub">Kya bechte ho, kahan ho, customer kaun hain, rate</p>
+  </div>
+  <div id="s08-frame" class="frame">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="viewport"><img id="s08-shot" src="assets/shots/08-business-saved.jpg" alt="" style="transform-origin:47% 62%"/></div>
+  </div>
+  <div id="s08-cap0" class="clip cap" data-start="0.6" data-duration="3.74"><span>Ab business ki details ek hi message mein bol do: kya bechte ho,</span></div><div id="s08-cap1" class="clip cap" data-start="4.34" data-duration="3.21"><span>kis shehar mein ho, customer kaun hain, aur rate range.</span></div><div id="s08-cap2" class="clip cap" data-start="7.55" data-duration="3.1"><span>Agent khud save kar leta hai.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s08-panel",{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:"power3.out"},0.05);
+  tl.fromTo("#s08-frame",{opacity:0,y:30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.7,ease:"power3.out"},0);
+  tl.fromTo("#s08-shot",{scale:1},{scale:1.32,duration:9.85,ease:"sine.inOut"},0.7);
+  tl.to("#s08-panel",{opacity:0,duration:0.3},10.7);
+  tl.to("#s08-frame",{opacity:0,duration:0.3},10.7);
+  tl.fromTo("#s08-cap0 span",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.6);tl.fromTo("#s08-cap1 span",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:"power2.out"},4.34);tl.fromTo("#s08-cap2 span",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:"power2.out"},7.55);
+  window.__timelines["s08"] = tl;
+  </script>
+</template>

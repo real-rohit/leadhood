@@ -1,0 +1,549 @@
+/* "Leadhood – Your Business" step-by-step pop-up (SignupBriefModal). Navy header, gold accents,
+   one question per screen with tap options. Colors come from design tokens only. */
+
+.sb-content {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  /* The card itself scrolls (header and the Next/Back bar stay pinned), so no button is ever cut off. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sb-content.sb-content .sb-header {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-primary);
+  padding: 14px 20px;
+  margin: 0;
+  gap: 12px;
+}
+
+.sb-content.sb-content .sb-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.sb-content.sb-content .sb-body {
+  padding: 0;
+}
+
+.sb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--color-action-primary);
+}
+
+.sb-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--color-brand-logo-bg);
+}
+
+.sb-brand em {
+  font-style: normal;
+  color: var(--color-desk-makrana-gold);
+}
+
+.sb-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-on-primary-muted);
+}
+
+.sb-progress {
+  height: 4px;
+  background: var(--color-action-primary-hover);
+}
+
+.sb-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--color-desk-makrana-gold);
+  transition: width var(--motion-spatial-fast) var(--motion-curve-standard);
+}
+
+.sb-main {
+  padding: 24px 28px 20px;
+}
+
+.sb-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.sb-section {
+  color: var(--color-desk-fluid-gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+
+.sb-q {
+  font-family: var(--font-family-heading);
+  font-size: 1.55rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--color-action-primary);
+  margin: 2px 0 10px;
+}
+
+.sb-req {
+  color: var(--color-status-danger-fg);
+  margin-left: 4px;
+}
+
+.sb-hint {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 3px solid var(--color-desk-makrana-gold);
+  background: var(--color-hud-gold-faint);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.sb-pick {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-action-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 10px;
+}
+
+.sb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.sb-chip {
+  border: 1.5px solid var(--color-border-default);
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-effects-fast) var(--motion-curve-standard),
+    border-color var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.sb-chip:hover {
+  border-color: var(--color-action-primary);
+}
+
+.sb-chip.is-multi {
+  border-radius: 10px;
+}
+
+.sb-chip.is-on {
+  background: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+  color: var(--color-text-on-primary);
+}
+
+.sb-chip.is-more {
+  border-style: dashed;
+  background: transparent;
+  color: var(--color-action-primary);
+}
+
+.sb-chip.is-quick {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  background: var(--color-action-primary-faint);
+  border-color: var(--color-action-primary-soft);
+  color: var(--color-action-primary);
+}
+
+.sb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.sb-tile {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1.5px solid var(--color-border-default);
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+  border-radius: 14px;
+  padding: 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-effects-fast) var(--motion-curve-standard),
+    border-color var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.sb-tile:hover {
+  border-color: var(--color-action-primary);
+}
+
+.sb-tile.is-on {
+  background: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+  color: var(--color-text-on-primary);
+}
+
+.sb-tile-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.sb-write {
+  margin-top: 14px;
+}
+
+.sb-note {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 12px;
+}
+
+.sb-error {
+  color: var(--color-status-danger-fg);
+  font-size: 0.85rem;
+  margin-top: 10px;
+  min-height: 1.2em;
+}
+
+/* Back / Skip / Next stay pinned to the bottom of the card while the question scrolls. */
+.sb-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px -28px -20px;
+  padding: 12px 28px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--color-bg-card);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.sb-nav .mantine-Button-root {
+  min-height: 44px;
+}
+
+.sb-chip,
+.sb-tile {
+  min-height: 44px;
+}
+
+.sb-chip:focus-visible,
+.sb-tile:focus-visible,
+.sb-nav .mantine-Button-root:focus-visible {
+  outline: 2px solid var(--color-action-primary);
+  outline-offset: 2px;
+}
+
+.sb-q:focus {
+  outline: none;
+}
+
+.sb-q:focus-visible {
+  outline: 2px solid var(--color-action-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.sb-intro {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 6px;
+}
+
+.sb-review-sec {
+  margin: 18px 0 4px;
+  color: var(--color-desk-fluid-gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+
+.sb-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.sb-row-q {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.sb-row-a {
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-top: 2px;
+  color: var(--color-text-primary);
+}
+
+.sb-row-a.is-empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.sb-done {
+  text-align: center;
+  padding: 18px 0 6px;
+}
+
+.sb-done-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
+}
+
+@media (max-width: 48em) {
+  .sb-main {
+    padding: 20px 18px 18px;
+  }
+
+  .sb-nav {
+    margin: 16px -18px -18px;
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sb-q {
+    font-size: 1.3rem;
+  }
+
+  .sb-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* "What should Leadhood do for you?" — feature tiles with "See examples" (Part 1, round 3). */
+.sb-feats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sb-feat {
+  border: 1.5px solid var(--color-border-default);
+  border-radius: 14px;
+  background: var(--color-bg-input);
+  padding: 4px 6px 6px;
+}
+
+.sb-feat.is-on {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-primary-faint);
+}
+
+.sb-feat-main {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 10px 8px 4px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--color-text-primary);
+  border-radius: 10px;
+}
+
+.sb-feat-box {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 2px solid var(--color-border-strong, var(--color-border-default));
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-on-primary);
+}
+
+.sb-feat.is-on .sb-feat-box {
+  background: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+}
+
+.sb-feat-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.sb-feat-text b {
+  display: block;
+  font-size: 0.97rem;
+  color: var(--color-action-primary);
+}
+
+.sb-feat-text small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.sb-feat-ex {
+  min-height: 44px;
+  margin: 0 0 0 76px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-action-primary);
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.sb-feat-main:focus-visible,
+.sb-feat-ex:focus-visible {
+  outline: 2px solid var(--color-action-primary);
+  outline-offset: 2px;
+}
+
+.sb-feat-list {
+  margin: 0 10px 8px 76px;
+  padding: 10px 12px 10px 28px;
+  border-radius: 10px;
+  background: var(--color-hud-gold-faint);
+  color: var(--color-text-primary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.sb-ord {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--color-desk-makrana-gold);
+  color: var(--color-action-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.sb-work {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-border-default);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.sb-work-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--color-action-primary);
+}
+
+.sb-work-steps {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+
+.sb-work-ok {
+  color: var(--color-status-success-fg);
+  font-weight: 600;
+}
+
+@media (max-width: 48em) {
+  .sb-feat-ex,
+  .sb-feat-list {
+    margin-left: 46px;
+  }
+}
+
+/* Products added on the optional products screen. */
+.sb-added {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: 10px 14px;
+  background: var(--color-bg-subtle);
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+}
+
+/* Sample WhatsApp chat made from their answers (last screen). */
+.sb-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-default);
+}
+
+.sb-bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--color-text-primary);
+}
+
+.sb-bubble p {
+  margin: 0 0 4px;
+}
+
+.sb-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.sb-bubble.is-in {
+  align-self: flex-start;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+}
+
+.sb-bubble.is-out {
+  align-self: flex-end;
+  background: var(--color-status-success-bg);
+}

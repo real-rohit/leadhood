@@ -1,0 +1,40 @@
+<template>
+  <style>
+  #s09{position:absolute;inset:0;background:var(--ground);overflow:hidden;}
+  
+  #s09 .panel{position:absolute;left:110px;top:150px;width:470px;}
+  #s09 .step{display:inline-block;background:var(--navy);color:#FBFAF6;font:700 30px Inter;padding:10px 22px;border-radius:999px;margin-bottom:26px;}
+  #s09 h1{font:900 58px/1.08 Inter;color:var(--ink);letter-spacing:-0.02em;margin-bottom:24px;}
+  #s09 p{font:400 31px/1.35 Inter;color:var(--muted);}
+  #s09 .frame{position:absolute;left:640px;top:110px;width:1180px;height:780px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(22,32,63,0.18);}
+  #s09 .bar{height:44px;background:#E9E5DB;display:flex;align-items:center;gap:10px;padding:0 18px;}
+  #s09 .bar i{width:13px;height:13px;border-radius:50%;background:#CFC8B8;display:block;}
+  #s09 .bar span{margin-left:16px;font:400 18px Inter;color:var(--muted);}
+  #s09 .viewport{position:absolute;top:44px;left:0;right:0;bottom:0;overflow:hidden;}
+  #s09 .viewport img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;}
+  #s09 .cap{position:absolute;left:0;right:0;bottom:46px;text-align:center;}
+  #s09 .cap span{display:inline-block;background:rgba(22,32,63,0.88);color:#FBFAF6;font:700 34px/1.3 Inter;padding:12px 28px;border-radius:14px;max-width:1500px;}
+  </style>
+  <div id="s09" data-composition-id="s09" data-width="1920" data-height="1080">
+  <div id="s09-panel" class="panel">
+    <div id="s09-step" class="step">Step 4</div>
+    <h1 id="s09-title">AI salesperson</h1>
+    <p id="s09-sub">Naam, bhasha, timing, kya promise na kare</p>
+  </div>
+  <div id="s09-frame" class="frame">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="viewport"><img id="s09-shot" src="assets/shots/09-salesperson-saved.jpg" alt="" style="transform-origin:47% 62%"/></div>
+  </div>
+  <div id="s09-cap0" class="clip cap" data-start="0.6" data-duration="4.77"><span>Phir AI salesperson set karo: WhatsApp pe uska naam, bhasha,</span></div><div id="s09-cap1" class="clip cap" data-start="5.37" data-duration="3.26"><span>kaam ka time, aur kya promise nahi karna,</span></div><div id="s09-cap2" class="clip cap" data-start="8.63" data-duration="3.78"><span>jaise final price ya discount.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s09-panel",{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:"power3.out"},0.05);
+  tl.fromTo("#s09-frame",{opacity:0,y:30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.7,ease:"power3.out"},0);
+  tl.fromTo("#s09-shot",{scale:1},{scale:1.32,duration:11.61,ease:"sine.inOut"},0.7);
+  tl.to("#s09-panel",{opacity:0,duration:0.3},12.46);
+  tl.to("#s09-frame",{opacity:0,duration:0.3},12.46);
+  tl.fromTo("#s09-cap0 span",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.6);tl.fromTo("#s09-cap1 span",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:"power2.out"},5.37);tl.fromTo("#s09-cap2 span",{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:"power2.out"},8.63);
+  window.__timelines["s09"] = tl;
+  </script>
+</template>

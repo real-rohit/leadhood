@@ -1,0 +1,585 @@
+{
+  "info": {
+    "name": "Leadhood API",
+    "description": "Leadhood: an AI agent that finds businesses ready to buy, on Scrapingdog. Set baseUrl (e.g. http://localhost:4000/api), email and password, then run 'Log in'. Hunts cost Scrapingdog credits; answers are cached.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000/api"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "orgId",
+      "value": ""
+    },
+    {
+      "key": "huntId",
+      "value": ""
+    },
+    {
+      "key": "companyId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Log in (sets token and orgId)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d = pm.response.json();",
+              "pm.collectionVariables.set('token', d.accessToken);",
+              "pm.collectionVariables.set('orgId', d.organizationId || (d.user && d.user.organizationId));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "description": "Run first. Saves the access token (valid 15 minutes) and the organization id into the collection variables."
+      }
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "Get settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/settings",
+            "description": "Which keys are set (never the keys), AI provider, outreach mode, demo mode."
+          }
+        },
+        {
+          "name": "Test the Scrapingdog key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/settings/test",
+            "description": "Free Account call: plan and credits left.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider\": \"scrapingdog\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Set outreach mode",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/settings",
+            "description": "watch | approve | auto",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outreachMode\": \"approve\",\n  \"autoDailyCap\": 20\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hunts",
+      "item": [
+        {
+          "name": "Suggest hunts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/draft",
+            "description": "Needs Gemini or Claude on the server.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"goal\": \"Performance marketing for beauty brands\",\n  \"website\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Start a hunt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts",
+            "description": "Starts the agent. Spends Scrapingdog credits up to creditBudget.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Dental clinics in Pune with weak websites and low Google ratings\",\n  \"country\": \"in\",\n  \"maxCompanies\": 15,\n  \"creditBudget\": 300\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('huntId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List hunts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts",
+            "description": ""
+          }
+        },
+        {
+          "name": "Get a hunt",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}",
+            "description": ""
+          }
+        },
+        {
+          "name": "Agent steps (poll)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/events?after=0",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "\"Pass the last seq as after. /stream gives the same as Server-Sent Events.\""
+            }
+          }
+        },
+        {
+          "name": "Companies with signals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/companies",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const c = pm.response.json().companies; if (c && c[0]) pm.collectionVariables.set('companyId', c[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Research brief",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/companies/{{companyId}}/brief",
+            "description": ""
+          }
+        },
+        {
+          "name": "Run again",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/start",
+            "description": ""
+          }
+        },
+        {
+          "name": "Pause",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/pause",
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Openers",
+      "item": [
+        {
+          "name": "Write openers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/write-openers",
+            "description": ""
+          }
+        },
+        {
+          "name": "Approve openers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/openers/review",
+            "description": "approved | rejected | draft. Owner or admin only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\n    \"<contact id from the brief>\"\n  ],\n  \"status\": \"approved\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monitor",
+      "item": [
+        {
+          "name": "Set monitor",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/monitor",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"everyHours\": 24,\n  \"minScore\": 60,\n  \"enabled\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Run monitor now",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/monitor/run",
+            "description": ""
+          }
+        },
+        {
+          "name": "Remove monitor",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/hunts/{{huntId}}/monitor",
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scrapingdog usage",
+      "item": [
+        {
+          "name": "Usage (30 days)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/scrapingdog/usage?days=30",
+            "description": ""
+          }
+        },
+        {
+          "name": "Usage for one hunt",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/scrapingdog/usage?listId={{huntId}}",
+            "description": ""
+          }
+        },
+        {
+          "name": "Recent calls",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-organization-id",
+                "value": "{{orgId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/marketing/prospecting/scrapingdog/calls?limit=50",
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}

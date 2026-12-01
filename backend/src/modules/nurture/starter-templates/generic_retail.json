@@ -1,0 +1,97 @@
+{
+  "segments": [
+    {
+      "slug": "vip",
+      "label": "VIP Customer",
+      "description": "High-value repeat buyer who spends a lot or buys frequently.",
+      "sortOrder": 1
+    },
+    {
+      "slug": "new_customer",
+      "label": "New Customer",
+      "description": "First-time buyer who made a purchase recently.",
+      "sortOrder": 2
+    },
+    {
+      "slug": "prospect",
+      "label": "Prospect",
+      "description": "Inquiring about products or prices but hasn't purchased yet.",
+      "sortOrder": 3
+    },
+    {
+      "slug": "inactive",
+      "label": "Inactive/Churn Risk",
+      "description": "Past purchaser who hasn't engaged in a long time.",
+      "sortOrder": 4
+    }
+  ],
+  "intents": [
+    {
+      "slug": "pricing_inquiry",
+      "label": "Pricing Inquiry",
+      "description": "Asking about cost, pricing tiers, discounts, or quotes.",
+      "sortOrder": 1
+    },
+    {
+      "slug": "product_details",
+      "label": "Product Details",
+      "description": "Asking about features, specifications, materials, or sizes.",
+      "sortOrder": 2
+    },
+    {
+      "slug": "catalog_request",
+      "label": "Catalog Request",
+      "description": "Asking to see catalog, product list, or pictures.",
+      "sortOrder": 3
+    },
+    {
+      "slug": "store_location",
+      "label": "Store Hours & Location",
+      "description": "Asking where the shop/store is, when it opens, or phone/visit info.",
+      "sortOrder": 4
+    },
+    {
+      "slug": "purchase_intent",
+      "label": "Ready to Buy",
+      "description": "Indicating clear desire to purchase, asking how to pay or order.",
+      "sortOrder": 5
+    }
+  ],
+  "statuses": [
+    {
+      "slug": "new_lead",
+      "label": "New Lead",
+      "description": "Just started conversation.",
+      "isTerminal": false,
+      "sortOrder": 1
+    },
+    {
+      "slug": "waiting_customer",
+      "label": "Waiting on Customer",
+      "description": "AI or agent asked a question, waiting for response.",
+      "isTerminal": false,
+      "sortOrder": 2
+    },
+    {
+      "slug": "waiting_agent",
+      "label": "Waiting on Agent / Human",
+      "description": "Needs human attention, custom pricing, or manual handoff.",
+      "isTerminal": false,
+      "sortOrder": 3
+    },
+    {
+      "slug": "nurturing",
+      "label": "Nurturing / Warm",
+      "description": "Engaged and receives periodic automated check-ins.",
+      "isTerminal": false,
+      "sortOrder": 4
+    },
+    {
+      "slug": "dead_cold",
+      "label": "Dead / Cold Lead",
+      "description": "Lead has opted out, became unresponsive after multiple touches, or is disqualified.",
+      "isTerminal": true,
+      "sortOrder": 5
+    }
+  ]
+}

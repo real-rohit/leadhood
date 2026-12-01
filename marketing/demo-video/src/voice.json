@@ -1,0 +1,44 @@
+{
+  "hook": {
+    "text": "Some businesses are ready to grow right now. Leadhood finds them, and shows exactly what to improve.",
+    "seconds": 7.72,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "type": {
+    "text": "Just tell Leadhood who to find, in plain words.",
+    "seconds": 3.69,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "steps": {
+    "text": "An AI agent plans every search on Scrapingdog: Google Maps, Search, AI Mode, reviews, jobs and news. You watch each step, live.",
+    "seconds": 11.77,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "companies": {
+    "text": "Every company gets an intent score, and every point links back to its source.",
+    "seconds": 5.34,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "brief": {
+    "text": "Leadhood writes an opener that offers a fix for a real gap. Nothing is sent until you approve it.",
+    "seconds": 8.11,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "usage": {
+    "text": "Every Scrapingdog credit is counted, answers are cached, and monitors keep watching for new hot leads.",
+    "seconds": 7.66,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "closing": {
+    "text": "Leadhood. Find businesses ready to grow, and show them how. Built on Scrapingdog.",
+    "seconds": 6.43,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  }
+}

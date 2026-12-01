@@ -1,0 +1,1364 @@
+/* Leadhood landing, sci-fi edition. Colours only through theme variables: deep space from the
+   navy ramp (--mantine-color-series2-*), neon from the cyan ramp (--mantine-color-primary-*),
+   rose (highlight) and gold (accent) as second lights. The app is light-only, so the page sets
+   its own dark pairs here. */
+.page {
+  --c0: var(--mantine-color-series2-9, var(--color-bg-inverse));
+  --c1: color-mix(in srgb, var(--mantine-color-primary-6) 14%, transparent);
+  --c2: color-mix(in srgb, var(--mantine-color-primary-6) 32%, transparent);
+  --c4: var(--mantine-color-primary-4, var(--color-marketing-cta-fill));
+  --c6: var(--mantine-color-primary-6, var(--color-marketing-cta-fill));
+  --c7: var(--mantine-color-primary-5, var(--color-action-primary));
+  --c8: var(--mantine-color-primary-3, var(--color-marketing-cta-fill));
+  --c9: var(--mantine-color-primary-2, var(--color-marketing-cta-fill));
+  --rose: var(--mantine-color-highlight-3);
+  --rose2: var(--mantine-color-highlight-5);
+  --gold: var(--mantine-color-accent-3);
+  --space: var(--mantine-color-series2-9, var(--color-bg-inverse));
+  --space2: var(--mantine-color-series2-8, var(--color-bg-inverse));
+  --space3: var(--mantine-color-series2-6, var(--color-bg-inverse));
+  --ink: var(--color-text-inverse);
+  --ink2: color-mix(in srgb, var(--color-text-inverse) 70%, var(--space));
+  --card: color-mix(in srgb, var(--mantine-color-series2-7) 70%, transparent);
+  --cardSolid: var(--space2);
+  --line: color-mix(in srgb, var(--mantine-color-primary-6) 22%, transparent);
+  --ok-bg: color-mix(in srgb, var(--mantine-color-success-4) 24%, transparent);
+  --ok-fg: var(--mantine-color-success-2);
+  --warn-bg: color-mix(in srgb, var(--mantine-color-caution-4) 26%, transparent);
+  --warn-fg: var(--mantine-color-caution-2);
+  --mono: var(--font-family-mono);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--c0);
+  color: var(--ink);
+}
+
+/* ── Moving cyan mesh behind the hero ── */
+.mesh {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 980px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mesh::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(color-mix(in srgb, var(--c7) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c7) 8%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, var(--ink) 30%, transparent 75%);
+}
+.blobA,
+.blobB,
+.blobC {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.blobA {
+  width: 560px;
+  height: 560px;
+  left: -120px;
+  top: -140px;
+  background: var(--c4);
+}
+.blobB {
+  width: 520px;
+  height: 520px;
+  right: -140px;
+  top: 60px;
+  background: var(--c6);
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+.blobC {
+  width: 420px;
+  height: 420px;
+  left: 35%;
+  top: 420px;
+  background: var(--c2);
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+@keyframes drift {
+  0% { translate: 0 0; scale: 1; }
+  50% { translate: 60px 40px; scale: 1.12; }
+  100% { translate: -40px 70px; scale: 0.95; }
+}
+
+/* ── Nav ── */
+.navWrap {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(160%) blur(12px);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.nav {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  font-size: 19px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand img {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+.navLinks {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.link {
+  color: var(--ink2);
+  text-decoration: none;
+  font-size: 15px;
+}
+.link:hover {
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .link {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .brand img {
+    height: 22px;
+  }
+  .navLinks {
+    gap: 8px;
+  }
+}
+.navLinks a {
+  white-space: nowrap;
+}
+
+/* ── Buttons ── */
+.cta,
+.ctaSmall,
+.ctaLight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--c4), var(--c6) 55%, var(--c7));
+  color: var(--color-marketing-cta-ink);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--c6) 40%, transparent), inset 0 1px 0 color-mix(in srgb, var(--card) 50%, transparent);
+  transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+.cta {
+  padding: 14px 24px;
+  font-size: 16px;
+}
+.ctaSmall {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+.cta:hover,
+.ctaSmall:hover,
+.ctaLight:hover {
+  translate: 0 -2px;
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--c6) 55%, transparent);
+}
+.ghost,
+.ghostLight {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 75%, transparent);
+  border: 1px solid var(--line);
+}
+.navLinks .ghost {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+.ctaLight {
+  padding: 14px 26px;
+  font-size: 16px;
+  background: var(--card);
+  color: var(--c9);
+}
+.ghostLight {
+  color: var(--color-text-inverse);
+  background: transparent;
+  border-color: color-mix(in srgb, var(--color-text-inverse) 40%, transparent);
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 72px 16px 48px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 44px;
+  }
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--c8);
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  border: 1px solid var(--c2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-bottom: 22px;
+}
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c6);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--c6) 60%, transparent);
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c6) 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.h1 {
+  font-size: clamp(40px, 6.2vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 0 0 20px;
+  font-weight: 800;
+}
+.gradientText {
+  background: linear-gradient(100deg, var(--c6), var(--c8) 40%, var(--c6) 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+.lead {
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.6;
+  color: var(--ink2);
+  margin: 0 0 28px;
+  max-width: 560px;
+}
+.ctaRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.proof {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+/* ── The live console ── */
+.console {
+  position: relative;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--c2);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--c9) 18%, transparent), 0 0 0 6px color-mix(in srgb, var(--c4) 14%, transparent);
+  overflow: hidden;
+  min-width: 0;
+}
+.consoleBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink2);
+}
+.dots {
+  display: flex;
+  gap: 6px;
+}
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c2);
+}
+.consoleTitle {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--ink);
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c8);
+  font-weight: 650;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 10px 16px 6px;
+}
+.step,
+.row {
+  opacity: 0;
+  translate: 0 8px;
+  animation: appear 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes appear {
+  to { opacity: 1; translate: 0 0; }
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-family: var(--font-family-monospace, ui-monospace, monospace);
+  font-size: 13px;
+}
+.check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.stepText {
+  flex: 1;
+  min-width: 0;
+}
+.api {
+  flex-shrink: 0;
+  font-family: var(--font-family);
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--c8);
+  background: var(--c1);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+@media (max-width: 520px) {
+  .api {
+    display: none;
+  }
+}
+.rows {
+  padding: 6px 12px 14px;
+  border-top: 1px dashed var(--line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 6px;
+}
+.score {
+  flex-shrink: 0;
+  width: 46px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.hot {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.warm {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.cold {
+  background: var(--c1);
+  color: var(--ink2);
+}
+.co {
+  font-weight: 700;
+  min-width: 72px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-size: 11px;
+  font-weight: 650;
+  border-radius: 6px;
+  padding: 3px 8px;
+  background: var(--c0);
+  color: var(--c8);
+  border: 1px solid var(--c1);
+}
+
+/* ── Signal ticker ── */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--c1);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--ink) 8%, var(--ink) 92%, transparent);
+}
+.tickerTrack {
+  display: flex;
+  gap: 36px;
+  width: max-content;
+  padding: 14px 0;
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  to { translate: -50% 0; }
+}
+.tickerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.tickerDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c6);
+}
+
+/* ── Stats ── */
+.stats {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 16px 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+@media (max-width: 760px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+.statN {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--c6), var(--c9));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.statT {
+  font-size: 14px;
+  color: var(--ink2);
+  margin-top: 4px;
+}
+
+/* ── Sections ── */
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 64px 16px 8px;
+}
+.h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+.sub {
+  color: var(--ink2);
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0 0 28px;
+  max-width: 720px;
+}
+.cardTitle {
+  font-weight: 700;
+  font-size: 17px;
+}
+.cardText {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin-top: 6px;
+}
+
+/* Timeline */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c2), var(--c6), var(--c2));
+}
+@media (max-width: 980px) {
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+  .timeline::before {
+    display: none;
+  }
+}
+.tStep {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+.tNo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--c4), var(--c7));
+  color: var(--color-marketing-cta-ink);
+}
+
+/* Signals: dial + bento */
+.split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 36px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+.dialWrap {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dial {
+  --v: 43;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: conic-gradient(var(--c6) calc(var(--v) * 1%), var(--c1) 0);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--c6) 30%, transparent);
+}
+.dialInner {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: var(--cardSolid);
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.dialN {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+}
+.dialL {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ok-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.dialNotes {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.dialNotes b {
+  color: var(--c8);
+}
+.dialNotes span {
+  color: var(--ink2);
+}
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 520px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+}
+.bentoCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+.bentoCard:hover {
+  translate: 0 -3px;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--c9) 10%, transparent);
+}
+.bentoTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.pts {
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.tone_hot .pts {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.tone_warm .pts {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.tone_info .pts {
+  background: var(--c1);
+  color: var(--c8);
+}
+
+/* API grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+.apiCard {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  overflow: hidden;
+}
+.apiCard::after {
+  content: '';
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--c1);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.apiCard:hover::after {
+  opacity: 1;
+}
+.apiNo {
+  font-family: var(--font-family-monospace, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c7);
+}
+
+/* Comparison */
+.compare {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card);
+}
+.cHead,
+.cRow {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.4fr;
+  gap: 16px;
+  padding: 16px 20px;
+  align-items: center;
+}
+.cHead {
+  font-weight: 750;
+  font-size: 14px;
+  color: var(--ink2);
+  background: var(--c1);
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.cRow + .cRow,
+.cHead + .cRow {
+  border-top: 1px solid var(--line);
+}
+.cKey {
+  font-weight: 650;
+}
+.cThem {
+  color: var(--ink2);
+}
+.cUs {
+  color: var(--c8);
+}
+.cUsCell {
+  font-weight: 650;
+  color: var(--c9);
+}
+@media (max-width: 680px) {
+  .cHead {
+    display: none;
+  }
+  .cRow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .cThem::before {
+    content: 'Lead databases: ';
+    font-weight: 650;
+  }
+  .cUsCell::before {
+    content: 'Leadhood: ';
+  }
+}
+
+/* Modes */
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .modes {
+    grid-template-columns: 1fr;
+  }
+}
+.mode {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+.modeOn {
+  border-color: var(--c6);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c6) 18%, transparent);
+}
+
+/* FAQ */
+.faq {
+  display: grid;
+  gap: 10px;
+  max-width: 860px;
+}
+.faqItem {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+.faqItem summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 17px;
+  list-style: none;
+}
+.faqItem summary::after {
+  content: '+';
+  float: right;
+  color: var(--c8);
+  font-weight: 800;
+}
+.faqItem[open] summary::after {
+  content: '–';
+}
+.faqItem p {
+  margin: 10px 0 0;
+  color: var(--ink2);
+  line-height: 1.6;
+}
+
+/* Final CTA */
+.finalCta {
+  max-width: 1148px;
+  margin: 72px auto 0;
+  padding: 56px 24px;
+  border-radius: 28px;
+  text-align: center;
+  color: var(--color-text-inverse);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(600px 300px at 20% 0%, color-mix(in srgb, var(--c4) 55%, transparent), transparent),
+    radial-gradient(600px 300px at 90% 100%, color-mix(in srgb, var(--c6) 45%, transparent), transparent), var(--c9);
+}
+@media (max-width: 1180px) {
+  .finalCta {
+    margin-inline: 16px;
+  }
+}
+.finalH {
+  font-size: clamp(28px, 4.4vw, 46px);
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+.finalP {
+  margin: 0 auto 26px;
+  max-width: 560px;
+  font-size: 17px;
+  opacity: 0.85;
+}
+.finalCta .ctaRow {
+  justify-content: center;
+}
+
+.footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 16px 48px;
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+
+/* ── Motion (client islands in LandingMotion.tsx) ── */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hero entrance: the h1 only moves (it is the largest paint and never starts hidden). */
+.heroCopy > * {
+  animation: heroIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.heroCopy > :nth-child(2) {
+  animation-name: heroRise;
+  animation-delay: 0.08s;
+}
+.heroCopy > :nth-child(3) {
+  animation-delay: 0.18s;
+}
+.heroCopy > :nth-child(4) {
+  animation-delay: 0.28s;
+}
+.heroCopy > :nth-child(5) {
+  animation-delay: 0.38s;
+}
+@keyframes heroIn {
+  from { opacity: 0; translate: 0 18px; }
+}
+@keyframes heroRise {
+  from { translate: 0 18px; }
+}
+
+/* The word in the headline that cycles */
+.rotator {
+  display: inline-block;
+}
+.rotatorStack {
+  display: inline-grid;
+  white-space: nowrap;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rotatorWord {
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--c8);
+  transition: opacity 0.5s ease, translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rotatorWord[data-state='in'] {
+  opacity: 1;
+  translate: 0 0;
+}
+.rotatorWord[data-state='out'] {
+  opacity: 0;
+  translate: 0 -0.45em;
+}
+.rotatorWord[data-state='wait'] {
+  opacity: 0;
+  translate: 0 0.45em;
+  transition: none;
+}
+
+/* The console's turning light border */
+.consoleFrame {
+  position: relative;
+  min-width: 0;
+  padding: 2px;
+  /* The console inside takes --radius-lg; the frame is that plus its 2px ring. */
+  border-radius: calc(var(--radius-lg) + 2px);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--c9) 18%, transparent), 0 0 0 6px color-mix(in srgb, var(--c4) 14%, transparent);
+}
+.consoleFrame::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, var(--c2) 0 55%, var(--c4) 72%, var(--c8) 82%, var(--c2) 100%);
+  animation: spin 7s linear infinite;
+}
+@keyframes spin {
+  to { rotate: 1turn; }
+}
+.consoleFrame > .console,
+.consoleFrame > .console[data-spot]:hover {
+  border-radius: var(--radius-lg);
+  border-color: transparent;
+  background: var(--cardSolid);
+  box-shadow: none;
+}
+
+/* A light that follows the pointer over a card ([data-spot], set by <Spotlight>) */
+.page [data-spot] {
+  position: relative;
+  isolation: isolate;
+}
+.page [data-spot]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c4) 24%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.page [data-spot]:hover::before {
+  opacity: 1;
+}
+.page [data-spot]:hover {
+  border-color: var(--c4);
+}
+
+/* Reveal on scroll: hidden only once JS runs ([data-js]); played once with a 60 ms stagger (--i). */
+.page[data-js] [data-reveal]:not([data-in]) {
+  opacity: 0;
+}
+.page[data-js] [data-reveal][data-in] {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 28px; filter: blur(6px); }
+}
+
+/* Who it is for */
+.audiences {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .audiences {
+    grid-template-columns: 1fr;
+  }
+}
+.audience {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  overflow: hidden;
+  transition: translate 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.audience:hover {
+  translate: 0 -4px;
+  box-shadow: 0 24px 50px color-mix(in srgb, var(--c9) 14%, transparent);
+}
+.audienceBig {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c1) 70%, var(--card)), var(--card) 60%);
+  border-color: var(--c2);
+}
+.audienceTag {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c8);
+  background: var(--c1);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.audienceTitle {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 8px 0 0;
+}
+.audienceList {
+  list-style: none;
+  margin: 8px 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.audienceList li {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.audienceList li::before {
+  content: '✓';
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.audience .cta,
+.audience .ghost {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Final CTA: slow light behind the text */
+.aurora {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: radial-gradient(30% 40% at 30% 40%, color-mix(in srgb, var(--c4) 60%, transparent), transparent),
+    radial-gradient(30% 40% at 70% 60%, color-mix(in srgb, var(--c6) 55%, transparent), transparent),
+    radial-gradient(25% 30% at 50% 30%, color-mix(in srgb, var(--c2) 40%, transparent), transparent);
+  filter: blur(30px);
+  animation: spin 24s linear infinite;
+  pointer-events: none;
+}
+
+
+/* ══ Sci-fi layer: space, neon and HUD details over the rules above ══ */
+.page {
+  isolation: isolate;
+  background: radial-gradient(1100px 700px at 75% -10%, color-mix(in srgb, var(--space3) 75%, transparent), transparent),
+    radial-gradient(900px 600px at 0% 30%, color-mix(in srgb, var(--rose2) 14%, transparent), transparent), var(--space);
+}
+.page ::selection {
+  background: color-mix(in srgb, var(--c6) 40%, transparent);
+  color: var(--ink);
+}
+
+/* Stars: three layers of dots that twinkle out of step */
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(1px 1px at 20px 40px, var(--ink), transparent),
+    radial-gradient(1px 1px at 140px 120px, var(--c8), transparent),
+    radial-gradient(1.5px 1.5px at 260px 60px, var(--ink), transparent),
+    radial-gradient(1px 1px at 330px 210px, var(--rose), transparent),
+    radial-gradient(1px 1px at 80px 260px, var(--c9), transparent),
+    radial-gradient(1.5px 1.5px at 200px 320px, var(--ink), transparent);
+  background-size: 360px 360px;
+  opacity: 0.5;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 0.6; }
+}
+
+/* Glow blobs in neon colours */
+.blobA,
+.blobB,
+.blobC {
+  opacity: 0.4;
+  mix-blend-mode: screen;
+}
+.blobA {
+  background: var(--c6);
+}
+.blobB {
+  background: var(--rose2);
+}
+.blobC {
+  background: var(--space3);
+  opacity: 0.7;
+}
+
+/* A neon grid floor that runs toward you under the hero */
+.mesh::after {
+  inset: auto -30% 0 -30%;
+  height: 46%;
+  background-image: linear-gradient(color-mix(in srgb, var(--c6) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c6) 40%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, var(--ink) 15%, transparent 85%);
+  animation: floor 3.2s linear infinite;
+}
+@keyframes floor {
+  to { background-position: 0 64px; }
+}
+
+/* Nav: dark glass */
+.navWrap {
+  background: color-mix(in srgb, var(--space) 62%, transparent);
+  border-bottom-color: var(--line);
+}
+
+/* Type: glowing headline, vibrant gradient, HUD readouts in mono */
+.h1 {
+  text-shadow: 0 0 48px color-mix(in srgb, var(--c6) 30%, transparent);
+}
+.gradientText {
+  background-image: linear-gradient(100deg, var(--c4), var(--rose) 40%, var(--gold) 65%, var(--c4) 100%);
+  text-shadow: none;
+}
+.rotatorWord {
+  color: var(--c4);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--c6) 55%, transparent);
+}
+.h2 {
+  text-shadow: 0 0 30px color-mix(in srgb, var(--c6) 18%, transparent);
+}
+.eyebrow,
+.audienceTag,
+.apiNo,
+.consoleBar,
+.api,
+.tag,
+.pts,
+.tNo {
+  font-family: var(--mono);
+}
+.eyebrow,
+.audienceTag,
+.apiNo {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.eyebrow {
+  background: var(--cardSolid);
+  border-color: var(--c2);
+  color: var(--c8);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--c6) 20%, transparent);
+}
+.statN {
+  background-image: linear-gradient(135deg, var(--c4), var(--rose));
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--c6) 35%, transparent));
+}
+
+/* Buttons: neon fill with a slow pulse; ghost buttons as glass */
+.cta {
+  animation: neon 3s ease-in-out infinite;
+}
+@keyframes neon {
+  0%, 100% { box-shadow: 0 0 18px color-mix(in srgb, var(--c6) 45%, transparent), 0 0 0 0 color-mix(in srgb, var(--c6) 0%, transparent); }
+  50% { box-shadow: 0 0 34px color-mix(in srgb, var(--c6) 70%, transparent), 0 0 0 6px color-mix(in srgb, var(--c6) 12%, transparent); }
+}
+.ghost {
+  background: color-mix(in srgb, var(--space2) 60%, transparent);
+  border-color: var(--c2);
+  backdrop-filter: blur(8px);
+}
+.ghost:hover {
+  border-color: var(--c6);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--c6) 25%, transparent);
+}
+
+/* HUD cards: square-ish corners with neon brackets */
+.stat,
+.tStep,
+.apiCard,
+.mode {
+  border-radius: var(--radius-md);
+  background: linear-gradient(var(--c6), var(--c6)) top left / 16px 1px no-repeat,
+    linear-gradient(var(--c6), var(--c6)) top left / 1px 16px no-repeat,
+    linear-gradient(var(--c6), var(--c6)) bottom right / 16px 1px no-repeat,
+    linear-gradient(var(--c6), var(--c6)) bottom right / 1px 16px no-repeat, var(--card);
+  backdrop-filter: blur(6px);
+}
+.bentoCard,
+.audience,
+.faqItem,
+.compare {
+  backdrop-filter: blur(6px);
+}
+.page [data-spot]:hover {
+  box-shadow: 0 0 0 1px var(--c6), 0 0 36px color-mix(in srgb, var(--c6) 28%, transparent);
+}
+.modeOn {
+  box-shadow: 0 0 0 1px var(--c6), 0 0 30px color-mix(in srgb, var(--c6) 30%, transparent);
+}
+.audienceBig {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--rose2) 22%, var(--space2)), var(--space2) 65%);
+  border-color: color-mix(in srgb, var(--rose) 45%, transparent);
+}
+
+/* Live console: a scan line passes over it */
+.console::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--c6) 4%, transparent) 3px 4px),
+    linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--c6) 10%, transparent) 50%, transparent 100%) 0 0 / 100% 30% no-repeat;
+  animation: scan 4.5s linear infinite;
+}
+@keyframes scan {
+  from { background-position: 0 0, 0 -40%; }
+  to { background-position: 0 0, 0 140%; }
+}
+.consoleFrame::before {
+  background: conic-gradient(from 0deg, var(--space3) 0 50%, var(--c6) 68%, var(--rose) 80%, var(--gold) 88%, var(--space3) 100%);
+}
+
+/* Timeline: data flowing along the line */
+.timeline::before {
+  background: linear-gradient(90deg, var(--c2), var(--c6), var(--rose), var(--c6), var(--c2)) 0 0 / 200% 100%;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c6) 50%, transparent);
+  animation: flow 3s linear infinite;
+}
+@keyframes flow {
+  to { background-position: 200% 0; }
+}
+.tNo {
+  background: linear-gradient(135deg, var(--c4), var(--rose));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c6) 40%, transparent);
+}
+
+/* Dial and ticker glow */
+.dial {
+  background: conic-gradient(var(--c6), var(--rose) calc(var(--v) * 1%), var(--c1) 0);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--c6) 35%, transparent);
+}
+.ticker {
+  border-color: var(--c2);
+  background: color-mix(in srgb, var(--space2) 55%, transparent);
+}
+.tickerDot {
+  box-shadow: 0 0 10px var(--c6);
+}
+
+/* Final call to action: a nebula */
+.finalCta {
+  color: var(--ink);
+  border: 1px solid var(--c2);
+  background: radial-gradient(600px 300px at 15% 0%, color-mix(in srgb, var(--c6) 35%, transparent), transparent),
+    radial-gradient(600px 300px at 90% 100%, color-mix(in srgb, var(--rose2) 45%, transparent), transparent), var(--space2);
+  box-shadow: 0 0 80px color-mix(in srgb, var(--c6) 18%, transparent);
+}
+.aurora {
+  background: radial-gradient(30% 40% at 30% 40%, color-mix(in srgb, var(--c6) 45%, transparent), transparent),
+    radial-gradient(30% 40% at 70% 60%, color-mix(in srgb, var(--rose2) 50%, transparent), transparent),
+    radial-gradient(25% 30% at 50% 30%, color-mix(in srgb, var(--gold) 22%, transparent), transparent);
+}
+.ctaLight {
+  background: linear-gradient(135deg, var(--c4), var(--c6) 55%, var(--c7));
+  color: var(--color-marketing-cta-ink);
+}
+.footer {
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blobA,
+  .blobB,
+  .blobC,
+  .gradientText,
+  .pulse,
+  .tickerTrack,
+  .heroCopy > *,
+  .consoleFrame::before,
+  .aurora,
+  .page[data-js] [data-reveal][data-in],
+  .stars,
+  .mesh::after,
+  .cta,
+  .console::after,
+  .timeline::before {
+    animation: none;
+  }
+  .page[data-js] [data-reveal]:not([data-in]) {
+    opacity: 1;
+  }
+  .rotatorStack,
+  .rotatorWord,
+  .audience,
+  .page [data-spot]::before {
+    transition: none;
+  }
+  .step,
+  .row {
+    animation: none;
+    opacity: 1;
+    translate: 0 0;
+  }
+}

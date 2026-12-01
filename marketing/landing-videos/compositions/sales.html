@@ -1,0 +1,127 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Inter Var"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #f7f4ec; font-family: "Inter Var", sans-serif; color: #1c1a17; overflow: hidden; }
+    .sa-cap { position: absolute; left: 70px; right: 70px; top: 62px; height: 90px; }
+    .sa-cap span { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: "Fraunces", serif; font-weight: 600; font-size: 66px; line-height: 90px; letter-spacing: -0.02em; color: #06102a; opacity: 0; }
+    .sa-cap em { font-style: normal; color: #a97b26; }
+    #sa-c1 { opacity: 1; }
+
+    .sa-card { position: absolute; left: 140px; top: 196px; width: 800px; height: 836px; background: #fbfaf6; border: 2px solid #e1dcd0; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(22, 32, 63, 0.35); }
+    .sa-head { position: absolute; left: 0; right: 0; top: 0; height: 132px; display: flex; align-items: center; gap: 24px; padding: 0 36px; background: #fbfaf6; border-bottom: 2px solid #e1dcd0; z-index: 2; }
+    .sa-av { width: 80px; height: 80px; border-radius: 50%; background: #e3e8f6; color: #16296b; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .sa-name { font-size: 44px; font-weight: 650; color: #06102a; letter-spacing: -0.01em; }
+    .sa-sub { font-size: 30px; color: #5e657b; margin-top: 2px; display: flex; align-items: center; gap: 10px; }
+    .sa-wa { width: 16px; height: 16px; border-radius: 50%; background: #25d366; }
+    .sa-body { position: absolute; left: 0; right: 0; top: 132px; bottom: 0; background: #f1eee7; overflow: hidden; }
+    .sa-scroll { position: absolute; left: 0; right: 0; top: 0; padding: 30px 36px; display: flex; flex-direction: column; gap: 26px; }
+    .sa-chip { align-self: center; background: #e8e3d8; color: #3a4260; font-size: 34px; font-weight: 600; padding: 8px 24px; border-radius: 999px; }
+    .sa-b { max-width: 600px; font-size: 44px; line-height: 1.24; padding: 22px 30px; border-radius: 30px; opacity: 0; }
+    .sa-in { align-self: flex-start; background: #ffffff; border: 2px solid #e1dcd0; border-top-left-radius: 8px; }
+    .sa-out { align-self: flex-end; background: #16296b; color: #ffffff; border-top-right-radius: 8px; }
+    .sa-dots { align-self: flex-end; display: flex; gap: 12px; padding: 26px 32px; background: #16296b; border-radius: 30px; border-top-right-radius: 8px; opacity: 0; }
+    .sa-dots i { width: 16px; height: 16px; border-radius: 50%; background: #c3cdea; display: block; }
+    .sa-photos { display: flex; gap: 14px; margin-top: 18px; }
+    .sa-ph { width: 262px; height: 190px; border-radius: 18px; opacity: 0; object-fit: cover; display: block; }
+    .sa-pdf { display: flex; align-items: center; gap: 22px; background: #ffffff; color: #1c1a17; border-radius: 20px; padding: 20px 24px; margin-top: 4px; }
+    .sa-pdfic { width: 72px; height: 88px; border-radius: 10px; background: #c24d3b; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; flex: none; }
+    .sa-pdft { font-size: 44px; font-weight: 650; color: #06102a; }
+    .sa-pdfs { font-size: 30px; color: #5e657b; }
+
+    .sa-tag { position: absolute; right: 36px; top: 32px; height: 68px; padding: 0 26px; border-radius: 999px; background: #f4e7c6; color: #7a5714; font-size: 40px; font-weight: 700; display: flex; align-items: center; gap: 12px; opacity: 0; z-index: 3; }
+    .sa-tag b { width: 18px; height: 18px; border-radius: 50%; background: #c24d3b; display: block; }
+
+    .sa-panel { position: absolute; left: 600px; top: 250px; width: 440px; height: 573px; border-radius: 28px; overflow: hidden; border: 2px solid #e1dcd0; box-shadow: 0 40px 80px -30px rgba(22, 32, 63, 0.45); opacity: 0; background: #fbfaf6; }
+    .sa-panel img { width: 100%; height: 100%; display: block; }
+    .sa-stamp { position: absolute; left: 560px; top: 210px; height: 96px; padding: 0 36px; border-radius: 999px; background: #c24d3b; color: #fff; font-size: 52px; font-weight: 750; display: flex; align-items: center; opacity: 0; box-shadow: 0 20px 40px -18px rgba(87, 33, 26, 0.6); }
+  </style>
+  <div id="root" data-composition-id="sales" data-width="1080" data-height="1080">
+    <div class="sa-cap" data-layout-allow-overlap>
+      <span id="sa-c1">11:40 pm. A buyer asks.</span>
+      <span id="sa-c2">Your AI <em>replies</em> at once.</span>
+      <span id="sa-c3">It spots a <em>hot lead</em>.</span>
+      <span id="sa-c4">And sends the <em>PI</em>.</span>
+    </div>
+
+    <div id="sa-card" class="sa-card">
+      <div class="sa-head">
+        <div class="sa-av">MI</div>
+        <div>
+          <div class="sa-name">Mehta Interiors</div>
+          <div class="sa-sub"><span class="sa-wa"></span>WhatsApp</div>
+        </div>
+        <div id="sa-tag" class="sa-tag"><b></b>Hot lead</div>
+      </div>
+      <div class="sa-body">
+        <div id="sa-scroll" class="sa-scroll">
+          <div class="sa-chip">Today 11:40 pm</div>
+          <div id="sa-q" class="sa-b sa-in">Price for Black Galaxy slabs?</div>
+          <div id="sa-dots" class="sa-dots"><i></i><i></i><i></i></div>
+          <div id="sa-a" class="sa-b sa-out">
+            Polished, 18 mm: ₹185 / sq ft. Photos:
+            <div class="sa-photos">
+              <img id="sa-p1" class="sa-ph" src="assets/photos/black-galaxy-1.jpg" alt="" />
+              <img id="sa-p2" class="sa-ph" src="assets/photos/black-galaxy-2.jpg" alt="" />
+            </div>
+          </div>
+          <div id="sa-pi" class="sa-b sa-out">
+            <div class="sa-pdf">
+              <div class="sa-pdfic" data-layout-ignore>PDF</div>
+              <div>
+                <div class="sa-pdft">₹2,40,500</div>
+                <div class="sa-pdfs">Proforma invoice PI-0427</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sa-panel" class="sa-panel"><img src="assets/screens/crop-ai-panel.webp" alt="" /></div>
+    <div id="sa-stamp" class="sa-stamp">Hot lead · 72</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ft = (s, a, b, t) => tl.fromTo(s, a, Object.assign({ immediateRender: false }, b), t);
+    const capIn = (s, t) => ft(s, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, t);
+    const capOut = (s, t) => ft(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, t);
+    const pop = (s, t) => ft(s, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, t);
+
+    // Beat 1: the late-night question
+    pop("#sa-q", 0.45);
+
+    // Beat 2: the reply with photos
+    capOut("#sa-c1", 2.2);
+    capIn("#sa-c2", 2.32);
+    ft("#sa-dots", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out", transformOrigin: "100% 50%" }, 2.4);
+    ft("#sa-dots i", { y: 0 }, { y: -8, duration: 0.18, ease: "sine.inOut", stagger: 0.09, yoyo: true, repeat: 3 }, 2.45);
+    ft("#sa-dots", { opacity: 1, height: 68, marginBottom: 0 }, { opacity: 0, height: 0, paddingTop: 0, paddingBottom: 0, marginBottom: -26, duration: 0.18, ease: "power2.in" }, 3.0);
+    pop("#sa-a", 3.1);
+    ft("#sa-p1, #sa-p2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out", stagger: 0.09 }, 3.35);
+
+    // Beat 3: hot lead found (the real AI panel slides in)
+    capOut("#sa-c2", 4.6);
+    capIn("#sa-c3", 4.72);
+    ft("#sa-card", { x: 0, scale: 1 }, { x: -120, scale: 0.84, duration: 0.6, ease: "power3.inOut", transformOrigin: "0% 50%" }, 4.6);
+    ft("#sa-panel", { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 4.8);
+    ft("#sa-stamp", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 5.35);
+    ft("#sa-tag", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 7.35);
+
+    // Beat 4: the PI goes out
+    capOut("#sa-c3", 6.85);
+    capIn("#sa-c4", 6.97);
+    ft("#sa-panel, #sa-stamp", { opacity: 1, x: 0 }, { opacity: 0, x: 120, duration: 0.35, ease: "power3.in" }, 6.8);
+    ft("#sa-card", { x: -120, scale: 0.84 }, { x: 0, scale: 1, duration: 0.6, ease: "power3.inOut", transformOrigin: "0% 50%" }, 6.95);
+    ft("#sa-scroll", { y: 0 }, { y: -200, duration: 0.6, ease: "power3.inOut" }, 7.3);
+    pop("#sa-pi", 7.55);
+
+    // Loop back to the first frame
+    ft("#sa-q, #sa-a, #sa-pi, #sa-tag", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in" }, 9.3);
+    ft("#sa-scroll", { y: -200 }, { y: 0, duration: 0.01 }, 9.62);
+    capOut("#sa-c4", 9.4);
+    capIn("#sa-c1", 9.6);
+
+    window.__timelines["sales"] = tl;
+  </script>
+</template>

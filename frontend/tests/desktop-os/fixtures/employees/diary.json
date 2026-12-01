@@ -1,0 +1,81 @@
+{
+  "emp-riya": {
+    "employeeId": "emp-riya",
+    "date": "2026-11-13",
+    "timezone": "Asia/Kolkata",
+    "spentUsd": 0.2,
+    "spentInr": 17,
+    "items": [
+      {
+        "section": "done",
+        "at": "2026-11-12T23:35:01.564Z",
+        "kind": "diary.done",
+        "params": {
+          "tool": "create_followup",
+          "leadName": "Gupta Tiles"
+        },
+        "undoable": true,
+        "journalId": "j-r1"
+      },
+      {
+        "section": "done",
+        "at": "2026-11-12T21:35:01.564Z",
+        "kind": "diary.done",
+        "params": {
+          "tool": "add_lead_note",
+          "leadName": "Jain Stone"
+        }
+      }
+    ],
+    "counts": {
+      "problems": 0,
+      "held": 0,
+      "done": 2
+    }
+  },
+  "emp-arjun": {
+    "employeeId": "emp-arjun",
+    "date": "2026-11-13",
+    "timezone": "Asia/Kolkata",
+    "spentUsd": 0.2,
+    "spentInr": 17,
+    "items": [
+      {
+        "section": "held",
+        "at": "2026-11-13T01:10:01.564Z",
+        "kind": "diary.held",
+        "params": {
+          "tool": "send_whatsapp_template"
+        },
+        "holdId": "hold-1"
+      },
+      {
+        "section": "held",
+        "at": "2026-11-13T01:11:01.564Z",
+        "kind": "diary.held",
+        "params": {
+          "tool": "send_whatsapp_template"
+        },
+        "holdId": "hold-2"
+      }
+    ],
+    "counts": {
+      "problems": 0,
+      "held": 2,
+      "done": 0
+    }
+  },
+  "emp-meera": {
+    "employeeId": "emp-meera",
+    "date": "2026-11-13",
+    "timezone": "Asia/Kolkata",
+    "spentUsd": 0.2,
+    "spentInr": 17,
+    "items": [],
+    "counts": {
+      "problems": 0,
+      "held": 0,
+      "done": 0
+    }
+  }
+}

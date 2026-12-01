@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="leadhood_bg">#F6FEFF</color>
+    <color name="leadhood_ink">#0E3E60</color>
+    <color name="leadhood_dim">#47606F</color>
+    <color name="leadhood_brand">#09D0EF</color>
+    <color name="leadhood_icon_bg">#FFFFFF</color>
+</resources>

@@ -1,0 +1,30 @@
+/** Screen text for the blog calendar, sharing and refresh (G9.3). Every key starts with `webBlogPlan.`. */
+import { m } from './m';
+
+export const MESSAGES = m({
+  'webBlogPlan.title': { english: "Blog calendar", hinglish: "Blog calendar", hindi: "ब्लॉग कैलेंडर" },
+  'webBlogPlan.short': { english: "{n} week(s) ahead have no post planned yet. Give a draft a day, or pick an idea below.", hinglish: "Aage ke {n} hafte mein koi post planned nahi. Kisi draft ko din dein, ya neeche se idea chunein.", hindi: "आगे के {n} हफ़्तों में कोई पोस्ट तय नहीं। किसी ड्राफ़्ट को दिन दें, या नीचे से आइडिया चुनें।" },
+  'webBlogPlan.onTrack': { english: "Every week ahead has a post. Steady beats a burst.", hinglish: "Aage ke har hafte mein post hai. Lagataar likhna ek saath bahut likhne se behtar hai.", hindi: "आगे के हर हफ़्ते में पोस्ट है। लगातार लिखना एक साथ बहुत लिखने से बेहतर है।" },
+  'webBlogPlan.noTarget': { english: "No weekly target. Set one to see which weeks need a post.", hinglish: "Koi weekly target nahi. Target rakhein taaki dikhe kis hafte post chahiye.", hindi: "कोई साप्ताहिक लक्ष्य नहीं। लक्ष्य रखें ताकि दिखे किस हफ़्ते पोस्ट चाहिए।" },
+  'webBlogPlan.target': { english: "Posts a week", hinglish: "Hafte mein posts", hindi: "हफ़्ते में पोस्ट" },
+  'webBlogPlan.off': { english: "Off", hinglish: "Off", hindi: "बंद" },
+  'webBlogPlan.thisWeek': { english: "This week", hinglish: "Is hafte", hindi: "इस हफ़्ते" },
+  'webBlogPlan.needsPost': { english: "Needs a post", hinglish: "Post chahiye", hindi: "पोस्ट चाहिए" },
+  'webBlogPlan.unplanned': { english: "{n} draft(s) without a day. Open a draft and set \"Planned for\".", hinglish: "{n} draft bina din ke. Draft kholkar \"Planned for\" rakhein.", hindi: "{n} ड्राफ़्ट बिना दिन के। ड्राफ़्ट खोलकर \"किस दिन\" चुनें।" },
+  'webBlogPlan.plannedFor': { english: "Planned for", hinglish: "Kis din", hindi: "किस दिन" },
+  'webBlogPlan.plannedForHelp': { english: "Puts the draft on the blog calendar. It doesn't publish by itself.", hinglish: "Draft ko blog calendar par rakhta hai. Ye apne aap publish nahi hota.", hindi: "ड्राफ़्ट को ब्लॉग कैलेंडर पर रखता है। यह अपने आप प्रकाशित नहीं होता।" },
+  'webBlogPlan.needsRefresh': { english: "Needs a refresh", hinglish: "Update chahiye", hindi: "अपडेट चाहिए" },
+  'webBlogPlan.refreshTitle': { english: "This post may need a refresh", hinglish: "Is post ko update ki zaroorat ho sakti hai", hindi: "इस पोस्ट को अपडेट की ज़रूरत हो सकती है" },
+  'webBlogPlan.refreshHelp': { english: "Check the prices, sizes and facts, add anything new, and save. If it is all still right, mark it as up to date.", hinglish: "Prices, sizes aur baatein check karein, naya jodein, aur save karein. Sab sahi hai to up to date mark karein.", hindi: "दाम, साइज़ और बातें जांचें, नया जोड़ें, और सेव करें। सब सही है तो अप टू डेट मार्क करें।" },
+  'webBlogPlan.markFresh': { english: "It's up to date", hinglish: "Ye up to date hai", hindi: "यह अप टू डेट है" },
+  'webBlogPlan.reasonClicks': { english: "Google clicks fell from {before} to {now} in the last 28 days.", hinglish: "Pichhle 28 din mein Google clicks {before} se {now} ho gaye.", hindi: "पिछले 28 दिनों में Google क्लिक {before} से {now} हो गए।" },
+  'webBlogPlan.reasonProduct': { english: "{product} was changed on {date}, after this post was written (price, stock or details).", hinglish: "{product} {date} ko badla gaya, is post ke baad (price, stock ya details).", hindi: "{product} {date} को बदला गया, इस पोस्ट के बाद (दाम, स्टॉक या जानकारी)।" },
+  'webBlogPlan.reasonAge': { english: "Not updated for {months} months.", hinglish: "{months} mahine se update nahi hua.", hindi: "{months} महीने से अपडेट नहीं हुआ।" },
+  'webBlogPlan.shareTitle': { english: "Share it", hinglish: "Share karein", hindi: "शेयर करें" },
+  'webBlogPlan.shareHelp': { english: "A post nobody sees doesn't help. Share it where your customers already are.", hinglish: "Jo post koi na dekhe woh kaam ka nahi. Wahan share karein jahan aapke customers hain.", hindi: "जो पोस्ट कोई न देखे वह काम का नहीं। वहाँ शेयर करें जहाँ आपके ग्राहक हैं।" },
+  'webBlogPlan.shareSocial': { english: "Make a social post", hinglish: "Social post banayein", hindi: "सोशल पोस्ट बनाएं" },
+  'webBlogPlan.copyWhatsapp': { english: "Copy for WhatsApp", hinglish: "WhatsApp ke liye copy", hindi: "WhatsApp के लिए कॉपी" },
+  'webBlogPlan.copied': { english: "Copied. Paste it in a chat, group or your Status.", hinglish: "Copy ho gaya. Chat, group ya Status mein paste karein.", hindi: "कॉपी हो गया। चैट, ग्रुप या स्टेटस में पेस्ट करें।" },
+  'webBlogPlan.copyFailed': { english: "Could not copy. Select the text and copy it yourself.", hinglish: "Copy nahi hua. Text select karke khud copy karein.", hindi: "कॉपी नहीं हुआ। टेक्स्ट चुनकर खुद कॉपी करें।" },
+  'webBlogPlan.sharedCount': { english: "Made into {n} social post(s), last on {when}.", hinglish: "{n} social post bane, aakhri {when} ko.", hindi: "{n} सोशल पोस्ट बने, आख़िरी {when} को।" },
+});

@@ -1,0 +1,110 @@
+[
+ [
+  "s00",
+  "नमस्ते। इस वीडियो में देखेंगे VentaIQ का नया chat brain, यानी version 3. पहले सम",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s01",
+  "पिछले सात दिन के prod logs देखे गए। हर customer message पर करीब नौ अलग-अलग AI ca",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s02",
+  "इसका असर chats में दिखता था। हर जवाब एक form वाले सवाल पर ख़त्म होता, customer क",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s03",
+  "नया तरीका उल्टा है। एक मज़बूत model, Claude Sonnet, एक ही loop में पूरी chat पढ़",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s04",
+  "Settings में Chat brain v3 का card है। यहाँ mode चुनते हैं: shadow, जिसमें AI सि",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s05",
+  "हर lead की एक customer file बनती है। कौन-सी बात customer ने बताई, कहाँ से पता चल",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s06",
+  "Discount का फ़ैसला AI अपने मन से नहीं करता। Owner यहाँ limit set करता है: अधिकतम",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s07",
+  "Hmm... इसे नापा कैसे? असली chats से 192 test scenarios बनाए गए। हर एक तीन बार चल",
+  {
+   "filler": true,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s08",
+  "Owner ख़ुद भी तुलना कर सकता है। AI Compare page पर आज का जवाब और नए brain का dra",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s09",
+  "Follow-ups भी अब customer को याद रखते हैं। ये customer file और deal memory पढ़कर",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s10",
+  "जब chat किसी इंसान को सौंपी जाती है, तो उसे तीन line का summary मिलता है: custom",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ],
+ [
+  "s11",
+  "तो एक brain, पूरी chat की याद, code में discount limit, और नापकर दिखाया गया सुधा",
+  {
+   "filler": false,
+   "garbled": [],
+   "score": 10
+  }
+ ]
+]

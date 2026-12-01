@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "tsConfigPath": "tsconfig.build.json",
+    "assets": [
+      {
+        "include": "core/database/migrations/**/*",
+        "outDir": "dist/src"
+      },
+      {
+        "include": "shared/mobile/*.json",
+        "outDir": "dist/src"
+      },
+      {
+        "include": "shared/i18n/locales/*.json",
+        "outDir": "dist/src"
+      }
+    ]
+  }
+}

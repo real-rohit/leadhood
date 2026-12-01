@@ -1,0 +1,151 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Inter Var"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #f7f4ec; font-family: "Inter Var", sans-serif; color: #1c1a17; overflow: hidden; }
+    .op-cap { position: absolute; left: 70px; right: 70px; top: 62px; height: 90px; }
+    .op-cap span { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: "Fraunces", serif; font-weight: 600; font-size: 66px; line-height: 90px; letter-spacing: -0.02em; color: #06102a; opacity: 0; }
+    .op-cap em { font-style: normal; color: #a97b26; }
+    #op-c1 { opacity: 1; }
+
+    .op-card { position: absolute; background: #fbfaf6; border: 2px solid #e1dcd0; border-radius: 40px; box-shadow: 0 30px 60px -30px rgba(22, 32, 63, 0.35); }
+    .op-h { font-size: 48px; font-weight: 700; color: #06102a; letter-spacing: -0.01em; }
+
+    /* Order form */
+    #op-form { left: 140px; top: 200px; width: 800px; height: 800px; padding: 44px 48px; }
+    .op-f { margin-top: 34px; }
+    .op-l { font-size: 32px; font-weight: 600; color: #757a8c; }
+    .op-in { position: relative; margin-top: 10px; height: 96px; border-radius: 20px; border: 2px solid #c9c2b2; background: #fff; padding: 0 28px; display: flex; align-items: center; font-size: 44px; font-weight: 550; color: #1c1a17; }
+    .op-in span { opacity: 0; }
+    .op-sub { margin-top: 44px; height: 104px; border-radius: 22px; background: #16296b; color: #fff; font-size: 44px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    #op-sent { position: absolute; inset: 0; border-radius: 22px; background: #1d5747; display: flex; align-items: center; justify-content: center; opacity: 0; }
+
+    /* Steps */
+    #op-steps { left: 70px; top: 200px; width: 600px; height: 610px; padding: 40px 40px; opacity: 0; }
+    .op-st { display: flex; align-items: center; gap: 20px; height: 118px; border-top: 2px solid #e8e3d8; }
+    .op-st:first-of-type { margin-top: 18px; }
+    .op-av { width: 72px; height: 72px; border-radius: 50%; color: #fff; font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+    .op-sn { font-size: 44px; font-weight: 650; color: #1c1a17; }
+    .op-sp { font-size: 30px; color: #757a8c; }
+    .op-ck { position: relative; margin-left: auto; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #d9d3c6; flex: none; }
+    .op-ck b { position: absolute; inset: -4px; border-radius: 50%; background: #3e7f6a; color: #fff; font-size: 36px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .op-ck i { position: absolute; inset: -4px; border-radius: 50%; border: 4px solid #c99536; opacity: 0; }
+
+    /* Stock */
+    #op-stock { left: 70px; top: 836px; width: 600px; height: 180px; padding: 30px 30px; gap: 16px; opacity: 0; display: flex; align-items: center; justify-content: space-between; }
+    .op-stl { font-size: 32px; font-weight: 600; color: #757a8c; }
+    .op-stn { font-size: 44px; font-weight: 700; color: #06102a; white-space: nowrap; }
+    .op-thumb { width: 84px; height: 84px; border-radius: 16px; object-fit: cover; flex: none; }
+    .op-qty { white-space: nowrap; font-size: 54px; font-weight: 800; color: #06102a; font-variant-numeric: tabular-nums; }
+    .op-qty small { font-size: 28px; color: #757a8c; font-weight: 600; margin-left: 6px; }
+
+    /* Owner's phone */
+    .op-phone { position: absolute; left: 700px; top: 200px; width: 340px; height: 816px; border-radius: 56px; background: #06102a; padding: 16px; box-shadow: 0 40px 70px -30px rgba(6, 16, 42, 0.7); opacity: 0; }
+    .op-scr { position: relative; width: 100%; height: 100%; border-radius: 42px; background: linear-gradient(180deg, #16296b, #3a519c); overflow: hidden; }
+    .op-clock { text-align: center; margin-top: 70px; font-size: 88px; font-weight: 300; color: #fff; font-variant-numeric: tabular-nums; }
+    .op-note { position: absolute; left: 16px; right: 16px; top: 250px; background: #fbfaf6; border-radius: 28px; padding: 24px 22px; opacity: 0; }
+    .op-app { font-size: 28px; font-weight: 700; color: #a97b26; letter-spacing: 0.04em; }
+    .op-nt { font-size: 44px; font-weight: 750; color: #06102a; line-height: 1.12; margin-top: 8px; }
+    .op-ns { font-size: 32px; color: #5e657b; margin-top: 8px; line-height: 1.25; }
+    .op-ap { position: relative; margin-top: 20px; height: 88px; border-radius: 20px; background: #d5a852; color: #06102a; font-size: 44px; font-weight: 750; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    #op-apd { position: absolute; inset: 0; background: #3e7f6a; color: #fff; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="operations" data-width="1080" data-height="1080">
+    <div class="op-cap" data-layout-allow-overlap>
+      <span id="op-c1">An order comes in.</span>
+      <span id="op-c2">Each step finds its <em>person</em>.</span>
+      <span id="op-c3">Stock updates itself.</span>
+      <span id="op-c4">You approve on your <em>phone</em>.</span>
+    </div>
+
+    <div id="op-form" class="op-card">
+      <div class="op-h">New order</div>
+      <div class="op-f"><div class="op-l">Customer</div><div class="op-in"><span id="op-v1">Rahul Builders</span></div></div>
+      <div class="op-f"><div class="op-l">Item</div><div class="op-in"><span id="op-v2">Black Galaxy · 40 slabs</span></div></div>
+      <div class="op-f"><div class="op-l">Delivery</div><div class="op-in"><span id="op-v3">Friday</span></div></div>
+      <div id="op-subm" class="op-sub">Submit<div id="op-sent">Sent ✓</div></div>
+    </div>
+
+    <div id="op-steps" class="op-card">
+      <div class="op-h">Order #218</div>
+      <div class="op-st"><div class="op-av" style="background: #3f5e80">RA</div><div><div class="op-sn">Cutting</div><div class="op-sp">Ravi</div></div><div class="op-ck"><b id="op-k1">✓</b></div></div>
+      <div class="op-st"><div class="op-av" style="background: #5f9a86">AM</div><div><div class="op-sn">Polishing</div><div class="op-sp">Amit</div></div><div class="op-ck"><b id="op-k2">✓</b></div></div>
+      <div class="op-st"><div class="op-av" style="background: #b65468">SU</div><div><div class="op-sn">Packing</div><div class="op-sp">Sunil</div></div><div class="op-ck"><b id="op-k3">✓</b></div></div>
+      <div class="op-st"><div class="op-av" style="background: #a97b26">YOU</div><div><div class="op-sn">Dispatch</div><div class="op-sp">Needs your OK</div></div><div class="op-ck"><i id="op-w4"></i><b id="op-k4">✓</b></div></div>
+    </div>
+
+    <div id="op-stock" class="op-card">
+      <img class="op-thumb" src="assets/photos/black-galaxy-1.jpg" alt="" />
+      <div style="flex: 1"><div class="op-stl">Stock</div><div class="op-stn">Black Galaxy</div></div>
+      <div class="op-qty"><span id="op-q">120</span><small>slabs</small></div>
+    </div>
+
+    <div id="op-phone" class="op-phone">
+      <div class="op-scr">
+        <div class="op-clock">6:05</div>
+        <div id="op-note" class="op-note">
+          <div class="op-app">VENTAIQ</div>
+          <div class="op-nt">Approve dispatch?</div>
+          <div class="op-ns">Rahul Builders, 40 slabs</div>
+          <div id="op-ap" class="op-ap">Approve<div id="op-apd">Done ✓</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ft = (s, a, b, t) => tl.fromTo(s, a, Object.assign({ immediateRender: false }, b), t);
+    const capIn = (s, t) => ft(s, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, t);
+    const capOut = (s, t) => ft(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, t);
+    const tick = (s, t) => ft(s, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, t);
+    const q = document.getElementById("op-q");
+    const count = (from, to, t, d) => {
+      const o = { v: from };
+      tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.inOut", immediateRender: false, onUpdate: () => (q.textContent = Math.round(o.v)) }, t);
+    };
+
+    // Beat 1: the form fills and is sent
+    ft("#op-v1", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.4);
+    ft("#op-v2", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.75);
+    ft("#op-v3", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.1);
+    ft("#op-subm", { scale: 1 }, { scale: 0.96, duration: 0.1, ease: "power2.out" }, 1.55);
+    ft("#op-subm", { scale: 0.96 }, { scale: 1, duration: 0.2, ease: "power3.out" }, 1.65);
+    ft("#op-sent", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.65);
+
+    // Beat 2: steps pass from person to person
+    capOut("#op-c1", 2.2);
+    capIn("#op-c2", 2.32);
+    ft("#op-form", { opacity: 1, scale: 1, filter: "blur(0px)" }, { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 2.2);
+    ft("#op-steps", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 2.4);
+    tick("#op-k1", 3.0);
+    tick("#op-k2", 3.55);
+    tick("#op-k3", 4.1);
+    ft("#op-w4", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.35);
+
+    // Beat 3: stock
+    capOut("#op-c2", 4.6);
+    capIn("#op-c3", 4.72);
+    ft("#op-stock", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 4.65);
+    count(120, 80, 5.2, 0.9);
+
+    // Beat 4: owner approves on the phone
+    capOut("#op-c3", 6.4);
+    capIn("#op-c4", 6.52);
+    ft("#op-phone", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 6.45);
+    ft("#op-note", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 6.95);
+    ft("#op-ap", { scale: 1 }, { scale: 0.95, duration: 0.12, ease: "power2.out" }, 7.9);
+    ft("#op-ap", { scale: 0.95 }, { scale: 1, duration: 0.25, ease: "power3.out" }, 8.02);
+    ft("#op-apd", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 8.02);
+    tick("#op-k4", 8.2);
+
+    // Loop back to the empty form
+    ft("#op-steps, #op-stock, #op-phone", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 9.2);
+    ft("#op-k1, #op-k2, #op-k3, #op-k4, #op-w4, #op-note, #op-apd, #op-sent, #op-v1, #op-v2, #op-v3", { opacity: 1 }, { opacity: 0, duration: 0.01 }, 9.5);
+    count(80, 120, 9.5, 0.01);
+    ft("#op-form", { opacity: 0, scale: 0.96, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 9.5);
+    capOut("#op-c4", 9.35);
+    capIn("#op-c1", 9.6);
+
+    window.__timelines["operations"] = tl;
+  </script>
+</template>

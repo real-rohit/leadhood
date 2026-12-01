@@ -1,0 +1,387 @@
+<title>Leadhood Pitch Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column that tells the story in order; a language switch swaps English and Hinglish */
+:root {
+  --bg: #F6FEFF; --surface: #FFFFFF; --ink: #062037; --dim: #47606F; --line: #CDEFF4;
+  --brand: #09D0EF; --brand-ink: #087C8F; --brand-soft: #E7FEFF; --on-brand: #062037;
+  --spend: #B45309; --spend-soft: #FEF3C7; --fix: #087C8F; --fix-soft: #E7FEFF;
+  --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #061A28; --surface: #0B2436; --ink: #E7FEFF; --dim: #9CB8C4; --line: #17405A;
+  --brand: #09D0EF; --brand-ink: #5FE6F7; --brand-soft: #0C3346; --on-brand: #062037;
+  --spend: #FBBF24; --spend-soft: #3A2A08; --fix: #5FE6F7; --fix-soft: #0C3346; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #061A28; --surface: #0B2436; --ink: #E7FEFF; --dim: #9CB8C4; --line: #17405A;
+  --brand: #09D0EF; --brand-ink: #5FE6F7; --brand-soft: #0C3346; --on-brand: #062037;
+  --spend: #FBBF24; --spend-soft: #3A2A08; --fix: #5FE6F7; --fix-soft: #0C3346; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 32px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 52px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.02em; }
+h2 { font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.01em; }
+h3 { font-size: 17px; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--brand-ink); }
+section { display: grid; gap: 16px; min-width: 0; }
+.lead { font-size: 18px; color: var(--dim); }
+.accent { color: var(--brand-ink); }
+code { font-family: var(--mono); font-size: .86em; background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.switch button { font: 600 13.5px var(--body); border: 0; background: transparent; color: var(--dim); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+.switch button:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+nav.toc a { font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--brand); outline: none; }
+
+.story { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.panel .tag { font: 600 12px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.panel.answer { border-color: var(--brand); }
+
+.flow { display: grid; counter-reset: step; }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding-bottom: 18px; position: relative; }
+.step::before { counter-increment: step; content: counter(step); width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font: 700 14px var(--display); display: grid; place-items: center; z-index: 1; }
+.step:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: var(--line); }
+.step div { min-width: 0; display: grid; gap: 3px; }
+.step p { color: var(--dim); }
+
+.apis { display: grid; gap: 10px; }
+.api { display: grid; grid-template-columns: minmax(150px, 210px) 1fr auto; gap: 16px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.api .q { font-family: var(--display); font-weight: 600; font-size: 16px; }
+.api .name { font-weight: 700; display: block; }
+.api .path { font: 500 12px var(--mono); color: var(--brand-ink); }
+.api .why { display: grid; gap: 4px; min-width: 0; }
+.api .why p { color: var(--dim); font-size: 14.5px; }
+.api .cr { font: 600 12.5px var(--mono); color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; font: 600 11.5px var(--body); padding: 2px 8px; border-radius: 999px; margin-top: 2px; width: fit-content; }
+.pill.spend { background: var(--spend-soft); color: var(--spend); }
+.pill.fix { background: var(--fix-soft); color: var(--fix); border: 1px solid var(--line); }
+.pill.none { background: var(--bg); color: var(--dim); border: 1px solid var(--line); }
+.rule { background: var(--brand-soft); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; }
+
+.score { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.score ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.score li span { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.bands { display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.band { padding: 3px 12px; border-radius: 999px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); }
+
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.term { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.term b { font-family: var(--display); font-size: 15.5px; }
+.term p { color: var(--dim); font-size: 14.5px; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.features ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
+
+.pitch { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
+.pitch .label { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.pitch .say { display: grid; gap: 10px; font-size: 16.5px; line-height: 1.65; max-width: 70ch; }
+.pitch .say b { color: var(--brand-ink); }
+.copy { font: 600 13px var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.copy:hover, .copy:focus-visible { border-color: var(--brand); outline: none; }
+
+.qa { display: grid; gap: 10px; }
+.qa details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.qa summary { font-weight: 650; cursor: pointer; }
+.qa details p { margin-top: 8px; color: var(--dim); }
+.note { font-size: 14px; color: var(--dim); border-left: 3px solid var(--brand); padding-left: 12px; }
+
+@media (max-width: 640px) {
+  .api { grid-template-columns: 1fr auto; }
+  .api .why { grid-column: 1 / -1; }
+}
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="eyebrow">Leadhood · Scrapingdog hackathon</span>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" id="btn-en" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" id="btn-hi" data-lang="hi" aria-pressed="false">Hinglish</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ENGLISH ═══════════════ -->
+  <div data-lang-block="en" lang="en" style="display:grid;gap:52px">
+    <header style="display:grid;gap:14px">
+      <h1>Find businesses ready to grow, <span class="accent">and show them how.</span></h1>
+      <p class="lead">This page tells the Leadhood story in the order you should tell it: the problem, our answer, how it works, why we use each Scrapingdog API, then the pitch you can read out.</p>
+      <nav class="toc" aria-label="Sections">
+        <a href="#en-story">1. Story</a><a href="#en-flow">2. How it works</a><a href="#en-apis">3. The 9 APIs</a><a href="#en-score">4. The score</a><a href="#en-terms">5. Tech words</a><a href="#en-features">6. Features</a><a href="#en-pitch">7. Pitch</a><a href="#en-qa">8. Questions</a>
+      </nav>
+    </header>
+
+    <section id="en-story">
+      <span class="eyebrow">1 · The story</span>
+      <h2>The problem, and our answer</h2>
+      <div class="story">
+        <div class="panel"><span class="tag">The problem</span><h3>Businesses can’t see what’s holding them back</h3><p>A clinic’s website doesn’t work on phones. A shop doesn’t show up on Google. Customers complain in reviews and nobody replies. The owner doesn’t know.</p></div>
+        <div class="panel"><span class="tag">The other side</span><h3>The people who can help waste their time</h3><p>Agencies and sellers who could fix this call long, random lead lists. They don’t know who needs help, or what to say first.</p></div>
+        <div class="panel answer"><span class="tag">Our answer</span><h3>Leadhood connects the two</h3><p>It finds businesses that are ready to grow, shows exactly what they should fix with proof, and helps you start the conversation by offering that fix.</p></div>
+      </div>
+    </section>
+
+    <section id="en-flow">
+      <span class="eyebrow">2 · How it works</span>
+      <h2>From one sentence to a first message</h2>
+      <div class="flow">
+        <div class="step"><div><h3>Add your Scrapingdog key</h3><p>Paste it once in Settings and press Test. We never show the full key again, only its last 4 characters.</p></div></div>
+        <div class="step"><div><h3>Say who you want to help</h3><p>In plain words, for example “dental clinics in Pune with weak websites”.</p></div></div>
+        <div class="step"><div><h3>The AI agent researches, live</h3><p>It decides which Scrapingdog API to call next, one step at a time. You watch every step on screen.</p></div></div>
+        <div class="step"><div><h3>Every company gets a score from 0 to 100</h3><p>Each point is a real finding with a link to where it was found. 40 or more means hot.</p></div></div>
+        <div class="step"><div><h3>A first message that offers the fix</h3><p>Leadhood writes an opener that names one real gap. You approve it before anything is sent.</p></div></div>
+        <div class="step"><div><h3>It keeps watching</h3><p>Turn a hunt into a monitor. When a new hot business appears, you get a notification and an email.</p></div></div>
+      </div>
+    </section>
+
+    <section id="en-apis">
+      <span class="eyebrow">3 · The 9 Scrapingdog APIs</span>
+      <h2>Each API answers one question</h2>
+      <p>Every API we call adds points to the score or a fact to the research brief. All 9 use one Scrapingdog key.</p>
+      <div class="apis">
+        <div class="api"><div><span class="q">Who are the businesses?</span></div><div class="why"><span class="name">Google Maps <span class="path">/google_maps</span></span><p>Finds the businesses with their website, phone, rating and review count. Every hunt starts here.</p><span class="pill fix">Gap: no website on the listing</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Is their website good?</span></div><div class="why"><span class="name">Web Scraping <span class="path">/scrape</span></span><p>Reads the homepage and checks it: does it work on phones, does it have a description, a contact form, WhatsApp?</p><span class="pill fix">Gap: weak website</span></div><span class="cr">1 cr</span></div>
+        <div class="api"><div><span class="q">Can customers find them on Google?</span></div><div class="why"><span class="name">Google Search <span class="path">/google</span></span><p>Searches what a customer would type, like “best dentist in Pune”. One search checks 20 businesses at once. Also finds the founder or owner from public LinkedIn results.</p><span class="pill fix">Gap: not in Google’s top 10</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Does Google’s AI answer mention them?</span></div><div class="why"><span class="name">Google AI Overview <span class="path">/google/ai_overview</span></span><p>Reads the AI summary Google shows above the results, right after the search.</p><span class="pill fix">Gap: missing from AI answers</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Does Google’s AI recommend them?</span></div><div class="why"><span class="name">Google AI Mode <span class="path">/google/ai_mode</span></span><p>Asks Google’s AI the buyer’s question. More and more customers ask AI instead of scrolling results.</p><span class="pill fix">Gap: missing from AI answers</span></div><span class="cr">10 cr</span></div>
+        <div class="api"><div><span class="q">Are their customers unhappy?</span></div><div class="why"><span class="name">Google Maps Reviews <span class="path">/google_maps/reviews</span></span><p>Reads recent reviews: complaints and a low rating. Also reads a competitor’s bad reviews to learn what customers hate.</p><span class="pill fix">Gap: complaints, low rating</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Are they hiring?</span></div><div class="why"><span class="name">Google Jobs <span class="path">/google_jobs</span></span><p>Finds open jobs. A business hiring a marketer has a budget and a need right now.</p><span class="pill spend">Ready to spend: hiring</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Did they raise money or open a branch?</span></div><div class="why"><span class="name">Google News <span class="path">/google_news/v2</span></span><p>Finds news from the last 12 months: funding, a new branch, a launch.</p><span class="pill spend">Ready to spend: funding, expansion</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">How big are they?</span></div><div class="why"><span class="name">Company Profile <span class="path">/profile</span></span><p>Reads the LinkedIn company page: team size, industry, head office. Tells you if they’re the right size for you.</p><span class="pill spend">Fit: company size</span></div><span class="cr">10 cr</span></div>
+      </div>
+      <div class="rule">
+        <h3>Our rule: no API without a reason</h3>
+        <p>If an API doesn’t change the score or the brief, we don’t call it. That’s why we removed the Screenshot API: it looked nice, but it didn’t prove anything new. We also call the free <code>/account</code> endpoint to test your key and show your credits left.</p>
+      </div>
+    </section>
+
+    <section id="en-score">
+      <span class="eyebrow">4 · The score</span>
+      <h2>Two kinds of points</h2>
+      <div class="score">
+        <div class="panel"><span class="pill spend">Ready to spend</span><ul><li>Hiring <span>up to 30</span></li><li>Raised money <span>25</span></li><li>New branch or outlet <span>up to 20</span></li><li>Other recent news <span>up to 5</span></li><li>Reviews growing <span>5</span></li></ul></div>
+        <div class="panel"><span class="pill fix">A gap you can fix</span><ul><li>Weak website <span>up to 15</span></li><li>No website <span>15</span></li><li>Not on Google’s first page <span>10</span></li><li>Missing from AI answers <span>10</span></li><li>Unhappy reviews, low rating <span>up to 10 each</span></li></ul></div>
+      </div>
+      <div class="bands"><span class="band">Hot: 40+</span><span class="band">Warm: 25 to 39</span><span class="band">Cold: under 25</span></div>
+      <p>The best lead has both: a gap you can fix and a reason to act now. Each kind of point has a limit, so one loud finding can’t make a business hot on its own.</p>
+    </section>
+
+    <section id="en-terms">
+      <span class="eyebrow">5 · Tech words, made simple</span>
+      <h2>Say the term, then the simple meaning</h2>
+      <div class="terms">
+        <div class="term"><b>AI agent with tool calling</b><p>The AI chooses which Scrapingdog API to call next. Each API is one “tool”, and the AI knows what each one costs.</p></div>
+        <div class="term"><b>Credit budget</b><p>You set a limit per hunt (default 400 credits). The agent stops when it’s reached, so there are no surprise bills.</p></div>
+        <div class="term"><b>Response cache</b><p>We save every answer for 72 hours. Asking the same thing again costs 0 credits.</p></div>
+        <div class="term"><b>Batching</b><p>One Google search checks 20 businesses at once, instead of 20 separate searches.</p></div>
+        <div class="term"><b>Rate limiting and retries</b><p>We make at most 4 calls at a time (the plan allows 5). If Scrapingdog says “slow down”, we wait a little longer each time and try again.</p></div>
+        <div class="term"><b>Source for every point</b><p>Every point in the score saves the page it came from. The AI can’t make up a reason.</p></div>
+        <div class="term"><b>Live streaming</b><p>Each step appears on screen the moment it happens (Server-Sent Events).</p></div>
+        <div class="term"><b>Fallback</b><p>If one AI model is busy, we try the next. With no AI key at all, a fixed plan still runs the hunt on Scrapingdog alone.</p></div>
+        <div class="term"><b>Demo mode</b><p>Replays saved answers, so a live demo can’t fail and costs nothing.</p></div>
+      </div>
+    </section>
+
+    <section id="en-features">
+      <span class="eyebrow">6 · Features</span>
+      <h2>What to show, and to whom</h2>
+      <div class="features">
+        <div class="panel answer"><h3>For the Scrapingdog judges</h3><ul><li>9 Scrapingdog APIs, each with a clear job</li><li>The AI plans its own research with them</li><li>Checks if Google’s AI mentions a business</li><li>Every credit counted per API, with a usage screen</li><li>Works on a Scrapingdog key alone</li></ul></div>
+        <div class="panel"><h3>For the business owner</h3><ul><li>Hunts in plain words</li><li>A score where every point has proof</li><li>A research brief: gaps, signs of growth, decision makers</li><li>A first message that offers a real fix</li><li>Alerts for new hot leads</li></ul></div>
+        <div class="panel"><h3>Trust and control</h3><ul><li>Three modes: Watch, Approve-first, Automatic (with a daily limit)</li><li>Email goes only to businesses you approved</li><li>Keys are never shown or saved in logs</li><li>No reviewer names are stored</li></ul></div>
+      </div>
+    </section>
+
+    <section id="en-pitch">
+      <span class="eyebrow">7 · The pitch</span>
+      <h2>Read it out loud</h2>
+      <div class="pitch">
+        <div class="label"><h3>30 seconds</h3><button class="copy" type="button" data-copy="en-p30">Copy text</button></div>
+        <div class="say" id="en-p30"><p>Lots of small businesses want to grow but can’t see what’s holding them back. And the agencies who could help them are calling random lists.</p><p>Leadhood fixes both. You type who you want to help. Our AI agent uses 9 Scrapingdog APIs to check Google Maps, Search, Google’s AI answers, reviews, jobs and news. It finds each business’s real gaps, gives it a score with proof, and writes a first message that offers the fix. Nothing is sent until you approve it.</p></div>
+      </div>
+      <div class="pitch">
+        <div class="label"><h3>2 minutes, in four parts</h3><button class="copy" type="button" data-copy="en-p2">Copy text</button></div>
+        <div class="say" id="en-p2">
+          <p><b>The problem.</b> A dental clinic in Pune is doing well, but its website doesn’t work on phones, it isn’t on Google’s first page, and Google’s AI never recommends it. The owner doesn’t know. And the agency that could fix it is calling random numbers from a list.</p>
+          <p><b>Our answer.</b> Leadhood finds businesses that are ready to grow and shows them how. You type one sentence. Our AI agent researches live with Scrapingdog. Maps finds the clinics. Web Scraping checks their websites. Search and AI Mode check if customers and Google’s AI can find them. Reviews, Jobs and News show who is unhappy, who is hiring and who just raised money.</p>
+          <p><b>The result.</b> Every business gets a score from 0 to 100, and every point links to its proof. Then Leadhood writes a first message that names one real problem and offers the fix. You approve it before it goes out.</p>
+          <p><b>Why Scrapingdog.</b> We use 9 Scrapingdog APIs, and each one answers one question. We cache every answer, batch searches, count every credit and respect the rate limit. In our demo, 3 hunts checked 45 businesses for 503 credits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="en-qa">
+      <span class="eyebrow">8 · Questions judges may ask</span>
+      <h2>Short, honest answers</h2>
+      <div class="qa">
+        <details><summary>Why do you need so many APIs?</summary><p>Each one answers a different question about the business, and each answer adds points to the score. If an API didn’t change the result, we removed it. That’s why there’s no Screenshot API.</p></details>
+        <details><summary>Why not just buy a lead list?</summary><p>A list tells you a business exists. Leadhood checks today, live, what it needs and whether it’s ready to act, and shows the proof.</p></details>
+        <details><summary>How much does a hunt cost?</summary><p>You choose a budget (default 400 credits). Our demo checked 45 businesses for 503 credits, about 11 credits each. Repeating a call within 72 hours is free.</p></details>
+        <details><summary>Can the AI make things up?</summary><p>The AI only sees what Scrapingdog returned. Every point keeps its source link, and every message has to point to a real finding.</p></details>
+        <details><summary>Will it spam people?</summary><p>No. By default you approve every message. Automatic mode is off by default and has a daily limit.</p></details>
+        <details><summary>Do I need an AI key?</summary><p>No. Gemini or Claude make it smarter, but a fixed plan runs the full hunt on a Scrapingdog key alone.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════ HINGLISH ═══════════════ -->
+  <div data-lang-block="hi" lang="hi-Latn" hidden style="display:grid;gap:52px">
+    <header style="display:grid;gap:14px">
+      <h1>Grow karne ko taiyaar businesses dhoondo, <span class="accent">aur unhe dikhao kaise.</span></h1>
+      <p class="lead">Is page par Leadhood ki kahani usi order mein hai jis order mein aapko sunani hai: problem, hamara jawab, kaise kaam karta hai, har Scrapingdog API kyun use hoti hai, aur phir bolne wala pitch.</p>
+      <nav class="toc" aria-label="Sections">
+        <a href="#hi-story">1. Kahani</a><a href="#hi-flow">2. Kaise kaam karta hai</a><a href="#hi-apis">3. 9 APIs</a><a href="#hi-score">4. Score</a><a href="#hi-terms">5. Tech words</a><a href="#hi-features">6. Features</a><a href="#hi-pitch">7. Pitch</a><a href="#hi-qa">8. Sawaal</a>
+      </nav>
+    </header>
+
+    <section id="hi-story">
+      <span class="eyebrow">1 · Kahani</span>
+      <h2>Problem, aur hamara jawab</h2>
+      <div class="story">
+        <div class="panel"><span class="tag">Problem</span><h3>Business ko dikhta hi nahi ki kya galat hai</h3><p>Clinic ki website phone par theek nahi chalti. Dukaan Google par nahi dikhti. Customers reviews mein shikayat karte hain aur koi jawab nahi deta. Owner ko pata hi nahi.</p></div>
+        <div class="panel"><span class="tag">Doosri taraf</span><h3>Jo help kar sakte hain, unka time waste hota hai</h3><p>Agencies aur sellers jo yeh theek kar sakte hain, lambi random lead lists mein call karte rehte hain. Unhe nahi pata kisko help chahiye, ya pehle kya bolna hai.</p></div>
+        <div class="panel answer"><span class="tag">Hamara jawab</span><h3>Leadhood dono ko jodta hai</h3><p>Yeh un businesses ko dhoondta hai jo grow karne ko taiyaar hain, proof ke saath dikhata hai unhe kya theek karna chahiye, aur wahi fix offer karke baat shuru karne mein help karta hai.</p></div>
+      </div>
+    </section>
+
+    <section id="hi-flow">
+      <span class="eyebrow">2 · Kaise kaam karta hai</span>
+      <h2>Ek line se pehle message tak</h2>
+      <div class="flow">
+        <div class="step"><div><h3>Apni Scrapingdog key daalo</h3><p>Settings mein ek baar paste karo aur Test dabao. Poori key dobara kabhi nahi dikhti, sirf aakhri 4 characters.</p></div></div>
+        <div class="step"><div><h3>Batao kisko help karna hai</h3><p>Seedhi bhasha mein, jaise “Pune mein dental clinics jinki website kamzor hai”.</p></div></div>
+        <div class="step"><div><h3>AI agent live research karta hai</h3><p>Woh khud decide karta hai agli kaunsi Scrapingdog API call karni hai, ek-ek step. Har step aap screen par dekhte ho.</p></div></div>
+        <div class="step"><div><h3>Har company ko 0 se 100 ka score</h3><p>Har point ek asli finding hai, aur saath mein link ki woh kahan mila. 40 ya usse zyada matlab hot.</p></div></div>
+        <div class="step"><div><h3>Pehla message jo fix offer karta hai</h3><p>Leadhood ek opener likhta hai jo ek asli kami ka naam leta hai. Aapke approve karne se pehle kuch nahi jaata.</p></div></div>
+        <div class="step"><div><h3>Woh nazar rakhta rehta hai</h3><p>Hunt ko monitor bana do. Koi naya hot business aaye toh notification aur email aata hai.</p></div></div>
+      </div>
+    </section>
+
+    <section id="hi-apis">
+      <span class="eyebrow">3 · 9 Scrapingdog APIs</span>
+      <h2>Har API ek sawaal ka jawab deti hai</h2>
+      <p>Jo bhi API hum call karte hain, woh score mein points jodti hai ya research brief mein ek fact. Saari 9 APIs ek hi Scrapingdog key se chalti hain.</p>
+      <div class="apis">
+        <div class="api"><div><span class="q">Businesses kaun hain?</span></div><div class="why"><span class="name">Google Maps <span class="path">/google_maps</span></span><p>Businesses dhoondta hai, unki website, phone, rating aur reviews ke saath. Har hunt yahin se shuru hota hai.</p><span class="pill fix">Kami: listing par website nahi</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Website achhi hai ya nahi?</span></div><div class="why"><span class="name">Web Scraping <span class="path">/scrape</span></span><p>Homepage padh kar check karta hai: phone par chalti hai, description hai, contact form hai, WhatsApp hai?</p><span class="pill fix">Kami: kamzor website</span></div><span class="cr">1 cr</span></div>
+        <div class="api"><div><span class="q">Customers unhe Google par dhoond paate hain?</span></div><div class="why"><span class="name">Google Search <span class="path">/google</span></span><p>Wahi search karta hai jo customer type karega, jaise “best dentist in Pune”. Ek search mein 20 businesses ek saath check. Public LinkedIn results se founder ya owner bhi dhoondta hai.</p><span class="pill fix">Kami: Google ke top 10 mein nahi</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Google ka AI jawab unka naam leta hai?</span></div><div class="why"><span class="name">Google AI Overview <span class="path">/google/ai_overview</span></span><p>Search ke turant baad, results ke upar jo AI summary Google dikhata hai, use padhta hai.</p><span class="pill fix">Kami: AI answers mein nahi</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Google ka AI unhe recommend karta hai?</span></div><div class="why"><span class="name">Google AI Mode <span class="path">/google/ai_mode</span></span><p>Google ke AI se customer wala sawaal poochta hai. Ab zyada log results scroll karne ki jagah AI se poochte hain.</p><span class="pill fix">Kami: AI answers mein nahi</span></div><span class="cr">10 cr</span></div>
+        <div class="api"><div><span class="q">Customers naraaz hain?</span></div><div class="why"><span class="name">Google Maps Reviews <span class="path">/google_maps/reviews</span></span><p>Recent reviews padhta hai: shikayatein aur kam rating. Competitor ke bure reviews bhi padhta hai, taaki pata chale customers ko kya pasand nahi.</p><span class="pill fix">Kami: shikayatein, kam rating</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Kya woh hiring kar rahe hain?</span></div><div class="why"><span class="name">Google Jobs <span class="path">/google_jobs</span></span><p>Open jobs dhoondta hai. Jo business marketer hire kar raha hai, uske paas abhi budget bhi hai aur zaroorat bhi.</p><span class="pill spend">Kharch ko taiyaar: hiring</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Paisa raise kiya ya nayi branch khuli?</span></div><div class="why"><span class="name">Google News <span class="path">/google_news/v2</span></span><p>Pichhle 12 mahine ki news dhoondta hai: funding, nayi branch, launch.</p><span class="pill spend">Kharch ko taiyaar: funding, expansion</span></div><span class="cr">5 cr</span></div>
+        <div class="api"><div><span class="q">Company kitni badi hai?</span></div><div class="why"><span class="name">Company Profile <span class="path">/profile</span></span><p>LinkedIn company page padhta hai: team size, industry, head office. Batata hai ki woh aapke liye sahi size ke hain ya nahi.</p><span class="pill spend">Fit: company size</span></div><span class="cr">10 cr</span></div>
+      </div>
+      <div class="rule">
+        <h3>Hamara rule: bina wajah koi API nahi</h3>
+        <p>Jo API score ya brief nahi badalti, use hum call nahi karte. Isiliye humne Screenshot API hata di: dikhne mein achhi thi, par kuch naya prove nahi karti thi. Free <code>/account</code> endpoint sirf key test karne aur bache hue credits dikhane ke liye call hota hai.</p>
+      </div>
+    </section>
+
+    <section id="hi-score">
+      <span class="eyebrow">4 · Score</span>
+      <h2>Do tarah ke points</h2>
+      <div class="score">
+        <div class="panel"><span class="pill spend">Kharch ko taiyaar</span><ul><li>Hiring <span>30 tak</span></li><li>Paisa raise kiya <span>25</span></li><li>Nayi branch ya outlet <span>20 tak</span></li><li>Baaki recent news <span>5 tak</span></li><li>Reviews badh rahe hain <span>5</span></li></ul></div>
+        <div class="panel"><span class="pill fix">Kami jo aap theek kar sakte ho</span><ul><li>Kamzor website <span>15 tak</span></li><li>Website hi nahi <span>15</span></li><li>Google ke pehle page par nahi <span>10</span></li><li>AI answers mein nahi <span>10</span></li><li>Naraaz reviews, kam rating <span>10 tak, har ek</span></li></ul></div>
+      </div>
+      <div class="bands"><span class="band">Hot: 40+</span><span class="band">Warm: 25 se 39</span><span class="band">Cold: 25 se kam</span></div>
+      <p>Sabse achha lead woh hai jismein dono hon: ek kami jo aap theek kar sako, aur abhi action lene ki wajah. Har tarah ke points ki limit hai, taaki akeli ek badi finding kisi business ko hot na bana de.</p>
+    </section>
+
+    <section id="hi-terms">
+      <span class="eyebrow">5 · Tech words, aasaan bhasha mein</span>
+      <h2>Pehle term bolo, phir uska simple matlab</h2>
+      <div class="terms">
+        <div class="term"><b>AI agent with tool calling</b><p>AI khud chunta hai agli kaunsi Scrapingdog API call karni hai. Har API ek “tool” hai, aur AI ko pata hai har ek ka kharcha kitna hai.</p></div>
+        <div class="term"><b>Credit budget</b><p>Har hunt ki limit aap set karte ho (default 400 credits). Limit aate hi agent ruk jaata hai, koi surprise bill nahi.</p></div>
+        <div class="term"><b>Response cache</b><p>Har jawab 72 ghante save rehta hai. Wahi cheez dobara poochne mein 0 credits.</p></div>
+        <div class="term"><b>Batching</b><p>Ek Google search mein 20 businesses ek saath check, 20 alag searches ki jagah.</p></div>
+        <div class="term"><b>Rate limiting aur retries</b><p>Ek time par maximum 4 calls (plan 5 allow karta hai). Scrapingdog “dheere” bole toh har baar thoda zyada ruk kar dobara try.</p></div>
+        <div class="term"><b>Har point ka source</b><p>Score ka har point woh page save karta hai jahan se mila. AI koi wajah khud se nahi bana sakta.</p></div>
+        <div class="term"><b>Live streaming</b><p>Har step usi pal screen par aata hai (Server-Sent Events).</p></div>
+        <div class="term"><b>Fallback</b><p>Ek AI model busy ho toh agla try hota hai. AI key bilkul na ho, tab bhi fixed plan sirf Scrapingdog key par poora hunt chala deta hai.</p></div>
+        <div class="term"><b>Demo mode</b><p>Save kiye hue jawab replay karta hai, taaki live demo fail na ho aur kuch kharch na ho.</p></div>
+      </div>
+    </section>
+
+    <section id="hi-features">
+      <span class="eyebrow">6 · Features</span>
+      <h2>Kya dikhana hai, aur kisko</h2>
+      <div class="features">
+        <div class="panel answer"><h3>Scrapingdog judges ke liye</h3><ul><li>9 Scrapingdog APIs, har ek ka saaf kaam</li><li>AI unse khud research plan karta hai</li><li>Check karta hai ki Google ka AI business ka naam leta hai ya nahi</li><li>Har API ka har credit gina jaata hai, usage screen ke saath</li><li>Sirf Scrapingdog key par bhi chalta hai</li></ul></div>
+        <div class="panel"><h3>Business owner ke liye</h3><ul><li>Seedhi bhasha mein hunt</li><li>Score jiske har point ka proof hai</li><li>Research brief: kamiyan, growth ke signs, decision makers</li><li>Pehla message jo asli fix offer karta hai</li><li>Naye hot leads ke alerts</li></ul></div>
+        <div class="panel"><h3>Bharosa aur control</h3><ul><li>Teen modes: Watch, Approve-first, Automatic (daily limit ke saath)</li><li>Email sirf unhi businesses ko jo aapne approve kiye</li><li>Keys kabhi dikhti nahi, logs mein save nahi hoti</li><li>Reviewers ke naam save nahi hote</li></ul></div>
+      </div>
+    </section>
+
+    <section id="hi-pitch">
+      <span class="eyebrow">7 · Pitch</span>
+      <h2>Bol kar padho</h2>
+      <div class="pitch">
+        <div class="label"><h3>30 second</h3><button class="copy" type="button" data-copy="hi-p30">Copy text</button></div>
+        <div class="say" id="hi-p30"><p>Bahut saare chhote businesses grow karna chahte hain, par unhe dikhta nahi ki unhe kya rok raha hai. Aur jo agencies unki help kar sakti hain, woh random lists mein call kar rahi hain.</p><p>Leadhood dono problem solve karta hai. Aap type karo kisko help karna hai. Hamara AI agent 9 Scrapingdog APIs se Google Maps, Search, Google ke AI answers, reviews, jobs aur news check karta hai. Har business ki asli kamiyan dhoondta hai, proof ke saath score deta hai, aur pehla message likhta hai jo fix offer karta hai. Aapke approve kiye bina kuch nahi jaata.</p></div>
+      </div>
+      <div class="pitch">
+        <div class="label"><h3>2 minute, chaar hisson mein</h3><button class="copy" type="button" data-copy="hi-p2">Copy text</button></div>
+        <div class="say" id="hi-p2">
+          <p><b>Problem.</b> Pune ka ek dental clinic achha chal raha hai, par uski website phone par theek nahi chalti, woh Google ke pehle page par nahi hai, aur Google ka AI use kabhi recommend nahi karta. Owner ko pata hi nahi. Aur jo agency yeh theek kar sakti hai, woh list se random numbers call kar rahi hai.</p>
+          <p><b>Hamara jawab.</b> Leadhood grow karne ko taiyaar businesses dhoondta hai aur unhe dikhata hai kaise. Aap ek line type karte ho. Hamara AI agent Scrapingdog se live research karta hai. Maps clinics dhoondta hai. Web Scraping unki websites check karta hai. Search aur AI Mode check karte hain ki customers aur Google ka AI unhe dhoond paate hain ya nahi. Reviews, Jobs aur News batate hain kaun naraaz hai, kaun hiring kar raha hai, aur kisne abhi paisa raise kiya.</p>
+          <p><b>Result.</b> Har business ko 0 se 100 ka score milta hai, aur har point apne proof se linked hai. Phir Leadhood pehla message likhta hai jo ek asli problem ka naam leta hai aur fix offer karta hai. Bhejne se pehle aap approve karte ho.</p>
+          <p><b>Scrapingdog kyun.</b> Hum 9 Scrapingdog APIs use karte hain, aur har ek ek sawaal ka jawab deti hai. Har jawab cache karte hain, searches batch karte hain, har credit ginte hain aur rate limit ka dhyan rakhte hain. Hamare demo mein 3 hunts ne 503 credits mein 45 businesses check kiye.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hi-qa">
+      <span class="eyebrow">8 · Judges ke sawaal</span>
+      <h2>Chhote, seedhe jawab</h2>
+      <div class="qa">
+        <details><summary>Itni saari APIs kyun chahiye?</summary><p>Har API business ke baare mein alag sawaal ka jawab deti hai, aur har jawab score mein points jodta hai. Jo API result nahi badalti thi, use humne hata diya. Isiliye Screenshot API nahi hai.</p></details>
+        <details><summary>Seedha lead list kyun na khareedein?</summary><p>List sirf batati hai ki business exist karta hai. Leadhood aaj, live check karta hai ki use kya chahiye aur woh action lene ko taiyaar hai ya nahi, aur proof dikhata hai.</p></details>
+        <details><summary>Ek hunt ka kharcha kitna hai?</summary><p>Budget aap chunte ho (default 400 credits). Hamare demo ne 503 credits mein 45 businesses check kiye, lagbhag 11 credits har ek. 72 ghante ke andar wahi call dobara free hai.</p></details>
+        <details><summary>Kya AI cheezein bana sakta hai?</summary><p>AI sirf wahi dekhta hai jo Scrapingdog ne lauta. Har point apna source link rakhta hai, aur har message ko ek asli finding point karni padti hai.</p></details>
+        <details><summary>Kya yeh logon ko spam karega?</summary><p>Nahi. Default mein har message aap approve karte ho. Automatic mode default mein band hai aur uski daily limit hai.</p></details>
+        <details><summary>Kya AI key chahiye?</summary><p>Nahi. Gemini ya Claude ise smart banate hain, par fixed plan sirf Scrapingdog key par poora hunt chala deta hai.</p></details>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  const blocks = document.querySelectorAll('[data-lang-block]');
+  const buttons = document.querySelectorAll('.switch button');
+  function setLang(lang) {
+    blocks.forEach((b) => { b.hidden = b.dataset.langBlock !== lang; });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem('pitch-lang', lang); } catch (e) {}
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let start = 'en';
+  if (location.hash.startsWith('#hi')) start = 'hi';
+  else { try { start = localStorage.getItem('pitch-lang') || 'en'; } catch (e) {} }
+  setLang(start === 'hi' ? 'hi' : 'en');
+
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.copy);
+    const text = Array.from(el.querySelectorAll('p')).map((p) => p.innerText.trim()).join('\n\n');
+    const label = b.textContent;
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = label), 1600); };
+    const select = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Press Ctrl+C'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, select);
+    else select();
+  }));
+})();
+</script>

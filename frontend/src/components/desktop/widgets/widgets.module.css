@@ -1,0 +1,1281 @@
+/* Desktop widgets. Colours only from design tokens (var(--color-*)); motion only from
+   var(--motion-*), which are 0ms under reduced motion and the member's Animations switch.
+   Geometry comes from DesktopWidgets: --widgets-unit (square cell), --widgets-gutter. */
+
+.root {
+  /* Safe areas, one ~32px rhythm on every side (the shell's surface already sits 12px under the
+     28px menu bar, 76px from the left over the AI-employee strip, 24px from the right and above
+     the dock zone). The shell may override them. Checked by tests/desktop-os/widgets.shell.spec.ts. */
+  --widgets-safe-top: 20px;
+  --widgets-safe-left: 32px;
+  --widgets-safe-right: 8px;
+  --widgets-safe-bottom: 24px;
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: var(--widgets-safe-top) var(--widgets-safe-right) var(--widgets-safe-bottom) var(--widgets-safe-left);
+}
+
+/* One widget material and shape, shared by the desktop and the gallery sheet (a portal outside
+   the root): radius 22 (macOS widget corner), inner tiles 12, a 16 inset, a hairline rim. */
+.root,
+.sheet {
+  --widgets-radius: 22px;
+  --widgets-pad: 16px;
+  --widgets-inner-radius: 12px;
+  --widgets-material: color-mix(in srgb, var(--color-bg-card) 80%, transparent);
+  --widgets-rim: color-mix(in srgb, var(--color-bg-card) 22%, transparent);
+  --widgets-title: color-mix(in srgb, var(--color-text-primary) 84%, transparent);
+}
+
+.root[data-bp='sm'] {
+  --widgets-safe-left: 0px;
+  --widgets-safe-right: 0px;
+}
+
+.measure {
+  width: 100%;
+}
+
+.grid {
+  /* react-grid-layout lays items out for `width` but its box fills the row: size it to the grid
+     so `margin: auto` really centres it (it sat left with a wide empty gap on the right). */
+  width: var(--widgets-grid-width, 100%);
+  margin: 0 auto;
+}
+
+/* lg: the desktop sits centred between the menu bar and the dock when there is room. */
+.measure {
+  padding-top: var(--widgets-offset-y, 0px);
+}
+
+/* Snap with the bouncy spring token (linear() easing from motion.ts). */
+.root .grid :global(.react-grid-item) {
+  transition: transform var(--motion-spatial-slow) var(--widgets-snap-curve, var(--motion-curve-glide));
+}
+
+.root .grid :global(.react-grid-item.react-draggable-dragging),
+.root .grid :global(.react-grid-item.dropping) {
+  transition: none;
+  z-index: 10;
+}
+
+/* ---- glass card */
+.card {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+  /* big desktops: the whole card (type, rows, rings, padding, corner) grows with the grid unit */
+  zoom: var(--widgets-scale, 1);
+  border-radius: var(--widgets-radius);
+  background: var(--widgets-material);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  /* Hairline rim only (no bright border), soft drop shadow. */
+  box-shadow:
+    inset 0 0 0 1px var(--widgets-rim),
+    var(--shadow-md);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--widgets-pad);
+  user-select: none;
+  transition:
+    transform var(--motion-standard) var(--motion-curve-standard),
+    box-shadow var(--motion-standard) var(--motion-curve-standard);
+}
+
+.cardButton {
+  cursor: pointer;
+}
+
+.cardButton:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--widgets-rim),
+    var(--shadow-lg);
+}
+
+.cardButton:active {
+  transform: scale(0.985);
+}
+
+.cardButton:focus-visible {
+  outline: 3px solid var(--color-action-focus-ring);
+  outline-offset: 2px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin-bottom: 12px;
+  flex: none;
+}
+
+.chip {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-on-primary);
+  flex: none;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--widgets-title);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* sizes inside a widget can follow the card (bigger cards on 2560 / 4K desktops) */
+  container-type: size;
+}
+
+/* Headless widgets (small clock): the body is the whole card. */
+.headless .head {
+  display: none;
+}
+
+/* ---- type scale: one big numeral, one quiet label */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'cv11' 1, 'ss01' 1;
+}
+
+.hero {
+  /* the widget's own size on a normal screen; grows with a big card, never shrinks below it */
+  font-size: max(var(--hero, 44px), min(26cqh, 24cqi, 132px));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.heroSmall {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  line-height: 1.25;
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Small widget rhythm: label, then the numeral right under it (top-left), extra info at the bottom. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.stackFoot {
+  margin-top: auto;
+}
+
+.split {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- stat tiles (Today, Waiting) */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  /* tiles size to their content (critique r2 #4); the widget's own extras fill what is left */
+  flex: none;
+  min-height: 0;
+}
+
+.tilesSmall {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.tilesTwo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tile {
+  container-type: inline-size;
+  border-radius: var(--widgets-inner-radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  background: color-mix(in srgb, var(--color-bg-subtle) 72%, transparent);
+}
+
+.tileRow {
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+.tileLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 650;
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.tileIcon {
+  flex: none;
+}
+
+.tileLabelText {
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+@container (max-width: 72px) {
+  .tileIcon {
+    display: none;
+  }
+}
+
+/* Narrow tiles (a medium Today widget on a ~1180 px laptop): the label takes two short lines
+   instead of being cut ("Open c…"), every tile keeps the same two-line slot so numerals line up. */
+@container (max-width: 96px) {
+  .tileLabelText {
+    white-space: normal;
+    line-height: 1.2;
+    min-height: 2.4em;
+    overflow-wrap: anywhere;
+  }
+  .tileLabel {
+    align-items: flex-start;
+  }
+}
+
+.tileSlot {
+  min-height: 14px;
+  margin-top: auto;
+}
+
+.tileValue {
+  /* big counts (74,224) must not run into the next tile: shrink with the tile's width */
+  font-size: min(30px, 27cqi);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tileRow .tileValue {
+  font-size: min(22px, 25cqi);
+  margin-left: auto;
+}
+
+/* Tones colour the label / accent only; numbers stay in text-primary for AA on glass. */
+.toneInfo {
+  color: var(--color-status-info-fg);
+}
+
+.toneSuccess {
+  color: var(--color-status-success-fg);
+}
+
+.toneWarning {
+  color: var(--color-status-warning-fg);
+}
+
+.toneDanger {
+  color: var(--color-status-danger-fg);
+}
+
+.toneCaution {
+  color: var(--color-status-caution-fg);
+}
+
+.pill.toneInfo {
+  background: var(--color-status-info-bg);
+}
+
+.pill.toneSuccess {
+  background: var(--color-status-success-bg);
+}
+
+.pill.toneWarning {
+  background: var(--color-status-warning-bg);
+}
+
+.pill.toneDanger {
+  background: var(--color-status-danger-bg);
+}
+
+.pill.toneCaution {
+  background: var(--color-status-caution-bg);
+}
+
+/* ---- lists (Tasks, Calendar): Reminders-style rows with hairlines */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  min-width: 0;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-border-default) 55%, transparent);
+}
+
+.row:last-child {
+  box-shadow: none;
+}
+
+.rowTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowSub {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.rowMeta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+/* Reminders-style hollow circle in the row's tone. */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+}
+
+.bar {
+  width: 3px;
+  align-self: stretch;
+  border-radius: 2px;
+  flex: none;
+}
+
+.pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+.more {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+/* ---- empty / loading / error */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  min-height: 0;
+}
+
+.emptyIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
+  flex: none;
+}
+
+.emptyText {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.skeleton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.skelBig,
+.skelLine {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-bg-subtle) 80%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg-hover) 90%, transparent) 50%,
+    color-mix(in srgb, var(--color-bg-subtle) 80%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer calc(var(--motion-spatial-slow) * 3) linear infinite;
+}
+
+.skelBig {
+  height: 36px;
+  width: 46%;
+}
+
+.skelLine {
+  height: 10px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.error {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-status-danger-fg);
+  font-weight: 650;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---- charts */
+.spark {
+  height: 44px;
+  width: 100%;
+  margin-top: auto;
+  flex: none;
+}
+
+.chart {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.ring {
+  position: relative;
+  flex: none;
+  /* its size on a normal screen; a big card (2560 / 4K) gets a bigger ring */
+  width: max(var(--ring), min(58cqh, 46cqi));
+  aspect-ratio: 1;
+}
+
+.ringArc {
+  transition: stroke-dashoffset var(--motion-spatial-slow) var(--motion-curve-enter);
+}
+
+.ringCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.funnelRows {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.funnelRow {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 10fr) 3.2em;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Show only the stages that fit (short screens shrink the unit): never a half-cut row. */
+@container (max-height: 104px) {
+  .funnelRow:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@container (max-height: 76px) {
+  .funnelRow:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+.funnelName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.funnelTrack {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-bg-subtle) 80%, transparent);
+  overflow: hidden;
+}
+
+.funnelBar {
+  height: 100%;
+  border-radius: 999px;
+  min-width: 10px;
+  transform-origin: left center;
+}
+
+.funnelBarEnter {
+  animation: grow var(--motion-spatial-slow) var(--motion-curve-enter) backwards;
+}
+
+.funnelCount {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---- clock */
+.clockFace {
+  position: relative;
+  border-radius: 50%;
+  background: var(--color-bg-card);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-border-default) 70%, transparent),
+    var(--shadow-sm);
+  flex: none;
+  aspect-ratio: 1;
+}
+
+.clockFill {
+  height: 100%;
+  max-width: 100%;
+  width: auto;
+  margin: 0 auto;
+}
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+}
+
+.hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7%;
+  height: 7%;
+  margin: -3.5% 0 0 -3.5%;
+  border-radius: 50%;
+  background: var(--color-status-danger-fg);
+  box-shadow: 0 0 0 2px var(--color-bg-card);
+}
+
+.tick {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  width: 2px;
+  height: 6%;
+  margin-left: -1px;
+  transform-origin: 50% 750%;
+  background: var(--color-text-muted);
+  border-radius: 1px;
+}
+
+.clockNum {
+  position: absolute;
+  inset: 0;
+  font-size: 0.6em;
+}
+
+.clockDigital {
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ---- note: a warm sheet with a friendly prompt */
+.noteCard .title {
+  color: var(--color-status-caution-fg);
+}
+
+.note {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.note::placeholder {
+  color: color-mix(in srgb, var(--color-text-secondary) 55%, transparent);
+  font-weight: 400;
+}
+
+.noteHint {
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  flex: none;
+}
+
+/* ---- edit mode: subtle iOS jiggle, "−" badge, poof */
+.jiggle {
+  animation: jiggle calc(var(--motion-effects-fast) * 1.6) ease-in-out infinite alternate;
+  transform-origin: 50% 55%;
+}
+
+.jiggleAlt {
+  animation-delay: calc(var(--motion-effects-fast) * -0.8);
+  animation-direction: alternate-reverse;
+}
+
+/* The agent in its column: its own height, held in view while the page scrolls past widgets on
+   both sides (lg, where its column runs as deep as the sides). On md / sm the column is the agent. */
+.agentFloat {
+  position: sticky;
+  top: max(0px, calc((100dvh - var(--widgets-agent-height, 100%)) / 2 - var(--widgets-safe-top)));
+  height: var(--widgets-agent-height, 100%);
+  max-height: 100%;
+}
+
+/* A custom widget (its own page in a frame) must not catch the drag while editing. */
+.jiggle iframe {
+  pointer-events: none;
+}
+
+@keyframes jiggle {
+  from {
+    transform: rotate(-0.55deg) translateY(0.3px);
+  }
+  to {
+    transform: rotate(0.55deg) translateY(-0.3px);
+  }
+}
+
+.removeBadge {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: color-mix(in srgb, var(--color-bg-card) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  color: var(--color-text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--color-bg-card) 90%, transparent),
+    var(--shadow-md);
+  animation: pop var(--motion-effects) var(--motion-curve-enter) backwards;
+  transition: background var(--motion-effects-fast) var(--motion-curve-standard), color var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.removeBadge:hover,
+.removeBadge:focus-visible {
+  background: var(--color-status-danger-fg);
+  color: var(--color-text-on-primary);
+  outline: none;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Resting style = gone; the keyframes start from the card, so the fill mode stays `backwards`. */
+.removeBadgeRing {
+  box-shadow:
+    0 0 0 2px var(--color-bg-card),
+    var(--shadow-md);
+}
+
+.poof {
+  opacity: 0;
+  transform: scale(1.2);
+  animation: poof calc(var(--motion-desktop-poof) * 1.6) var(--motion-curve-exit) backwards;
+  pointer-events: none;
+}
+
+@keyframes poof {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+/* The little cloud: a few soft puffs that bloom and fade where the widget was. */
+.poofCloud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--color-bg-card) 90%, transparent) 0 14%, transparent 15%),
+    radial-gradient(circle at 55% 30%, color-mix(in srgb, var(--color-bg-card) 90%, transparent) 0 18%, transparent 19%),
+    radial-gradient(circle at 70% 58%, color-mix(in srgb, var(--color-bg-card) 90%, transparent) 0 15%, transparent 16%),
+    radial-gradient(circle at 42% 66%, color-mix(in srgb, var(--color-bg-card) 90%, transparent) 0 16%, transparent 17%);
+  animation: cloud calc(var(--motion-desktop-poof) * 1.6) var(--motion-curve-exit) backwards;
+}
+
+@keyframes cloud {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.item {
+  position: relative;
+  height: 100%;
+}
+
+.previewHidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.itemInner {
+  position: relative;
+  height: 100%;
+}
+
+/* ---- toolbar (edit mode): floats over the agent column, never moves the grid */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 0;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  pointer-events: none;
+  /* 12px under the menu bar (the surface top); the grid keeps >= 16px below it while editing.
+     Net zero in the flow (the margins cancel), so the grid never moves because of the toolbar. */
+  margin-top: calc(var(--widgets-safe-top) * -1);
+  margin-bottom: var(--widgets-safe-top);
+}
+
+.toolButton {
+  background: var(--widgets-material);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px var(--widgets-rim),
+    var(--shadow-sm);
+  color: var(--color-text-primary);
+  border: none;
+}
+
+.toolbar > * {
+  pointer-events: auto;
+}
+
+.emptyDesktop {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+/* ---- react-grid-layout overrides */
+.root :global(.react-grid-item.react-grid-placeholder) {
+  background: color-mix(in srgb, var(--color-bg-card) 30%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-bg-card) 70%, transparent);
+  border-radius: var(--widgets-radius);
+  opacity: 1;
+}
+
+.root :global(.react-grid-item.react-draggable-dragging) .card {
+  transform: scale(1.03);
+  box-shadow:
+    inset 0 1px 0 var(--color-overlay-on-media-faint),
+    var(--shadow-xl);
+}
+
+/* ---- gallery sheet */
+.sheetScrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--vq-z-desktop-panel, 300);
+  background: var(--color-overlay-scrim);
+}
+
+.sheet {
+  position: fixed;
+  z-index: calc(var(--vq-z-desktop-panel, 300) + 1);
+  left: 50%;
+  /* Floats clear of the edit toolbar above and 16 px above the dock (64 + 8) below
+     (critique r2 #22); never past an edge. */
+  top: 96px;
+  bottom: 88px;
+  width: min(980px, calc(100vw - 32px));
+  margin-left: calc(min(980px, calc(100vw - 32px)) / -2);
+  border-radius: 28px;
+  /* opaque enough that muted labels keep 4.5:1 over any wallpaper under the scrim */
+  background: color-mix(in srgb, var(--color-bg-card) 92%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px var(--widgets-rim),
+    var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px 8px;
+}
+
+.sheetTitle {
+  font-size: 22px;
+  font-weight: 800;
+  flex: 1;
+}
+
+.sheetHint {
+  padding: 0 24px 12px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.sheetBody {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+
+.sheetSide {
+  border-right: 1px solid var(--color-border-default);
+  overflow-y: auto;
+  padding: 4px 12px 16px;
+}
+
+.sideItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sideItem:hover {
+  background: var(--color-bg-hover);
+}
+
+.sideItemActive {
+  background: var(--color-bg-selected);
+}
+
+.sheetMain {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 8px 24px 32px;
+  /* a soft 32 px fade where the previews scroll out, instead of a hard cut */
+  mask-image: linear-gradient(to bottom, var(--color-desk-specular) calc(100% - 32px), transparent);
+}
+
+.previewHead {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.previewBlurb {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.previewWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview {
+  position: relative;
+  cursor: grab;
+  border: none;
+  padding: 0;
+  background: transparent;
+  border-radius: var(--widgets-radius);
+  transition: transform var(--motion-effects) var(--motion-curve-standard);
+}
+
+.preview:hover {
+  transform: translateY(-2px);
+}
+
+.preview:active {
+  cursor: grabbing;
+}
+
+.preview:focus-visible {
+  outline: 3px solid var(--color-action-focus-ring);
+  outline-offset: 3px;
+}
+
+.previewInner {
+  pointer-events: none;
+  /* Previews live inside a <button>: keep the widget's own left alignment. */
+  text-align: left;
+  height: 100%;
+}
+
+.previewLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.addBadge {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-status-success-fg);
+  color: var(--color-text-on-primary);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 0 0 2px var(--color-bg-card),
+    var(--shadow-md);
+}
+
+@media (max-width: 700px) {
+  .sheetBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheetSide {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-default);
+    padding: 4px 12px 8px;
+  }
+
+  .sideItem {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .hero {
+    font-size: 38px;
+  }
+}
+
+/* ---- dark desks: the title chip keeps its hue but gains light (a navy chip vanished on a navy
+   wallpaper), and the first chart series moves to a lighter step of the same ramp */
+:global(.vq-desk[data-appearance='dark']) .chip {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-desk-specular) 26%, transparent), color-mix(in srgb, var(--color-desk-specular) 8%, transparent));
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--color-desk-specular) 30%, transparent);
+  filter: brightness(1.45) saturate(0.85);
+}
+:global(.vq-desk[data-appearance='dark']) .spark {
+  --color-series-1: var(--mantine-color-primary-3);
+}
+
+/* ---- words are never cut (owner, 2026-11-17): list rows wrap; FitList shows the rows that fit
+   whole and turns the rest into "+N more" */
+.fitList .rowTitle,
+.fitList .rowText {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.fitList .row {
+  align-items: flex-start;
+}
+.fitList .row > :not(.rowTitle):not(.rowText) {
+  margin-top: 1px;
+}
+/* a two-line row: who (bold) over what they said (secondary), both free to wrap */
+.rowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.rowText > .rowTitle {
+  flex: none;
+}
+.rowText > .rowSub {
+  font-size: 13px;
+}
+
+/* ---- "What is this?" button on the card header (top right, outside the card's own button) */
+.headWithInfo {
+  padding-right: 22px;
+}
+
+.infoBtn {
+  position: absolute;
+  top: calc(var(--widgets-pad) * var(--widgets-scale, 1) - 3px);
+  right: calc(var(--widgets-pad) * var(--widgets-scale, 1) - 5px);
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: help;
+  opacity: 0.7;
+  transition: opacity var(--motion-standard) var(--motion-curve-standard);
+}
+
+.infoBtn:hover,
+.infoBtn:focus-visible {
+  opacity: 1;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.infoBtn:focus-visible {
+  outline: 2px solid var(--color-action-focus-ring);
+  outline-offset: 1px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.previewAbout {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: -8px 0 14px;
+  max-width: 560px;
+  line-height: 1.45;
+}
+
+/* ---- Short cells (laptop screens: 1280x680 gives a ~108 px body, 1067x552 less) ----
+   Every widget fits its cell: extras go first (sparkline, empty-state icon), then type compacts.
+   The queries read the card body (container-type: size). */
+@container (max-height: 132px) {
+  .empty { gap: 4px; }
+  .emptyIcon { width: 28px; height: 28px; }
+  .emptyIcon svg { width: 16px; height: 16px; }
+  .emptyText { font-size: 12px; line-height: 1.25; }
+  .stack { gap: 2px; }
+  .hero { font-size: min(var(--hero, 44px), 46cqh); }
+  .tile { padding: 8px 10px; }
+}
+/* tiles (~72 px) + sparkline (44) need ~124 px */
+@container (max-height: 124px) {
+  .spark { display: none; }
+}
+@container (max-height: 112px) {
+  .emptyIcon { display: none; }
+}
+@container (max-height: 88px) {
+  .sub { display: none; }
+  .hero { font-size: min(var(--hero, 44px), 56cqh); }
+  .tileLabel { font-size: 11px; }
+}
+/* Funnel stage names stay on one line in a short cell (two-line names pushed the last row out). */
+@container (max-height: 132px) {
+  .funnelName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+}
+
+/* ---- page surface (Classic mode home, DesktopWidgets surface="page"): a section of a normal
+   page, no wallpaper. Solid cards on the page background, the app's own border and shadow, no
+   safe areas (the page has its own padding) and an inline edit toolbar. Light and dark follow
+   the tokens. */
+.root[data-surface='page'] {
+  --widgets-safe-top: 0px;
+  --widgets-safe-left: 0px;
+  --widgets-safe-right: 0px;
+  --widgets-safe-bottom: 0px;
+  --widgets-material: var(--color-bg-card);
+  --widgets-rim: var(--color-border-default);
+  --widgets-title: var(--color-text-secondary);
+  --widgets-radius: 16px;
+  min-height: 0;
+}
+.root[data-surface='page'] .card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px var(--widgets-rim), var(--shadow-xs);
+}
+.root[data-surface='page'] .cardButton:hover {
+  box-shadow: inset 0 0 0 1px var(--color-border-strong), var(--shadow-md);
+}
+.root[data-surface='page'] .toolbar {
+  position: static;
+  height: auto;
+  margin: 0 0 12px;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.root[data-surface='page'] .toolButton {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.root[data-surface='page'] .emptyDesktop {
+  padding: 32px 16px;
+}

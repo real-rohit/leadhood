@@ -1,0 +1,13 @@
+{
+  "orgWide": true,
+  "dueToday": 18,
+  "late": 4,
+  "blocked": 3,
+  "doneToday": 9,
+  "blockedSteps": [
+    { "stepId": "step-1", "name": "Cutting", "count": 2 },
+    { "stepId": "step-2", "name": "Polishing", "count": 1 }
+  ],
+  "lowStock": 2,
+  "lowStockItems": [ { "id": "stk-1", "name": "Epoxy resin" }, { "id": "stk-2", "name": "Polishing pads" } ]
+}

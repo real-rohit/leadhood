@@ -1,0 +1,33 @@
+/** Phone app text for Meta: connection card, reconnect banner, ads summary, lead form settings and a lead's ad source. Every key starts with `mobileMeta.`. Shared words come from `webMetaConnect.`, `webSales.metaAds.` and `webSettings.metaLeadForms.`. */
+import { m } from './m';
+
+export const MESSAGES = m({
+  "mobileMeta.connectHint": { english: "The Facebook sign-in happens on the web. This opens Leadhood in your browser.", hinglish: "Facebook sign-in web par hota hai. Isse Leadhood aapke browser mein khulega.", hindi: "Facebook साइन-इन वेब पर होता है। इससे Leadhood आपके ब्राउज़र में खुलेगा।" },
+  "mobileMeta.openWeb": { english: "Open on the web", hinglish: "Web par kholo", hindi: "वेब पर खोलें" },
+  "mobileMeta.couldNotOpen": { english: "Could not open {url}", hinglish: "{url} nahi khul paya", hindi: "{url} नहीं खुल पाया" },
+  "mobileMeta.signedInAs": { english: "Signed in as {name}", hinglish: "{name} ke naam se sign in", hindi: "{name} के नाम से साइन इन" },
+  "mobileMeta.nothingConnected": { english: "No Page, ad account or WhatsApp number is connected yet.", hinglish: "Abhi koi Page, ad account ya WhatsApp number juda nahi hai.", hindi: "अभी कोई पेज, विज्ञापन खाता या WhatsApp नंबर जुड़ा नहीं है।" },
+  "mobileMeta.adsSummary": { english: "Ads summary", hinglish: "Ads ka summary", hindi: "विज्ञापन सारांश" },
+  "mobileMeta.lastDays": { english: "{n} days", hinglish: "{n} din", hindi: "{n} दिन" },
+  "mobileMeta.costPerOrder": { english: "Cost / order", hinglish: "Kharch / order", hindi: "खर्च / ऑर्डर" },
+  "mobileMeta.campaignLine": { english: "{leads} leads · {orders} orders · spent {spend}", hinglish: "{leads} leads · {orders} orders · kharch {spend}", hindi: "{leads} लीड · {orders} ऑर्डर · खर्च {spend}" },
+  "mobileMeta.adsNoAccess": { english: "Meta Ads numbers are for managers and owners.", hinglish: "Meta Ads ke numbers managers aur owners ke liye hain.", hindi: "Meta Ads के आँकड़े मैनेजर और ओनर के लिए हैं।" },
+  "mobileMeta.leadFormsHint": { english: "Form submissions become leads, with a first WhatsApp message", hinglish: "Form bharne wale lead bante hain, pehle WhatsApp message ke saath", hindi: "फ़ॉर्म भरने वाले लीड बनते हैं, पहले WhatsApp संदेश के साथ" },
+  "mobileMeta.ownerOnly": { english: "Only an owner or admin can change these settings.", hinglish: "Ye settings sirf owner ya admin badal sakte hain.", hindi: "ये सेटिंग केवल ओनर या एडमिन बदल सकते हैं।" },
+  "mobileMeta.importOnWeb": { english: "To import earlier form leads, open Settings → Meta Ads on the web.", hinglish: "Purane form leads import karne ke liye web par Settings → Meta Ads kholo.", hindi: "पुराने फ़ॉर्म लीड इम्पोर्ट करने के लिए वेब पर Settings → Meta Ads खोलें।" },
+  "mobileMeta.adSourceTitle": { english: "Ad source", hinglish: "Ad source", hindi: "विज्ञापन स्रोत" },
+  "mobileMeta.source.lead_ads": { english: "Meta lead form", hinglish: "Meta lead form", hindi: "Meta लीड फ़ॉर्म" },
+  "mobileMeta.source.referral": { english: "Ad that opens a chat", hinglish: "Chat kholne wala ad", hindi: "चैट खोलने वाला विज्ञापन" },
+  "mobileMeta.source.website": { english: "Ad click to the website", hinglish: "Ad se website par click", hindi: "विज्ञापन से वेबसाइट पर क्लिक" },
+  "mobileMeta.source.other": { english: "Meta ad", hinglish: "Meta ad", hindi: "Meta विज्ञापन" },
+  "mobileMeta.campaign": { english: "Campaign", hinglish: "Campaign", hindi: "कैम्पेन" },
+  "mobileMeta.adset": { english: "Ad set", hinglish: "Ad set", hindi: "विज्ञापन सेट" },
+  "mobileMeta.ad": { english: "Ad", hinglish: "Ad", hindi: "विज्ञापन" },
+  "mobileMeta.form": { english: "Form", hinglish: "Form", hindi: "फ़ॉर्म" },
+  "mobileMeta.sentToMeta": { english: "Sent to Meta", hinglish: "Meta ko bheja gaya", hindi: "Meta को भेजा गया" },
+  "mobileMeta.noEvents": { english: "Nothing has been sent to Meta for this lead yet.", hinglish: "Is lead ke liye abhi Meta ko kuch nahi bheja gaya.", hindi: "इस लीड के लिए अभी Meta को कुछ नहीं भेजा गया।" },
+  "mobileMeta.eventStatus.sent": { english: "Sent", hinglish: "Bheja gaya", hindi: "भेजा गया" },
+  "mobileMeta.eventStatus.failed": { english: "Failed", hinglish: "Fail hua", hindi: "विफल" },
+  "mobileMeta.eventStatus.blocked": { english: "Waiting for setup", hinglish: "Setup ka intezaar", hindi: "सेटअप का इंतज़ार" },
+  "mobileMeta.eventStatus.other": { english: "Pending", hinglish: "Baaki", hindi: "बाकी" },
+});

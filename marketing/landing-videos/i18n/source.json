@@ -1,0 +1,21 @@
+{
+  "_note": "English text in the six landing job videos. Keys are the exact English; captions mark the accent word with *stars*.",
+  "captions": [
+    "11:40 pm. A buyer asks.", "Your AI *replies* at once.", "It spots a *hot lead*.", "And sends the *PI*.",
+    "A lead goes *quiet*.", "Day 1: a gentle nudge.", "Day 3: something new.", "Day 7: a clear ask.", "The quiet lead *replies*.",
+    "It plans your *week*.", "Fills every day.", "Posts the reel and Status.", "A comment becomes a *chat*.",
+    "It watches every *rupee*.", "Cost per lead *jumps*.", "So it pauses that ad.", "You just tap *Approve*.",
+    "Your plain slab photo…", "…becomes a *room scene*.", "Then a video, with your logo.", "Ready to post.",
+    "An order comes in.", "Each step finds its *person*.", "Stock updates itself.", "You approve on your *phone*."
+  ],
+  "ui": [
+    "Hot lead", "Today 11:40 pm", "Price for Black Galaxy slabs?", "Polished, 18 mm: ₹185 / sq ft. Photos:", "Proforma invoice PI-0427", "Hot lead · 72",
+    "Last reply 6 days ago", "online", "Replied", "6 days ago", "Send me the rates, I'll check.", "Day 1", "Day 3", "Day 7",
+    "Here is the rate card you asked for.", "New Statuario slabs just arrived:", "Shall I hold 40 slabs for your site?", "Yes, hold them. Call me.", "Follow-up scheduled",
+    "This week", "Reel", "Post", "Status", "Venatino White kitchen", "New Statuario", "Comment", "Price for this top?", "₹220 / sq ft. Photos coming.",
+    "Meta ads", "Today", "Kitchen reel", "/ lead", "Slab photo", "Paused", "Cost per lead, last 7 days", "Move ₹1,500 to Kitchen reel?", "Its leads cost ₹180, not ₹610.", "Approve", "Approved ✓", "Not now",
+    "Before", "After", "Ready ✓",
+    "New order", "Customer", "Item", "Black Galaxy · 40 slabs", "Delivery", "Friday", "Submit", "Sent ✓", "Order #218", "Cutting", "Polishing", "Packing", "Dispatch", "Needs your OK", "YOU", "Stock", "slabs", "Approve dispatch?", "Rahul Builders, 40 slabs", "Done ✓", "PI", "PDF"
+  ],
+  "weekdays": "The seven day headers are M T W T F S S (Mon..Sun). Give them as \"weekdays\": [7 strings], one or two characters each."
+}

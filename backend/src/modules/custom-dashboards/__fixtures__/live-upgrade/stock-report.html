@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Stock report</title>
+<style>body{font-family:Inter,sans-serif;padding:16px}h1{font-size:20px}.kpi{display:inline-block;margin-right:24px}.low{color:#a33}</style>
+</head><body>
+<h1>Stock report</h1>
+<div id="kpis"></div>
+<h2>Running low</h2>
+<ul id="low"></ul>
+<script>
+async function load(){
+  const o = await window.ventaiq.callTool("get_ops_stock_overview", {});
+  document.getElementById("kpis").innerHTML = '<div class="kpi">Items: ' + (o.items || 0) + '</div><div class="kpi">Places: ' + (o.places || 0) + '</div>';
+  const low = await window.ventaiq.callTool("list_ops_low_stock", {});
+  document.getElementById("low").innerHTML = (low.items || []).map(function(i){ return '<li class="low">' + i.name + ': ' + i.qty + '</li>'; }).join("");
+}
+load();
+setInterval(load, 120000);
+</script></body></html>

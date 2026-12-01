@@ -1,0 +1,101 @@
+/* Builder tab of the Vastu editor: area statement, BOQ and drawings; printable. */
+.vastu-builder {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  /* room under the last row for the Vastu AI button */
+  padding: 20px 24px 96px;
+  background: var(--color-bg-page, transparent);
+}
+.vastu-builder-print { max-width: 1180px; margin: 0 auto; }
+.vastu-builder-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.vastu-builder-tabs::-webkit-scrollbar { display: none; }
+.vastu-builder-tabs .mantine-Tabs-tab { flex: 0 0 auto; }
+@media (max-width: 640px) {
+  .vastu-builder { padding: 8px 8px 88px; }
+  .vastu-bt-hero, .vastu-builder-section { padding: 12px; border-radius: var(--radius-md); }
+  .vastu-bt-hero { margin-bottom: 12px; }
+}
+
+/* Header: the estimate at a glance. The cost split bar is the one strong element; the rest stays quiet. */
+.vastu-bt-hero {
+  background: var(--color-bg-card); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg);
+  padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow-xs);
+}
+.vastu-bt-print-title { display: none; }
+.vastu-bt-hero-main { display: grid; grid-template-columns: minmax(200px, auto) 1fr; gap: 36px; align-items: center; margin-top: 14px; }
+.vastu-bt-hero-total { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.vastu-bt-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--color-bg-subtle); gap: 2px; }
+.vastu-bt-seg { display: block; min-width: 3px; }
+.vastu-bt-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 24px; margin-top: 12px; }
+.vastu-bt-legend-item { display: grid; grid-template-columns: 10px 1fr auto 40px; align-items: center; gap: 8px; font-size: 13px; }
+.vastu-bt-legend-name { color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vastu-bt-legend-amt { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vastu-bt-legend-pct { color: var(--color-text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.vastu-bt-dot { width: 10px; height: 10px; border-radius: 3px; }
+.is-structure { background: var(--color-series-1); }
+.is-finish { background: var(--color-series-2); }
+.is-joinery { background: var(--color-series-3); }
+.is-elec { background: var(--color-series-4); }
+.is-plumb { background: var(--color-series-5); }
+.is-interior { background: var(--color-series-6); }
+.vastu-bt-kpis { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--color-border-default); }
+.vastu-bt-kpi { display: flex; align-items: baseline; gap: 6px; font-size: 13px; }
+.vastu-bt-kpi-icon { color: var(--color-text-muted); align-self: center; }
+.vastu-bt-kpi-value { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.vastu-bt-kpi-label { color: var(--color-text-secondary); }
+@media (max-width: 760px) {
+  .vastu-bt-hero { padding: 16px; }
+  .vastu-bt-hero-main { grid-template-columns: 1fr; gap: 14px; }
+  .vastu-bt-hero-total { font-size: 32px; }
+}
+
+/* Settings + actions above a panel's tables. */
+.vastu-bt-toolbar { background: var(--color-bg-subtle); border-radius: var(--radius-lg); padding: 12px 14px; }
+
+/* Panels: each section is a card; tables read like a printed schedule (tabular numbers, quiet header, row hover). */
+.vastu-builder-section {
+  background: var(--color-bg-card); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg);
+  padding: 16px 18px; box-shadow: var(--shadow-xs);
+}
+.vastu-builder-section > .mantine-Title-root { font-size: 16px; }
+.vastu-builder-table { font-variant-numeric: tabular-nums; border-collapse: separate; border-spacing: 0; border-radius: var(--radius-md); overflow: hidden; }
+.vastu-builder-table thead th { background: var(--color-bg-subtle); color: var(--color-text-secondary); font-weight: 600; font-size: 12.5px; }
+.vastu-builder-table tbody tr { transition: background 100ms; }
+.vastu-builder-table tbody tr:hover { background: var(--color-bg-hover); }
+.vastu-builder-table td, .vastu-builder-table th { white-space: nowrap; padding-top: 9px; padding-bottom: 9px; }
+.vastu-builder-table td.vastu-builder-wrap { white-space: normal; }
+.vastu-builder-svg { display: block; width: 100%; height: auto; background: var(--color-bg-card); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); }
+.vastu-builder-svg.is-ruler { cursor: crosshair; }
+.vastu-builder-svg text { font-family: inherit; }
+
+/* Project plan: a simple Gantt, one row per phase, bars placed by week (left / width set inline in %). */
+.vastu-gantt { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.vastu-gantt-row { display: grid; grid-template-columns: minmax(120px, 32%) 1fr; align-items: center; gap: 8px; }
+.vastu-gantt-label { color: var(--color-text-primary); line-height: 1.2; }
+.vastu-gantt-track { position: relative; height: 22px; background: var(--color-bg-subtle); border-radius: 4px; }
+.vastu-gantt-axis .vastu-gantt-track { background: none; height: 16px; }
+.vastu-gantt-tick { position: absolute; top: 0; transform: translateX(-2px); color: var(--color-text-secondary); font-size: 10px; white-space: nowrap; }
+.vastu-gantt-grid { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--color-border-default); }
+.vastu-gantt-bar { position: absolute; top: 3px; bottom: 3px; min-width: 6px; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: var(--mantine-color-white); font-size: 10px; font-weight: 600; overflow: hidden; }
+.vastu-gantt-bar.is-structure { background: var(--mantine-color-primary-6); }
+.vastu-gantt-bar.is-services { background: var(--mantine-color-info-6); }
+.vastu-gantt-bar.is-finish { background: var(--mantine-color-orange-6); }
+.vastu-gantt-bar.is-handover { background: var(--mantine-color-teal-6); }
+@media (max-width: 560px) { .vastu-gantt-row { grid-template-columns: 110px 1fr; } }
+
+@media print {
+  /* Only the open builder panel is printed. */
+  body:has(.vastu-builder-print) * { visibility: hidden; }
+  body:has(.vastu-builder-print) .vastu-builder-print, body:has(.vastu-builder-print) .vastu-builder-print * { visibility: visible; }
+  body:has(.vastu-builder-print) .vastu-editor { height: auto !important; min-height: 0 !important; }
+  body:has(.vastu-builder-print) .vastu-builder { overflow: visible !important; }
+  .vastu-builder-print { position: absolute; left: 0; top: 0; width: 100%; }
+  .vastu-builder-noprint { display: none !important; }
+  .vastu-builder-print table, .vastu-builder-print svg, .vastu-builder-section, .vastu-gantt-row { break-inside: avoid; }
+  .vastu-builder-print input { border: 0 !important; background: none !important; padding: 0 !important; }
+  .vastu-builder-section, .vastu-bt-hero { box-shadow: none; }
+  .vastu-bt-print-title { display: block; margin-bottom: 8px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

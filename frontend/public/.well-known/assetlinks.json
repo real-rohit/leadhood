@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aicrm.aicrm_mobile",
+      "sha256_cert_fingerprints": [
+        "ED:0E:22:E8:00:7C:08:F1:A1:2C:59:30:9B:71:B1:B0:56:E2:17:02:E4:45:33:11:02:D8:7E:8F:A1:D3:C7:4F"
+      ]
+    }
+  }
+]

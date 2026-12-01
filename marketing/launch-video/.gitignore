@@ -1,0 +1,7 @@
+# Working files
+audio/out/
+capture/mobile/out/
+
+# Rendered deliverables live in R2 (see output/MANIFEST.json and render/publish.mjs)
+output/**/*.mp4
+output/**/*.flac

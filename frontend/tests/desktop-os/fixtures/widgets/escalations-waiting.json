@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "leadId": "lead-21", "conversationId": "conv-21", "leadName": "Deepak Stone Works", "customerPhone": "919810000021", "status": "needs_agent", "pausedSince": "2026-11-12T02:10:00.000Z", "customerWaitingAt": "2026-11-12T02:10:00.000Z" },
+    { "leadId": "lead-22", "conversationId": "conv-22", "leadName": "Anjali Mehta", "customerPhone": "919810000022", "status": "needs_agent", "pausedSince": "2026-11-12T03:55:00.000Z", "customerWaitingAt": "2026-11-12T03:55:00.000Z" },
+    { "leadId": "lead-23", "conversationId": "conv-23", "leadName": "Shree Tiles", "customerPhone": "919810000023", "status": "needs_agent", "pausedSince": "2026-11-12T04:30:00.000Z", "customerWaitingAt": "2026-11-12T04:30:00.000Z" }
+  ],
+  "counts": { "needs_agent": 3, "agent_engaged": 2, "all_paused": 5 },
+  "filterMeta": { "total": 3, "page": 1, "limit": 5, "hasMore": false }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Daily dispatch</title>
+<style>body{font-family:Inter,sans-serif;padding:16px;background:#fff}h1{font-size:20px}.slip{border:1px solid #e5e1da;border-radius:10px;padding:10px;margin:8px 0}.status{font-weight:600;cursor:pointer}.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#bbb;margin-left:6px}.live.on{background:#3a8f5c}</style>
+</head><body>
+<h1>Daily dispatch <span id="live" class="live"></span></h1>
+<p id="count"></p>
+<div id="slips"></div>
+<script>
+var vq = window.ventaiq, formId = null, rows = [];
+var STATUSES = ["Pending", "Loaded", "Dispatched"];
+function render(){
+  document.getElementById("count").textContent = rows.length + " slips today";
+  document.getElementById("slips").innerHTML = rows.map(function(s, i){ var v = s.values || {}; return '<div class="slip"><div>' + (v.truck || '') + ' — ' + (v.customer || '') + '</div><div class="status" data-i="' + i + '">' + (v.status || 'Pending') + '</div></div>'; }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".status"), function(el){ el.onclick = function(){ nextStatus(rows[Number(el.getAttribute("data-i"))]); }; });
+}
+function nextStatus(s){
+  var v = s.values || {}, old = v.status || "Pending";
+  var next = STATUSES[(STATUSES.indexOf(old) + 1) % STATUSES.length];
+  var payload = Object.assign({}, v, { status: next });
+  vq.mutate("update_ops_form_submission", { formId: formId, submissionId: s.id, payload: payload }, {
+    optimistic: function(){ v.status = next; render(); return function(){ v.status = old; render(); }; },
+    undo: { tool: "update_ops_form_submission", args: { formId: formId, submissionId: s.id, payload: Object.assign({}, payload, { status: old }) } },
+    label: "Status changed"
+  }).catch(function(){});
+}
+async function load(){
+  if (!formId) {
+    const forms = await vq.callTool("list_ops_forms", {});
+    const f = (forms.forms || []).find(function(x){ return /dispatch/i.test(x.name); });
+    formId = f && f.id;
+  }
+  if (!formId) { document.getElementById("count").textContent = "No dispatch form"; return; }
+  const today = new Date().toISOString().slice(0, 10);
+  const data = await vq.callTool("list_ops_form_submissions", { formId: formId, from: today, to: today, limit: 100 });
+  rows = data.submissions || [];
+  render();
+}
+if (vq && vq.version >= 2) {
+  vq.onConnection(function(state){ document.getElementById("live").className = "live" + (state === "live" ? " on" : ""); });
+  vq.live(["ops_entry"], load);
+} else {
+  load();
+  setInterval(load, 30000);
+}
+</script></body></html>

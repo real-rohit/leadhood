@@ -1,0 +1,88 @@
+/* Consent banner of the Meta pixel on hosted pages (M5). Takes the page's own colours and font
+   through the site's CSS variables (--bg, --text, --primary, --on-primary, --border, --radius,
+   --body-font); catalog and pitch pages pass theirs. Fixed at the bottom: no layout shift. */
+/* color-literals: allow — fallbacks only: the banner sits on a business's own public page and takes that page's colours; these apply when a page sets none. */
+.banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  margin: 0 auto;
+  max-width: 560px;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--bg, #ffffff);
+  color: var(--text, #15171a);
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  border-radius: var(--radius, 12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+  font-family: var(--body-font, inherit);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.body {
+  margin: 0;
+  opacity: 0.85;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+.btn,
+.btnQuiet {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--btn-radius, var(--radius, 8px));
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn {
+  background: var(--primary, #1f6feb);
+  color: var(--on-primary, #ffffff);
+  border: 1px solid var(--primary, #1f6feb);
+}
+.btnQuiet {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.2));
+}
+.btn:focus-visible,
+.btnQuiet:focus-visible,
+.settings:focus-visible {
+  outline: 2px solid var(--primary, #1f6feb);
+  outline-offset: 2px;
+}
+/* After a choice: a small link at the very end of the page to change it (in flow, below the footer). */
+.settingsRow {
+  display: flex;
+  justify-content: center;
+  padding: 8px 16px 12px;
+  background: var(--bg, transparent);
+}
+.settings {
+  background: none;
+  border: 0;
+  padding: 4px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted, var(--text, inherit));
+  opacity: 0.75;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (prefers-color-scheme: dark) {
+  .banner {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+/* color-literals: end */

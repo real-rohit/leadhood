@@ -1,0 +1,1 @@
+ALTER TABLE "conversations" ADD COLUMN "ai_auto_resume_at" timestamp with time zone;

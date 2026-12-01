@@ -1,0 +1,300 @@
+{
+ "n": 1,
+ "scenes": {
+  "s00": {
+   "type": "title"
+  },
+  "s01": {
+   "type": "stats",
+   "kicker": "Why the old chat felt weak · prod, last 7 days",
+   "heading": "A pipeline of small calls and long rules",
+   "items": [
+    {
+     "label": "AI calls for every customer message",
+     "after": "8.7",
+     "note": "average (9 median, 11 at p90)",
+     "tone": 1,
+     "good": false
+    },
+    {
+     "label": "Prompt read by the smallest model (Haiku)",
+     "after": "38,900",
+     "note": "tokens, with 50 rules (100,462 characters)",
+     "tone": 1,
+     "good": false
+    },
+    {
+     "label": "Model time per reply",
+     "after": "~19 s",
+     "note": "plus a 15 s wait for message bursts",
+     "tone": 1,
+     "good": false
+    }
+   ],
+   "foot": "Source: prod ai_usage_logs, 1,421 AI turns, 7 days to 24 Nov 2026."
+  },
+  "s02": {
+   "type": "diagram",
+   "kicker": "What customers saw",
+   "heading": "The same mistakes, chat after chat",
+   "html": "<div id='a1' class='box rv' style='left:0;top:0;width:800px;height:200px'><b>Every reply ends in a form question</b><p>“How many sq ft is your work?” — on almost every message</p></div><div id='a2' class='box rv' style='left:840px;top:0;width:800px;height:200px'><b>The real question is skipped</b><p>Customer: “Tiles bhi batayiye” → reply asks about granite again</p></div><div id='a3' class='box rv' style='left:0;top:230px;width:800px;height:200px'><b>Same answer twice</b><p>A price question answered with the same sentence, twice</p></div><div id='a4' class='box rv' style='left:840px;top:230px;width:800px;height:200px'><b>Forgets what was said</b><p>City given two messages earlier → “Which city are you from?”</p></div><div id='a5' class='box bad rv' data-at='0.72' style='left:0;top:470px;width:1640px;height:150px;display:flex;align-items:center;gap:40px'><span class='big' style='font-size:84px;color:#A93F30'>1,081</span><p style='font:600 32px Inter;color:#712A21'>AI mistakes logged and still open … and only <span class='x'>1</span> ever fixed.</p></div>"
+  },
+  "s03": {
+   "type": "diagram",
+   "kicker": "The new design",
+   "heading": "One strong brain, one loop, the whole chat",
+   "html": "<div id='b0' class='small rv' data-at='0.0' style='position:absolute;left:0;top:0'>BEFORE · about 9 calls per message</div><div id='b1' class='rv' data-at='0.02' style='position:absolute;left:0;top:34px;display:flex;gap:10px'><span class='tag' style='background:#FBEDEA;color:#A93F30'>classify</span><span class='tag' style='background:#FBEDEA;color:#A93F30'>extract</span><span class='tag' style='background:#FBEDEA;color:#A93F30'>pick rules</span><span class='tag' style='background:#FBEDEA;color:#A93F30'>write</span><span class='tag' style='background:#FBEDEA;color:#A93F30'>judge</span><span class='tag' style='background:#FBEDEA;color:#A93F30'>rewrite</span><span class='tag' style='background:#FBEDEA;color:#A93F30'>…</span></div><div id='b2' class='small rv' data-at='0.12' style='position:absolute;left:0;top:120px'>NOW · one loop</div><div id='b3' class='box navy rv' data-at='0.14' style='left:520px;top:200px;width:600px;height:230px'><b>Claude Sonnet 5.5</b><p>Reads the whole chat in one loop and decides the next step</p></div><div id='b4' class='box rv' data-at='0.40' style='left:0;top:160px;width:400px;height:120px'><b>Short briefing</b><p>one page, not 50 rules</p></div><div id='b5' class='box rv' data-at='0.50' style='left:0;top:320px;width:400px;height:120px'><b>Tools for facts</b><p>handbook · catalogue search</p></div><div id='b6' class='box rv' data-at='0.55' style='left:0;top:480px;width:400px;height:120px'><b>Customer file</b><p>facts · deal so far</p></div><div id='ar1' class='arrow rv' data-at='0.45' style='left:410px;top:313px;width:100px'></div><div id='b7' class='box gold rv' data-at='0.70' style='left:1240px;top:200px;width:400px;height:230px'><b>Code checks before sending</b><p>price, stock and promise checks · one retry · no second AI judge</p></div><div id='ar2' class='arrow rv' data-at='0.68' style='left:1130px;top:313px;width:100px'></div>"
+  },
+  "s04": {
+   "type": "screen",
+   "heading": "Settings → AI → Providers & Models",
+   "shots": [
+    {
+     "shot": "v1/03-brain-v3-card.png",
+     "route": "/dashboard/settings/organization/ai",
+     "focus": [
+      {
+       "box": [
+        725,
+        600,
+        1000,
+        450
+       ],
+       "label": "Shadow mode at 10%"
+      }
+     ]
+    }
+   ]
+  },
+  "s05": {
+   "type": "screen",
+   "heading": "Customer file on the lead",
+   "shots": [
+    {
+     "shot": "v1/05-lead-customer-file.png",
+     "route": "/dashboard/leads/…",
+     "focus": [
+      {
+       "box": [
+        470,
+        70,
+        840,
+        500
+       ],
+       "label": "Buyer's mind"
+      },
+      {
+       "box": [
+        470,
+        560,
+        840,
+        500
+       ],
+       "label": "Deal so far and facts"
+      }
+     ]
+    },
+    {
+     "shot": "v1/07-inbox-customer-file.png",
+     "route": "/dashboard/inbox",
+     "focus": [
+      {
+       "box": [
+        1480,
+        120,
+        440,
+        950
+       ],
+       "label": "Customer file beside the chat"
+      }
+     ]
+    }
+   ]
+  },
+  "s06": {
+   "type": "screen",
+   "heading": "AI Orchestration → Negotiation",
+   "shots": [
+    {
+     "shot": "v1/04-sales-limits.png",
+     "route": "/dashboard/ai-orchestration?tab=negotiation",
+     "focus": [
+      {
+       "box": [
+        480,
+        140,
+        1225,
+        450
+       ],
+       "label": "Discount limit, floor, steps"
+      },
+      {
+       "box": [
+        480,
+        600,
+        1225,
+        455
+       ],
+       "label": "Live preview: customer asks → AI offers"
+      }
+     ]
+    }
+   ]
+  },
+  "s07": {
+   "type": "screen",
+   "heading": "AI test results · golden set",
+   "shots": [
+    {
+     "shot": "v1/01-ai-tests-runs.png",
+     "route": "/dashboard/ai-tests",
+     "focus": [
+      {
+       "box": [
+        467,
+        765,
+        1165,
+        310
+       ],
+       "label": "Today's chat 56.0 · v3 83.4"
+      }
+     ]
+    },
+    {
+     "shot": "v1/02-ai-tests-run-detail.png",
+     "route": "/dashboard/ai-tests",
+     "focus": [
+      {
+       "box": [
+        1155,
+        60,
+        750,
+        800
+       ],
+       "label": "Score by problem"
+      }
+     ]
+    }
+   ]
+  },
+  "s08": {
+   "type": "screen",
+   "heading": "AI Compare · blind side by side",
+   "shots": [
+    {
+     "shot": "v1/08-compare-tally.png",
+     "route": "/dashboard/ai-compare",
+     "focus": [
+      {
+       "box": [
+        467,
+        232,
+        1168,
+        495
+       ],
+       "label": "Tally per problem (demo votes)"
+      }
+     ]
+    },
+    {
+     "shot": "v1/09-compare-pair.png",
+     "route": "/dashboard/ai-compare",
+     "focus": [
+      {
+       "box": [
+        480,
+        185,
+        1155,
+        185
+       ],
+       "label": "Blind A / B vote"
+      }
+     ]
+    },
+    {
+     "shot": "v1/10-compare-voted-reveal.png",
+     "route": "/dashboard/ai-compare",
+     "focus": [
+      {
+       "box": [
+        480,
+        585,
+        1155,
+        250
+       ],
+       "label": "Reveal after the vote"
+      }
+     ]
+    }
+   ]
+  },
+  "s09": {
+   "type": "screen",
+   "heading": "Follow-ups that know the customer",
+   "shots": [
+    {
+     "shot": "v1/11-followups-card.png",
+     "route": "/dashboard/ai-orchestration?tab=followups",
+     "focus": [
+      {
+       "box": [
+        467,
+        80,
+        1255,
+        890
+       ],
+       "label": "Follow-ups from the customer file"
+      }
+     ]
+    },
+    {
+     "shot": "v1/12-winback-proposals.png",
+     "route": "/dashboard/followups/win-back",
+     "focus": [
+      {
+       "box": [
+        545,
+        350,
+        1100,
+        700
+       ],
+       "label": "Win-back proposals"
+      }
+     ]
+    },
+    {
+     "shot": "v1/13-winback-lost-reasons.png",
+     "route": "/dashboard/followups/win-back",
+     "focus": [
+      {
+       "box": [
+        545,
+        295,
+        1100,
+        775
+       ],
+       "label": "Lost reason per lead"
+      }
+     ]
+    }
+   ]
+  },
+  "s10": {
+   "type": "diagram",
+   "kicker": "Hand-over",
+   "heading": "A person takes over with the full picture",
+   "html": "<div id='h1' class='box rv' data-at='0.0' style='left:0;top:40px;width:520px;height:440px'><b>Before</b><p style='margin-top:14px'>After a long chat, the salesperson starts again:</p><p style='margin-top:14px;font-style:italic'>“Quantity kitni chahiye? Delivery kab tak? Aap kis city se hain?”</p></div><div id='har' class='arrow rv' data-at='0.15' style='left:560px;top:258px;width:120px'></div><div id='h2' class='box navy rv' data-at='0.18' style='left:720px;top:0;width:920px;height:520px'><b>Hand-over summary (3 lines)</b><div id='h3' class='rv' data-at='0.30' style='margin-top:26px;font:500 30px/1.35 Inter;color:#fff'>1 · Wants: white marble, about 450 sq ft, kitchen + stairs</div><div id='h4' class='rv' data-at='0.45' style='margin-top:20px;font:500 30px/1.35 Inter;color:#fff'>2 · Stopped at: asked for more than the discount limit</div><div id='h5' class='rv' data-at='0.62' style='margin-top:20px;font:500 30px/1.35 Inter;color:#fff'>3 · Next: call today, offer a showroom visit</div><p class='rv' id='h6' data-at='0.8' style='margin-top:30px'>Example with invented details</p></div>"
+  },
+  "s11": {
+   "type": "recap",
+   "heading": "Chat brain v3, in one line each",
+   "lines": [
+    "One strong brain reads the whole chat",
+    "A customer file and deal memory for every lead",
+    "Discount limits computed in code, hand-over beyond them",
+    "Score on 192 test scenarios: 56 → 83.4"
+   ],
+   "status": "In testing, off by default, not live for any customer. Next step: owner reviews AI Compare, then decides on a 10% trial."
+  }
+ }
+}

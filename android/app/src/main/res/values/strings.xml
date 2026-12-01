@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Leadhood</string>
+    <string name="waking">Opening Leadhood…</string>
+    <string name="waking_detail">The free server can take up to a minute to wake up.</string>
+    <string name="offline_title">Leadhood could not be reached</string>
+    <string name="offline_detail">Check your internet connection, then try again.</string>
+    <string name="retry">Try again</string>
+</resources>

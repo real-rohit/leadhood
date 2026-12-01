@@ -1,0 +1,332 @@
+/* Widget Studio: list | stage (live previews at every size) | inspector. Tokens only. */
+.studio {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 320px;
+  height: 100%;
+  min-height: 640px;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+.list {
+  border-right: 1px solid var(--color-border-default);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-bg-card);
+}
+
+.listHead {
+  padding: 16px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listTitle {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.listBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 8px 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: background var(--motion-standard) var(--motion-curve-standard);
+}
+
+.row:hover {
+  background: var(--color-bg-hover);
+}
+
+.rowActive,
+.rowActive:hover {
+  background: var(--color-bg-selected);
+}
+
+.rowChip {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-on-primary);
+}
+
+/* Two lines: names like "Follow-up Response Rate" were cut to one line in the list. */
+.rowName {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.rowMeta {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-text-disabled);
+}
+
+.dotLive {
+  background: var(--color-status-success-fg);
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.composer {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.composerRow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.example {
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-page);
+  color: var(--color-text-secondary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background var(--motion-standard) var(--motion-curve-standard),
+    color var(--motion-standard) var(--motion-curve-standard);
+}
+
+.example:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+/* The stage: a quiet dotted canvas (Figma / Retool), the widget at each size in desktop glass. */
+.stage {
+  --widgets-radius: 22px;
+  --widgets-pad: 16px;
+  --widgets-inner-radius: 12px;
+  --widgets-material: color-mix(in srgb, var(--color-bg-card) 80%, transparent);
+  --widgets-rim: color-mix(in srgb, var(--color-bg-card) 22%, transparent);
+  --widgets-title: color-mix(in srgb, var(--color-text-primary) 84%, transparent);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 28px;
+  background-color: var(--color-bg-subtle);
+  background-image: radial-gradient(color-mix(in srgb, var(--color-text-primary) 9%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.sizeCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.sizeLabel {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--color-text-secondary);
+}
+
+.sizeOff {
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.clipNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--color-status-warning-fg);
+}
+
+.banner {
+  margin-bottom: 18px;
+}
+
+.hero {
+  max-width: 640px;
+  margin: 8vh auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.heroTitle {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.heroSub {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+.inspector {
+  border-left: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  overflow: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  transition: transform var(--motion-standard) var(--motion-curve-standard);
+}
+
+.swatch:hover {
+  transform: scale(1.08);
+}
+
+.swatchOn {
+  outline: 2px solid var(--color-action-primary);
+  outline-offset: 2px;
+}
+
+.version {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.versionText {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1100px) {
+  .studio {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .inspector {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--color-border-default);
+  }
+}
+
+@media (max-width: 720px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list {
+    border-right: 0;
+    max-height: 240px;
+  }
+  .stage {
+    padding: 16px;
+  }
+  .composer {
+    padding: 12px 16px;
+  }
+  .composerRow {
+    flex-wrap: wrap;
+  }
+}

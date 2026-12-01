@@ -1,0 +1,509 @@
+{
+  "generatedAt": "2026-11-12T10:00:00Z",
+  "timezone": "Asia/Kolkata",
+  "period": "day",
+  "pulse": {
+    "inbound": 214,
+    "humanOut": 96,
+    "aiOut": 181,
+    "activeChats": 38,
+    "newLeads": 27,
+    "calls": 19,
+    "callSeconds": 5400,
+    "wonToday": 4,
+    "enquiriesToday": 12,
+    "yesterday": {
+      "inbound": 190,
+      "humanOut": 88,
+      "aiOut": 160,
+      "activeChats": 33,
+      "newLeads": 21,
+      "calls": 22
+    }
+  },
+  "flow": {
+    "unit": "hour",
+    "current": 10,
+    "buckets": [
+      {
+        "index": 0,
+        "inbound": 2,
+        "human": 0,
+        "ai": 1
+      },
+      {
+        "index": 1,
+        "inbound": 1,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 2,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 3,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 4,
+        "inbound": 1,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 5,
+        "inbound": 3,
+        "human": 1,
+        "ai": 1
+      },
+      {
+        "index": 6,
+        "inbound": 6,
+        "human": 2,
+        "ai": 3
+      },
+      {
+        "index": 7,
+        "inbound": 11,
+        "human": 3,
+        "ai": 5
+      },
+      {
+        "index": 8,
+        "inbound": 18,
+        "human": 6,
+        "ai": 9
+      },
+      {
+        "index": 9,
+        "inbound": 26,
+        "human": 8,
+        "ai": 13
+      },
+      {
+        "index": 10,
+        "inbound": 31,
+        "human": 10,
+        "ai": 15
+      },
+      {
+        "index": 11,
+        "inbound": 12,
+        "human": 4,
+        "ai": 6
+      },
+      {
+        "index": 12,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 13,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 14,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 15,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 16,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 17,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 18,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 19,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 20,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 21,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 22,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      },
+      {
+        "index": 23,
+        "inbound": 0,
+        "human": 0,
+        "ai": 0
+      }
+    ]
+  },
+  "heatmap": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "pipeline": [
+    {
+      "id": "s1",
+      "name": "New",
+      "color": null,
+      "kind": "open",
+      "count": 142,
+      "value": 0,
+      "movedToday": 9
+    },
+    {
+      "id": "s2",
+      "name": "Talking",
+      "color": null,
+      "kind": "open",
+      "count": 88,
+      "value": 0,
+      "movedToday": 6
+    },
+    {
+      "id": "s3",
+      "name": "Quote sent",
+      "color": null,
+      "kind": "open",
+      "count": 41,
+      "value": 0,
+      "movedToday": 3
+    },
+    {
+      "id": "s4",
+      "name": "Showroom visit",
+      "color": null,
+      "kind": "open",
+      "count": 9,
+      "value": 0,
+      "movedToday": 2
+    },
+    {
+      "id": "s5",
+      "name": "Won",
+      "color": null,
+      "kind": "won",
+      "count": 23,
+      "value": 0,
+      "movedToday": 4
+    },
+    {
+      "id": "s6",
+      "name": "Lost",
+      "color": null,
+      "kind": "lost",
+      "count": 30,
+      "value": 0,
+      "movedToday": 1
+    }
+  ],
+  "inbox": {
+    "open": 38,
+    "unassigned": 5,
+    "aiActive": 29,
+    "aiPaused": 9,
+    "escalated": 6,
+    "unreadChats": 11,
+    "awaiting": 7,
+    "oldestWaitMinutes": 42
+  },
+  "tasks": {
+    "open": 34,
+    "overdue": 3,
+    "dueToday": 8,
+    "doneToday": 5
+  },
+  "followups": {
+    "dueToday": 14,
+    "overdue": 2,
+    "sentToday": 9,
+    "respondedToday": 3
+  },
+  "enquiries": {
+    "today": 12,
+    "needsReview": 2
+  },
+  "sources": [],
+  "demand": [],
+  "broadcasts": null,
+  "ai": {
+    "calls": 420,
+    "tokens": 910000,
+    "cost": 3.2,
+    "latencyMs": 1800,
+    "lastHour": 44,
+    "ops": []
+  },
+  "escalationReasons": [],
+  "recentEvents": [],
+  "agents": [],
+  "lines": [
+    {
+      "id": "wa-1",
+      "name": "Sales",
+      "phoneNumber": "+91 98290 11111",
+      "status": "CONNECTED",
+      "lastSeenAt": "2026-11-16T19:06:24.414Z",
+      "aiMode": "auto"
+    },
+    {
+      "id": "wa-2",
+      "name": "Support",
+      "phoneNumber": "+91 98290 22222",
+      "status": "CONNECTED",
+      "lastSeenAt": "2026-11-16T19:03:24.415Z",
+      "aiMode": "auto"
+    },
+    {
+      "id": "wa-3",
+      "name": "Factory",
+      "phoneNumber": "+91 98290 33333",
+      "status": "DISCONNECTED",
+      "lastSeenAt": "2026-11-16T15:08:24.415Z",
+      "aiMode": "off"
+    }
+  ],
+  "activity": [
+    {
+      "id": "act-1",
+      "type": "stage",
+      "description": "Moved to Photos & Price Shared",
+      "at": "2026-11-16T19:02:24.415Z",
+      "leadId": "lead-conv-1",
+      "leadName": "Rakesh Jain",
+      "actor": "AI"
+    },
+    {
+      "id": "act-2",
+      "type": "call",
+      "description": "Outgoing call · 2m 10s",
+      "at": "2026-11-16T18:50:24.415Z",
+      "leadId": "lead-conv-3",
+      "leadName": "Arif Builders",
+      "actor": "Asha Patel"
+    },
+    {
+      "id": "act-3",
+      "type": "note",
+      "description": "Visit fixed for tomorrow 11 am",
+      "at": "2026-11-16T18:33:24.415Z",
+      "leadId": "lead-conv-3",
+      "leadName": "Arif Builders",
+      "actor": "Asha Patel"
+    }
+  ]
+}

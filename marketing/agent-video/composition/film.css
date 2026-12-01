@@ -1,0 +1,93 @@
+/* VentaIQ AI Agent film — 1920×1080 stage, Ivory Crest palette (design/tokens.json), Fraunces + Inter. */
+@font-face { font-family: 'Fraunces'; font-weight: 100 900; src: url('../../launch-video/assets/fonts/Fraunces-var.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../launch-video/assets/fonts/Inter-var.ttf') format('truetype'); }
+
+:root {
+  --bg: #F1EEE7;
+  --surface: #FBFAF6;
+  --navy: #16296B;
+  --navy-mid: #3A519C;
+  --gold: #A97B26;
+  --gold-bright: #C99536;
+  --text: #16203F;
+  --muted: #5E657B;
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Inter', system-ui, sans-serif;
+}
+
+html, body { margin: 0; padding: 0; background: var(--bg); overflow: hidden; }
+body { width: 1920px; height: 1080px; }
+#stage {
+  position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg);
+  font-family: var(--body); color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+.abs { position: absolute; left: 0; top: 0; }
+.layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+canvas, img { display: block; }
+
+/* Browser window holding a capture */
+.win {
+  position: absolute; border-radius: 18px; overflow: hidden; background: #FBFAF6;
+  box-shadow: 0 40px 120px rgba(22, 32, 63, 0.22), 0 0 0 1px rgba(22, 32, 63, 0.12);
+}
+.win .bar {
+  position: absolute; left: 0; top: 0; right: 0; height: 38px; background: #E8E3D8; z-index: 3;
+  display: flex; align-items: center; gap: 8px; padding: 0 16px; box-sizing: border-box;
+  box-shadow: 0 1px 0 rgba(22, 32, 63, 0.1);
+}
+.win .bar i { width: 11px; height: 11px; border-radius: 50%; background: #D3CCBD; display: block; }
+.win .bar .url {
+  margin-left: 18px; padding: 5px 16px; border-radius: 999px; background: #FBFAF6; color: var(--muted);
+  font: 600 14px/1 var(--body); box-shadow: inset 0 0 0 1px rgba(22, 32, 63, 0.1);
+}
+.win .bar .url b { color: var(--navy); }
+.win .view { position: absolute; left: 0; top: 38px; right: 0; bottom: 0; overflow: hidden; }
+.space { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.space > img { position: absolute; left: 0; top: 0; }
+
+/* Phone */
+.phone {
+  position: absolute; border-radius: 58px; padding: 12px; box-sizing: border-box; background: #141B33;
+  box-shadow: 0 60px 120px rgba(22, 32, 63, 0.3), 0 0 0 1.5px rgba(22, 32, 63, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.phone .screen { position: relative; width: 100%; height: 100%; border-radius: 47px; overflow: hidden; background: #F1EEE7; }
+.phone .screen img { position: absolute; left: 0; top: 0; width: 100%; }
+.phone .cam { position: absolute; top: 18px; left: 50%; width: 80px; height: 20px; margin-left: -40px; border-radius: 10px; background: #000; z-index: 2; }
+
+/* Captions */
+.cap { position: absolute; left: 104px; width: 610px; }
+.kicker { font: 700 22px/1 var(--body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.kicker .n { color: var(--navy); margin-right: 14px; }
+.head { font-family: var(--display); font-weight: 520; font-size: 74px; line-height: 1.04; letter-spacing: -0.02em; color: var(--text); margin-top: 26px; }
+.head .g { color: var(--gold); }
+.sub { font: 500 36px/1.3 var(--body); color: var(--muted); margin-top: 26px; letter-spacing: -0.01em; }
+.sub b { color: var(--text); font-weight: 650; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.03em 0.18em; margin: -0.08em -0.03em -0.18em; }
+.w > span { display: inline-block; will-change: transform; }
+
+.chip-demo {
+  position: absolute; left: 104px; bottom: 44px; font: 600 17px/1 var(--body); color: var(--muted);
+  padding: 9px 16px; border-radius: 999px; background: rgba(22, 41, 107, 0.05); box-shadow: inset 0 0 0 1px rgba(22, 41, 107, 0.14);
+}
+.hl { position: absolute; border-radius: 14px; box-sizing: border-box; border: 3px solid #C99536; box-shadow: 0 0 0 6px rgba(201, 149, 54, 0.18), 0 0 40px rgba(201, 149, 54, 0.35); }
+.cursor { position: absolute; width: 30px; height: 40px; transform-origin: 3px 2px; filter: drop-shadow(0 5px 8px rgba(22, 32, 63, 0.35)); z-index: 5; }
+.ripple { position: absolute; border-radius: 50%; border: 3px solid rgba(22, 41, 107, 0.85); box-sizing: border-box; z-index: 5; }
+
+/* Ladder (Agent Watch) */
+.ladder { position: absolute; display: flex; gap: 16px; }
+.rung {
+  width: 238px; border-radius: 18px; padding: 20px 20px 22px; box-sizing: border-box; background: #FBFAF6;
+  box-shadow: 0 18px 50px rgba(22, 32, 63, 0.12), 0 0 0 1px rgba(22, 32, 63, 0.1);
+}
+.rung .k { font: 700 16px/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; }
+.rung .t { font: 650 27px/1.18 var(--body); color: var(--text); margin-top: 12px; }
+.rung .d { font: 500 19px/1.3 var(--body); color: var(--muted); margin-top: 8px; }
+.rung .bar2 { height: 6px; border-radius: 4px; margin-bottom: 14px; }
+.ladder-cap { position: absolute; font: 600 20px/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* End card */
+.endpill {
+  display: inline-block; border-radius: 999px; padding: 16px 30px; margin: 0 8px; font: 600 34px/1 var(--body); color: var(--text);
+  background: rgba(22, 41, 107, 0.06); box-shadow: inset 0 0 0 1.5px rgba(22, 41, 107, 0.35);
+}
+.endpill .g { color: var(--gold); font-weight: 750; }

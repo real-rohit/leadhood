@@ -1,0 +1,45 @@
+{
+  "emp-riya": {
+    "phase": "live",
+    "shadowUntil": null,
+    "shadowDays": 7,
+    "wouldDoSoFar": 0,
+    "deniedSoFar": 0,
+    "flagsSoFar": 0,
+    "result": {
+      "matches": 17,
+      "total": 20,
+      "wouldDo": 20,
+      "missedTeamActions": 1,
+      "forbiddenAttempts": 0,
+      "failed": false,
+      "scoredAt": "2026-11-10T01:35:01.564Z"
+    }
+  },
+  "emp-arjun": {
+    "phase": "shadow",
+    "shadowUntil": "2026-11-17T01:35:01.564Z",
+    "shadowDays": 7,
+    "wouldDoSoFar": 9,
+    "deniedSoFar": 1,
+    "flagsSoFar": 0,
+    "result": null
+  },
+  "emp-meera": {
+    "phase": "live",
+    "shadowUntil": null,
+    "shadowDays": 7,
+    "wouldDoSoFar": 0,
+    "deniedSoFar": 0,
+    "flagsSoFar": 0,
+    "result": {
+      "matches": 11,
+      "total": 20,
+      "wouldDo": 20,
+      "missedTeamActions": 5,
+      "forbiddenAttempts": 0,
+      "failed": false,
+      "scoredAt": "2026-11-04T01:35:01.564Z"
+    }
+  }
+}

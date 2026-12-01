@@ -1,0 +1,71 @@
+{
+  "segments": [
+    {
+      "slug": "enterprise",
+      "label": "Enterprise Business",
+      "description": "Large scale companies or organizations with custom high volume needs.",
+      "sortOrder": 1
+    },
+    {
+      "slug": "mid_market",
+      "label": "Mid-Market",
+      "description": "Medium sized businesses looking for scalable software or regular supplies.",
+      "sortOrder": 2
+    },
+    {
+      "slug": "smb",
+      "label": "Small & Medium Business (SMB)",
+      "description": "Small shops, single proprietors, or local businesses.",
+      "sortOrder": 3
+    }
+  ],
+  "intents": [
+    {
+      "slug": "demo_request",
+      "label": "Demo Request",
+      "description": "Asking for a live product demonstration, walkthrough, or trial access.",
+      "sortOrder": 1
+    },
+    {
+      "slug": "pricing_request",
+      "label": "RFP & Pricing Quote",
+      "description": "Asking for commercial proposal, volume discount, or custom pricing sheet.",
+      "sortOrder": 2
+    },
+    {
+      "slug": "feature_inquiry",
+      "label": "Feature & Integration",
+      "description": "Asking about integrations, security features, API compatibility, or custom features.",
+      "sortOrder": 3
+    },
+    {
+      "slug": "meeting_schedule",
+      "label": "Meeting Scheduling",
+      "description": "Trying to book a sales call, consultation, or technical discovery chat.",
+      "sortOrder": 4
+    }
+  ],
+  "statuses": [
+    {
+      "slug": "new_prospect",
+      "label": "New Prospect",
+      "description": "Initial inbound contact.",
+      "isTerminal": false,
+      "sortOrder": 1
+    },
+    {
+      "slug": "nurturing_active",
+      "label": "Active Nurture",
+      "description": "AI agent periodically shares case studies, pricing answers, or product updates.",
+      "isTerminal": false,
+      "sortOrder": 2
+    },
+    {
+      "slug": "dq",
+      "label": "Disqualified / Dead",
+      "description": "Not matching company profile, no budget, or unresponsive.",
+      "isTerminal": true,
+      "sortOrder": 3
+    }
+  ]
+}

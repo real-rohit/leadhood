@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX IF NOT EXISTS "tasks_one_open_escalation_per_lead_idx" ON "tasks" ("organization_id", "lead_id") WHERE "task_type" = 'escalation_follow_up' AND "status" IN ('todo', 'in_progress', 'blocked') AND "deleted_at" IS NULL;

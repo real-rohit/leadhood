@@ -1,0 +1,324 @@
+/* Video Studio recorder. Colors: design tokens only (var(--color-*)); motion: var(--motion-*). */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  color: var(--color-text-primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stageColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The camera box keeps the camera's own aspect ratio so the guide lines sit on the real frame. */
+.stage {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-overlay-media);
+  touch-action: manipulation;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--color-overlay-media);
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}
+
+.guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.guideThird {
+  stroke: var(--color-overlay-on-media-subtle);
+  stroke-width: 1;
+}
+
+.guideEye {
+  stroke: var(--color-hud-gold);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+
+.guideBody {
+  fill: none;
+  stroke: var(--color-overlay-on-media-faint);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+.hints {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hint {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.3;
+  background: var(--color-overlay-scrim);
+  color: var(--color-overlay-on-media);
+}
+
+.hintWarn {
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning-fg);
+}
+
+.hintGood {
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
+}
+
+.recBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-overlay-scrim);
+  color: var(--color-overlay-on-media);
+  z-index: 3;
+}
+
+.recDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-hud-alert);
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: min(30vw, 180px);
+  font-weight: 700;
+  color: var(--color-overlay-on-media);
+  background: var(--color-overlay-scrim);
+  z-index: 4;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdownNumber {
+  animation: countPop var(--motion-standard-slow) var(--motion-curve-enter) backwards;
+}
+
+@keyframes countPop {
+  from {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* ── Teleprompter ── */
+
+.prompter {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-overlay-scrim-strong);
+  color: var(--color-overlay-on-media);
+  border-radius: 12px;
+  user-select: none;
+}
+
+/* On the camera: the top part of the preview, the closest spot to a laptop or phone lens. */
+.prompterOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  min-height: 120px;
+  border-radius: 0;
+  background: var(--color-overlay-scrim);
+  z-index: 2;
+}
+
+.prompterAbove {
+  height: clamp(140px, 26vh, 260px);
+}
+
+.prompterTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 0 16px;
+  will-change: transform;
+}
+
+.prompterMirror {
+  transform: scaleX(-1);
+}
+
+.prompterLine {
+  margin: 0;
+  padding: 0.25em 0;
+  line-height: 1.35;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-overlay-on-media-faint);
+  transition: color var(--motion-effects) var(--motion-curve-standard);
+}
+
+.prompterLineDone {
+  color: var(--color-overlay-on-media-subtle);
+}
+
+.prompterLineCurrent {
+  color: var(--color-overlay-on-media);
+}
+
+.prompterLineHighlight {
+  color: var(--color-hud-gold);
+}
+
+.prompterCue {
+  display: block;
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-overlay-on-media-muted);
+}
+
+/* The reading line: where the current line sits. */
+.prompterMarker {
+  position: absolute;
+  left: 0;
+  width: 6px;
+  height: 1.6em;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-hud-gold);
+  pointer-events: none;
+}
+
+.prompterEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 16px;
+  color: var(--color-overlay-on-media-muted);
+}
+
+.prompterStatus {
+  position: absolute;
+  bottom: 4px;
+  right: 8px;
+  font-size: 11px;
+  color: var(--color-overlay-on-media-muted);
+}
+
+/* ── Controls ── */
+
+.controlBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.meter {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+}
+
+.meterFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--color-status-success-fg);
+  transition: width var(--motion-effects-fast) linear;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.takeVideo {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  border-radius: 8px;
+  background: var(--color-overlay-media);
+}
+
+.keys {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Phones in portrait: full-width stage, bigger tap targets. */
+@media (max-width: 600px) {
+  .root {
+    gap: 8px;
+  }
+
+  .stage {
+    border-radius: 8px;
+  }
+
+  .keys {
+    display: none;
+  }
+
+  .prompterOverlay {
+    height: 50%;
+  }
+}

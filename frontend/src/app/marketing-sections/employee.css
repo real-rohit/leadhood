@@ -1,0 +1,1301 @@
+/*
+ * "AI employee" home sections (docs/landing/ai-employee-landing-spec.md, session A):
+ * hero + shift panel, facts strip, cost comparison, work report, job cards, core principle, "You stay the boss".
+ * Prefix .mkt-emp-  ·  keyframes mkt-emp-*  ·  tokens only (no color literals).
+ *
+ * Character: the shift panel (a light card, navy ink, dark-gold time stamps) carries the hero. Times are the only numbering. Headings: Fraunces, sentence case, left, no kicker.
+ * Radii by hierarchy: panels --mkt-r-2xl, cards --mkt-r-card, chips pill.
+ */
+
+.mkt {
+  /* The shift panel is light like the rest of the product (no dark theme anywhere):
+     a card on the ivory page, navy ink, dark-gold time stamps. */
+  --mkt-emp-night: var(--color-bg-card);
+  --mkt-emp-night-ink: var(--color-text-primary);
+  --mkt-emp-night-muted: var(--color-text-secondary);
+  --mkt-emp-night-line: var(--color-border-default);
+  --mkt-emp-night-raised: var(--color-bg-page);
+  --mkt-emp-gold: var(--color-money-text);
+  --mkt-emp-gold-faint: var(--color-money-bg);
+  --mkt-emp-out: color-mix(in srgb, var(--color-brand-whatsapp) 16%, var(--color-bg-card));
+}
+
+/* ── Shared section head ─────────────────────────────────────────────────── */
+
+.mkt .mkt-emp-head {
+  max-width: 46rem;
+  margin-bottom: var(--mkt-sh-gap);
+}
+.mkt .mkt-emp-h2 {
+  margin: 0;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-lead {
+  margin: var(--mkt-s-4) 0 0;
+  max-width: 58ch;
+}
+
+/* ═══ Hero ═════════════════════════════════════════════════════════════════ */
+
+.mkt-section.mkt-emp-hero {
+  padding-block: 96px var(--mkt-s-8);
+}
+@media (min-width: 768px) {
+  .mkt-section.mkt-emp-hero {
+    padding-block: 128px var(--mkt-s-9);
+  }
+}
+
+.mkt .mkt-emp-hero-grid {
+  display: grid;
+  gap: var(--mkt-s-7);
+  /* Top-aligned: the copy never moves, whatever the shift panel shows. */
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    gap: var(--mkt-s-8);
+  }
+}
+@media (min-width: 1280px) {
+  .mkt .mkt-emp-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+    gap: var(--mkt-s-9);
+  }
+}
+
+.mkt .mkt-emp-hero-copy {
+  min-width: 0;
+}
+.mkt .mkt-emp-hero-title {
+  margin: 0;
+  font: 700 clamp(2.375rem, 1.3rem + 3vw, 3.875rem) / 1.04
+    var(--mkt-font-display);
+  letter-spacing: -0.035em;
+  color: var(--mkt-text);
+  max-width: 17ch;
+}
+.mkt .mkt-emp-hero-sub {
+  margin: var(--mkt-s-5) 0 0;
+  max-width: 54ch;
+}
+.mkt .mkt-emp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mkt-s-3);
+  margin-top: var(--mkt-s-6);
+}
+@media (max-width: 479.98px) {
+  .mkt .mkt-emp-hero-ctas > .mkt-btn {
+    width: 100%;
+  }
+}
+.mkt .mkt-emp-hero-audience {
+  margin: var(--mkt-s-4) 0 0;
+  font: 500 14px/1.5 var(--mkt-font-body);
+  color: var(--mkt-text-dim);
+}
+
+/* ── Night panel ───────────────────────────────────────────────────────── */
+
+.mkt .mkt-emp-night {
+  min-width: 0;
+  padding: var(--mkt-s-5) var(--mkt-s-4) var(--mkt-s-4);
+  border-radius: var(--mkt-r-2xl);
+  border: 1px solid var(--mkt-emp-night-line);
+  background: var(--mkt-emp-night);
+  color: var(--mkt-emp-night-ink);
+  box-shadow: var(--mkt-shadow-shot);
+}
+@media (min-width: 480px) {
+  .mkt .mkt-emp-night {
+    padding: var(--mkt-s-6) var(--mkt-s-6) var(--mkt-s-5);
+  }
+}
+.mkt .mkt-emp-night :focus-visible {
+  outline-color: var(--mkt-emp-gold);
+}
+
+.mkt .mkt-emp-night-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mkt-s-2) var(--mkt-s-4);
+}
+.mkt .mkt-emp-night-title {
+  margin: 0;
+  font: 600 clamp(1.125rem, 1rem + 0.4vw, 1.3125rem) / 1.25
+    var(--mkt-font-display);
+  letter-spacing: -0.015em;
+  color: var(--mkt-emp-night-ink);
+}
+.mkt .mkt-emp-night-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--mkt-s-3);
+  border: 1px solid var(--mkt-emp-night-line);
+  border-radius: var(--mkt-r-pill);
+  background: transparent;
+  color: var(--mkt-emp-night-muted);
+  font: 600 13px/1 var(--mkt-font-body);
+  cursor: pointer;
+  transition:
+    color var(--mkt-dur-2),
+    border-color var(--mkt-dur-2);
+}
+.mkt .mkt-emp-night-replay:hover {
+  color: var(--mkt-emp-night-ink);
+  border-color: var(--mkt-emp-night-muted);
+}
+
+/* The six hours are the timeline: a 3 × 2 grid of chips (time + job), never cut off or
+   scrolled sideways; each is a full-size tap target. Hours not reached yet while the night
+   plays stay in place, dimmed. */
+.mkt .mkt-emp-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: var(--mkt-s-4) 0 0;
+}
+.mkt .mkt-emp-chip {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 6px var(--mkt-s-2);
+  border: 1px solid var(--mkt-emp-night-line);
+  border-radius: var(--mkt-r-sm);
+  background: transparent;
+  color: var(--mkt-emp-night-muted);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--mkt-dur-2),
+    border-color var(--mkt-dur-2),
+    color var(--mkt-dur-2),
+    opacity var(--mkt-dur-3);
+}
+.mkt .mkt-emp-chip-time {
+  font: 650 13px/1.2 var(--mkt-font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--mkt-emp-gold);
+  white-space: nowrap;
+}
+.mkt .mkt-emp-chip-job {
+  overflow: hidden;
+  font: 500 12.5px/1.2 var(--mkt-font-body);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mkt .mkt-emp-chip:hover {
+  color: var(--mkt-emp-night-ink);
+  border-color: var(--mkt-emp-night-muted);
+}
+.mkt .mkt-emp-chip[aria-pressed='true'] {
+  background: var(--mkt-emp-gold-faint);
+  border-color: var(--mkt-emp-gold);
+  color: var(--mkt-emp-night-ink);
+}
+.mkt .mkt-emp-chip.is-pending {
+  opacity: 0.45;
+}
+
+.mkt .mkt-emp-card-head {
+  margin: 0 0 2px;
+  font: 600 15px/1.35 var(--mkt-font-body);
+  color: var(--mkt-emp-night-ink);
+}
+.mkt .mkt-emp-card-head time {
+  margin-inline-end: 6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mkt-emp-gold);
+}
+
+/* The open step's card: a small chat / receipt */
+.mkt .mkt-emp-cards {
+  display: grid;
+  margin-top: var(--mkt-s-3);
+}
+.mkt .mkt-emp-card {
+  grid-area: 1 / 1;
+  align-self: start;
+  visibility: hidden;
+  display: grid;
+  gap: var(--mkt-s-2);
+  margin: 0;
+  padding: var(--mkt-s-3);
+  border-radius: var(--mkt-r-md);
+  background: var(--mkt-emp-night-raised);
+  border: 1px solid var(--mkt-emp-night-line);
+}
+.mkt .mkt-emp-card.is-open {
+  visibility: visible;
+  animation: mkt-emp-card-in var(--mkt-dur-3) var(--mkt-ease-out) backwards;
+}
+.mkt .mkt-emp-night-replay.is-waiting {
+  visibility: hidden;
+}
+@keyframes mkt-emp-card-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+.mkt .mkt-emp-bubble {
+  max-width: 88%;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--mkt-r-sm);
+  font: 400 14px/1.45 var(--mkt-font-body);
+  color: var(--mkt-emp-night-ink);
+}
+.mkt .mkt-emp-bubble--in {
+  justify-self: start;
+  background: var(--mkt-emp-night-line);
+  border-end-start-radius: 3px;
+}
+.mkt .mkt-emp-bubble--out {
+  justify-self: end;
+  background: var(--mkt-emp-out);
+  border-end-end-radius: 3px;
+}
+.mkt .mkt-emp-bubble-who {
+  display: block;
+  margin-bottom: 2px;
+  font: 600 13px/1.3 var(--mkt-font-body);
+  color: var(--mkt-emp-night-muted);
+}
+
+.mkt .mkt-emp-card-photos {
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  gap: 4px;
+  justify-self: end;
+}
+.mkt .mkt-emp-card-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--mkt-r-xs);
+  background: var(--mkt-emp-night-line);
+  color: var(--mkt-emp-night-muted);
+}
+
+.mkt .mkt-emp-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  margin: 0;
+  font: 600 12px/1.4 var(--mkt-font-body);
+  color: var(--mkt-emp-night-muted);
+}
+.mkt .mkt-emp-card-meta--hot,
+.mkt .mkt-emp-card-meta--wait {
+  padding: 3px 10px;
+  border-radius: var(--mkt-r-pill);
+  border: 1px solid var(--mkt-emp-gold);
+  color: var(--mkt-emp-night-ink);
+}
+.mkt .mkt-emp-card-meta--hot {
+  background: var(--mkt-emp-gold-faint);
+}
+.mkt .mkt-emp-card-meta--wait {
+  border-style: dashed;
+}
+.mkt .mkt-emp-card-text,
+.mkt .mkt-emp-card-ask {
+  margin: 0;
+  font: 400 14px/1.5 var(--mkt-font-body);
+  color: var(--mkt-emp-night-ink);
+}
+.mkt .mkt-emp-card-ask {
+  font-weight: 600;
+}
+
+.mkt .mkt-emp-doc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--mkt-s-3);
+  align-items: start;
+}
+.mkt .mkt-emp-doc-icon {
+  color: var(--mkt-emp-gold);
+}
+.mkt .mkt-emp-doc-name {
+  margin: 0;
+  font: 600 14px/1.4 var(--mkt-font-body);
+}
+.mkt .mkt-emp-doc-line {
+  margin: 2px 0 0;
+  font: 400 13px/1.45 var(--mkt-font-body);
+  color: var(--mkt-emp-night-muted);
+}
+
+.mkt .mkt-emp-brief {
+  margin: 0;
+  padding-inline-start: var(--mkt-s-3);
+  border-inline-start: 2px solid var(--mkt-emp-gold);
+  font: 500 16px/1.45 var(--mkt-font-display);
+  letter-spacing: -0.005em;
+  color: var(--mkt-emp-night-ink);
+}
+
+/* ═══ Facts strip ══════════════════════════════════════════════════════════ */
+
+.mkt .mkt-emp-facts {
+  border-block: 1px solid var(--mkt-border);
+  background: var(--mkt-surface);
+}
+.mkt .mkt-emp-facts-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-facts-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.mkt .mkt-emp-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--mkt-s-5) var(--mkt-s-3);
+}
+.mkt .mkt-emp-fact + .mkt-emp-fact {
+  border-inline-start: 1px solid var(--mkt-border);
+}
+@media (max-width: 1023.98px) {
+  .mkt .mkt-emp-fact:nth-child(3) {
+    border-inline-start: 0;
+  }
+  .mkt .mkt-emp-fact:nth-child(n + 3) {
+    border-top: 1px solid var(--mkt-border);
+  }
+  .mkt .mkt-emp-fact:nth-child(odd) {
+    padding-inline-start: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-fact {
+    padding: var(--mkt-s-6) var(--mkt-s-5);
+  }
+  .mkt .mkt-emp-fact:first-child {
+    padding-inline-start: 0;
+  }
+}
+.mkt .mkt-emp-fact-value {
+  font: 650 clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem) / 1.15 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-fact-label {
+  font: 500 14px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+
+
+
+/* ═══ Jobs ═════════════════════════════════════════════════════════════════ */
+
+/* Phones / tablets: a snap row that bleeds to the screen edge, 16px gutter kept. */
+.mkt .mkt-emp-job-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82vw, 21rem);
+  gap: var(--mkt-s-4);
+  padding: 4px var(--mkt-gutter) var(--mkt-s-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--mkt-gutter);
+  scrollbar-width: thin;
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-job-row {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--mkt-s-5);
+    width: min(100% - 2 * var(--mkt-gutter), var(--mkt-max));
+    margin-inline: auto;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.mkt .mkt-emp-job {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--mkt-r-card);
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  box-shadow: var(--mkt-shadow-btn);
+  scroll-snap-align: start;
+}
+
+.mkt .mkt-emp-job-media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--mkt-stage);
+  border-bottom: 1px solid var(--mkt-stage-edge);
+}
+.mkt .mkt-emp-job-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mkt-stage-text);
+  opacity: 0.55;
+}
+.mkt .mkt-emp-job-poster,
+.mkt .mkt-emp-job-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mkt .mkt-emp-job-video {
+  opacity: 0;
+  transition: opacity var(--mkt-dur-3);
+}
+.mkt .mkt-emp-job-video[data-ready] {
+  opacity: 1;
+}
+
+.mkt .mkt-emp-job-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--mkt-s-3);
+  padding: var(--mkt-s-5);
+}
+.mkt .mkt-emp-job-title {
+  margin: 0;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-job-desc {
+  margin: 0;
+  font: 400 15px/1.55 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-job-first {
+  margin: 0;
+  padding: var(--mkt-s-3);
+  border-radius: var(--mkt-r-sm);
+  background: var(--color-money-bg);
+  font: 500 14px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-job-first-label {
+  display: block;
+  margin-bottom: 2px;
+  font: 600 13px/1.35 var(--mkt-font-body);
+  color: var(--color-money-text);
+}
+.mkt .mkt-emp-job-skills {
+  display: grid;
+  gap: 6px;
+  font: 400 14px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-job-skills > li {
+  position: relative;
+  padding-inline-start: 16px;
+}
+.mkt .mkt-emp-job-skills > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mkt-accent);
+}
+.mkt .mkt-emp-job-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  font: 700 15px/1.2 var(--mkt-font-body);
+  color: var(--mkt-accent);
+  text-decoration: none;
+}
+.mkt .mkt-emp-job-all:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mkt .mkt-emp-job-all svg {
+  transition: translate var(--mkt-dur-2) var(--mkt-ease-out);
+}
+.mkt .mkt-emp-job-all:hover svg {
+  translate: 3px 0;
+}
+
+/* ═══ You stay the boss ════════════════════════════════════════════════════ */
+
+.mkt .mkt-emp-boss-grid {
+  display: grid;
+  gap: var(--mkt-s-7);
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-boss-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--mkt-s-8);
+    align-items: start;
+  }
+}
+
+.mkt .mkt-emp-levels {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--mkt-border-strong);
+}
+.mkt .mkt-emp-level {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--mkt-s-3);
+  align-items: baseline;
+  padding-block: var(--mkt-s-4);
+  border-bottom: 1px solid var(--mkt-border);
+}
+.mkt .mkt-emp-level-name {
+  font: 650 clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem) / 1.2
+    var(--mkt-font-display);
+  letter-spacing: -0.02em;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-level-body {
+  font: 400 15px/1.5 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+
+.mkt .mkt-emp-ladder-wrap {
+  padding: var(--mkt-s-5) var(--mkt-s-4);
+  border-radius: var(--mkt-r-2xl);
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+}
+@media (min-width: 480px) {
+  .mkt .mkt-emp-ladder-wrap {
+    padding: var(--mkt-s-6);
+  }
+}
+.mkt .mkt-emp-ladder {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.mkt .mkt-emp-ladder-caption {
+  caption-side: bottom;
+  padding-top: var(--mkt-s-4);
+  font: 500 13px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text-dim);
+  text-align: start;
+}
+.mkt .mkt-emp-ladder th,
+.mkt .mkt-emp-ladder td {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--mkt-border);
+}
+.mkt .mkt-emp-ladder tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.mkt .mkt-emp-ladder thead th {
+  font: 600 13px/1.35 var(--mkt-font-body);
+  color: var(--mkt-text-dim);
+  text-align: center;
+}
+.mkt .mkt-emp-ladder .mkt-emp-ladder-job {
+  width: 40%;
+  text-align: start;
+  font: 600 14px/1.35 var(--mkt-font-body);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-ladder thead .mkt-emp-ladder-job {
+  font: 600 13px/1.3 var(--mkt-font-body);
+  color: var(--mkt-text-dim);
+}
+.mkt .mkt-emp-ladder-cell {
+  position: relative;
+  text-align: center;
+}
+/* The rung line runs from the first level to the level the job is set to. */
+.mkt .mkt-emp-ladder-cell.is-below::before,
+.mkt .mkt-emp-ladder-cell.is-at:not(:nth-child(2))::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--mkt-accent);
+  translate: 0 -50%;
+}
+.mkt .mkt-emp-ladder-cell.is-below:nth-child(2)::before {
+  inset-inline-start: 50%;
+}
+.mkt .mkt-emp-ladder-cell.is-at:not(:nth-child(2))::before {
+  inset-inline-end: 50%;
+}
+.mkt .mkt-emp-ladder-rung,
+.mkt .mkt-emp-ladder-dot {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 50%;
+}
+.mkt .mkt-emp-ladder-rung {
+  width: 8px;
+  height: 8px;
+  background: var(--mkt-border-strong);
+}
+.mkt .mkt-emp-ladder-cell.is-below .mkt-emp-ladder-rung {
+  background: var(--mkt-accent);
+}
+.mkt .mkt-emp-ladder-dot {
+  width: 16px;
+  height: 16px;
+  background: var(--mkt-accent);
+  box-shadow: 0 0 0 4px var(--color-action-primary-soft);
+}
+
+.mkt .mkt-emp-rules {
+  display: grid;
+  gap: var(--mkt-s-3);
+  margin-top: var(--mkt-s-7);
+}
+@media (min-width: 640px) {
+  .mkt .mkt-emp-rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-rules {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.mkt .mkt-emp-rule {
+  display: flex;
+  gap: var(--mkt-s-3);
+  align-items: flex-start;
+  font: 500 15px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-rule-icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--mkt-accent);
+}
+
+/* Phones: "Before" is a quiet line above the Leadhood card, so each situation reads as one block. */
+
+/* Job cards scroll sideways on phones: say so. */
+.mkt .mkt-emp-swipe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--mkt-s-3) 0 0;
+  font: 600 14px/1.4 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-swipe {
+    display: none;
+  }
+}
+
+/* ── Proof: "work report" (#proof) ────────────────────────────────────────── */
+/* One card per business: who it is on the left, four plain numbers on the right (stacked on
+   phones). The numbers are the loudest thing in the section; nothing animates. */
+
+.mkt .mkt-emp-proof-list {
+  display: grid;
+  gap: var(--mkt-s-5);
+}
+.mkt .mkt-emp-proof-card {
+  display: grid;
+  gap: var(--mkt-s-5);
+  padding: var(--mkt-s-5);
+  border: 1px solid var(--mkt-border);
+  border-top: 4px solid var(--mkt-emphasis);
+  border-radius: var(--mkt-r-card);
+  background: var(--mkt-surface);
+  box-shadow: var(--mkt-shadow-card);
+}
+@media (min-width: 900px) {
+  .mkt .mkt-emp-proof-card {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+    align-items: center;
+    padding: var(--mkt-s-6) var(--mkt-s-7);
+  }
+}
+.mkt .mkt-emp-proof-kind {
+  margin: 0;
+  font: 600 14px/1.4 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-proof-name {
+  margin: 2px 0 0;
+  font: 650 clamp(1.5rem, 1.2rem + 1vw, 2rem) / 1.15 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-proof-industry {
+  margin: 2px 0 0;
+  font: 500 15px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-proof-total {
+  margin: var(--mkt-s-3) 0 0;
+  font: 600 15px/1.45 var(--mkt-font-body);
+  color: var(--color-money-text);
+}
+.mkt .mkt-emp-proof-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mkt-s-5) var(--mkt-s-4);
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .mkt .mkt-emp-proof-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.mkt .mkt-emp-proof-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  min-width: 0;
+}
+.mkt .mkt-emp-proof-stat dd {
+  margin: 0;
+  font: 650 clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem) / 1.05 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-proof-stat dt {
+  font: 500 14px/1.4 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-proof-note {
+  margin: var(--mkt-s-4) 0 0;
+  font: 500 14px/1.5 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+
+/* ── Cost comparison (#cost) ─────────────────────────────────────────────── */
+/* One table: each job's pay today and with Leadhood (both editable) and who does it now, then
+   the difference, the why, and the jobs one by one behind "See each job". */
+
+.mkt .mkt-emp-cost-pay {
+  font: 650 18px/1.2 var(--mkt-font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--mkt-text);
+  white-space: nowrap;
+}
+
+.mkt .mkt-emp-cost-note {
+  max-width: 72ch;
+  margin: var(--mkt-s-5) 0 0;
+  font: 500 13px/1.55 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+
+/* The editable salary box */
+.mkt .mkt-emp-cost-pay {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.mkt .mkt-emp-cost-pay input {
+  width: 6.5ch;
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-r-xs);
+  background: var(--mkt-input-bg);
+  color: var(--mkt-text);
+  font: 650 17px/1.2 var(--mkt-font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  -moz-appearance: textfield;
+}
+.mkt .mkt-emp-cost-pay input::-webkit-outer-spin-button,
+.mkt .mkt-emp-cost-pay input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* One compact table: job | pay today | pay with Leadhood | who does it now */
+.mkt .mkt-emp-ct {
+  margin-top: var(--mkt-s-2);
+  padding: var(--mkt-s-2) var(--mkt-s-4) var(--mkt-s-4);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-r-card);
+  background: var(--mkt-surface);
+  box-shadow: var(--mkt-shadow-card);
+}
+.mkt .mkt-emp-ct-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.25rem 6.25rem;
+  column-gap: var(--mkt-s-2);
+  padding: var(--mkt-s-2) 0;
+  border-bottom: 1px solid var(--mkt-border-strong);
+  font: 600 12px/1.3 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-ct-head > span:nth-child(n + 2) {
+  text-align: end;
+}
+.mkt .mkt-emp-ct-head > span:nth-child(4) {
+  display: none;
+}
+.mkt .mkt-emp-ct-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.25rem 6.25rem;
+  align-items: center;
+  column-gap: var(--mkt-s-2);
+  row-gap: 2px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--mkt-border);
+}
+.mkt .mkt-emp-ct-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--mkt-s-2);
+  min-height: 40px;
+  font: 500 15px/1.3 var(--mkt-font-body);
+  color: var(--mkt-text);
+  cursor: pointer;
+}
+.mkt .mkt-emp-ct-pick input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--mkt-accent);
+}
+.mkt .mkt-emp-ct-now {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--mkt-s-2);
+  margin: 0;
+  padding-inline-start: 26px;
+  font: 400 13px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-ct-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font: 600 12px/1.5 var(--mkt-font-body);
+  white-space: nowrap;
+}
+.mkt .mkt-emp-ct-tag--ai {
+  background: var(--color-money-bg);
+  color: var(--color-money-text);
+}
+.mkt .mkt-emp-ct-tag--junior {
+  background: var(--mkt-input-bg);
+  color: var(--mkt-accent);
+  box-shadow: inset 0 0 0 1px var(--mkt-border);
+}
+.mkt .mkt-emp-ct-row .mkt-emp-cost-pay {
+  justify-content: flex-end;
+}
+.mkt .mkt-emp-ct-row .mkt-emp-cost-pay input {
+  width: 7ch;
+  min-height: 36px;
+  font-size: 15px;
+}
+.mkt .mkt-emp-ct-row.is-off .mkt-emp-ct-pick span,
+.mkt .mkt-emp-ct-row.is-off .mkt-emp-cost-pay,
+.mkt .mkt-emp-ct-row.is-off .mkt-emp-ct-now {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.mkt .mkt-emp-ct-foot {
+  display: grid;
+  gap: var(--mkt-s-2);
+  margin-top: var(--mkt-s-3);
+}
+.mkt .mkt-emp-ct-sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mkt-s-3);
+  margin: 0;
+  font: 600 15px/1.4 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-ct-sum strong {
+  font: 700 clamp(1.5rem, 1.2rem + 1vw, 2rem) / 1.1 var(--mkt-font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--mkt-text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.mkt .mkt-emp-ct-sum--new strong {
+  color: var(--mkt-text);
+  text-decoration: none;
+}
+.mkt .mkt-emp-ct-sum--new > span:first-child {
+  color: var(--color-money-text);
+}
+.mkt .mkt-emp-ct-sum small {
+  margin-inline-start: 2px;
+  font: 500 13px/1 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-ct-parts {
+  display: block;
+  margin: 2px 0 0;
+}
+@media (min-width: 900px) {
+  .mkt .mkt-emp-ct {
+    padding: var(--mkt-s-2) var(--mkt-s-5) var(--mkt-s-4);
+  }
+  .mkt .mkt-emp-ct-head,
+  .mkt .mkt-emp-ct-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) 7.5rem 7.5rem minmax(0, 1.6fr);
+    column-gap: var(--mkt-s-4);
+    align-items: center;
+  }
+  .mkt .mkt-emp-ct-head {
+    font-size: 13px;
+  }
+  .mkt .mkt-emp-ct-head > span:nth-child(4) {
+    display: block;
+  }
+  .mkt .mkt-emp-ct-row {
+    padding: 2px 0;
+  }
+  .mkt .mkt-emp-ct-now {
+    grid-column: auto;
+    padding-inline-start: 0;
+  }
+  .mkt .mkt-emp-ct-foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mkt-s-6);
+  }
+}
+
+/* "See each job" opens the job-by-job list */
+.mkt .mkt-emp-jbj-more {
+  margin-top: var(--mkt-s-6);
+  border-top: 1px solid var(--mkt-border);
+}
+.mkt .mkt-emp-jbj-more > summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--mkt-s-3) 0;
+  font: 650 clamp(1.125rem, 1rem + 0.5vw, 1.375rem) / 1.3 var(--mkt-font-display);
+  color: var(--mkt-text);
+  cursor: pointer;
+}
+.mkt .mkt-emp-vs-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mkt-s-4);
+  margin-top: var(--mkt-s-4);
+  padding: var(--mkt-s-5);
+  border-radius: var(--mkt-r-card);
+  background: var(--color-money-bg);
+}
+.mkt .mkt-emp-vs-save {
+  margin: 0;
+  font: 700 clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem) / 1.1 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-vs-year {
+  margin: 6px 0 0;
+  font: 600 16px/1.45 var(--mkt-font-body);
+  color: var(--color-money-text);
+}
+
+/* Job by job: today vs with Leadhood */
+.mkt .mkt-emp-jbj-title {
+  margin: var(--mkt-s-8) 0 var(--mkt-s-4);
+  font: 650 clamp(1.375rem, 1.1rem + 1vw, 1.875rem) / 1.2 var(--mkt-font-display);
+  letter-spacing: -0.015em;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-jbj {
+  display: grid;
+}
+.mkt .mkt-emp-jbj-head {
+  display: none;
+}
+.mkt .mkt-emp-jbj-row {
+  display: grid;
+  gap: var(--mkt-s-2);
+  padding: var(--mkt-s-4) 0;
+  border-bottom: 1px solid var(--mkt-border);
+}
+.mkt .mkt-emp-jbj-job {
+  margin: 0;
+  font: 650 18px/1.3 var(--mkt-font-display);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-jbj-today,
+.mkt .mkt-emp-jbj-new {
+  margin: 0;
+  font: 400 15px/1.55 var(--mkt-font-body);
+}
+.mkt .mkt-emp-jbj-today {
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-jbj-new {
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-jbj-label {
+  display: block;
+  font: 600 13px/1.4 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-emp-jbj-new .mkt-emp-jbj-label {
+  color: var(--color-money-text);
+}
+@media (min-width: 900px) {
+  .mkt .mkt-emp-jbj-head,
+  .mkt .mkt-emp-jbj-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: var(--mkt-s-5);
+    align-items: start;
+  }
+  .mkt .mkt-emp-jbj-head {
+    padding-bottom: var(--mkt-s-2);
+    border-bottom: 1px solid var(--mkt-border-strong);
+    font: 600 14px/1.4 var(--mkt-font-body);
+    color: var(--mkt-text-muted);
+  }
+  .mkt .mkt-emp-jbj-label {
+    display: none;
+  }
+}
+.mkt .mkt-emp-cost-team {
+  margin: var(--mkt-s-5) 0 0;
+  padding: var(--mkt-s-3) var(--mkt-s-4);
+  border-inline-start: 3px solid var(--mkt-emphasis);
+  background: var(--color-money-bg);
+  border-radius: var(--mkt-r-xs);
+  font: 600 15px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text);
+}
+
+
+/* ── Core principle (#promise) ───────────────────────────────────────────── */
+/* "If your business needs it, we build it." The company's one rule, so it gets a full band:
+   a big headline, the three steps from request to release, one WhatsApp CTA. */
+
+.mkt .mkt-emp-promise-band {
+  position: relative;
+  padding: var(--mkt-s-6) var(--mkt-s-5);
+  border: 1px solid var(--mkt-border-accent);
+  border-radius: var(--mkt-r-2xl);
+  background: var(--color-money-bg);
+}
+@media (min-width: 768px) {
+  .mkt .mkt-emp-promise-band {
+    padding: var(--mkt-s-8) var(--mkt-s-8);
+  }
+}
+.mkt .mkt-emp-promise-kind {
+  margin: 0;
+  font: 600 15px/1.4 var(--mkt-font-body);
+  color: var(--color-money-text);
+}
+.mkt .mkt-emp-promise-title {
+  max-width: 18ch;
+  margin: var(--mkt-s-2) 0 0;
+  font: 700 clamp(2rem, 1.4rem + 3vw, 3.5rem) / 1.05 var(--mkt-font-display);
+  letter-spacing: -0.025em;
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-promise-lead {
+  max-width: 62ch;
+  margin: var(--mkt-s-4) 0 0;
+  font: 400 clamp(1rem, 0.95rem + 0.3vw, 1.1875rem) / 1.6 var(--mkt-font-body);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-promise-steps {
+  display: grid;
+  gap: var(--mkt-s-3);
+  margin: var(--mkt-s-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .mkt .mkt-emp-promise-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--mkt-s-4);
+  }
+}
+.mkt .mkt-emp-promise-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mkt-s-3);
+  padding: var(--mkt-s-4);
+  border-radius: var(--mkt-r-card);
+  background: var(--mkt-surface);
+  font: 600 15px/1.45 var(--mkt-font-body);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-promise-n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mkt-accent);
+  color: var(--mkt-accent-ink);
+  font: 700 14px/1 var(--mkt-font-body);
+}
+.mkt .mkt-emp-promise-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mkt-s-4) var(--mkt-s-5);
+  margin-top: var(--mkt-s-6);
+}
+.mkt .mkt-emp-promise-proof {
+  max-width: 48ch;
+  margin: 0;
+  font: 500 15px/1.5 var(--mkt-font-body);
+  color: var(--color-money-text);
+}
+
+/* ── Superpowers (#powers) ───────────────────────────────────────────────── */
+/* Nine capabilities a typical CRM lacks: a 3 × 3 grid of quiet cards (2 columns on tablets,
+   one on phones). Icon, title, two or three lines; no animation. */
+
+.mkt .mkt-emp-powers-grid {
+  display: grid;
+  gap: var(--mkt-s-4);
+}
+@media (min-width: 640px) {
+  .mkt .mkt-emp-powers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-powers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--mkt-s-5);
+  }
+}
+.mkt .mkt-emp-power {
+  display: grid;
+  align-content: start;
+  gap: var(--mkt-s-2);
+  padding: var(--mkt-s-5);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-r-card);
+  background: var(--mkt-surface);
+}
+.mkt .mkt-emp-power-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--mkt-s-1);
+  border-radius: var(--mkt-r-sm);
+  background: var(--color-money-bg);
+  color: var(--color-money-text);
+}
+.mkt .mkt-emp-power-title {
+  margin: 0;
+  font: 650 19px/1.3 var(--mkt-font-display);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-power-body {
+  margin: 0;
+  font: 400 15px/1.55 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+@media (min-width: 640px) {
+  .mkt .mkt-emp-power--wide {
+    grid-column: 1 / -1;
+  }
+  .mkt .mkt-emp-power--wide .mkt-emp-power-body {
+    max-width: 68ch;
+  }
+}
+
+/* Cost: "Why a 10th-pass assistant beats a smart team" */
+.mkt .mkt-emp-why {
+  display: grid;
+  gap: var(--mkt-s-4);
+}
+@media (min-width: 900px) {
+  .mkt .mkt-emp-why {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--mkt-s-5);
+  }
+}
+.mkt .mkt-emp-why-item {
+  padding: var(--mkt-s-5);
+  border-inline-start: 3px solid var(--mkt-emphasis);
+  border-radius: var(--mkt-r-sm);
+  background: var(--mkt-surface);
+}
+.mkt .mkt-emp-why-title {
+  margin: 0 0 6px;
+  font: 650 19px/1.3 var(--mkt-font-display);
+  color: var(--mkt-text);
+}
+.mkt .mkt-emp-why-body {
+  margin: 0;
+  font: 400 15px/1.55 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+
+/* ── New in Leadhood (#new) ───────────────────────────────────────────────── */
+/* The latest launches: the Superpowers card style, four cards (2 × 2 on desktop), each with a
+   link to its feature page. */
+
+@media (min-width: 1024px) {
+  .mkt .mkt-emp-new-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.mkt .mkt-emp-new-kicker {
+  margin: 0 0 var(--mkt-s-2);
+  font: 600 13px/1.4 var(--mkt-font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-money-text);
+}
+.mkt .mkt-emp-new-link {
+  justify-self: start;
+  margin-top: var(--mkt-s-1);
+  font: 600 15px/1.4 var(--mkt-font-body);
+  color: var(--color-money-text);
+  text-decoration: none;
+}
+.mkt .mkt-emp-new-link:hover,
+.mkt .mkt-emp-new-link:focus-visible {
+  text-decoration: underline;
+}

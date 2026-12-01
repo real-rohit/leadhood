@@ -1,0 +1,106 @@
+{
+  "emp-arjun": [
+    {
+      "id": "hold-1",
+      "employeeId": "emp-arjun",
+      "employeeName": "Arjun",
+      "employeeAvatar": {
+        "icon": "bell",
+        "color": "warning"
+      },
+      "sponsorName": "Local Admin",
+      "runId": "run-a1",
+      "leadId": "lead-hold-1",
+      "leadName": "Ramesh Marble",
+      "tool": "send_whatsapp_template",
+      "tier": 3,
+      "args": {
+        "templateName": "followup_reminder"
+      },
+      "editedArgs": null,
+      "preview": {
+        "text": "Send follow-up reminder to Ramesh Marble",
+        "effect": "send"
+      },
+      "reason": {
+        "kind": "hold.reason.customer_message",
+        "params": {}
+      },
+      "recipients": 1,
+      "amountInr": null,
+      "trigger": {
+        "kind": "schedule",
+        "dutyKind": "audit",
+        "viaEvent": false,
+        "viaWakeup": false
+      },
+      "browser": null,
+      "approvers": [
+        {
+          "userId": "u-owner",
+          "name": "Local Admin"
+        }
+      ],
+      "status": "pending",
+      "stale": false,
+      "alwaysAllowable": true,
+      "expiresAt": "2026-11-14T01:35:01.564Z",
+      "createdAt": "2026-11-13T01:10:01.564Z",
+      "decidedBy": null,
+      "decidedAt": null,
+      "decisionNote": null
+    },
+    {
+      "id": "hold-2",
+      "employeeId": "emp-arjun",
+      "employeeName": "Arjun",
+      "employeeAvatar": {
+        "icon": "bell",
+        "color": "warning"
+      },
+      "sponsorName": "Local Admin",
+      "runId": "run-a1",
+      "leadId": "lead-hold-2",
+      "leadName": "Sharma Granites",
+      "tool": "send_whatsapp_template",
+      "tier": 3,
+      "args": {
+        "templateName": "followup_reminder"
+      },
+      "editedArgs": null,
+      "preview": {
+        "text": "Send follow-up reminder to Sharma Granites",
+        "effect": "send"
+      },
+      "reason": {
+        "kind": "hold.reason.customer_message",
+        "params": {}
+      },
+      "recipients": 1,
+      "amountInr": null,
+      "trigger": {
+        "kind": "schedule",
+        "dutyKind": "audit",
+        "viaEvent": false,
+        "viaWakeup": false
+      },
+      "browser": null,
+      "approvers": [
+        {
+          "userId": "u-owner",
+          "name": "Local Admin"
+        }
+      ],
+      "status": "pending",
+      "stale": false,
+      "alwaysAllowable": true,
+      "expiresAt": "2026-11-14T01:35:01.564Z",
+      "createdAt": "2026-11-13T01:11:01.564Z",
+      "decidedBy": null,
+      "decidedAt": null,
+      "decisionNote": null
+    }
+  ],
+  "emp-riya": [],
+  "emp-meera": []
+}

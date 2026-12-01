@@ -1,0 +1,49 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s01-all{position:absolute;inset:0;background:#FBFAF6;}
+    #s01-head{position:absolute;left:140px;top:84px;}
+    #s01-h{position:absolute;left:136px;top:122px;font-size:64px;width:1650px;line-height:1.08;}
+    #s01-row{position:absolute;left:140px;top:330px;display:flex;gap:40px;}
+    .s01-card{width:520px;background:#fff;border:1.5px solid #E1DCD0;border-radius:22px;padding:30px 30px 26px;box-shadow:0 14px 40px rgba(22,32,63,.08);}
+    .s01-card .lab{font:600 26px/1.25 Inter;color:#5E657B;min-height:66px;}
+    .s01-card .val{font:500 96px/1.05 Fraunces;color:#16296B;margin-top:14px;white-space:nowrap;}
+    .s01-card .val .from{color:#9A9AA0;font-size:0.62em;}
+    .s01-card .val .to.good{color:#1D5747;} .s01-card .val .to.bad{color:#A93F30;}
+    .s01-card .note{font:400 22px/1.35 Inter;color:#5E657B;margin-top:14px;}
+    #s01-foot{position:absolute;left:140px;top:800px;width:1640px;font:500 24px/1.4 Inter;color:#5E657B;}
+    
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+  <div id="s01-all">
+    <div id="s01-head" class="chip">Dry run on today&#x27;s data (read only)</div>
+    <div id="s01-h" class="h">Sales were scattered and mostly without amounts</div>
+    <div id="s01-row"><div id="s01-c0" class="s01-card"><div class="lab">Likely sales found</div><div class="val"><span id="s01-c0-to" class="to good">818</span></div><div class="note">from purchases, proformas and sale forms</div></div><div id="s01-c1" class="s01-card"><div class="lab">…with an amount</div><div class="val"><span id="s01-c1-to" class="to bad">2</span></div><div class="note">of 818</div></div><div id="s01-c2" class="s01-card"><div class="lab">Won leads with no purchase, proforma or sale form</div><div class="val"><span id="s01-c2-to" class="to bad">177</span></div><div class="note">of 812 Won leads</div></div></div>
+    </div>
+<div id="s01-cap0" class="clip cap" data-start="0.60" data-duration="7.11"><span>A dry run on old data: 818 likely sales, only 2 with an amount.</span></div>
+<div id="s01-cap1" class="clip cap" data-start="7.71" data-duration="7.44"><span>Of 812 Won leads, 177 had no purchase, proforma or sale form.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s01-head",{opacity:0,y:10},{opacity:1,y:0,duration:0.4},0.1);
+tl.fromTo("#s01-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
+tl.fromTo("#s01-c0",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"power3.out"},1.30);
+tl.fromTo("#s01-c0-to",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},1.75);
+tl.fromTo("#s01-c1",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"power3.out"},5.03);
+tl.fromTo("#s01-c1-to",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},5.48);
+tl.fromTo("#s01-c2",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"power3.out"},8.77);
+tl.fromTo("#s01-c2-to",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},9.22);
+tl.fromTo("#s01-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s01-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},7.71);
+  tl.to("#s01-all",{opacity:0,duration:0.3,ease:"power1.in"},14.98);
+  window.__timelines["s01"] = tl;
+  </script>
+</template>

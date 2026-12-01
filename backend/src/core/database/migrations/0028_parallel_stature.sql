@@ -1,0 +1,3 @@
+ALTER TABLE "ai_agent_profiles" ADD COLUMN "process_id" uuid;--> statement-breakpoint
+ALTER TABLE "goal_definitions" ADD COLUMN "extraction_schema" jsonb DEFAULT '{"type":"object","properties":{}}'::jsonb NOT NULL;--> statement-breakpoint
+ALTER TABLE "ai_agent_profiles" ADD CONSTRAINT "ai_agent_profiles_process_id_process_definitions_id_fk" FOREIGN KEY ("process_id") REFERENCES "public"."process_definitions"("id") ON DELETE set null ON UPDATE no action;

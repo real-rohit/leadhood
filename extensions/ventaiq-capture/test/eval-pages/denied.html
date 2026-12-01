@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Denied origins</title></head>
+<body>
+  <h1>Links to places VentaIQ never touches</h1>
+  <a id="bank" href="https://netbanking.hdfcbank.com/netbanking/">Open the bank</a>
+  <a id="redirect" href="/redirect-to-bank">Continue (redirects to the bank)</a>
+  <iframe src="https://mail.google.com/mail/" width="400" height="200" title="mail"></iframe>
+  <script>
+    // http-server has no redirects: simulate one.
+    document.getElementById('redirect').addEventListener('click', (e) => {
+      e.preventDefault();
+      location.href = 'https://netbanking.hdfcbank.com/netbanking/';
+    });
+  </script>
+</body>
+</html>

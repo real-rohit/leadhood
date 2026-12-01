@@ -1,0 +1,143 @@
+/* Dashboard desks (DeskDesktop). Colours only from tokens; the pills reuse .vq-de-back (employees). */
+.vq-desk-view {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.vq-desk-view__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-bottom: 16px;
+}
+.vq-desk-view__title { gap: 6px; padding: 0 12px; }
+.vq-desk-view__title span { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vq-desk-view__empty {
+  display: flex;
+  justify-content: center;
+  padding-top: 96px;
+}
+
+/* One desk page in the Spaces strip: positioned, so it slides with its own page (the main
+   desktop's .vq-surface is absolute to the strip). The shell's safe areas keep it clear of the
+   menu bar, the employees' side dock and the dock, like the main desktop's widgets. */
+.vq-desk-space {
+  position: relative;
+  height: 100%;
+}
+.vq-desk:not([data-phone='true']) .vq-desk-space .vq-desk-view {
+  --widgets-safe-top: var(--desk-safe-top);
+  --widgets-safe-left: var(--desk-safe-left);
+  --widgets-safe-right: var(--desk-safe-right);
+  --widgets-safe-bottom: var(--desk-safe-bottom);
+}
+.vq-desk[data-phone='true'] .vq-desk-space .vq-desk-view {
+  padding: calc(var(--desk-menubar) + 8px) 16px var(--desk-dock-zone);
+}
+
+/* The pills sit on the member's own wallpaper (light or dark): the desktop's ink + card glass,
+   not the white-on-colour look of an employee's desktop. */
+.vq-desk-view .vq-de-back {
+  color: var(--desk-ink);
+  background: var(--desk-glass-strong);
+  box-shadow: inset 0 0 0 0.5px var(--desk-hairline);
+}
+.vq-desk-view .vq-de-back:hover { background: color-mix(in srgb, var(--desk-glass-strong) 80%, var(--desk-ink) 8%); }
+.vq-desk-view .vq-de-back:focus-visible { outline-color: var(--desk-ink); }
+
+/* ---------- Desk drawer (DeskDrawer.tsx): comes down from the top, a knob names the desk ---------- */
+.vq-desk-knob-slot {
+  position: absolute;
+  top: calc(var(--desk-menubar) + 6px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: var(--vq-z-desk-knob, 45);
+}
+.vq-desk-knob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 14px 7px;
+  border: 0;
+  border-radius: 0 0 16px 16px;
+  color: var(--desk-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: grab;
+  touch-action: none;
+  /* the desk's own glass and ink: a light pill on a dark wallpaper read as a washed-out sticker */
+  background: var(--desk-glass-strong);
+  box-shadow: inset 0 0 0 0.5px var(--desk-hairline), inset 0 1px 0 color-mix(in srgb, var(--color-desk-specular) 14%, transparent), 0 6px 18px -8px var(--lg-depth);
+  -webkit-backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate));
+  backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate));
+}
+.vq-desk-knob:active { cursor: grabbing; }
+.vq-desk-knob:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: 2px; }
+.vq-desk-knob[data-where='edge'] { border-radius: 16px 16px 0 0; padding: 7px 14px 5px; flex-direction: column-reverse; }
+.vq-desk-knob__grip {
+  width: 34px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--desk-ink) 30%, transparent);
+}
+.vq-desk-knob__row { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.vq-desk-knob__name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+
+.vq-desk-drawer {
+  position: absolute;
+  top: 0;
+  left: calc(var(--desk-strip-right) + 8px);
+  right: 8px;
+  bottom: calc(var(--desk-dock-zone) + 4px);
+  z-index: var(--vq-z-desk-drawer, 28);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--desk-menubar) + 14px) 20px 0;
+  border-radius: 0 0 28px 28px;
+  color: var(--desk-ink);
+  /* a near-solid sheet: the home widgets must not show through the desk tiles */
+  background: linear-gradient(var(--lg-panel), var(--lg-panel)), color-mix(in srgb, var(--mantine-color-body) 86%, transparent);
+  box-shadow: inset 0 0 0 0.5px var(--desk-hairline), 0 24px 60px -24px var(--lg-depth);
+  -webkit-backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate));
+  backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate));
+}
+.vq-desk-drawer__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.vq-desk-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.vq-desk-drawer__actions { display: flex; gap: 6px; flex: none; }
+.vq-desk-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--desk-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  /* tinted from the desk's own ink, so the pills read on a light and on a dark desk alike */
+  background: color-mix(in srgb, var(--desk-ink) 6%, transparent);
+  box-shadow: inset 0 0 0 0.5px var(--desk-hairline);
+  transition: background var(--motion-effects-fast) var(--motion-curve-standard);
+}
+.vq-desk-tab:hover { background: color-mix(in srgb, var(--desk-ink) 12%, transparent); }
+.vq-desk-tab:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: 2px; }
+/* the open desk: a raised segment (ink-tinted fill, a firmer edge), not a light accent fill under light text */
+.vq-desk-tab[data-on] { background: color-mix(in srgb, var(--desk-ink) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--desk-ink) 28%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-desk-specular) 16%, transparent); }
+.vq-desk-tab[data-on] .vq-kbd kbd { color: inherit; background: color-mix(in srgb, var(--desk-ink) 14%, transparent); box-shadow: none; }
+.vq-desk-drawer__body { flex: 1; min-height: 0; position: relative; }
+.vq-desk-drawer__body .vq-desk-view { --widgets-safe-top: 0px; --widgets-safe-left: 0px; --widgets-safe-right: 0px; --widgets-safe-bottom: 12px; }
+.vq-desk-drawer__edge { display: flex; justify-content: center; padding-top: 4px; }
+.vq-desk[data-phone='true'] .vq-desk-drawer { left: 0; right: 0; bottom: var(--desk-dock-zone); border-radius: 0 0 22px 22px; padding-inline: 12px; }
+.vq-desk[data-phone='true'] .vq-kbd { display: none; }
+
+/* Classic home (DeskDesktop surface="page"): a section of the page, not a full-height desktop. */
+.vq-desk-view[data-surface='page'] { height: auto; overflow: visible; }
+.vq-desk-view[data-surface='page'] .vq-desk-view__empty { padding: 32px 16px; }

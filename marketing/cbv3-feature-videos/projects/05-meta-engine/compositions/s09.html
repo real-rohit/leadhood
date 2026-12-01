@@ -1,0 +1,55 @@
+<template>
+  <style>
+  
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter;color:#16203F;}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:50;}
+.cap span{display:inline-block;background:rgba(13,26,71,0.92);color:#FBFAF6;font:600 31px/1.32 Inter;padding:12px 28px;border-radius:14px;max-width:1560px;letter-spacing:-0.005em;box-shadow:0 10px 30px rgba(13,26,71,.25);}
+.chip{display:inline-block;font:600 20px Inter;letter-spacing:.08em;text-transform:uppercase;color:#A97B26;}
+.h{font-family:Fraunces;font-weight:500;color:#16203F;letter-spacing:-0.015em;}
+
+  
+    #s09-all{position:absolute;inset:0;background:#F1EEE7;}
+    #s09-head{position:absolute;left:140px;top:84px;}
+    #s09-h{position:absolute;left:136px;top:122px;font-size:64px;width:1650px;line-height:1.08;}
+    #s09-d{position:absolute;left:140px;top:250px;width:1640px;height:690px;}
+    #s09-d .box{position:absolute;background:#FBFAF6;border:1.5px solid #E1DCD0;border-radius:18px;padding:22px 26px;box-shadow:0 10px 30px rgba(22,32,63,.08);}
+    #s09-d .box b{display:block;font:700 30px/1.2 Inter;color:#16203F;margin-bottom:8px;}
+    #s09-d .box p{font:400 24px/1.35 Inter;color:#5E657B;}
+    #s09-d .navy{background:#16296B;border-color:#16296B;}
+    #s09-d .navy b{color:#fff;} #s09-d .navy p{color:#C3CDEA;}
+    #s09-d .gold{border-color:#E2BF72;background:#FBF6EA;}
+    #s09-d .bad{border-color:#E8AEA3;background:#FBEDEA;}
+    #s09-d .good{border-color:#B0CFC3;background:#EAF2EF;}
+    #s09-d .arrow{position:absolute;height:4px;background:#A97B26;transform-origin:0 50%;border-radius:2px;}
+    #s09-d .arrow:after{content:"";position:absolute;right:-4px;top:-8px;border-left:16px solid #A97B26;border-top:10px solid transparent;border-bottom:10px solid transparent;}
+    #s09-d .big{font:500 120px/1 Fraunces;color:#16296B;}
+    #s09-d .tag{display:inline-block;font:600 20px Inter;padding:6px 14px;border-radius:999px;background:#E3E8F6;color:#16296B;margin:4px 6px 0 0;}
+    #s09-d .bubble{position:absolute;max-width:640px;font:400 26px/1.35 Inter;padding:14px 20px;border-radius:18px;box-shadow:0 6px 18px rgba(22,32,63,.08);}
+    #s09-d .cust{background:#fff;border:1px solid #E1DCD0;}
+    #s09-d .bot{background:#E3E8F6;border:1px solid #C3CDEA;}
+    #s09-d .x{color:#A93F30;font-weight:700;}
+    #s09-d .ok{color:#1D5747;font-weight:700;}
+    #s09-d .small{font:500 20px Inter;color:#5E657B;}
+    
+    
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+  <div id="s09-all">
+    <div id="s09-head" class="chip">Still being built</div>
+    <div id="s09-h" class="h">M4: the daily engine loop</div>
+    <div id="s09-d"><div id='q1' class='box gold rv' data-at='0.0' style='left:0;top:0;width:1640px;height:160px'><b>Not built yet: the daily loop and its page</b><p>Reads results every day, proposes or applies budget moves, reports each change.</p></div><div id='q2' class='small rv' data-at='0.35' style='position:absolute;left:0;top:210px'>SAFETY CAPS SET BY THE PLANNER UNTIL THE OWNER SETS OTHERS</div><div id='q3' class='box rv' data-at='0.40' style='left:0;top:250px;width:390px;height:200px'><b>1 change</b><p>per ad set per day</p></div><div id='q4' class='box rv' data-at='0.48' style='left:416px;top:250px;width:390px;height:200px'><b>Max 20%</b><p>up or down per change</p></div><div id='q5' class='box rv' data-at='0.56' style='left:832px;top:250px;width:390px;height:200px'><b>Owner's ceiling</b><p>total daily budget never above it</p></div><div id='q6' class='box rv' data-at='0.64' style='left:1248px;top:250px;width:392px;height:200px'><b>Undo</b><p>every change reported to the owner</p></div></div>
+    </div>
+<div id="s09-cap0" class="clip cap" data-start="0.60" data-duration="6.26"><span>Still being built: M4, the daily engine loop and its page.</span></div>
+<div id="s09-cap1" class="clip cap" data-start="6.86" data-duration="9.61"><span>Budget moves may auto-apply as a trial, within strict caps, each reported with undo.</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s09-head",{opacity:0,y:10},{opacity:1,y:0,duration:0.4},0.1);
+tl.fromTo("#s09-h",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
+tl.fromTo("#s09-cap0 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},0.60);
+tl.fromTo("#s09-cap1 span",{opacity:0,y:12},{opacity:1,y:0,duration:0.25,ease:"power2.out"},6.86);
+  tl.to("#s09-all",{opacity:0,duration:0.3,ease:"power1.in"},16.30);
+  window.__timelines["s09"] = tl;
+  </script>
+</template>

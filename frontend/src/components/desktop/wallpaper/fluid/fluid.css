@@ -1,0 +1,126 @@
+/* Fluid wallpaper (FluidWallpaper.tsx). Colours are the --color-desk-fluid-* tokens. */
+.vq-fluid {
+  overflow: hidden;
+  background-color: var(--color-desk-fluid-base);
+}
+.vq-fluid[data-appearance='light'] { background-color: var(--color-desk-fluid-light-base); }
+/* Drifting colour fields (FluidWallpaper.tsx moves them to random spots). Each is a soft radial
+   gradient on its own composited layer: only transform / opacity change, so moving it never
+   repaints. The transition time is set per move from the component (14–24 s). */
+.vq-fluid__fields { position: absolute; inset: 0; }
+.vq-fluid__field {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--field) 72%, transparent), color-mix(in srgb, var(--field) 28%, transparent) 55%, transparent);
+  opacity: 0.85;
+  will-change: transform, opacity;
+  transition-property: transform, opacity;
+  transition-timing-function: var(--motion-curve-standard);
+}
+.vq-fluid[data-appearance='light'] .vq-fluid__field {
+  background: radial-gradient(closest-side, var(--field), color-mix(in srgb, var(--field) 45%, transparent) 55%, transparent);
+}
+/* Waves: thin sine lines masked out of a soft ink layer, twice as wide as the screen, sliding one
+   tile sideways and looping. Two speeds and heights so they never line up the same way. */
+.vq-fluid__waves {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  width: 200%;
+  height: 70%;
+  background: color-mix(in srgb, var(--color-desk-ink-on-dark) 9%, transparent);
+  -webkit-mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M0 120 C200 60 400 180 600 120 C800 60 1000 180 1200 120'/%3E%3Cpath d='M0 210 C200 150 400 270 600 210 C800 150 1000 270 1200 210' stroke-opacity='.7'/%3E%3Cpath d='M0 300 C200 240 400 360 600 300 C800 240 1000 360 1200 300' stroke-opacity='.5'/%3E%3Cpath d='M0 390 C200 330 400 450 600 390 C800 330 1000 450 1200 390' stroke-opacity='.35'/%3E%3Cpath d='M0 480 C200 420 400 540 600 480 C800 420 1000 540 1200 480' stroke-opacity='.2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+  mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M0 120 C200 60 400 180 600 120 C800 60 1000 180 1200 120'/%3E%3Cpath d='M0 210 C200 150 400 270 600 210 C800 150 1000 270 1200 210' stroke-opacity='.7'/%3E%3Cpath d='M0 300 C200 240 400 360 600 300 C800 240 1000 360 1200 300' stroke-opacity='.5'/%3E%3Cpath d='M0 390 C200 330 400 450 600 390 C800 330 1000 450 1200 390' stroke-opacity='.35'/%3E%3Cpath d='M0 480 C200 420 400 540 600 480 C800 420 1000 540 1200 480' stroke-opacity='.2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+  will-change: transform;
+  animation: vq-fluid-waves calc(var(--motion-loop-breathe) * 22) linear infinite;
+  animation-play-state: paused;
+}
+.vq-fluid__waves.is-slow {
+  top: 34%;
+  height: 56%;
+  opacity: 0.7;
+  transform: scaleY(-1);
+  animation-name: vq-fluid-waves-flip;
+  animation-duration: calc(var(--motion-loop-breathe) * 34);
+  animation-direction: reverse;
+}
+.vq-fluid[data-appearance='light'] .vq-fluid__waves { background: color-mix(in srgb, var(--color-desk-ink-on-light) 8%, transparent); }
+.vq-fluid[data-moving] .vq-fluid__waves { animation-play-state: running; }
+@keyframes vq-fluid-waves {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes vq-fluid-waves-flip {
+  from { transform: translate3d(0, 0, 0) scaleY(-1); }
+  to { transform: translate3d(-50%, 0, 0) scaleY(-1); }
+}
+
+/* Gradient mesh: no WebGL / low-end fallback, Launchpad veil and the preference thumbnail.
+   Four soft colour fields drift slowly; the loop is a multiple of a motion token, so it stops
+   under reduced motion and the member's Animations switch. */
+.vq-fluid-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--color-desk-fluid-base);
+}
+.vq-fluid-mesh::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(38% 42% at 22% 30%, color-mix(in srgb, var(--color-desk-fluid-navy) 70%, transparent), transparent 70%),
+    radial-gradient(34% 40% at 74% 26%, color-mix(in srgb, var(--color-desk-fluid-sea) 55%, transparent), transparent 70%),
+    radial-gradient(40% 36% at 64% 74%, color-mix(in srgb, var(--color-desk-fluid-rose) 45%, transparent), transparent 70%),
+    radial-gradient(30% 34% at 28% 78%, color-mix(in srgb, var(--color-desk-fluid-gold) 40%, transparent), transparent 70%),
+    radial-gradient(28% 30% at 48% 50%, color-mix(in srgb, var(--color-desk-fluid-jade) 45%, transparent), transparent 70%);
+  animation: vq-fluid-drift calc(var(--motion-loop-breathe) * 6) var(--motion-curve-standard) infinite alternate backwards;
+}
+.vq-fluid-mesh[data-appearance='light'] { background-color: var(--color-desk-fluid-light-base); }
+.vq-fluid-mesh[data-appearance='light']::before {
+  background:
+    radial-gradient(38% 42% at 22% 30%, var(--color-desk-fluid-light-navy), transparent 70%),
+    radial-gradient(34% 40% at 74% 26%, var(--color-desk-fluid-light-sea), transparent 70%),
+    radial-gradient(40% 36% at 64% 74%, var(--color-desk-fluid-light-rose), transparent 70%),
+    radial-gradient(30% 34% at 28% 78%, var(--color-desk-fluid-light-gold), transparent 70%),
+    radial-gradient(28% 30% at 48% 50%, var(--color-desk-fluid-light-jade), transparent 70%);
+}
+@keyframes vq-fluid-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.06); }
+  100% { transform: translate3d(-3%, 4%, 0) rotate(-6deg) scale(1.02); }
+}
+/* The Launchpad veil: a soft, out-of-focus copy (static image, the blur never animates). */
+.vq-fluid-mesh.is-veil::before { animation: none; filter: blur(24px); }
+.vq-fluid-mesh.is-thumb { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r-item); }
+
+/* Moving waves: no live backdrop blur anywhere on the desk (the glass keeps its tint, a little
+   stronger). Windows pause the waves, so their own blur is unaffected. */
+html[data-vq-fluid-live] .vq-desk *,
+html[data-vq-fluid-live] .vq-desk *::before,
+html[data-vq-fluid-live] .vq-desk *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* Short-lived panels and menus keep their frosted blur (small, open briefly): text under them
+   must never show through. */
+html[data-vq-fluid-live] .vq-desk :is([data-testid='control-center'], [data-testid='notification-center'] > *, [role='menu'], .vq-stack) {
+  -webkit-backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate)) !important;
+  backdrop-filter: blur(var(--desk-glass-blur-menu)) saturate(var(--desk-glass-saturate)) !important;
+}
+/* Liquid Glass lens (Chromium, capable machines): the dock and the composer keep their lens over the
+   moving waves (one displacement pass over a thin strip, 2 px blur: no measurable frame cost).
+   Quick settings is larger and blurred, its lens cost ~7 fps over the live waves, so there it keeps
+   the frosted blur above and refracts only on a still wallpaper, and while a panel or menu is open
+   the dock and composer drop their lens too (blur + lens layers together cost ~15 fps in the
+   A/B trace). See design-polish.md §7b. Everything
+   else on the desk stays blur-free while the waves move. */
+html[data-vq-fluid-live][data-vq-lens] .vq-desk:not(:has([data-testid='control-center'], [data-testid='notification-center'], [role='menu'])) .vq-dock.vq-glass[data-lens='on'] {
+  -webkit-backdrop-filter: url(#vq-lens-dock) blur(var(--desk-glass-blur-lens)) saturate(var(--desk-glass-saturate)) !important;
+  backdrop-filter: url(#vq-lens-dock) blur(var(--desk-glass-blur-lens)) saturate(var(--desk-glass-saturate)) !important;
+}
+html[data-vq-fluid-live][data-vq-lens] .vq-desk:not(:has([data-testid='control-center'], [data-testid='notification-center'], [role='menu'])) .vq-composer2[data-lens='on'] {
+  -webkit-backdrop-filter: url(#vq-lens-composer) blur(var(--desk-glass-blur-lens)) saturate(var(--desk-glass-saturate)) !important;
+  backdrop-filter: url(#vq-lens-composer) blur(var(--desk-glass-blur-lens)) saturate(var(--desk-glass-saturate)) !important;
+}

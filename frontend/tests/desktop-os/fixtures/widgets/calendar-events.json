@@ -1,0 +1,38 @@
+[
+  {
+    "id": "c1",
+    "type": "followup",
+    "title": "WhatsApp follow-up",
+    "dueAt": "2026-11-12T05:30:00Z",
+    "leadId": "l1",
+    "leadName": "Anita Sharma",
+    "status": "pending"
+  },
+  {
+    "id": "c2",
+    "type": "task",
+    "title": "Showroom visit",
+    "dueAt": "2026-11-12T08:00:00Z",
+    "leadId": "l2",
+    "leadName": "Mehta Builders",
+    "status": "open"
+  },
+  {
+    "id": "c3",
+    "type": "followup",
+    "title": "Send catalogue",
+    "dueAt": "2026-11-12T10:00:00Z",
+    "leadId": "l3",
+    "leadName": "Gupta Marble",
+    "status": "pending"
+  },
+  {
+    "id": "c4",
+    "type": "task",
+    "title": "Factory call",
+    "dueAt": "2026-11-12T12:00:00Z",
+    "leadId": null,
+    "leadName": null,
+    "status": "open"
+  }
+]

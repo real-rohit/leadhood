@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Lookup source (dev)</title></head>
+<body>
+  <h1>Results</h1>
+  <div id="r"></div>
+  <script>
+    const q = new URLSearchParams(location.search).get('q') || '';
+    // A row named "challenge …" lands on the check page, so the job pauses (§13.8).
+    if (/challenge/i.test(q)) location.replace('challenge.html');
+    const name = q.replace(/\bphone\b/i, '').trim();
+    document.getElementById('r').textContent =
+      'Sponsored: Other Traders 9000011111. ' + ' '.repeat(200) + name + ' · Call 98290 12345 · Open now';
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+/* U5 — Pricing in AI credits (#pricing). Prefix .mkt-plans- (DESIGN_SPEC §4.5, landing spec §5).
+ * Three equal articles at ≥960px, stacked in source order below. The Growth card is featured:
+ * its conic border (foundation .mkt-glow--featured, 8s) is the only loop here. The mini beam's
+ * own halo loop is switched off so the section keeps exactly one loop (DESIGN_SPEC Appendix A). */
+
+.mkt .mkt-plans-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mkt-s-5);
+}
+@media (min-width: 960px) {
+  .mkt .mkt-plans-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    /* room for the Growth beam to land on the card's top edge without crossing the header */
+    padding-top: 56px;
+  }
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+
+.mkt .mkt-plans-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--mkt-s-6);
+}
+@media (min-width: 960px) {
+  .mkt .mkt-plans-card {
+    min-height: 560px;
+  }
+}
+
+.mkt .mkt-plans-name {
+  margin: 0;
+  font: 600 26px/1.2 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+  color: var(--mkt-text);
+}
+.mkt .mkt-plans-tag {
+  margin: var(--mkt-s-2) 0 0;
+  font: 500 15px/1.5 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-plans-price {
+  margin: var(--mkt-s-4) 0 0;
+  font: 600 34px/1.1 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+  color: var(--mkt-text);
+}
+.mkt .mkt-plans-per {
+  margin-left: 4px;
+  font: 500 15px/1.5 var(--mkt-font-body);
+  letter-spacing: 0;
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-plans-gst {
+  margin: 4px 0 0;
+  font: 600 13px/1.4 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-plans-yearly {
+  margin: var(--mkt-s-2) 0 0;
+  font: 500 14px/1.5 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-plans-note {
+  max-width: 720px;
+  margin: var(--mkt-s-6) auto 0;
+  text-align: center;
+  font: 500 14px/1.6 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-plans-rule {
+  height: 1px;
+  margin-block: var(--mkt-s-5);
+  background: var(--mkt-border);
+}
+.mkt .mkt-plans-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: var(--mkt-s-6);
+}
+.mkt .mkt-plans-list > li {
+  font-size: 15px;
+  color: var(--mkt-text);
+}
+/* talkToUs pinned to the foot of the card */
+.mkt .mkt-plans-cta {
+  margin-top: auto;
+}
+
+/* ── Growth (featured) ──────────────────────────────────────────────────────── */
+
+/* Top glow: radial-gradient(60% 40% at 50% 0, glow-2) at half strength, behind the content */
+
+/* Mini beam falls 120px onto the card's top edge. Visible at ≥1024 only. */
+
+/* Keep the beam static here: the conic border is this section's one ambient loop */
+
+/* ── Reduced motion: no loops at all in this section (the foundation pins the border at 210deg) */
+
+
+/* ── Credits on the card: the big number, then "That's about …" ──────────────── */
+
+.mkt .mkt-plans-credits {
+  margin: var(--mkt-s-5) 0 0;
+  font: 700 24px/1.2 var(--mkt-font-display);
+  letter-spacing: -0.01em;
+  color: var(--mkt-accent);
+}
+.mkt .mkt-plans-about {
+  margin: var(--mkt-s-2) 0 0;
+  font: 500 14px/1.55 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+
+/* ── Blocks under the cards: what credits buy, calculator, rules ───────────── */
+
+.mkt .mkt-plans-subtitle {
+  margin: 0;
+  font: 600 22px/1.25 var(--mkt-font-display);
+  letter-spacing: -0.01em;
+  color: var(--mkt-text);
+}
+.mkt .mkt-plans-muted {
+  margin: var(--mkt-s-2) 0 0;
+  font: 500 14px/1.55 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+.mkt .mkt-plans-buys,
+.mkt .mkt-plans-calc,
+.mkt .mkt-plans-rules {
+  margin-top: var(--mkt-s-8);
+  padding: var(--mkt-s-6);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-r-card);
+  background: var(--mkt-surface);
+  min-width: 0;
+}
+@media (max-width: 479px) {
+  .mkt .mkt-plans-buys,
+  .mkt .mkt-plans-calc,
+  .mkt .mkt-plans-rules {
+    padding: var(--mkt-s-5) var(--mkt-s-4);
+  }
+}
+
+.mkt .mkt-plans-buys-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mkt-s-3);
+  margin: var(--mkt-s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .mkt .mkt-plans-buys-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .mkt .mkt-plans-buys-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.mkt .mkt-plans-buy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mkt-s-1);
+  padding: var(--mkt-s-4);
+  border-radius: var(--mkt-r-md);
+  background: var(--mkt-surface-2);
+}
+.mkt .mkt-plans-buy-cost {
+  font: 700 20px/1.2 var(--mkt-font-display);
+  color: var(--mkt-text);
+}
+.mkt .mkt-plans-buy-label {
+  font: 500 14px/1.5 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+}
+
+/* Calculator: sliders and the result side by side at ≥900px, stacked full width below. */
+.mkt .mkt-plans-calc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mkt-s-6);
+  margin-top: var(--mkt-s-5);
+}
+@media (min-width: 900px) {
+  .mkt .mkt-plans-calc-body {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+  }
+}
+.mkt .mkt-plans-sliders {
+  display: grid;
+  gap: var(--mkt-s-5);
+}
+.mkt .mkt-plans-slider-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--mkt-s-3);
+  font: 500 15px/1.4 var(--mkt-font-body);
+  color: var(--mkt-text);
+}
+.mkt .mkt-plans-slider-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mkt .mkt-plans-slider input[type='range'] {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  margin: var(--mkt-s-2) 0 0;
+  accent-color: var(--mkt-accent);
+  cursor: pointer;
+}
+.mkt .mkt-plans-calc-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mkt-s-3);
+  padding: var(--mkt-s-5);
+  border: 1px solid var(--mkt-border-accent);
+  border-radius: var(--mkt-r-lg);
+  background: var(--mkt-surface-2);
+}
+.mkt .mkt-plans-calc-live {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mkt-s-1);
+  margin: 0;
+}
+.mkt .mkt-plans-calc-credits {
+  font: 500 15px/1.4 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.mkt .mkt-plans-calc-verdict {
+  font: 700 24px/1.25 var(--mkt-font-display);
+  color: var(--mkt-text);
+}
+.mkt .mkt-plans-rules .mkt-plans-list {
+  margin: var(--mkt-s-4) 0 0;
+}
+
+/* Currency picker under the header: centred pill, the "you pay in INR" note below it abroad. */
+.mkt .mkt-plans-currency {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mkt-s-2);
+  margin: var(--mkt-s-4) auto 0;
+  max-width: 560px;
+  text-align: center;
+}
+.mkt .mkt-plans-currency .mkt-plans-muted {
+  margin: 0;
+}
+.mkt .mkt-plans-currency .mkt-topbar-lang-select {
+  max-width: min(280px, calc(100vw - 32px));
+}

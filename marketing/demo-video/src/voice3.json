@@ -1,0 +1,68 @@
+{
+  "ch1": {
+    "text": "First, the problem.",
+    "seconds": 1.65,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "ch2": {
+    "text": "The solution.",
+    "seconds": 1.06,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "ch3": {
+    "text": "The API keys we use.",
+    "seconds": 2.51,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "ch4": {
+    "text": "The architecture.",
+    "seconds": 1.03,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "ch5": {
+    "text": "The code structure.",
+    "seconds": 1.26,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "ch6": {
+    "text": "Now, a live demo.",
+    "seconds": 1.82,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "ch7": {
+    "text": "And the process: how we built it.",
+    "seconds": 2.73,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "keys": {
+    "text": "Leadhood needs one key: your own Scrapingdog key. It's tested with Scrapingdog's account endpoint before it is saved, and every hunt spends your own credits. A Claude or Gemini key is optional, for the planning. Keys stay on the server: never logged, and never sent to the browser.",
+    "seconds": 17.87,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "arch": {
+    "text": "The web and Android apps call a NestJS API, and each hunt runs as a queued job. The agent calls one tool per Scrapingdog API, through a single client that caches, limits the rate, and counts credits. Signals and scores land in Postgres, and every step streams back to the browser, live.",
+    "seconds": 20.28,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "code": {
+    "text": "It's one repository: a NestJS backend, a Next.js frontend, and a small Android app. The Scrapingdog client, the hunt agent, its tools and the scoring all live in the prospecting module.",
+    "seconds": 13.78,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "process": {
+    "text": "We built Leadhood with Claude Code, from one spec. It read the Scrapingdog documentation page by page, wrote each endpoint, the agent, the screens and the tests, checked them on a local stack, and deployed everything to Render from one blueprint.",
+    "seconds": 16.11,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  }
+}

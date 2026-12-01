@@ -1,0 +1,194 @@
+{
+  "employees": [
+    {
+      "reportsTo": [
+        {
+          "userId": "u-owner",
+          "name": "Local Admin"
+        }
+      ],
+      "watches": {
+        "userIds": [
+          "u-agent1",
+          "u-agent2"
+        ],
+        "teamIds": []
+      },
+      "watched": [
+        {
+          "userId": "u-agent1",
+          "name": "Test Factory One"
+        },
+        {
+          "userId": "u-agent2",
+          "name": "Test Sales One"
+        }
+      ],
+      "tools": {
+        "read": true,
+        "pack": null
+      },
+      "customerContact": false,
+      "createdAt": "2026-11-03T01:35:01.564Z",
+      "updatedAt": "2026-11-13T00:35:01.564Z",
+      "id": "emp-riya",
+      "name": "Riya",
+      "title": "Sales Supervisor",
+      "avatar": {
+        "icon": "headset",
+        "color": "success"
+      },
+      "job": "Checks in with each salesperson and reports to you every evening.",
+      "duties": [
+        {
+          "id": "d1",
+          "kind": "check_in",
+          "at": "11:00",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat"
+          ],
+          "on": true
+        }
+      ],
+      "dailyBudgetUsd": 1,
+      "status": "active",
+      "template": "sales_supervisor",
+      "spendTodayUsd": 0.22,
+      "spendWeekUsd": 1.4,
+      "lastRunAt": "2026-11-13T01:33:01.564Z",
+      "lastReportAt": "2026-11-12T11:35:01.564Z",
+      "lastReport": "All 6 hot leads got a call today."
+    },
+    {
+      "reportsTo": [
+        {
+          "userId": "u-owner",
+          "name": "Local Admin"
+        }
+      ],
+      "watches": {
+        "userIds": [
+          "u-agent1",
+          "u-agent2"
+        ],
+        "teamIds": []
+      },
+      "watched": [
+        {
+          "userId": "u-agent1",
+          "name": "Test Factory One"
+        },
+        {
+          "userId": "u-agent2",
+          "name": "Test Sales One"
+        }
+      ],
+      "tools": {
+        "read": true,
+        "pack": null
+      },
+      "customerContact": false,
+      "createdAt": "2026-11-03T01:35:01.564Z",
+      "updatedAt": "2026-11-13T00:35:01.564Z",
+      "id": "emp-arjun",
+      "name": "Arjun",
+      "title": "Follow-up Desk",
+      "avatar": {
+        "icon": "bell",
+        "color": "warning"
+      },
+      "job": "Finds leads with a missed follow-up and lines up the next one.",
+      "duties": [
+        {
+          "id": "d2",
+          "kind": "audit",
+          "at": "10:00",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "on": true
+        }
+      ],
+      "dailyBudgetUsd": 1,
+      "status": "active",
+      "template": "followup_desk",
+      "spendTodayUsd": 0.4,
+      "spendWeekUsd": 2.1,
+      "lastRunAt": "2026-11-13T01:10:01.564Z",
+      "lastReportAt": "2026-11-12T05:35:01.564Z",
+      "lastReport": "3 leads had no next follow-up."
+    },
+    {
+      "reportsTo": [
+        {
+          "userId": "u-owner",
+          "name": "Local Admin"
+        }
+      ],
+      "watches": {
+        "userIds": [
+          "u-agent1",
+          "u-agent2"
+        ],
+        "teamIds": []
+      },
+      "watched": [
+        {
+          "userId": "u-agent1",
+          "name": "Test Factory One"
+        },
+        {
+          "userId": "u-agent2",
+          "name": "Test Sales One"
+        }
+      ],
+      "tools": {
+        "read": true,
+        "pack": null
+      },
+      "customerContact": false,
+      "createdAt": "2026-11-03T01:35:01.564Z",
+      "updatedAt": "2026-11-13T00:35:01.564Z",
+      "id": "emp-meera",
+      "name": "Meera",
+      "title": "Quality Auditor",
+      "avatar": {
+        "icon": "shield",
+        "color": "info"
+      },
+      "job": "Reads the team day from data and reports facts.",
+      "duties": [
+        {
+          "id": "d3",
+          "kind": "report",
+          "at": "19:00",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "on": true
+        }
+      ],
+      "dailyBudgetUsd": 1,
+      "status": "paused",
+      "template": "quality_auditor",
+      "spendTodayUsd": 0,
+      "spendWeekUsd": 0.6,
+      "lastRunAt": "2026-11-11T19:35:01.564Z",
+      "lastReportAt": "2026-11-11T19:35:01.564Z",
+      "lastReport": "Replies were slow after 6 pm."
+    }
+  ]
+}

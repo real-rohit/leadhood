@@ -1,0 +1,32 @@
+{
+  "criteria": ["Product clarity", "Brand consistency", "Readability", "Visual originality", "Motion potential", "Emotional impact"],
+  "frames": [
+    {"t": 1.6, "beat": "Problem", "note": "Real inbox rows and chat bubbles drift as noise; missed ones dim and fall away.",
+     "v1": [6, 7, 5, 7, 9, 7], "v1_issue": "One-line headline ran edge to edge; scattered letters collided with fragments.",
+     "v2": [8, 8, 8, 8, 9, 8], "fix": "Two centred lines in a clear band; letters arrive aligned, drift apart, snap back."},
+    {"t": 2.06, "beat": "Collapse to one line", "note": "Headline collapses into a single gold line on the downbeat.",
+     "v1": [5, 6, 4, 7, 9, 7], "v1_issue": "Headline blurred and scaled through camera, ghosting over the rows as they landed.",
+     "v2": [8, 9, 8, 9, 9, 8], "fix": "Headline collapses to a gold line (the film's thread motif); rows land on a clean field."},
+    {"t": 2.9, "beat": "Product appears", "note": "Rows snap into the real inbox; thread opens; AI panel switches on under a gold scan.",
+     "v1": [8, 8, 6, 6, 8, 7], "v2": [8, 9, 7, 7, 8, 8], "fix": "Deeper navy background so the real UI carries the frame."},
+    {"t": 3.7, "beat": "Meet VentaIQ.", "note": "Panes separate in depth to the right; type on the left.",
+     "v1": [6, 8, 5, 6, 7, 7], "v1_issue": "132px type overlapped the conversation list.",
+     "v2": [9, 9, 9, 7, 8, 8], "fix": "Type 116px; exploded group scaled to 0.6 and moved right — clear gutter."},
+    {"t": 4.6, "beat": "Your Agentic CRM.", "note": "Gold thread links the customer's 'Jaipur' to the AI panel's Known info.",
+     "v1": [8, 9, 8, 8, 8, 8], "v2": [9, 9, 9, 8, 8, 8], "fix": "Tighter eyebrow-to-headline spacing."},
+    {"t": 6.4, "beat": "01 Respond with context.", "note": "10:14 PM enquiry → AI auto-reply → detail → context-aware reply, linked by gold underlines.",
+     "v1": [8, 8, 7, 7, 8, 7], "v1_issue": "Push-in cropped the chat header.",
+     "v2": [9, 8, 9, 8, 8, 8], "fix": "Shorter viewport, push-in anchored to the header."},
+    {"t": 7.75, "beat": "02 Automate the next move.", "note": "Real Next Follow up modal: typed plan, material chosen ('the AI sends…'), cursor to Save.",
+     "v1": [6, 8, 6, 7, 8, 7], "v1_issue": "Placeholder text showed through mid-typing; toasts doubled during slide-in.",
+     "v2": [9, 8, 8, 7, 9, 8], "fix": "Field background sampled from the real empty input; toasts slide over the clean inbox state."},
+    {"t": 9.3, "beat": "03 Turn conversations into action.", "note": "AI panel updates Warm·45 → Hot·72; summary, buying signals, next stage highlighted.",
+     "v1": [9, 8, 9, 7, 7, 8], "v2": [9, 8, 9, 7, 7, 8], "fix": "—"},
+    {"t": 11.4, "beat": "Web. Mobile. Always in sync.", "note": "Same thread on web and on Priyanka's phone; gold sync pulse between the two notes.",
+     "v1": [8, 8, 6, 7, 8, 8], "v1_issue": "Phone camera pill covered the chat header; URL bar floated during the morph.",
+     "v2": [8, 9, 7, 8, 8, 8], "fix": "Camera pill sits in the status-bar inset; URL bar arrives with the window; larger web window."},
+    {"t": 17.5, "beat": "Lockup + CTA", "note": "Real mark + VentaIQ wordmark, headline, line, availability, ventaiq.si.",
+     "v1": [9, 9, 7, 6, 6, 8], "v1_issue": "Secondary lines too small for phone-sized playback.",
+     "v2": [9, 10, 9, 6, 6, 8], "fix": "Headline 90px, sub 40px, availability 35px, CTA 46px."}
+  ]
+}

@@ -1,0 +1,158 @@
+/* AI Brain page (addendum B5). Colors only from tokens (scripts/check-color-literals.mjs); motion = one plain fade from the --motion-* tokens (0ms under reduced motion / Animations off). */
+
+.vq-brain {
+  max-width: 980px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.vq-brain-fade {
+  animation: vq-brain-fade var(--motion-effects) var(--motion-curve-standard) backwards;
+}
+
+@keyframes vq-brain-fade {
+  from { opacity: 0.9; }
+}
+
+/* Team strip: one row per member, keyboard-navigable list. */
+.vq-brain-team {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.vq-brain-team-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.4fr) repeat(5, minmax(72px, 1fr)) 24px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.vq-brain-team-row:hover,
+.vq-brain-team-row:focus-visible {
+  border-color: var(--color-action-primary);
+  outline: none;
+}
+
+.vq-brain-team-head {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.4fr) repeat(5, minmax(72px, 1fr)) 24px;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+@media (max-width: 720px) {
+  .vq-brain-team-row,
+  .vq-brain-team-head {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .vq-brain-team-head { display: none; }
+}
+
+/* BrainMap strip: static orb + counters. */
+.vq-brain-map {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+}
+
+.vq-brain-orb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 35% 35%, var(--color-hud-cyan), var(--color-action-primary) 70%);
+}
+
+.vq-brain-orb[data-off='true'] {
+  background: var(--color-border-default);
+}
+
+/* Memory list. */
+.vq-brain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.vq-brain-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+}
+
+.vq-brain-item[data-masked='true'] {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.vq-brain-item-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Schedules: group → rows. */
+.vq-brain-sched-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-default);
+}
+
+.vq-brain-sched-row[data-effective='false'] {
+  color: var(--color-text-muted);
+}
+
+/* History timeline. */
+.vq-brain-hist-row {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-default);
+}
+
+@media (max-width: 600px) {
+  .vq-brain-hist-row { grid-template-columns: 1fr; }
+}
+
+/* Health tiles. */
+.vq-brain-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.vq-brain-tile {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+}

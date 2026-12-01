@@ -1,0 +1,86 @@
+{
+  "s01": {
+    "text": "Every morning, agencies open a list of five hundred businesses and ask: who do I call, and what do I even say?",
+    "seconds": 8.39,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s02": {
+    "text": "Meanwhile, good businesses lose customers to gaps they can't see.",
+    "seconds": 4.87,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s03": {
+    "text": "We checked fifteen dental clinics in Pune. Twelve were invisible to Google's AI, and none of them knew.",
+    "seconds": 7.05,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "s04": {
+    "text": "Leadhood finds businesses ready to grow, and shows them how.",
+    "seconds": 4.14,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s05": {
+    "text": "You describe who you want to help. An AI agent plans live research on nine Scrapingdog APIs.",
+    "seconds": 7.57,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s06": {
+    "text": "Sign up, and connect your own Scrapingdog key. Leadhood tests it before saving it.",
+    "seconds": 5.6,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s07": {
+    "text": "Then just say who to find, in plain words.",
+    "seconds": 3.38,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s08": {
+    "text": "The agent picks each Scrapingdog call itself: Maps, Search, AI Mode, reviews, jobs and news. You watch every step, live.",
+    "seconds": 11.98,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s09": {
+    "text": "Every company gets a score, and every point is a real gap or buying moment, with its source.",
+    "seconds": 6.81,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s10": {
+    "text": "Leadhood writes a first message that offers the fix. Nothing is sent until you approve it.",
+    "seconds": 6.01,
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview"
+  },
+  "s11": {
+    "text": "Your agent goes with you, on the web and on Android.",
+    "seconds": 3.74,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "s12": {
+    "text": "Nine Scrapingdog APIs, and each one answers one question about the business.",
+    "seconds": 5.65,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "s13": {
+    "text": "Answers are cached, searches are batched, the rate limit is respected, and every credit is counted.",
+    "seconds": 6.5,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "s14": {
+    "text": "Leadhood. Find businesses ready to grow, and show them how. Built on Scrapingdog.",
+    "seconds": 5.89,
+    "voice": "Charon",
+    "model": "gemini-2.5-flash-preview-tts"
+  }
+}

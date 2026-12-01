@@ -1,0 +1,7 @@
+# Raw captures, generated voice, renders and HyperFrames caches stay local (not committed).
+projects/*/assets/shots/
+projects/*/assets/voice/
+projects/*/renders/
+projects/*/.hyperframes/
+projects/*/check.json
+*.mp4

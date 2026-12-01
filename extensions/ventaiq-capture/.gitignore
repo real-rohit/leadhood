@@ -1,0 +1,2 @@
+# Dev-only: a new value here makes an unpacked install reload itself (background.js).
+dev-reload-stamp.txt

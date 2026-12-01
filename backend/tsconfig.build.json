@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "test",
+    "dist",
+    "scripts",
+    "src/scripts",
+    "**/*spec.ts",
+    "drizzle.config.ts"
+  ]
+}

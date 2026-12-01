@@ -1,0 +1,142 @@
+/*
+ * AI Agent motion shared by every surface (agent page, AI pane, toasts, skeletons).
+ * Durations and curves come only from the --motion-* tokens (design/tokens.json →
+ * theme/tokens.generated.css); they are 0ms under OS "reduce motion" and the member's Animations
+ * switch (html[data-vq-motion]). scripts/check-motion-literals.mjs fails on a literal duration,
+ * a literal cubic-bezier, an animated filter, or a fill mode other than `backwards` here.
+ *
+ * Fill mode: entrances use `backwards` and the resting style is the visible one, so with 0ms
+ * durations nothing is left running (document.getAnimations() is empty) and a broken animation
+ * can never leave an element hidden.
+ */
+
+:root {
+  /* Loops are fractions of the breathe token, so "Less", "Off" and reduced motion stop them all. */
+  --vq-loop-breathe: var(--motion-loop-breathe);
+  --vq-loop-spin: calc(var(--motion-loop-breathe) * 3);
+  --vq-loop-pulse: calc(var(--motion-loop-breathe) * 0.4);
+  --vq-loop-quick: calc(var(--motion-loop-breathe) * 0.2);
+}
+
+/* ---------- Staggered entry (standard tier; one stagger per screen, capped) ---------- */
+
+.vq-rise {
+  animation: vq-rise var(--motion-standard) var(--motion-curve-enter) backwards;
+  animation-delay: calc(min(var(--vq-i, 0), var(--motion-stagger-max)) * var(--motion-stagger-step));
+}
+
+/* Entrances never start below 0.9 opacity: content that is ready is readable on the first paint,
+   even while a stagger delay or a busy main thread holds the animation back. The rise carries it. */
+@keyframes vq-rise {
+  from { opacity: 0.9; transform: translateY(8px); }
+}
+
+/* A whole reply appears at once with a short fade (no typing). */
+.vq-fade-in { animation: vq-fade-in var(--motion-effects) var(--motion-curve-standard) backwards; }
+@keyframes vq-fade-in {
+  from { opacity: 0.9; }
+}
+
+/* ---------- Skeletons (one per card type, see skeletons.tsx) ---------- */
+
+.vq-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.vq-skel--card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+}
+
+.vq-skel--bubble {
+  width: min(320px, 80%);
+  padding: 12px 14px;
+  border-radius: 16px;
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-subtle);
+}
+
+.vq-skel--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.vq-skel__bar,
+.vq-skel__dot {
+  display: block;
+  flex: none;
+  height: 10px;
+  width: var(--w, 100%);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+  animation: vq-skel-pulse var(--vq-loop-pulse) ease-in-out infinite;
+  animation-delay: calc(var(--vq-loop-quick) * var(--n, 0) * 0.25);
+}
+
+.vq-skel__bar.is-title { height: 14px; }
+.vq-skel__bar.is-chip { height: 24px; border-radius: 999px; }
+.vq-skel__dot { width: 28px; height: 28px; border-radius: 50%; }
+
+@keyframes vq-skel-pulse {
+  50% { opacity: 0.45; }
+}
+
+/* ---------- Thinking steps → saved steps: morph in place ---------- */
+
+.vq-steps-morph { view-transition-name: vq-steps; }
+
+::view-transition-group(vq-steps) {
+  animation-duration: var(--motion-standard);
+  animation-timing-function: var(--motion-curve-standard);
+}
+::view-transition-old(vq-steps),
+::view-transition-new(vq-steps) {
+  animation-duration: var(--motion-effects);
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+  overflow: clip;
+}
+/* Only named parts morph (today: the steps panel); the page itself is never snapshotted, so it
+   does not cross-fade and stays live under the morph. */
+:root {
+  view-transition-name: none;
+}
+
+/* ---------- Nudge toast (Agent Watch): arrive, then "+n" pops when the stack grows ---------- */
+
+.vq-nudge {
+  animation: vq-nudge-arrive var(--motion-standard) var(--motion-curve-enter) backwards;
+}
+
+@keyframes vq-nudge-arrive {
+  from { opacity: 0; transform: translateX(16px); }
+}
+
+.vq-nudge[data-loud='true'] {
+  animation:
+    vq-nudge-arrive var(--motion-standard) var(--motion-curve-enter) backwards,
+    vq-nudge-ring var(--vq-loop-pulse) ease-out var(--motion-standard) 2;
+}
+
+@keyframes vq-nudge-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-danger-fg) 40%, transparent); }
+  to { box-shadow: 0 0 0 8px transparent; }
+}
+
+.vq-nudge__more {
+  display: inline-block;
+  transform-origin: left center;
+  animation: vq-nudge-more var(--motion-standard) var(--motion-curve-enter) backwards;
+}
+
+@keyframes vq-nudge-more {
+  from { opacity: 0; transform: translateY(4px) scale(0.9); }
+}

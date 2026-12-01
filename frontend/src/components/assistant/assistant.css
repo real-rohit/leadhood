@@ -1,0 +1,1795 @@
+/* AI Agent screen. Colors only from tokens (scripts/check-color-literals.mjs); durations and
+   curves only from the --motion-* tokens (scripts/check-motion-literals.mjs). The shared motion
+   classes (.vq-rise, .vq-fade-in, skeletons, loop variables) live in motion.css. */
+
+.vq-agent {
+  --agent-a: var(--color-action-primary);
+  --agent-b: var(--color-hud-violet);
+  --agent-c: var(--color-hud-cyan);
+  --agent-d: var(--color-hud-gold);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 96px);
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ---------- Orb ---------- */
+
+.vq-orb {
+  position: relative;
+  width: var(--orb-size, 112px);
+  height: var(--orb-size, 112px);
+  flex: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.vq-orb:focus-visible {
+  outline: 3px solid var(--color-action-focus-ring);
+  outline-offset: 4px;
+}
+
+.vq-orb__glow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--agent-b) 45%, transparent) 0%,
+    color-mix(in srgb, var(--agent-c) 18%, transparent) 45%,
+    transparent 70%
+  );
+  filter: blur(8px);
+}
+
+.vq-orb__core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: conic-gradient(from 0deg, var(--agent-a), var(--agent-b), var(--agent-c), var(--agent-d), var(--agent-a));
+  box-shadow:
+    inset 0 0 24px color-mix(in srgb, var(--color-text-on-primary) 35%, transparent),
+    0 10px 30px color-mix(in srgb, var(--agent-a) 35%, transparent);
+}
+
+.vq-orb__core::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--color-text-on-primary) 85%, transparent) 0%,
+    color-mix(in srgb, var(--color-text-on-primary) 15%, transparent) 35%,
+    transparent 60%
+  );
+  filter: blur(2px);
+}
+
+.vq-orb__core::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 70%, color-mix(in srgb, var(--agent-c) 55%, transparent), transparent 55%);
+  mix-blend-mode: screen;
+}
+
+.vq-orb__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--agent-b) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vq-orb__bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--motion-effects) var(--motion-curve-standard);
+}
+
+.vq-orb__bars span {
+  width: 5px;
+  height: 22%;
+  border-radius: 4px;
+  background: var(--color-text-on-primary);
+}
+/* Still frame of the voice bars (they move only while the orb holds a loop slot). */
+.vq-orb__bars span:nth-child(2),
+.vq-orb__bars span:nth-child(4) { transform: scaleY(1.4); }
+.vq-orb__bars span:nth-child(3) { transform: scaleY(1.7); }
+
+/*
+ * States (AgentOrb.tsx): idle | listening | thinking | speaking | success | alert | offline.
+ * Every state has a still frame. Loops run only with data-loop="true", which the orb gets from
+ * the screen's loop budget (useLoopSlot: at most 2 loops on screen, hero orb only, on screen and
+ * in a visible tab). Small orbs (header, pane, composer) are still frames by contract.
+ */
+.vq-orb[data-state='listening'] .vq-orb__bars { opacity: 1; }
+.vq-orb[data-state='listening'] .vq-orb__glow { transform: scale(1.12); }
+.vq-orb[data-state='thinking'] .vq-orb__glow { opacity: 0.9; transform: scale(1.06); }
+.vq-orb[data-state='speaking'] .vq-orb__ring:nth-of-type(2) { opacity: 0.45; transform: scale(1.22); }
+
+.vq-orb[data-loop='true'] .vq-orb__glow {
+  animation: vq-orb-breathe var(--vq-loop-breathe) ease-in-out infinite;
+}
+.vq-orb[data-loop='true'] .vq-orb__core {
+  animation:
+    vq-orb-spin var(--vq-loop-spin) linear infinite,
+    vq-orb-breathe-core var(--vq-loop-breathe) ease-in-out infinite;
+}
+.vq-orb[data-loop='true'] .vq-orb__core::after {
+  animation: vq-orb-spin calc(var(--vq-loop-breathe) * 1.6) linear infinite reverse;
+}
+
+/* listening: quick pulse + voice bars */
+.vq-orb[data-loop='true'][data-state='listening'] .vq-orb__core {
+  animation:
+    vq-orb-spin var(--vq-loop-breathe) linear infinite,
+    vq-orb-pulse var(--vq-loop-quick) ease-in-out infinite;
+}
+.vq-orb[data-loop='true'][data-state='listening'] .vq-orb__glow {
+  animation: vq-orb-pulse-glow var(--vq-loop-quick) ease-in-out infinite;
+}
+.vq-orb[data-loop='true'][data-state='listening'] .vq-orb__bars span {
+  animation: vq-orb-wave var(--vq-loop-quick) ease-in-out infinite;
+}
+.vq-orb[data-loop='true'][data-state='listening'] .vq-orb__bars span:nth-child(2) { animation-delay: calc(var(--vq-loop-quick) * 0.14); }
+.vq-orb[data-loop='true'][data-state='listening'] .vq-orb__bars span:nth-child(3) { animation-delay: calc(var(--vq-loop-quick) * 0.28); }
+.vq-orb[data-loop='true'][data-state='listening'] .vq-orb__bars span:nth-child(4) { animation-delay: calc(var(--vq-loop-quick) * 0.42); }
+.vq-orb[data-loop='true'][data-state='listening'] .vq-orb__bars span:nth-child(5) { animation-delay: calc(var(--vq-loop-quick) * 0.56); }
+
+/* thinking: fast shimmer spin */
+.vq-orb[data-loop='true'][data-state='thinking'] .vq-orb__core {
+  animation: vq-orb-spin var(--vq-loop-pulse) linear infinite;
+}
+.vq-orb[data-loop='true'][data-state='thinking'] .vq-orb__core::before {
+  animation: vq-orb-shimmer calc(var(--vq-loop-breathe) * 0.3) ease-in-out infinite;
+}
+
+/* speaking: ripples */
+.vq-orb[data-loop='true'][data-state='speaking'] .vq-orb__ring {
+  animation: vq-orb-ripple var(--vq-loop-pulse) ease-out infinite;
+}
+.vq-orb[data-loop='true'][data-state='speaking'] .vq-orb__ring:nth-of-type(2) { animation-delay: calc(var(--vq-loop-pulse) * 0.33); }
+.vq-orb[data-loop='true'][data-state='speaking'] .vq-orb__ring:nth-of-type(3) { animation-delay: calc(var(--vq-loop-pulse) * 0.66); }
+.vq-orb[data-loop='true'][data-state='speaking'] .vq-orb__core {
+  animation:
+    vq-orb-spin calc(var(--vq-loop-breathe) * 1.5) linear infinite,
+    vq-orb-talk calc(var(--vq-loop-quick) * 0.6) ease-in-out infinite;
+}
+
+/* success: one pop and a green ring, then back (the screen holds the state for a moment). */
+.vq-orb[data-state='success'] .vq-orb__ring:nth-of-type(2) {
+  border-color: var(--color-status-success-fg);
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+.vq-orb[data-state='success'] .vq-orb__core {
+  animation: vq-orb-pop var(--motion-spatial) var(--motion-curve-enter);
+}
+
+/* alert: a red ring that rings twice, then stays as a still tint. No sound, ever. */
+.vq-orb[data-state='alert'] .vq-orb__ring:nth-of-type(2) {
+  border-color: var(--color-status-danger-fg);
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+.vq-orb[data-state='alert'] .vq-orb__ring:nth-of-type(3) {
+  border-color: var(--color-status-danger-fg);
+  animation: vq-orb-ripple var(--vq-loop-pulse) ease-out 2;
+}
+
+/* offline: a grey still frame. */
+.vq-orb[data-state='offline'] .vq-orb__core { filter: grayscale(1); opacity: 0.6; }
+.vq-orb[data-state='offline'] .vq-orb__glow { opacity: 0.25; }
+
+@keyframes vq-orb-spin { to { transform: rotate(360deg); } }
+@keyframes vq-orb-breathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.75; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes vq-orb-breathe-core {
+  0%, 100% { scale: 0.97; }
+  50% { scale: 1.02; }
+}
+@keyframes vq-orb-pulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.08; }
+}
+@keyframes vq-orb-pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+@keyframes vq-orb-talk {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.04; }
+}
+@keyframes vq-orb-wave {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1.7); }
+}
+@keyframes vq-orb-shimmer {
+  0%, 100% { opacity: 0.4; transform: translateX(-12%); }
+  50% { opacity: 1; transform: translateX(12%); }
+}
+@keyframes vq-orb-ripple {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes vq-orb-pop {
+  40% { scale: 1.1; }
+}
+
+/* ---------- Top bar (hero + AI team): headroom reveal ---------- */
+
+/* Sticky under the 60px app header. Scrolling down a long chat slides it away; any scroll up
+   slides it back (headroom.ts). It never changes size, so the thread below never jumps. Durations
+   come from the motion tokens, which are 0ms under reduced motion and html[data-vq-motion]. */
+/* Not pinned any more: the hero scrolls away and Veda waits in the corner (.vq-agent-dock), so the
+   conversation gets the whole height (owner 2026-11-18). */
+.vq-agent-top {
+  position: relative;
+  top: auto;
+  z-index: 6;
+  background: var(--color-bg-page);
+  transition:
+    transform var(--motion-standard) var(--motion-curve-standard),
+    box-shadow var(--motion-effects) var(--motion-curve-standard);
+}
+
+
+/* "Back to today": floats just above the sticky composer. */
+.vq-jump {
+  position: sticky;
+  bottom: calc(var(--vq-composer-h, 96px) + 8px);
+  z-index: 6;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.vq-jump > * {
+  pointer-events: auto;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Hero ---------- */
+
+/* Veda's hero: the robot, the greeting and the quick actions centred in one calm column. Scrolled
+   away, Veda flies (shared layout) into a glowing circle at the top right (.vq-agent-dock). */
+.vq-agent-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px 4px 12px;
+}
+
+.vq-agent-hero__bot {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.vq-agent-hero__text {
+  flex: none;
+  max-width: 560px;
+}
+
+.vq-agent-hero__actions {
+  justify-content: center;
+}
+
+/* Zero-height sticky rail at the top of the page's scroll area: the small Veda rides at its right. */
+.vq-agent-dock {
+  position: sticky;
+  top: 10px;
+  z-index: 8;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.vq-agent-dock__bot {
+  position: relative;
+  margin-right: 6px;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
+/* The soft breathing glow behind the small Veda (stronger while she thinks or speaks). */
+.vq-agent-dock__bot::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--dock-glow) 55%, transparent) 0, transparent 70%);
+  animation: vq-dock-glow var(--motion-loop-breathe) var(--motion-curve-standard) infinite;
+  pointer-events: none;
+}
+
+.vq-agent-dock__bot[data-mood='thinking']::before,
+.vq-agent-dock__bot[data-mood='speaking']::before,
+.vq-agent-dock__bot[data-mood='listening']::before {
+  animation-duration: calc(var(--motion-loop-breathe) / 2);
+}
+
+.vq-agent-dock__bot .vq-bot-btn {
+  position: relative;
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes vq-dock-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.vq-agent-greeting {
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, var(--color-text-primary), var(--agent-b), var(--color-text-primary));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* One sheen when the page opens, not a loop. */
+  animation: vq-text-sheen calc(var(--vq-loop-breathe) * 1.5) ease-in-out 1;
+}
+
+@keyframes vq-text-sheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- Cards ---------- */
+
+.vq-card {
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.vq-card--directive {
+  position: relative;
+  border-color: color-mix(in srgb, var(--agent-b) 45%, var(--color-border-default));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--agent-b) 10%, var(--color-bg-card)),
+    var(--color-bg-card) 60%
+  );
+}
+
+/* A member's question to the boss: info (denim) accent, distinct from instructions. */
+.vq-card--question {
+  position: relative;
+  border-color: var(--color-status-info-border);
+  background: linear-gradient(
+    135deg,
+    var(--color-status-info-bg),
+    var(--color-bg-card) 60%
+  );
+}
+
+.vq-card--question.is-answered {
+  background: var(--color-bg-card);
+  border-color: var(--color-border-default);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.vq-card--directive.is-new::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--agent-b) 50%, transparent);
+  animation: vq-new-glow calc(var(--vq-loop-pulse) * 1.3) ease-out 3;
+}
+
+@keyframes vq-new-glow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--agent-b) 50%, transparent); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+
+.vq-card--focus {
+  border-color: color-mix(in srgb, var(--agent-a) 40%, var(--color-border-default));
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--agent-a) 12%, transparent);
+}
+
+.vq-stat {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-default);
+  min-width: 0;
+}
+
+.vq-lead-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.vq-lead-row:hover {
+  background: var(--color-bg-hover);
+}
+
+/* Lead health tag (hot / at risk / cold) */
+.vq-health {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: default;
+}
+.vq-health--xs { font-size: 10px; padding: 3px 7px; }
+.vq-health--sm { font-size: 12px; padding: 4px 9px; }
+.vq-health:focus-visible {
+  outline: 2px solid var(--color-action-focus-ring);
+  outline-offset: 1px;
+}
+.vq-health--hot {
+  color: var(--color-status-success-fg);
+  background: var(--color-status-success-bg);
+  border-color: var(--color-status-success-border);
+}
+.vq-health--risk {
+  color: var(--color-status-danger-fg);
+  background: var(--color-status-danger-bg);
+  border-color: var(--color-status-danger-border);
+}
+.vq-health--cold {
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border-default);
+}
+.vq-health__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  /* Three pulses, then still (loop budget). */
+  animation: vq-health-pulse var(--vq-loop-pulse) ease-out 3;
+}
+@keyframes vq-health-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+  70% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 0%, transparent); }
+}
+
+/* ---------- Thread ---------- */
+
+.vq-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 0 16px;
+}
+
+.vq-bubble {
+  max-width: min(640px, 88%);
+  padding: 10px 14px;
+  border-radius: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 15px;
+}
+
+.vq-bubble--user {
+  align-self: flex-end;
+  background: var(--color-action-primary);
+  color: var(--color-text-on-primary);
+  border-bottom-right-radius: 4px;
+  animation: vq-rise var(--motion-standard) var(--motion-curve-enter) backwards;
+}
+
+.vq-bubble--assistant {
+  align-self: flex-start;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  border-bottom-left-radius: 4px;
+}
+
+/* Wait ladder (thread/ThreadView.tsx): a reply skeleton, then the status sentence under it. */
+.vq-wait {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.vq-wait__label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  animation: vq-fade-in var(--motion-effects) var(--motion-curve-standard) backwards;
+}
+
+/* Live thinking steps (chat/stream) */
+.vq-steps {
+  align-self: flex-start;
+  padding: 10px 14px;
+  min-width: 200px;
+}
+.vq-steps__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vq-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-text-secondary);
+  animation: vq-step-in var(--motion-standard) var(--motion-curve-enter) backwards;
+}
+.vq-step--running { color: var(--color-text-primary); }
+.vq-step__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vq-step--done .vq-step__icon { color: var(--color-status-success-fg); animation: vq-step-pop var(--motion-effects) var(--motion-curve-enter); }
+.vq-step--failed .vq-step__icon { color: var(--color-status-danger-fg); animation: vq-step-pop var(--motion-effects) var(--motion-curve-enter); }
+.vq-step__spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--agent-b) 25%, transparent);
+  border-top-color: var(--agent-b);
+  animation: vq-step-spin var(--vq-loop-quick) linear infinite;
+}
+.vq-step__detail {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.vq-step__detail::before { content: '· '; }
+@keyframes vq-step-in {
+  from { opacity: 0.9; transform: translateY(4px); }
+}
+@keyframes vq-step-pop {
+  0% { transform: scale(0.4); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes vq-step-spin { to { transform: rotate(360deg); } }
+
+.vq-steps__status {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  animation: vq-fade-in var(--motion-effects) var(--motion-curve-standard) backwards;
+}
+
+/* Steps saved on a reply: one collapsed row under it. */
+.vq-saved-steps {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.vq-saved-steps__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+.vq-saved-steps__toggle:hover { color: var(--color-text-secondary); }
+.vq-saved-steps__list { padding: 6px 4px 2px; }
+.vq-saved-steps__list .vq-step { animation: none; }
+
+/* Scroll targets stop above the sticky composer and below the 60px app header. */
+.vq-thread [data-msg-id],
+.vq-thread__end {
+  scroll-margin-top: 76px;
+  scroll-margin-bottom: calc(var(--vq-composer-h, 96px) + 12px);
+}
+
+/* ---------- Composer ---------- */
+
+.vq-composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: 10px 0 12px;
+  background: linear-gradient(to top, var(--color-bg-page) 70%, transparent);
+}
+
+.vq-composer__box {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 22px;
+  border: 1px solid var(--color-border-input);
+  background: var(--color-bg-input);
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  transition:
+    border-color var(--motion-effects-fast) var(--motion-curve-standard),
+    box-shadow var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.vq-composer__box:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-action-focus-ring) 35%, transparent);
+}
+
+.vq-composer__box.is-listening {
+  border-color: var(--agent-b);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--agent-b) 22%, transparent);
+}
+
+/* ---------- Focus strip (Agent Watch) ---------- */
+
+.vq-focus {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 0;
+  padding: 4px 2px 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.vq-focus__item {
+  flex: 0 0 auto;
+  width: min(280px, 78vw);
+  scroll-snap-align: start;
+  border-radius: 12px;
+  border: 1px solid var(--focus-border);
+  background: var(--focus-bg);
+  color: var(--color-text-primary);
+  position: relative;
+  list-style: none;
+}
+
+/* The card's main action: one real button; the snooze button is its sibling (FocusStrip.tsx). */
+.vq-focus__main {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.vq-focus__main:focus-visible {
+  outline: 2px solid var(--color-action-focus-ring);
+  outline-offset: 2px;
+}
+.vq-focus__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding-right: 26px;
+}
+.vq-focus__snooze {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.vq-focus__item[data-urgency='info'] {
+  --focus-bg: var(--color-status-info-bg);
+  --focus-border: var(--color-status-info-border);
+  --focus-fg: var(--color-status-info-fg);
+}
+.vq-focus__item[data-urgency='important'] {
+  --focus-bg: var(--color-status-warning-bg);
+  --focus-border: var(--color-status-warning-border);
+  --focus-fg: var(--color-status-warning-fg);
+}
+.vq-focus__item[data-urgency='urgent'],
+.vq-focus__item[data-urgency='critical'] {
+  --focus-bg: var(--color-status-danger-bg);
+  --focus-border: var(--color-status-danger-border);
+  --focus-fg: var(--color-status-danger-fg);
+  --focus-pulses: 3;
+  /* Rise, then three pulses and still. Only the first critical card may keep pulsing, and only
+     while it holds a loop slot (data-loop, see useLoopSlot). */
+  animation:
+    vq-rise var(--motion-standard) var(--motion-curve-enter)
+      calc(min(var(--vq-i, 0), var(--motion-stagger-max)) * var(--motion-stagger-step)) backwards,
+    vq-focus-pulse var(--vq-loop-pulse) ease-in-out var(--motion-standard) var(--focus-pulses);
+}
+.vq-focus__item[data-urgency='critical'] {
+  border-width: 2px;
+}
+.vq-focus__item[data-loop='true'] {
+  --focus-pulses: infinite;
+}
+
+.vq-focus__tag {
+  color: var(--focus-fg);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@keyframes vq-focus-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-danger-fg) 35%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+/* ---------- Camera ---------- */
+
+.vq-drop {
+  border: 2px dashed var(--color-border-strong);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  background: var(--color-bg-subtle);
+}
+
+.vq-drop.is-over {
+  border-color: var(--agent-b);
+  background: color-mix(in srgb, var(--agent-b) 8%, var(--color-bg-subtle));
+}
+
+@media (max-width: 48em) {
+  .vq-agent-hero {
+    gap: 14px;
+    padding-top: 8px;
+  }
+  .vq-agent-hero {
+    padding-top: 8px;
+  }
+  .vq-bubble {
+    max-width: 92%;
+  }
+}
+
+/* ---------- Business pulse ---------- */
+
+.vq-pulse {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--agent-a) 30%, var(--color-border-default));
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--agent-a) 7%, var(--color-bg-card)),
+    var(--color-bg-card) 55%
+  );
+}
+
+.vq-pulse__line {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 54px;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.vq-pulse__line path {
+  fill: none;
+  stroke: var(--agent-b);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 260 900;
+  /* The heartbeat is drawn once when the card appears. */
+  animation: vq-heartbeat calc(var(--vq-loop-breathe) * 0.75) linear 1 backwards;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--agent-b) 60%, transparent));
+}
+
+.vq-pulse__line path.is-base {
+  stroke: color-mix(in srgb, var(--agent-b) 25%, transparent);
+  stroke-dasharray: none;
+  animation: none;
+  filter: none;
+}
+
+@keyframes vq-heartbeat {
+  from { stroke-dashoffset: 1160; }
+  to { stroke-dashoffset: 0; }
+}
+
+.vq-pulse__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-status-success-fg);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-success-fg) 60%, transparent);
+  animation: vq-live-dot var(--vq-loop-pulse) ease-out 3;
+}
+
+@keyframes vq-live-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-success-fg) 55%, transparent); }
+  100% { box-shadow: 0 0 0 8px transparent; }
+}
+
+/* Tiles fit the card, not the screen: a 470px column inside a desktop window got four ~100px tiles
+   ("Customer r…", the % cut off). */
+.vq-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.vq-metric {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--color-bg-card) 80%, transparent);
+  border: 1px solid var(--color-border-default);
+  min-width: 0;
+}
+
+.vq-metric__value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- One thread: day dividers, infinite scroll ---------- */
+
+.vq-thread {
+  /* We restore the reader's place ourselves when older days load above. */
+  overflow-anchor: none;
+}
+
+.vq-thread__top {
+  display: flex;
+  justify-content: center;
+  min-height: 28px;
+  align-items: center;
+}
+
+.vq-thread__start {
+  padding: 6px 0 2px;
+  letter-spacing: 0.02em;
+}
+
+.vq-day {
+  position: sticky;
+  top: 64px;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 -2px;
+  pointer-events: none;
+}
+
+.vq-day span {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+  background: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
+  border: 1px solid var(--color-border-default);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Morning Edition ---------- */
+
+.vq-edition {
+  --paper: var(--color-bg-card);
+  --ink: var(--color-text-primary);
+  position: relative;
+  width: 100%;
+  padding: 22px clamp(14px, 3.5vw, 30px) 18px;
+  border-radius: 18px;
+  border: 1px solid var(--color-border-default);
+  color: var(--ink);
+  background:
+    /* faint paper fibres */
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-text-primary) 2.2%, transparent) 0px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      120% 70% at 50% 0%,
+      color-mix(in srgb, var(--color-hud-gold) 9%, var(--paper)) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      90% 60% at 100% 100%,
+      color-mix(in srgb, var(--agent-b) 6%, var(--paper)) 0%,
+      transparent 70%
+    ),
+    var(--paper);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--color-text-on-primary) 40%, transparent) inset,
+    0 18px 40px -22px color-mix(in srgb, var(--color-text-primary) 28%, transparent);
+  scroll-margin-top: 104px;
+}
+
+/*
+ * Hero reveal (paper, ink, rule-draw): only the first unseen edition of the day gets
+ * data-reveal (EditionView), never the pane. Spatial tier, so "Less" and "Off" show it plain.
+ */
+.vq-edition[data-reveal='true'] {
+  animation: vq-paper-in var(--motion-spatial-slow) var(--motion-curve-enter) backwards;
+}
+
+.vq-edition.is-today {
+  border-color: color-mix(in srgb, var(--color-hud-gold) 35%, var(--color-border-default));
+}
+
+@keyframes vq-paper-in {
+  from { opacity: 0.9; transform: translateY(16px) scale(0.99); }
+}
+
+.vq-masthead {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.vq-masthead__kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.vq-masthead__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
+  transform-origin: center;
+}
+
+.vq-masthead__title {
+  margin: 8px 0 2px;
+  font-family: var(--font-family-heading);
+  font-size: clamp(30px, 6.4vw, 48px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  font-variation-settings: 'opsz' 96;
+}
+
+.vq-masthead__dateline {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.vq-masthead__double {
+  height: 4px;
+  margin: 10px 0 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  opacity: 0.8;
+  transform-origin: center;
+}
+
+.vq-masthead__subtitle {
+  margin: 10px 0 0;
+  font-family: var(--font-family-heading);
+  font-style: italic;
+  font-size: clamp(16px, 2.6vw, 19px);
+  color: var(--color-text-secondary);
+}
+
+/* Ink settles into the paper line by line; the rules draw from the centre. */
+.vq-edition[data-reveal='true'] .vq-masthead__kicker {
+  animation: vq-ink var(--motion-spatial-slow) var(--motion-curve-enter) backwards;
+}
+.vq-edition[data-reveal='true'] .vq-masthead__rule {
+  animation: vq-rule-draw var(--motion-spatial-slow) var(--motion-curve-enter) calc(var(--motion-spatial-fast) * 0.5) backwards;
+}
+.vq-edition[data-reveal='true'] .vq-masthead__title {
+  animation: vq-ink var(--motion-spatial-slow) var(--motion-curve-enter) calc(var(--motion-spatial-fast) * 0.3) backwards;
+}
+.vq-edition[data-reveal='true'] .vq-masthead__dateline {
+  animation: vq-ink var(--motion-spatial-slow) var(--motion-curve-enter) var(--motion-spatial-fast) backwards;
+}
+.vq-edition[data-reveal='true'] .vq-masthead__double {
+  animation: vq-rule-draw var(--motion-spatial-slow) var(--motion-curve-enter) calc(var(--motion-spatial-fast) * 1.2) backwards;
+}
+.vq-edition[data-reveal='true'] .vq-masthead__subtitle {
+  animation: vq-ink var(--motion-spatial-slow) var(--motion-curve-enter) calc(var(--motion-spatial-fast) * 1.6) backwards;
+}
+.vq-edition[data-reveal='true'] .vq-edition__lead,
+.vq-edition[data-reveal='true'] .vq-edition__body {
+  animation: vq-ink var(--motion-spatial-slow) var(--motion-curve-enter) calc(var(--motion-spatial-fast) * 2) backwards;
+}
+
+/* No blur (animated filter is banned): opacity and a 2px settle. */
+@keyframes vq-ink {
+  from { opacity: 0.9; transform: translateY(2px); }
+}
+
+@keyframes vq-rule-draw {
+  from { transform: scaleX(0); opacity: 0; }
+}
+
+.vq-edition__lead {
+  margin: 6px 0 16px;
+  font-family: var(--font-family-heading);
+  font-size: clamp(17px, 2.6vw, 20px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.vq-edition__lead::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.82;
+  font-weight: 700;
+  padding: 6px 8px 0 0;
+  color: var(--agent-b);
+}
+
+.vq-edition__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vq-edition__section .vq-card {
+  background: color-mix(in srgb, var(--color-bg-card) 86%, transparent);
+}
+
+.vq-edition__end {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.vq-edition__ornament {
+  width: 64px;
+  height: 7px;
+  background:
+    radial-gradient(circle, var(--color-text-muted) 0 2px, transparent 2.5px) 0 50% / 16px 7px repeat-x;
+  opacity: 0.6;
+}
+
+.vq-section-title {
+  font-family: var(--font-family-heading);
+  font-size: 16px;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- Plan timeline ---------- */
+
+.vq-plan__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* the spine */
+.vq-plan__list::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: calc(var(--plan-time-w) + 13px);
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--agent-a) 45%, transparent),
+    color-mix(in srgb, var(--agent-b) 30%, transparent)
+  );
+}
+
+.vq-plan {
+  --plan-time-w: 64px;
+}
+
+.vq-plan__item {
+  display: grid;
+  grid-template-columns: var(--plan-time-w) 28px 1fr;
+  align-items: start;
+  gap: 0 8px;
+  padding: 4px 0;
+  position: relative;
+}
+
+.vq-plan__time {
+  padding-top: 8px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.vq-plan__node {
+  margin-top: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  color: var(--agent-a);
+  background: var(--color-bg-card);
+  border: 2px solid color-mix(in srgb, var(--agent-a) 45%, var(--color-border-default));
+}
+
+.vq-plan__body {
+  all: unset;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background var(--motion-effects-fast) var(--motion-curve-standard),
+    transform var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.vq-plan__body:hover {
+  background: var(--color-bg-hover);
+  transform: translateX(2px);
+}
+
+.vq-plan__body:focus-visible {
+  outline: 2px solid var(--color-action-focus-ring);
+  outline-offset: 1px;
+}
+
+.vq-plan__item.is-overdue .vq-plan__time,
+.vq-plan__item.is-overdue .vq-plan__title {
+  color: var(--color-status-danger-fg);
+}
+
+.vq-plan__item.is-overdue .vq-plan__node {
+  color: var(--color-status-danger-fg);
+  border-color: var(--color-status-danger-border);
+  background: var(--color-status-danger-bg);
+}
+
+.vq-plan__group {
+  padding: 10px 0 2px calc(var(--plan-time-w) + 44px);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.vq-plan__now {
+  display: grid;
+  grid-template-columns: var(--plan-time-w) 28px 1fr;
+  align-items: center;
+  gap: 0 8px;
+  height: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.vq-plan__now-label {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-status-danger-fg);
+}
+
+.vq-plan__now-dot {
+  justify-self: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-status-danger-fg);
+  animation: vq-now-dot var(--vq-loop-pulse) ease-out 3;
+}
+
+.vq-plan__now-line {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-status-danger-fg), transparent);
+}
+
+@keyframes vq-now-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-danger-fg) 50%, transparent); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+/* ---------- Recap ---------- */
+
+.vq-recap__ring {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: none;
+}
+
+.vq-recap__ring svg {
+  transform: rotate(-90deg);
+}
+
+.vq-recap__ring circle {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.vq-recap__ring circle.is-track {
+  stroke: color-mix(in srgb, var(--color-status-warning-fg) 22%, transparent);
+}
+
+.vq-recap__ring circle.is-value {
+  stroke: var(--color-status-success-fg);
+  transition: stroke-dashoffset var(--motion-spatial-slow) var(--motion-curve-standard);
+}
+
+.vq-recap__pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-heading);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vq-recap__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.vq-recap__swatch.is-done { background: var(--color-status-success-fg); }
+.vq-recap__swatch.is-pending { background: color-mix(in srgb, var(--color-status-warning-fg) 45%, transparent); }
+
+.vq-recap__line {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.vq-recap__line svg {
+  flex: none;
+  color: var(--agent-b);
+}
+
+.vq-recap__line:hover {
+  background: var(--color-bg-hover);
+}
+
+@media (max-width: 48em) {
+  .vq-plan {
+    --plan-time-w: 52px;
+  }
+  .vq-day {
+    top: 56px;
+  }
+  .vq-edition {
+    border-radius: 14px;
+  }
+}
+
+/* ---------- Team leaderboard ---------- */
+
+.vq-team__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vq-team__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  border-radius: 10px;
+}
+
+.vq-team__row:hover {
+  background: var(--color-bg-hover);
+}
+
+.vq-team__rank {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.vq-team__rank.is-medal {
+  color: var(--color-text-on-primary);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+}
+
+.vq-team__rank.is-1 {
+  background: linear-gradient(135deg, var(--color-hud-gold), color-mix(in srgb, var(--color-hud-gold) 60%, var(--color-text-primary)));
+}
+
+.vq-team__rank.is-2 {
+  background: linear-gradient(135deg, var(--color-text-muted), var(--color-text-secondary));
+}
+
+.vq-team__rank.is-3 {
+  background: linear-gradient(135deg, var(--color-status-warning-fg), color-mix(in srgb, var(--color-status-warning-fg) 60%, var(--color-text-primary)));
+}
+
+.vq-team__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.vq-team__bars {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  margin-top: 3px;
+}
+
+.vq-team__bar-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.vq-team__bar {
+  height: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+}
+
+.vq-team__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  transition: width var(--motion-standard-slow) var(--motion-curve-standard);
+}
+
+.vq-team__bar > .is-calls { background: linear-gradient(90deg, var(--agent-a), var(--agent-c)); }
+.vq-team__bar > .is-tasks { background: linear-gradient(90deg, var(--color-status-success-fg), var(--agent-b)); }
+
+.vq-team__bar-value {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch;
+  text-align: right;
+}
+
+/* ---------- Boss voice note ---------- */
+
+.vq-voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-hud-violet) 35%, var(--color-border-default));
+  background: color-mix(in srgb, var(--color-hud-violet) 8%, var(--color-bg-card));
+  max-width: 100%;
+}
+
+.vq-voice__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vq-voice__wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.vq-voice.is-compact .vq-voice__wave { height: 20px; }
+
+.vq-voice__wave > span {
+  flex: 1;
+  min-width: 2px;
+  max-width: 4px;
+  height: calc(var(--h, 0.5) * 100%);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-hud-violet) 35%, var(--color-border-default));
+  transform-origin: center;
+  transition: background var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.vq-voice__wave > span.is-played {
+  background: var(--color-action-primary);
+}
+
+.vq-voice.is-playing .vq-voice__wave > span {
+  /* Runs only while the note plays (the member pressed play). */
+  animation: vq-wave-bounce var(--vq-loop-quick) ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * var(--vq-loop-quick) * -0.065);
+}
+
+@keyframes vq-wave-bounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.45); }
+}
+
+.vq-rec {
+  min-height: 44px;
+}
+
+.vq-rec.is-live {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-status-danger-border);
+  background: var(--color-status-danger-bg);
+}
+
+.vq-rec__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--color-status-danger-fg);
+  animation: vq-live-dot var(--vq-loop-pulse) ease-in-out 3;
+}
+
+.vq-rec__time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vq-rec__levels {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  overflow: hidden;
+}
+
+.vq-rec__levels > span {
+  flex: 1;
+  min-width: 2px;
+  max-width: 4px;
+  height: calc(var(--h, 0.1) * 100%);
+  border-radius: 2px;
+  background: var(--color-status-danger-fg);
+  transition: height var(--motion-effects-fast) linear;
+}
+
+/* ---------- Power Hour ---------- */
+
+.vq-power {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--color-action-primary) 16%, transparent), transparent 55%),
+    var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+.vq-power__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.vq-power__main {
+  flex: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 48em) {
+  .vq-power__main {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 16px;
+  }
+  .vq-power__top { padding: 10px 16px; }
+}
+
+.vq-power__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.vq-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+@media (max-width: 48em) {
+  .vq-ring { width: 150px; height: 150px; }
+}
+
+.vq-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.vq-ring__track { fill: none; stroke: var(--color-border-default); }
+.vq-ring__bar {
+  fill: none;
+  stroke: var(--color-action-primary);
+  stroke-linecap: round;
+  /* One clock tick (about a second), so the ring glides instead of stepping. */
+  transition: stroke-dashoffset calc(var(--vq-loop-quick) * 1.2) linear;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-action-primary) 45%, transparent));
+}
+.vq-ring.is-low .vq-ring__bar { stroke: var(--color-status-warning-fg); }
+.vq-ring.is-paused .vq-ring__bar { stroke: var(--color-text-muted); filter: none; }
+
+.vq-ring__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.vq-ring__time {
+  font-size: 40px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+@media (max-width: 48em) {
+  .vq-ring__time { font-size: 30px; }
+}
+
+.vq-power__stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.vq-stat {
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.vq-stat__value {
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.vq-stat.is-bump .vq-stat__value { animation: vq-bump var(--motion-standard-slow) var(--motion-curve-standard); }
+
+@keyframes vq-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); color: var(--color-status-success-fg); }
+  100% { transform: scale(1); }
+}
+
+.vq-flame {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-status-warning-fg);
+  background: var(--color-status-warning-bg);
+  border: 1px solid var(--color-status-warning-border);
+}
+
+.vq-flame svg { transform-origin: 50% 90%; }
+.vq-flame.is-hot svg { animation: vq-flicker var(--vq-loop-quick) ease-in-out 3; }
+.vq-flame.is-cold { opacity: 0.55; }
+
+@keyframes vq-flicker {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.18) rotate(3deg); }
+}
+
+.vq-power__lead {
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  border-radius: 18px;
+  padding: 22px;
+  animation: vq-rise var(--motion-standard) var(--motion-curve-enter) backwards;
+}
+
+@media (max-width: 48em) {
+  .vq-power__lead { padding: 16px; }
+}
+
+.vq-power__name {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.vq-power__brief {
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--color-action-primary-faint);
+  border: 1px solid var(--color-action-primary-soft);
+}
+
+.vq-power__summary {
+  max-width: 520px;
+  margin: 6vh auto 0;
+  padding: 28px 22px;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  /* The Power Hour result is a hero moment: spatial tier. */
+  animation: vq-rise var(--motion-spatial) var(--motion-curve-enter) backwards;
+}
+
+/* Opening on today's edition: leave room for the sticky day pill above the masthead. */
+[data-msg-id]:has(.vq-edition) {
+  scroll-margin-top: 112px;
+}
+
+/* ---------- Live companion interjections (local only) ---------- */
+
+.vq-interject {
+  width: 100%;
+  animation: vq-interject-in var(--motion-standard-slow) var(--motion-curve-enter) backwards;
+}
+
+.vq-interject__bubble {
+  position: relative;
+  padding-left: 30px;
+  border-color: var(--color-hud-violet);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-hud-violet) 14%, transparent);
+}
+
+.vq-interject[data-urgency='urgent'] .vq-interject__bubble,
+.vq-interject[data-urgency='critical'] .vq-interject__bubble {
+  border-color: var(--color-status-danger-border);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-status-danger-fg) 12%, transparent);
+}
+
+.vq-interject__dot {
+  position: absolute;
+  left: 12px;
+  top: 17px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-hud-violet);
+  animation: vq-health-pulse var(--vq-loop-pulse) ease-out 3;
+  color: var(--color-hud-violet);
+}
+
+.vq-interject__actions {
+  animation: vq-rise var(--motion-standard) var(--motion-curve-enter) var(--motion-effects) backwards;
+}
+
+@keyframes vq-interject-in {
+  from { opacity: 0.9; transform: translateY(10px) scale(0.97); }
+}
+
+/* ---- Instructions v2 (WS-K) ---- */
+.vq-card--restate {
+  border-color: color-mix(in srgb, var(--agent-a, var(--color-border-default)) 40%, var(--color-border-default));
+  background: color-mix(in srgb, var(--color-bg-subtle) 60%, var(--color-bg-card));
+}
+
+.vq-linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vq-linkish:focus-visible {
+  outline: 2px solid var(--color-action-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

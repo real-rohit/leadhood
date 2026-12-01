@@ -1,0 +1,130 @@
+/* AI Employees: the AI team strip and an employee's thread. Colors only from tokens
+   (scripts/check-color-literals.mjs); motion only from the --motion-* tokens (0ms under reduced
+   motion / Animations off). */
+
+.vq-aiteam {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0 12px;
+  overflow-x: auto;
+}
+
+.vq-aiteam__label {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vq-aiteam__item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  animation: vq-aiteam-in var(--motion-effects) var(--motion-curve-enter) backwards;
+  transition: border-color var(--motion-effects-fast) var(--motion-curve-standard);
+}
+
+.vq-aiteam__item:hover,
+.vq-aiteam__item:focus-visible {
+  border-color: var(--color-action-primary);
+  outline: none;
+}
+
+.vq-aiteam__item.is-unread {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-primary-faint);
+}
+
+.vq-aiteam__name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.vq-aiteam__title {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.2;
+}
+
+@keyframes vq-aiteam-in {
+  from { opacity: 0.9; }
+}
+
+/* Thread */
+.vq-emp-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0 16px;
+}
+
+.vq-emp-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  animation: vq-aiteam-in var(--motion-effects) var(--motion-curve-standard) backwards;
+}
+
+.vq-emp-msg.is-user {
+  align-items: flex-end;
+}
+
+.vq-emp-list {
+  width: 100%;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-card);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.vq-emp-list a {
+  display: block;
+  padding: 4px 0;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.vq-emp-list a:hover,
+.vq-emp-list a:focus-visible {
+  color: var(--color-action-primary);
+  outline: none;
+}
+
+.vq-emp-suggest {
+  width: 100%;
+  border: 1px solid var(--color-status-warning-border);
+  background: var(--color-bg-card);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.vq-emp-suggest.is-done {
+  border-color: var(--color-border-default);
+}
+
+.vq-emp-composer {
+  position: sticky;
+  bottom: 0;
+  background: var(--color-bg-card);
+  padding-top: 8px;
+}
+
+/* Settings → AI Employees: why this employee is not working, with its fix. */
+.vq-emp-health:not(.is-compact) {
+  padding: 8px 10px;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-warning-light);
+}

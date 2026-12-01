@@ -1,0 +1,23 @@
+---
+description: After mobile Flutter changes, verify on Android emulator/device
+globs: mobile/**/*
+alwaysApply: false
+---
+
+# Mobile — run on device after changes
+
+When mobile app work completes successfully (feature done, bug fixed, or build verified):
+
+1. Confirm a device is healthy before install:
+   - `adb devices -l` — must show `device`, not `offline`
+   - `adb shell pm path android` — must return `package:` (if `Can't find service: package`, emulator is broken)
+2. If emulator is broken/offline:
+   - `adb kill-server` then kill qemu/emulator processes
+   - Cold boot: `%ANDROID_HOME%\emulator\emulator.exe -avd Resizable_Experimental -no-snapshot-load`
+   - Wait until `sys.boot_completed=1` and `pm path android` works
+3. Install and launch:
+   - Prefer `flutter run --release -d <deviceId>` when source changed
+   - Or `adb install -r build/app/outputs/flutter-apk/app-release.apk` then launch `com.aicrm.aicrm_mobile`
+4. Report install/launch result to the user (success or exact ADB error).
+
+Do not skip this when the task touched `mobile/` unless the user explicitly asked for code-only or build-only.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ventaiq-prod": {
+      "type": "http",
+      "url": "https://api.ventaiq.ai/api/mcp"
+    }
+  }
+}

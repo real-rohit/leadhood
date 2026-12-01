@@ -1,0 +1,2 @@
+ALTER TABLE "organization_memberships" ADD COLUMN "is_default_escalation_agent" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "whatsapp_instances" ADD COLUMN "is_default_agent_notifier" boolean DEFAULT false NOT NULL;

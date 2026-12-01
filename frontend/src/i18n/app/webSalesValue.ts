@@ -1,0 +1,88 @@
+/** Screen text for sale values (package S3, web): estimates, confirm list, settings, form helper. Keys start with `webSalesValue.`. */
+import { m } from './m';
+
+export const MESSAGES = m({
+  // ── Sales page ──
+  'webSalesValue.tab.toConfirm': { english: "To confirm", hinglish: "Confirm karni hain", hindi: "पुष्टि करनी है" },
+  'webSalesValue.tile.toConfirm': { english: "Values to confirm", hinglish: "Value confirm karni hai", hindi: "पुष्टि करने वाले मूल्य" },
+  'webSalesValue.tile.split': { english: "{estimated} estimated · {missing} missing", hinglish: "{estimated} andaaza · {missing} nahi hai", hindi: "{estimated} अनुमानित · {missing} नहीं है" },
+  'webSalesValue.money.converted': { english: "≈ {value} in all", hinglish: "≈ kul {value}", hindi: "≈ कुल {value}" },
+  'webSalesValue.money.noRate': { english: "(no rate set for {list})", hinglish: "({list} ka rate set nahi)", hindi: "({list} की दर सेट नहीं)" },
+
+  // ── How the value was reached ──
+  'webSalesValue.basis.title': { english: "Estimate:", hinglish: "Andaaza:", hindi: "अनुमान:" },
+  'webSalesValue.basis.product': { english: "price of {name} on {date}", hinglish: "{date} ko {name} ki price", hindi: "{date} को {name} की कीमत" },
+  'webSalesValue.basis.proforma': { english: "rate on proforma {number} of {date}", hinglish: "{date} ki proforma {number} ka rate", hindi: "{date} की प्रोफ़ॉर्मा {number} की दर" },
+  'webSalesValue.reason.no_items': { english: "No product or quantity in this sale", hinglish: "Is sale me product ya quantity nahi", hindi: "इस बिक्री में उत्पाद या मात्रा नहीं" },
+  'webSalesValue.reason.no_quantity': { english: "Quantity not known, so no estimate", hinglish: "Quantity pata nahi, isliye andaaza nahi", hindi: "मात्रा पता नहीं, इसलिए अनुमान नहीं" },
+  'webSalesValue.reason.no_price': { english: "No price found for this product", hinglish: "Is product ki price nahi mili", hindi: "इस उत्पाद की कीमत नहीं मिली" },
+  'webSalesValue.reason.price_on_request': { english: "Price on request, so no estimate", hinglish: "Price on request hai, isliye andaaza nahi", hindi: "कीमत पूछने पर है, इसलिए अनुमान नहीं" },
+  'webSalesValue.reason.unit_mismatch': { english: "Sale unit differs from the price unit", hinglish: "Sale ki unit price ki unit se alag hai", hindi: "बिक्री की इकाई कीमत की इकाई से अलग है" },
+  'webSalesValue.reason.unit_unknown': { english: "Unit of the quantity not known, so no estimate", hinglish: "Quantity ki unit pata nahi, isliye andaaza nahi", hindi: "मात्रा की इकाई पता नहीं, इसलिए अनुमान नहीं" },
+  'webSalesValue.reason.mixed_currency': { english: "Items are in different currencies", hinglish: "Items alag currency me hain", hindi: "आइटम अलग मुद्रा में हैं" },
+  'webSalesValue.reason.unknown': { english: "No value yet", hinglish: "Abhi value nahi", hindi: "अभी मूल्य नहीं" },
+  'webSalesValue.reason.skipped': { english: "Amount skipped when marked as customer", hinglish: "Customer banate waqt amount chhoda gaya", hindi: "ग्राहक बनाते समय रकम छोड़ी गई" },
+  'webSalesValue.asked': { english: "asked in the group", hinglish: "group me poocha", hindi: "ग्रुप में पूछा" },
+  'webSalesValue.given.group': { english: "Given in the WhatsApp group by {name}", hinglish: "{name} ne WhatsApp group me bataya", hindi: "{name} ने WhatsApp ग्रुप में बताया" },
+  'webSalesValue.given.confirmedEstimate': { english: "Estimate confirmed by a person", hinglish: "Andaaza kisi ne confirm kiya", hindi: "अनुमान की पुष्टि किसी ने की" },
+  'webSalesValue.given.person': { english: "Entered by a person", hinglish: "Kisi ne daala", hindi: "किसी ने डाला" },
+
+  // ── Confirm list ──
+  'webSalesValue.list.all': { english: "All", hinglish: "Sab", hindi: "सब" },
+  'webSalesValue.list.estimated': { english: "Estimated ({n})", hinglish: "Andaaza ({n})", hindi: "अनुमानित ({n})" },
+  'webSalesValue.list.missing': { english: "Missing ({n})", hinglish: "Nahi hai ({n})", hindi: "नहीं है ({n})" },
+  'webSalesValue.list.hint': { english: "Confirm an estimate as it is, or type the real value.", hinglish: "Andaaza waisa hi confirm karo, ya asli value likho.", hindi: "अनुमान जैसा है वैसा पुष्टि करें, या असली मूल्य लिखें।" },
+  'webSalesValue.list.emptyTitle': { english: "Nothing to confirm", hinglish: "Confirm karne ko kuch nahi", hindi: "पुष्टि करने को कुछ नहीं" },
+  'webSalesValue.list.emptyHint': { english: "Every sale here has its value.", hinglish: "Yahan har sale ki value hai.", hindi: "यहाँ हर बिक्री का मूल्य है।" },
+  'webSalesValue.confirm.confirm': { english: "Confirm", hinglish: "Confirm", hindi: "पुष्टि करें" },
+  'webSalesValue.confirm.save': { english: "Save", hinglish: "Save", hindi: "सेव करें" },
+  'webSalesValue.confirm.thisValue': { english: "Confirm this value", hinglish: "Ye value confirm karo", hindi: "यह मूल्य पुष्टि करें" },
+  'webSalesValue.confirm.otherValue': { english: "Other value", hinglish: "Doosri value", hindi: "दूसरा मूल्य" },
+  'webSalesValue.confirm.enterValue': { english: "Value ({currency})", hinglish: "Value ({currency})", hindi: "मूल्य ({currency})" },
+  'webSalesValue.confirm.done': { english: "Sale value saved", hinglish: "Sale value save ho gayi", hindi: "बिक्री का मूल्य सेव हो गया" },
+  'webSalesValue.confirm.failed': { english: "Could not save the value", hinglish: "Value save nahi hui", hindi: "मूल्य सेव नहीं हुआ" },
+
+  // ── Mark as customer ──
+  'webSalesValue.markCustomer.amount': { english: "Sale amount", hinglish: "Sale ki rakam", hindi: "बिक्री की रकम" },
+  'webSalesValue.markCustomer.skip': { english: "Skip amount", hinglish: "Amount chhodo", hindi: "रकम छोड़ें" },
+
+  // ── Form helper ──
+  'webSalesValue.form.fixedCurrency': { english: "Currency", hinglish: "Currency", hindi: "मुद्रा" },
+  'webSalesValue.form.fixedCurrencyHint': { english: "When no question holds the currency. Empty = the workspace currency.", hinglish: "Jab koi sawal currency na rakhe. Khaali = workspace ki currency.", hindi: "जब कोई प्रश्न मुद्रा न रखे। खाली = वर्कस्पेस की मुद्रा।" },
+  'webSalesValue.form.addButton': { english: "Add rate and amount questions", hinglish: "Rate aur amount ke sawal jodo", hindi: "दर और रकम के प्रश्न जोड़ें" },
+  'webSalesValue.form.addHint': { english: "Amount is worked out as quantity × rate when left empty.", hinglish: "Amount khaali ho to quantity × rate se ban jaata hai.", hindi: "रकम खाली हो तो मात्रा × दर से बन जाती है।" },
+  'webSalesValue.form.saveFirst': { english: "Save the mapping first.", hinglish: "Pehle mapping save karo.", hindi: "पहले मैपिंग सेव करें।" },
+  'webSalesValue.form.addTitle': { english: "Add rate and amount", hinglish: "Rate aur amount jodo", hindi: "दर और रकम जोड़ें" },
+  'webSalesValue.form.willAdd': { english: "These questions will be added to {form}:", hinglish: "{form} me ye sawal jude jaayenge:", hindi: "{form} में ये प्रश्न जुड़ेंगे:" },
+  'webSalesValue.form.already': { english: "This form already has rate and amount questions.", hinglish: "Is form me rate aur amount ke sawal pehle se hain.", hindi: "इस फ़ॉर्म में दर और रकम के प्रश्न पहले से हैं।" },
+  'webSalesValue.form.noQuantity': { english: "No quantity question is mapped, so the amount is not worked out by itself.", hinglish: "Quantity ka sawal map nahi hai, isliye amount apne aap nahi banega.", hindi: "मात्रा का प्रश्न मैप नहीं है, इसलिए रकम अपने आप नहीं बनेगी।" },
+  'webSalesValue.form.currencyNote': { english: "Entries of this form are recorded in {currency}.", hinglish: "Is form ki entries {currency} me record hongi.", hindi: "इस फ़ॉर्म की एंट्री {currency} में दर्ज होंगी।" },
+  'webSalesValue.form.addConfirm': { english: "Add questions", hinglish: "Sawal jodo", hindi: "प्रश्न जोड़ें" },
+  'webSalesValue.form.added': { english: "Rate and amount questions added", hinglish: "Rate aur amount ke sawal jud gaye", hindi: "दर और रकम के प्रश्न जुड़ गए" },
+  'webSalesValue.form.addFailed': { english: "Could not add the questions", hinglish: "Sawal nahi jude", hindi: "प्रश्न नहीं जुड़े" },
+
+  // ── Settings ──
+  'webSalesValue.settings.title': { english: "Sale values", hinglish: "Sale values", hindi: "बिक्री के मूल्य" },
+  'webSalesValue.settings.intro': { english: "How sales without an amount get one. All of this is off until you turn it on.", hinglish: "Bina amount wali sales ko amount kaise mile. Jab tak aap on na karo, sab off hai.", hindi: "बिना रकम वाली बिक्री को रकम कैसे मिले। जब तक आप चालू न करें, सब बंद है।" },
+  'webSalesValue.settings.estimate': { english: "Estimate missing values", hinglish: "Missing value ka andaaza lagao", hindi: "छूटे मूल्य का अनुमान लगाएँ" },
+  'webSalesValue.settings.estimateHint': { english: "Quantity × the product price on the sale date, or the last proforma rate to that customer. Marked as estimated; never when the price is on request or the quantity is unknown.", hinglish: "Quantity × sale ke din product ki price, ya us customer ki pichhli proforma ka rate. Andaaza likha jaata hai; price on request ya quantity na pata ho to kabhi nahi.", hindi: "मात्रा × बिक्री के दिन उत्पाद की कीमत, या उस ग्राहक की पिछली प्रोफ़ॉर्मा की दर। अनुमानित लिखा जाता है; कीमत पूछने पर हो या मात्रा पता न हो तो कभी नहीं।" },
+  'webSalesValue.settings.ask': { english: "Ask in the WhatsApp group", hinglish: "WhatsApp group me poocho", hindi: "WhatsApp ग्रुप में पूछें" },
+  'webSalesValue.settings.askHint': { english: "When a sale entry from a group has no rate or total, the bot asks the salesperson once, briefly. Answers like \"210 rate\" or \"3.5 lakh\" are saved with who gave them.", hinglish: "Group ki sale entry me rate ya total na ho to bot salesperson se ek baar chhota sa poochta hai. \"210 rate\" ya \"3.5 lakh\" jaise jawab dene wale ke naam ke saath save hote hain.", hindi: "ग्रुप की बिक्री एंट्री में दर या कुल न हो तो बॉट विक्रेता से एक बार छोटा सा पूछता है। \"210 rate\" या \"3.5 lakh\" जैसे जवाब देने वाले के नाम के साथ सेव होते हैं।" },
+  'webSalesValue.settings.digest': { english: "Reminder of values to confirm", hinglish: "Confirm karne wali values ki yaad", hindi: "पुष्टि करने वाले मूल्यों की याद" },
+  'webSalesValue.settings.digestHint': { english: "A notification at 9 am with the sales whose value is estimated or missing.", hinglish: "Subah 9 baje notification, jin sales ki value andaaza ya missing hai.", hindi: "सुबह 9 बजे सूचना, जिन बिक्री का मूल्य अनुमानित या नहीं है।" },
+  'webSalesValue.settings.digestOff': { english: "Off", hinglish: "Off", hindi: "बंद" },
+  'webSalesValue.settings.digestDaily': { english: "Every day", hinglish: "Roz", hindi: "रोज़" },
+  'webSalesValue.settings.digestWeekly': { english: "Every Monday", hinglish: "Har Monday", hindi: "हर सोमवार" },
+  'webSalesValue.settings.digestSalesperson': { english: "To each salesperson", hinglish: "Har salesperson ko", hindi: "हर विक्रेता को" },
+  'webSalesValue.settings.digestOwner': { english: "To the owner and admins", hinglish: "Owner aur admins ko", hindi: "मालिक और एडमिन को" },
+  'webSalesValue.settings.reminderNow': { english: "Right now: {estimated} estimated, {missing} missing (last 90 days).", hinglish: "Abhi: {estimated} andaaza, {missing} missing (pichhle 90 din).", hindi: "अभी: {estimated} अनुमानित, {missing} नहीं (पिछले 90 दिन)।" },
+  'webSalesValue.settings.reporting': { english: "Reporting currency", hinglish: "Report ki currency", hindi: "रिपोर्ट की मुद्रा" },
+  'webSalesValue.settings.reportingHint': { english: "Totals stay per currency. Set one to also see everything converted at your rates.", hinglish: "Totals har currency ke alag rehte hain. Ek set karo to aapke rate par sab ek me bhi dikhega.", hindi: "कुल हर मुद्रा के अलग रहते हैं। एक सेट करें तो आपकी दर पर सब एक में भी दिखेगा।" },
+  'webSalesValue.settings.reportingNone': { english: "None", hinglish: "Koi nahi", hindi: "कोई नहीं" },
+  'webSalesValue.settings.rates': { english: "Exchange rates to {currency}", hinglish: "{currency} me exchange rate", hindi: "{currency} में विनिमय दर" },
+  'webSalesValue.settings.ratesNone': { english: "No rates yet: other currencies are shown apart.", hinglish: "Abhi koi rate nahi: doosri currency alag dikhegi.", hindi: "अभी कोई दर नहीं: दूसरी मुद्राएँ अलग दिखेंगी।" },
+  'webSalesValue.settings.rateCurrency': { english: "Currency", hinglish: "Currency", hindi: "मुद्रा" },
+  'webSalesValue.settings.rateValue': { english: "Rate", hinglish: "Rate", hindi: "दर" },
+  'webSalesValue.settings.rateRemove': { english: "Remove rate", hinglish: "Rate hatao", hindi: "दर हटाएँ" },
+  'webSalesValue.settings.rateAdd': { english: "Add a rate", hinglish: "Rate jodo", hindi: "दर जोड़ें" },
+});

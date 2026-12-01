@@ -1,0 +1,1414 @@
+/*
+ * Leadhood marketing foundation — "Gold Hour" (marketing/site-redesign/DESIGN_SPEC.md §3.3).
+ *
+ * Everything is scoped under .mkt. The only exceptions: the view-transition rule keyed on
+ * :root[data-mkt-vt] and nothing else. Section CSS lives in app/marketing-sections/*.css, uses
+ * its own prefix and acts on themes through tokens only (never [data-theme=…]).
+ *
+ * Fonts are the design-token fonts (app/layout.tsx) plus Hindi from app/marketing-fonts.ts.
+ *
+ *  3.3.1  Registered properties          3.3.8  GlowCard, Plate
+ *  3.3.2  Theme tokens                   3.3.9  SectionHeader
+ *  3.3.3  Scales                         3.3.10 Media frames (shot, phone, crop, ring)
+ *  3.3.4  Root, reset, typography        3.3.11 Decor (beam, horizon, stars, grain, marquee)
+ *  3.3.5  Layout                         3.3.12 Utilities, reveal, loops, focus, motion,
+ *  3.3.6  Buttons                               a11y media, view transition, legacy (privacy)
+ *  3.3.7  Pills, real-screens badge      3.3.13 RTL and locale helpers
+ */
+
+/* ═══ 3.3.1 Registered properties ═══════════════════════════════════════════ */
+
+
+/* ═══ 3.3.2 Theme tokens ════════════════════════════════════════════════════ */
+
+/* One theme: Ivory Crest. Every color is a design token (design/tokens.json →
+   tokens.generated.css); this block only maps the landing's --mkt-* names onto them.
+   Logo navy carries the page and the main CTA; gold is only for highlights. */
+.mkt {
+  color-scheme: light;
+
+  --mkt-wa: var(--color-brand-whatsapp);
+  --mkt-wa-ink: var(--color-marketing-whatsapp-ink);
+  --mkt-stage: var(--color-marketing-stage); /* every screenshot plate */
+  --mkt-stage-edge: var(--color-marketing-stage-edge);
+  --mkt-stage-text: var(--color-marketing-stage-text);
+
+  --mkt-bg: var(--color-bg-page);
+  --mkt-bg-elevated: var(--color-bg-card);
+  --mkt-surface: var(--color-bg-card);
+  --mkt-surface-2: var(--color-bg-sidebar);
+  --mkt-border: var(--color-border-default);
+  --mkt-border-strong: var(--color-border-strong);
+  --mkt-border-accent: var(--color-money-border);
+  --mkt-text: var(--color-text-primary);
+  --mkt-text-muted: var(--color-text-secondary);
+  --mkt-text-dim: var(--color-text-secondary); /* AA on ivory; text-muted was 3.7:1 */
+  --mkt-accent: var(--color-action-primary);
+  --mkt-accent-2: var(--color-action-primary-hover);
+  --mkt-accent-fill: var(--color-marketing-cta-fill);
+  --mkt-accent-ink: var(--color-marketing-cta-ink);
+  --mkt-horizon: var(--color-marketing-emphasis);
+  --mkt-hero-bg: var(--color-marketing-hero-bg);
+  --mkt-emphasis: var(--color-marketing-emphasis);
+  --mkt-selection: var(--color-marketing-selection);
+  --mkt-focus: var(--color-border-focus);
+  --mkt-glass: var(--color-bg-header-translucent);
+  --mkt-shadow: var(--color-marketing-shadow);
+  --mkt-secondary-bg: var(--color-bg-card);
+  --mkt-secondary-bg-hover: var(--color-bg-sidebar);
+  --mkt-input-bg: var(--color-bg-input);
+  --mkt-frame-bezel: 6px;
+  --mkt-shot-bezel-bg: var(--color-bg-card);
+  --mkt-shot-hairline: var(--color-border-default);
+  --mkt-ring-color: var(--color-marketing-emphasis);
+}
+
+/* ═══ 3.3.3 Scales ══════════════════════════════════════════════════════════ */
+
+.mkt {
+  /* Fonts (design tokens; Hindi from marketing-fonts.ts) */
+  --mkt-font-display: var(--font-family-heading), var(--font-mkt-deva), 'Noto Sans Devanagari', 'Nirmala UI',
+    'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --mkt-font-body: var(--font-family-body), var(--font-mkt-deva), 'Noto Sans Devanagari', 'Nirmala UI', 'PingFang SC',
+    'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --mkt-font-serif: var(--font-family-heading);
+
+  /* Layout */
+  --mkt-max: 1200px;
+  --mkt-max-wide: 1320px;
+  --mkt-gutter: 16px;
+  --mkt-section-y: clamp(64px, 8vw, 128px);
+  --mkt-sh-gap: 48px; /* section header → content (64 at ≥768) */
+
+  /* Spacing */
+  --mkt-s-1: 4px;
+  --mkt-s-2: 8px;
+  --mkt-s-3: 12px;
+  --mkt-s-4: 16px;
+  --mkt-s-5: 24px;
+  --mkt-s-6: 32px;
+  --mkt-s-7: 48px;
+  --mkt-s-8: 64px;
+  --mkt-s-9: 96px;
+  --mkt-s-10: 128px;
+  --mkt-s-11: 160px;
+
+  /* Radii */
+  --mkt-r-xs: 6px;
+  --mkt-r-sm: 10px;
+  --mkt-r-md: 14px;
+  --mkt-r-lg: 20px;
+  --mkt-r-card: 24px;
+  --mkt-r-xl: 28px;
+  --mkt-r-2xl: 32px;
+  --mkt-r-phone: 44px;
+  --mkt-r-pill: 999px;
+  --mkt-r-input: 12px;
+
+  /* Shadows */
+  --mkt-shadow-card: var(--shadow-md);
+  --mkt-shadow-shot: var(--shadow-xl);
+  --mkt-shadow-pop: var(--shadow-lg);
+  --mkt-shadow-btn: var(--shadow-sm);
+
+  /* Motion — nothing bounces */
+  --mkt-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mkt-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --mkt-ease-std: cubic-bezier(0.2, 0, 0, 1);
+  --mkt-dur-1: 120ms;
+  --mkt-dur-2: 240ms;
+  --mkt-dur-3: 480ms;
+  --mkt-dur-4: 700ms;
+  --mkt-dur-5: 1200ms;
+  --mkt-dur-6: 1800ms;
+  --mkt-stagger: 60ms;
+
+  /* Z-index (popover / dialog use the top layer) */
+  --mkt-z-bg: 0;
+  --mkt-z-decor: 1;
+  --mkt-z-content: 2;
+  --mkt-z-stage: 5;
+  --mkt-z-callout: 6;
+  --mkt-z-topbar: 40;
+  --mkt-z-dock: 45;
+  --mkt-z-lights: 60;
+  --mkt-z-film: 61;
+  --mkt-z-skip: 100;
+
+}
+
+/* Breakpoints (literal): 480 / 640 / 768 / 1024 / 1100 / 1280 */
+@media (min-width: 768px) {
+  .mkt {
+    --mkt-gutter: 32px;
+    --mkt-sh-gap: 64px;
+  }
+}
+@media (min-width: 1280px) {
+  .mkt {
+    --mkt-gutter: 40px;
+  }
+}
+
+/* ═══ 3.3.4 Root, reset, typography ═════════════════════════════════════════ */
+
+.mkt {
+  background: var(--mkt-bg);
+  color: var(--mkt-text);
+  font-family: var(--mkt-font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: clip; /* not hidden: hidden made .mkt a scroll container and broke sticky */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.mkt *,
+.mkt *::before,
+.mkt *::after {
+  box-sizing: border-box;
+}
+.mkt :where(h1, h2, h3, h4, p, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+.mkt :where(ul, ol).mkt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* :where keeps the reset at (0,1,0) so `.mkt-btn-primary` etc. can colour <a> buttons */
+.mkt :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.mkt :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.mkt :where(button) {
+  cursor: pointer;
+}
+.mkt :where(img, video, picture, svg) {
+  display: block;
+  max-width: 100%;
+}
+.mkt ::selection {
+  background: var(--mkt-selection);
+  color: var(--mkt-text);
+}
+.mkt :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+/* Hero H1 (LCP: never hidden, never data-reveal) */
+.mkt-display-1 {
+  font: 700 min(clamp(2.75rem, 1.15rem + 5.4vw, 6.5rem), calc(9svh + 1.25rem)) / 0.98 var(--mkt-font-display);
+  letter-spacing: -0.045em;
+}
+@media (max-width: 767.98px) {
+  .mkt-display-1 {
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+}
+/* Finale H2 */
+.mkt-display-2 {
+  font: 700 clamp(2.5rem, 1.2rem + 4.4vw, 5rem) / 1 var(--mkt-font-display);
+  letter-spacing: -0.04em;
+}
+.mkt-h2 {
+  font: 650 clamp(2.125rem, 1.2rem + 3vw, 3.75rem) / 1.04 var(--mkt-font-display);
+  letter-spacing: -0.035em;
+}
+.mkt-h3 {
+  font: 600 clamp(1.3125rem, 1.1rem + 0.6vw, 1.625rem) / 1.2 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+}
+.mkt-lead {
+  font: 500 clamp(1.0625rem, 1rem + 0.3vw, 1.25rem) / 1.55 var(--mkt-font-body);
+  color: var(--mkt-text-muted);
+  text-wrap: pretty;
+}
+.mkt-small {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.mkt-kicker {
+  font: 700 12px/1.2 var(--mkt-font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--mkt-text-muted);
+}
+
+/* Hinglish pull-quotes: upright display font by default (hi, ar, zh, ru, az…) … */
+.mkt-quote {
+  font-family: var(--mkt-font-display);
+  font-style: normal;
+  font-weight: 600;
+  font-size: calc(0.8 * clamp(1.875rem, 1rem + 2.8vw, 3.25rem));
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+/* … Instrument Serif italic only for Latin-script languages. :where keeps specificity at one
+   class, so a section class (e.g. .mkt-demo-quote { font-size: 24px }) can still resize it. */
+.mkt-quote:where(:lang(en), :lang(es), :lang(fr), :lang(it), :lang(pl)) {
+  font-family: var(--mkt-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.875rem, 1rem + 2.8vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Display emphasis: solid token colors (the class names are historical). */
+.mkt-gradient-text {
+  color: var(--mkt-text);
+}
+.mkt-iq {
+  color: var(--mkt-emphasis);
+}
+
+/* ═══ 3.3.5 Layout ══════════════════════════════════════════════════════════ */
+
+.mkt-container,
+.mkt-shell {
+  width: min(100% - 2 * var(--mkt-gutter), var(--mkt-max));
+  margin-inline: auto;
+}
+.mkt-container--wide {
+  width: min(100% - 2 * var(--mkt-gutter), var(--mkt-max-wide));
+}
+
+.mkt-section {
+  position: relative;
+  padding-block: var(--mkt-section-y);
+  scroll-margin-top: 88px;
+}
+.mkt-section--elevated {
+  background:
+    linear-gradient(90deg, transparent, var(--mkt-border-strong), transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--mkt-border-strong), transparent) bottom / 100% 1px no-repeat,
+    var(--mkt-bg-elevated);
+}
+
+.mkt-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 16px;
+}
+@media (min-width: 768px) {
+  .mkt-grid-12 {
+    column-gap: 24px;
+  }
+}
+
+.mkt main#main {
+  display: block;
+}
+.mkt main#main:focus {
+  outline: none; /* focused by the skip link; not an interactive control */
+}
+
+/* ═══ 3.3.6 Buttons (.mkt-btn + variant + size) ═════════════════════════════ */
+
+.mkt-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 700 15px/1 var(--mkt-font-body);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--mkt-dur-2) var(--mkt-ease-std),
+    background-color var(--mkt-dur-2),
+    border-color var(--mkt-dur-2),
+    color var(--mkt-dur-2);
+}
+.mkt-btn-label {
+  line-height: 1.2;
+}
+.mkt-btn-icon {
+  flex: none;
+}
+.mkt-btn-arrow,
+.mkt-arrow {
+  flex: none;
+  transition: translate var(--mkt-dur-2) var(--mkt-ease-out);
+}
+.mkt-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.mkt-btn-sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.mkt-btn-md {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.mkt-btn-lg {
+  min-height: 52px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.mkt-btn-block {
+  width: 100%;
+  white-space: normal;
+}
+@media (max-width: 479.98px) {
+  .mkt-btn {
+    white-space: normal;
+  }
+}
+
+.mkt-btn-primary {
+  background: var(--mkt-accent-fill);
+  color: var(--mkt-accent-ink);
+  box-shadow: var(--mkt-shadow-btn);
+}
+.mkt-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent; /* the old gold shine sweep stays off */
+  transform: translateX(-120%);
+}
+.mkt-btn-secondary {
+  background: var(--mkt-secondary-bg);
+  border-color: var(--mkt-border-strong);
+  color: var(--mkt-text);
+}
+.mkt-btn-ghost {
+  background: transparent;
+  color: var(--mkt-text-muted);
+}
+.mkt-btn-wa {
+  background: var(--mkt-wa);
+  color: var(--mkt-wa-ink);
+  box-shadow: var(--shadow-sm);
+}
+.mkt-btn-link {
+  min-height: 44px;
+  padding-inline: 2px;
+  background: transparent;
+  color: var(--mkt-text);
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .mkt-btn:hover {
+    transform: translateY(-1px);
+  }
+  .mkt-btn-link:hover {
+    transform: none;
+  }
+  .mkt-btn-primary:hover::after {
+    animation: mkt-btn-sheen 700ms var(--mkt-ease-out) 1;
+  }
+  .mkt-btn-secondary:hover {
+    background: var(--mkt-secondary-bg-hover);
+  }
+  .mkt-btn-ghost:hover {
+    background: var(--mkt-secondary-bg);
+    color: var(--mkt-text);
+  }
+  .mkt-btn-wa:hover {
+    background: color-mix(in srgb, var(--mkt-wa) 88%, var(--color-text-on-primary));
+  }
+  .mkt-btn-link:hover .mkt-btn-label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .mkt-btn:hover .mkt-btn-arrow {
+    translate: 3px 0;
+  }
+  .mkt--rtl .mkt-btn:hover .mkt-btn-arrow,
+  [dir='rtl'] .mkt .mkt-btn:hover .mkt-btn-arrow {
+    translate: -3px 0;
+  }
+}
+.mkt-btn:active {
+  transform: scale(0.98);
+}
+.mkt-btn-link:active {
+  transform: none;
+}
+
+@keyframes mkt-btn-sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* ═══ 3.3.7 Pills and the real-screens badge ════════════════════════════════ */
+
+.mkt-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--mkt-surface) 60%, transparent);
+  color: var(--mkt-text);
+  font: 600 13px/1.2 var(--mkt-font-body);
+  white-space: nowrap;
+  transition:
+    border-color var(--mkt-dur-2) var(--mkt-ease-std),
+    background-color var(--mkt-dur-2) var(--mkt-ease-std);
+}
+.mkt-pill:has(> .mkt-pill-tag) {
+  padding-inline-start: 6px;
+}
+.mkt-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--mkt-accent-fill);
+  color: var(--mkt-accent-ink);
+  font: 700 11px/1 var(--mkt-font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mkt-pill--action {
+  cursor: pointer;
+}
+.mkt-pill--action::after {
+  /* 44px touch target around a 32px pill */
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+@media (hover: hover) {
+  .mkt-pill--action:hover {
+    border-color: var(--mkt-border-strong);
+    background: color-mix(in oklab, var(--mkt-surface-2) 70%, transparent);
+  }
+}
+
+.mkt-badge-real {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--mkt-stage-edge);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mkt-stage) 78%, transparent);
+  color: var(--mkt-stage-text);
+  font: 600 11px/1 var(--mkt-font-body);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.mkt-badge-real-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mkt-wa);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mkt-wa) 18%, transparent);
+}
+
+/* ═══ 3.3.8 GlowCard (.mkt-glow) and Plate (.mkt-plate) ═════════════════════ */
+
+.mkt-glow {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--mkt-r-card);
+  background: var(--mkt-surface);
+  box-shadow: var(--mkt-shadow-card);
+}
+/* 1px hairline drawn as a masked layer so it follows the radius exactly */
+.mkt-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--mkt-border);
+  -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+}
+.mkt-glow--featured::before {
+  background: var(--mkt-accent);
+}
+
+.mkt-plate {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--mkt-stage-edge);
+  border-radius: 16px;
+  background-color: var(--mkt-stage);
+  color: var(--mkt-stage-text);
+}
+
+/* ═══ 3.3.9 SectionHeader (.mkt-sh) ═════════════════════════════════════════ */
+
+.mkt-sh {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  margin-block-end: var(--mkt-sh-gap);
+}
+.mkt-sh--center {
+  align-items: center;
+  text-align: center;
+}
+.mkt-sh-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--mkt-surface) 55%, transparent);
+  color: var(--mkt-text-muted);
+  font: 700 12px/1.2 var(--mkt-font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.mkt-sh-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mkt-accent);
+  box-shadow: 0 0 10px var(--mkt-accent);
+}
+.mkt-sh-title {
+  max-width: 20ch;
+}
+.mkt-sh-lead {
+  max-width: 58ch;
+}
+
+/* ═══ 3.3.10 Media frames ═══════════════════════════════════════════════════ */
+
+/* Large app screenshot frame — no browser chrome, ever */
+.mkt-shot {
+  position: relative;
+  margin: 0;
+  padding: var(--mkt-frame-bezel);
+  border-radius: 18px;
+  background: var(--mkt-shot-bezel-bg);
+  box-shadow: var(--mkt-shadow-shot);
+}
+.mkt-shot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--mkt-shot-hairline);
+  -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+}
+.mkt-shot :where(img) {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.mkt-shot-badge {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  z-index: 2;
+}
+
+/* PhoneFrame — no drawn notch (the screenshots include the status area) */
+.mkt-phone {
+  --mkt-phone-w: 280px;
+  position: relative;
+  width: var(--mkt-phone-w);
+  max-width: 100%;
+  padding: 8px;
+  border-radius: var(--mkt-r-phone);
+  background: var(--mkt-stage);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mkt-stage-text) 12%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--mkt-stage-text) 6%, transparent),
+    0 40px 80px -20px var(--mkt-shadow);
+}
+.mkt-phone-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 900 / 1949;
+  border-radius: 36px;
+  background: var(--mkt-stage);
+}
+.mkt-phone-screen :where(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Crop — absolute img, no object-view-box. Vars are set inline by <Crop>. */
+.mkt-crop {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--crop-ar);
+  border-radius: var(--mkt-r-sm);
+}
+.mkt-crop > .mkt-crop-img,
+.mkt-crop > .mkt-crop-space {
+  position: absolute;
+  max-width: none;
+  width: var(--crop-iw);
+  left: var(--crop-ix);
+  top: var(--crop-iy);
+}
+.mkt-crop > .mkt-crop-img {
+  height: auto;
+}
+.mkt-crop > .mkt-crop-space {
+  aspect-ratio: var(--crop-img-ar);
+  pointer-events: none;
+}
+
+/* Annotation ring */
+.mkt-ring {
+  position: absolute;
+  border: 1.5px solid var(--mkt-ring-color);
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--mkt-ring-color) 18%, transparent);
+  pointer-events: none;
+}
+.mkt-ring--pulse {
+  animation: mkt-ring-pulse 1200ms var(--mkt-ease-in-out) 2;
+}
+@keyframes mkt-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.6;
+  }
+}
+.mkt-ring-label {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--mkt-ring-color);
+  border-radius: 6px;
+  background: var(--mkt-stage);
+  color: var(--mkt-stage-text);
+  font: 700 11px/1 var(--mkt-font-body);
+  white-space: nowrap;
+}
+.mkt-ring-label--bottom {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+.mkt-ring-label--left,
+.mkt-ring-label--right {
+  bottom: auto;
+  top: 50%;
+  translate: 0 -50%;
+}
+.mkt-ring-label--left {
+  left: auto;
+  right: calc(100% + 8px);
+}
+.mkt-ring-label--right {
+  left: calc(100% + 8px);
+}
+
+/* ═══ 3.3.11 Decor primitives (aria-hidden, pointer-events: none) ═══════════ */
+
+/* Beam: position it yourself; bottom = impact point */
+
+/* Horizon: a 0-height anchor at the line (hero/plinth) or the planet top (sunrise) */
+.mkt-horizon {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+}
+.mkt-horizon-paint {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  contain: paint;
+}
+.mkt-horizon-paint > span {
+  position: absolute;
+  display: block;
+}
+.mkt-horizon-line {
+  height: 1px;
+  background: var(--mkt-horizon);
+}
+/* hero: line at 220px inside the paint box */
+.mkt-horizon--hero {
+  --mkt-horizon-bloom-h: 220px;
+}
+.mkt-horizon--hero .mkt-horizon-paint {
+  top: calc(-1 * var(--mkt-horizon-bloom-h));
+  width: max(100%, 1600px);
+  height: calc(var(--mkt-horizon-bloom-h) + 260px);
+}
+.mkt-horizon--hero .mkt-horizon-line {
+  left: 0;
+  right: 0;
+  top: var(--mkt-horizon-bloom-h);
+}
+
+/* plinth: 70%-wide line */
+.mkt-horizon--plinth .mkt-horizon-paint {
+  top: -40px;
+  width: max(100%, 600px);
+  height: 140px;
+}
+.mkt-horizon--plinth .mkt-horizon-line {
+  left: 15%;
+  right: 15%;
+  top: 40px;
+}
+
+/* sunrise: a 2400px planet whose top edge is the anchor */
+.mkt-horizon--sunrise {
+  --mkt-planet: 2400px;
+}
+.mkt-horizon--sunrise .mkt-horizon-paint {
+  top: -480px;
+  width: 100%;
+  height: calc(480px + var(--mkt-planet) / 2);
+}
+.mkt-horizon--sunrise .mkt-horizon-planet {
+  left: 50%;
+  top: 480px;
+  width: var(--mkt-planet);
+  height: var(--mkt-planet);
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--mkt-bg-elevated);
+  box-shadow:
+    0 -1px 0 0 var(--mkt-horizon);
+}
+
+@media (max-width: 767.98px) {
+  .mkt-horizon--sunrise {
+    --mkt-planet: 1200px;
+  }
+}
+
+/* StarField: three 1px elements carrying seeded box-shadow lists */
+
+/* Grain: feTurbulence tile, < 1KB, no blend mode */
+
+/* Marquee: the list twice; −50% per loop; mirrored in RTL via --mkt-marquee-sign */
+.mkt-marquee {
+  --mkt-marquee-gap: 40px;
+  --mkt-marquee-sign: 1;
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.mkt-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mkt-marquee var(--mkt-marquee-dur, 48s) linear infinite;
+}
+.mkt-marquee-list {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--mkt-marquee-gap);
+  padding-inline-end: var(--mkt-marquee-gap);
+}
+.mkt-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mkt-marquee-gap);
+  white-space: nowrap;
+}
+.mkt-marquee-sep {
+  display: inline-flex;
+  flex: none;
+}
+.mkt--rtl .mkt-marquee,
+[dir='rtl'] .mkt .mkt-marquee {
+  --mkt-marquee-sign: -1;
+}
+.mkt .mkt-marquee:hover .mkt-marquee-track,
+.mkt .mkt-marquee:focus-within .mkt-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes mkt-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% * var(--mkt-marquee-sign, 1)));
+  }
+}
+
+/* ═══ 3.3.12 Utilities, reveal, loops, focus, motion, a11y media, legacy ════ */
+
+.mkt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mkt-skip {
+  position: fixed;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: var(--mkt-z-skip);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--mkt-accent-fill);
+  color: var(--mkt-accent-ink);
+  font: 700 14px/1 var(--mkt-font-body);
+  box-shadow: var(--mkt-shadow-pop);
+}
+.mkt-skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mkt--rtl .mkt-flip-rtl,
+[dir='rtl'] .mkt .mkt-flip-rtl {
+  transform: scaleX(-1);
+}
+
+.mkt-checklist {
+  display: grid;
+  gap: 10px;
+}
+.mkt-checklist > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.mkt-checklist-icon {
+  flex: none;
+  margin-top: 0.17em;
+  color: var(--mkt-accent-2);
+}
+
+/* Glass surface (nav, popover, sheet, dock) */
+.mkt-glass {
+  background: var(--mkt-glass);
+}
+
+/* Wordmark: "Venta" + gold "IQ" (+ mark) */
+.mkt-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mkt-text);
+  font-family: var(--mkt-font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.mkt-wordmark-mark {
+  flex: none;
+  width: auto;
+  height: 24px;
+}
+.mkt-wordmark--sm {
+  font-size: 18px;
+}
+.mkt-wordmark--md {
+  gap: 12px;
+  font-size: 22px;
+}
+.mkt-wordmark--md .mkt-wordmark-mark {
+  height: 28px;
+}
+.mkt-wordmark--lg {
+  gap: 14px;
+  font-size: 32px;
+}
+.mkt-wordmark--lg .mkt-wordmark-mark {
+  height: 40px;
+}
+
+/* Reveal — hidden states exist only once JS has booted (.mkt[data-js]) */
+.mkt [data-reveal] {
+  transition:
+    opacity var(--mkt-dur-4) var(--mkt-ease-out),
+    transform var(--mkt-dur-4) var(--mkt-ease-out);
+  transition-delay: calc(var(--i, 0) * var(--mkt-stagger));
+}
+.mkt[data-js] [data-reveal]:not([data-in]):not(.is-in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Ambient loops run only while their section is live (data-live) */
+.mkt .mkt-loop,
+.mkt .mkt-loop::before,
+.mkt .mkt-loop::after {
+  animation-play-state: paused;
+}
+.mkt [data-live] .mkt-loop,
+.mkt [data-live] .mkt-loop::before,
+.mkt [data-live] .mkt-loop::after,
+.mkt [data-live].mkt-loop,
+.mkt [data-live].mkt-loop::before,
+.mkt [data-live].mkt-loop::after {
+  animation-play-state: running;
+}
+
+/* Focus (also inside the popover and dialog) */
+.mkt :focus-visible {
+  outline: 2px solid var(--mkt-focus);
+  outline-offset: 3px;
+}
+
+/* Reduced motion — the single source (attribute from the OS or the user's switch) */
+.mkt[data-motion='reduce'] *,
+.mkt[data-motion='reduce'] *::before,
+.mkt[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+.mkt[data-motion='reduce'] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.mkt[data-motion='reduce'] .mkt-marquee {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.mkt[data-motion='reduce'] .mkt-marquee-track {
+  display: block;
+  width: auto;
+  animation: none;
+}
+.mkt[data-motion='reduce'] .mkt-marquee-list {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 12px;
+  padding-inline-end: 0;
+}
+.mkt[data-motion='reduce'] .mkt-marquee-list[aria-hidden],
+.mkt[data-motion='reduce'] .mkt-marquee-item:last-child .mkt-marquee-sep {
+  display: none;
+}
+
+/* No-JS fallback: the same, keyed on the media query */
+@media (prefers-reduced-motion: reduce) {
+  .mkt *,
+  .mkt *::before,
+  .mkt *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .mkt [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .mkt .mkt-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .mkt .mkt-marquee-track {
+    display: block;
+    width: auto;
+    animation: none;
+  }
+  .mkt .mkt-marquee-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 12px;
+    padding-inline-end: 0;
+  }
+  .mkt .mkt-marquee-list[aria-hidden],
+  .mkt .mkt-marquee-item:last-child .mkt-marquee-sep {
+    display: none;
+  }
+}
+
+/* Reduced transparency: glass becomes solid */
+@media (prefers-reduced-transparency: reduce) {
+  .mkt {
+    --mkt-glass: var(--mkt-bg-elevated);
+  }
+  .mkt .mkt-glass,
+  .mkt .mkt-pill {
+  }
+}
+
+/* Forced colours: readable text, no decor */
+@media (forced-colors: active) {
+  .mkt .mkt-gradient-text,
+  .mkt .mkt-iq {
+    color: CanvasText;
+  }
+  .mkt .mkt-glow::before {
+    background: CanvasText;
+  }
+  .mkt .mkt-horizon {
+    display: none;
+  }
+  .mkt .mkt-btn {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* ─── Legacy block: /privacy (and nothing on the homepage) ───────────────── */
+
+.mkt-legal {
+  background: var(--mkt-bg);
+}
+.mkt-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--mkt-z-topbar);
+  background: var(--mkt-glass);
+  border-bottom: 1px solid var(--mkt-border);
+}
+.mkt-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+.mkt-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--mkt-text);
+  font: 700 20px/1 var(--mkt-font-display);
+  letter-spacing: -0.03em;
+}
+.mkt-brand-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.mkt-brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mkt-brand-text > span {
+  color: var(--mkt-emphasis);
+}
+.mkt-nav-cta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+.mkt-section-lead {
+  margin: 0 0 32px;
+  max-width: 60ch;
+  color: var(--mkt-text-muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.mkt-footer {
+  margin: 0 auto;
+  padding: 32px var(--mkt-gutter) 56px;
+  border-top: 1px solid var(--mkt-border);
+  color: var(--mkt-text-dim);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.mkt-footer a {
+  color: var(--mkt-text-muted);
+  transition: color var(--mkt-dur-2);
+}
+.mkt-footer a:hover {
+  color: var(--mkt-text);
+}
+
+.mkt-legal-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 56px var(--mkt-gutter) 72px;
+}
+.mkt-legal-main > .mkt-kicker {
+  margin-bottom: 14px;
+  color: var(--mkt-accent);
+}
+.mkt-legal-title {
+  margin-bottom: 12px;
+  font: 700 clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem) / 1.05 var(--mkt-font-display);
+  letter-spacing: -0.04em;
+}
+.mkt-legal-meta {
+  margin-bottom: 28px;
+  color: var(--mkt-text-dim);
+  font-size: 14px;
+}
+.mkt-legal-section {
+  margin-top: 40px;
+}
+.mkt-legal-section h2 {
+  margin-bottom: 12px;
+  font: 650 21px/1.3 var(--mkt-font-display);
+  letter-spacing: -0.02em;
+}
+.mkt-legal-section p,
+.mkt-legal-section li {
+  color: var(--mkt-text-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.mkt-legal-section p {
+  margin-bottom: 14px;
+}
+.mkt-legal-section ul {
+  margin: 0 0 14px;
+  padding-inline-start: 1.25rem;
+}
+.mkt-legal-section li {
+  margin-bottom: 8px;
+}
+.mkt-legal-section li::marker {
+  color: var(--mkt-text-dim);
+}
+.mkt-legal-section strong {
+  color: var(--mkt-text);
+  font-weight: 600;
+}
+/* Prose links only: buttons (the demo CTA inside a section) keep their own colours. */
+.mkt-legal-section a:not(.mkt-btn) {
+  color: var(--mkt-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.mkt-legal-section a:not(.mkt-btn):hover {
+  color: var(--mkt-text);
+}
+
+/* G9.A2 feature and industry pages */
+.mkt-topic-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.mkt-legal-section h2 a {
+  color: var(--mkt-text);
+  text-decoration: none;
+}
+.mkt-legal-meta a {
+  color: var(--mkt-text-muted);
+}
+/* G9.A3 free tools */
+.mkt-tool-card {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 16px;
+  background: var(--mkt-surface);
+}
+.mkt-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.mkt-tool-field {
+  display: grid;
+  gap: 6px;
+}
+.mkt-tool-label {
+  color: var(--mkt-text);
+  font-weight: 600;
+  font-size: 15px;
+}
+.mkt-tool-hint {
+  color: var(--mkt-text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.mkt-tool-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 10px;
+  background: var(--mkt-bg);
+  color: var(--mkt-text);
+  font: 400 16px/1.4 var(--mkt-font-body);
+}
+.mkt-tool-input:focus {
+  outline: 2px solid var(--mkt-accent);
+  outline-offset: 1px;
+}
+.mkt-tool-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--mkt-border);
+}
+.mkt-tool-out {
+  display: grid;
+  flex: 1 1 260px;
+  gap: 12px;
+  min-width: 0;
+}
+.mkt-tool-link {
+  overflow-wrap: anywhere;
+  color: var(--mkt-text-muted);
+  font-size: 13px;
+}
+.mkt-tool-qr {
+  flex: none;
+  line-height: 0;
+}
+.mkt-tool-figures > div {
+  display: grid;
+  flex: 1 1 160px;
+  gap: 4px;
+}
+.mkt-tool-big {
+  color: var(--mkt-text);
+  font: 700 28px/1.1 var(--mkt-font-display);
+}
+.mkt-tool-note {
+  margin: 0;
+  color: var(--mkt-text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mkt-tool-note a {
+  color: var(--mkt-accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .mkt-topic-navlink {
+    display: none;
+  }
+  /* Language pill and Login share the row with the logo: the pill gives way, Login stays whole. */
+  .mkt-nav-cta {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .mkt-nav-cta .mkt-topbar-lang {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .mkt-nav-cta .mkt-topbar-lang-select {
+    max-width: 118px;
+  }
+  .mkt-nav-cta .mkt-btn-primary {
+    flex: none;
+  }
+}
+
+/* ═══ 3.3.13 RTL and locale helpers ═════════════════════════════════════════ */
+
+.mkt--rtl,
+[dir='rtl'] .mkt {
+  direction: rtl;
+}
+
+/* hi / ar / zh: no tracking, no uppercase, taller display lines, deeper gradient-text padding */
+.mkt:is(:lang(hi), :lang(ar), :lang(zh))
+  :is(h1, h2, h3, h4, .mkt-kicker, .mkt-sh-kicker, .mkt-pill, .mkt-pill-tag, .mkt-btn, .mkt-display-1, .mkt-display-2, .mkt-h2, .mkt-h3) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.mkt:lang(zh) :is(.mkt-display-1, .mkt-display-2, .mkt-h2) {
+  line-height: 1.2;
+}
+.mkt:lang(hi) :is(.mkt-display-1, .mkt-display-2, .mkt-h2) {
+  line-height: 1.25;
+}
+.mkt:lang(ar) :is(.mkt-display-1, .mkt-display-2, .mkt-h2) {
+  line-height: 1.3;
+}
+.mkt:lang(ar) {
+  --mkt-font-display: 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, var(--font-family-body), system-ui, sans-serif;
+  --mkt-font-body: 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, var(--font-family-body), system-ui, sans-serif;
+}
+/* Sora has no Cyrillic */
+.mkt:lang(ru) {
+  --mkt-font-display: var(--font-family-body), system-ui, sans-serif;
+}
+.mkt:is(:lang(ru), :lang(pl), :lang(az), :lang(it), :lang(fr), :lang(es)) .mkt-display-1 {
+  font-size: min(clamp(2.5rem, 1rem + 4.8vw, 5.5rem), calc(8svh + 1.25rem));
+}
+.mkt:is(:lang(ru), :lang(pl), :lang(az), :lang(it), :lang(fr), :lang(es)) :is(h1, h2, h3, h4) {
+  hyphens: auto;
+}

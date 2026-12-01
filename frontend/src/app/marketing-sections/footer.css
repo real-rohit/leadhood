@@ -1,0 +1,206 @@
+/*
+ * U1 · Footer (DESIGN_SPEC §4.1). Prefix .mkt-foot-. Tokens only.
+ * Grid 2fr 1fr 1fr 1.2fr (≥1024); brand on its own row above three columns (768–1023);
+ * two columns with the brand spanning (<768). The link columns are one <nav> laid on the
+ * outer grid with subgrid. A clipped, fading "Leadhood" watermark closes the page.
+ */
+
+.mkt-foot {
+  position: relative;
+  overflow: clip;
+  padding-top: 80px;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom)); /* the dock never covers links */
+  background: var(--mkt-bg);
+}
+/* top gradient hairline */
+.mkt-foot::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mkt-border-strong), transparent);
+}
+
+.mkt-foot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 24px;
+}
+
+/* ─── Brand column ──────────────────────────────────────────────────────── */
+
+.mkt-foot-brand {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.mkt-foot-brand .mkt-wordmark {
+  font-family: var(--mkt-font-display);
+}
+.mkt-foot-tag {
+  max-width: 32ch;
+  margin-top: 18px;
+  color: var(--mkt-text-muted);
+  font: 500 14px/1.6 var(--mkt-font-body);
+  text-wrap: pretty;
+}
+.mkt-foot-copy {
+  margin-top: 14px;
+  color: var(--mkt-text-dim);
+  font: 500 13px/1.4 var(--mkt-font-body);
+}
+
+/* ─── Link columns ──────────────────────────────────────────────────────── */
+
+.mkt-foot-nav {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+  min-width: 0;
+}
+.mkt-foot-col {
+  min-width: 0;
+}
+.mkt-foot-col--apps {
+  grid-column: 1 / -1;
+}
+.mkt-foot-heading {
+  margin-bottom: 10px;
+}
+.mkt-foot-links {
+  display: grid;
+  justify-items: start;
+}
+.mkt-foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--mkt-text-muted);
+  font: 500 15px/1.4 var(--mkt-font-body);
+  transition: color var(--mkt-dur-2) var(--mkt-ease-std);
+}
+.mkt-foot-ext {
+  flex: none;
+  color: var(--mkt-text-dim);
+  transition:
+    translate var(--mkt-dur-2) var(--mkt-ease-out),
+    color var(--mkt-dur-2) var(--mkt-ease-std);
+}
+@media (hover: hover) {
+  .mkt-foot-link:hover {
+    color: var(--mkt-text);
+  }
+  .mkt-foot-link:hover .mkt-foot-ext {
+    color: var(--mkt-text);
+    translate: 2px -2px;
+  }
+}
+
+/* Theme swatches + language select under the Apps links */
+.mkt-foot-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px 24px;
+  margin-top: 28px;
+}
+.mkt-foot-lang .mkt-topbar-lang-select {
+  height: 44px; /* touch target on phones; 36px pill from 1024 */
+}
+
+/* ─── Watermark ─────────────────────────────────────────────────────────── */
+
+.mkt-foot-mark {
+  display: flex;
+  justify-content: center;
+  height: 0.62em; /* only the top 62% of the letters */
+  margin-top: 72px;
+  overflow: hidden;
+  font: 800 clamp(96px, 22vw, 320px) / 0.8 var(--mkt-font-display);
+  letter-spacing: -0.06em;
+  pointer-events: none;
+  user-select: none;
+}
+.mkt-foot-mark-text {
+  display: block;
+  /* Negative tracking pushes the last glyph's ink past the box; the mask (and the IQ
+     background-clip) only paint inside boxes, so pad them to cover the full ink. */
+  padding-inline: 0.1em;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--mkt-text) 9%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, black, transparent 80%);
+  mask-image: linear-gradient(180deg, black, transparent 80%);
+}
+.mkt-foot-mark-iq {
+  padding-inline-end: 0.1em;
+  margin-inline-end: -0.1em;
+  color: var(--mkt-emphasis);
+  opacity: 0.14;
+}
+
+/* ─── Tablet: brand row, then three columns ─────────────────────────────── */
+
+@media (min-width: 768px) {
+  .mkt-foot {
+    padding-bottom: 0; /* the watermark's clip line is the page's last edge */
+  }
+  .mkt-foot-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 56px 40px;
+  }
+  .mkt-foot-nav {
+    grid-template-columns: subgrid;
+  }
+  .mkt-foot-col--apps {
+    grid-column: auto;
+  }
+  .mkt-foot-mark {
+    margin-top: 96px;
+  }
+}
+
+/* ─── Desktop: 2fr 1fr 1fr 1.2fr ────────────────────────────────────────── */
+
+@media (min-width: 1024px) {
+  .mkt-foot-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: 40px;
+  }
+  .mkt-foot-brand {
+    grid-column: auto;
+  }
+  .mkt-foot-nav {
+    grid-column: 2 / -1;
+  }
+  .mkt-foot-heading {
+    margin-bottom: 14px;
+  }
+  .mkt-foot-link {
+    min-height: 34px;
+  }
+  .mkt-foot-lang .mkt-topbar-lang-select {
+    height: 36px;
+  }
+}
+@media (min-width: 1024px) and (pointer: coarse) {
+  .mkt-foot-link {
+    min-height: 44px;
+  }
+  .mkt-foot-lang .mkt-topbar-lang-select {
+    height: 44px;
+  }
+}
+
+@supports not (grid-template-columns: subgrid) {
+  @media (min-width: 768px) {
+    .mkt-foot-nav {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+      column-gap: 40px;
+    }
+  }
+}

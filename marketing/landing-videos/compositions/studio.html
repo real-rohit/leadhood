@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Inter Var"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #f7f4ec; font-family: "Inter Var", sans-serif; color: #1c1a17; overflow: hidden; }
+    .st-cap { position: absolute; left: 70px; right: 70px; top: 62px; height: 90px; }
+    .st-cap span { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: "Fraunces", serif; font-weight: 600; font-size: 66px; line-height: 90px; letter-spacing: -0.02em; color: #06102a; opacity: 0; }
+    .st-cap em { font-style: normal; color: #a97b26; }
+    #st-c1 { opacity: 1; }
+
+    .st-frame { position: absolute; left: 90px; top: 200px; width: 900px; height: 830px; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(22, 32, 63, 0.45); background: #c9c2b5; }
+    .st-layer { position: absolute; inset: 0; }
+
+    /* Before: the real yard photo of the slab; after: the AI room photo of the same stone */
+    .st-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .st-after { clip-path: inset(0 0 0 100%); }
+    .st-cam { position: absolute; inset: 0; }
+
+    .st-chip { position: absolute; left: 30px; top: 30px; height: 72px; padding: 0 28px; border-radius: 999px; background: rgba(6, 16, 42, 0.82); color: #fff; font-size: 44px; font-weight: 650; display: flex; align-items: center; }
+    #st-chipA, #st-chipV { opacity: 0; }
+    .st-logo { position: absolute; right: 30px; top: 30px; height: 120px; padding: 10px 18px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; opacity: 0; box-shadow: 0 12px 30px -12px rgba(6, 16, 42, 0.5); }
+    .st-logo img { height: 100%; width: auto; display: block; }
+    .st-bar { position: absolute; left: 30px; right: 30px; bottom: 30px; height: 84px; border-radius: 22px; background: rgba(6, 16, 42, 0.82); display: flex; align-items: center; gap: 22px; padding: 0 28px; opacity: 0; }
+    .st-play { width: 0; height: 0; border-left: 30px solid #fff; border-top: 18px solid transparent; border-bottom: 18px solid transparent; flex: none; }
+    .st-track { flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+    .st-fill { width: 100%; height: 100%; background: #d5a852; transform-origin: 0 50%; transform: scaleX(0); }
+    .st-time { font-size: 36px; font-weight: 650; color: #fff; font-variant-numeric: tabular-nums; }
+    .st-ready { position: absolute; left: 50%; top: 360px; width: 380px; margin-left: -190px; height: 110px; border-radius: 999px; background: #1d5747; color: #fff; font-size: 52px; font-weight: 750; display: flex; align-items: center; justify-content: center; opacity: 0; box-shadow: 0 24px 50px -20px rgba(13, 47, 38, 0.7); }
+  </style>
+  <div id="root" data-composition-id="studio" data-width="1080" data-height="1080">
+    <div class="st-cap" data-layout-allow-overlap>
+      <span id="st-c1">Your plain slab photo…</span>
+      <span id="st-c2">…becomes a <em>room scene</em>.</span>
+      <span id="st-c3">Then a video, with your logo.</span>
+      <span id="st-c4">Ready to post.</span>
+    </div>
+
+    <div class="st-frame" data-layout-allow-overlap>
+      <div class="st-layer st-before">
+        <img class="st-photo" src="assets/photos/venatino-slab.jpg" alt="" />
+        <div id="st-chipB" class="st-chip">Before</div>
+      </div>
+
+      <div id="st-after" class="st-layer st-after">
+        <div id="st-cam" class="st-cam">
+          <img class="st-photo" src="assets/photos/venatino-flooring.jpg" alt="" />
+        </div>
+        <div id="st-chipA" class="st-chip">After</div>
+        <div id="st-logo" class="st-logo"><img src="assets/photos/stone-expert-logo.png" alt="" /></div>
+        <div id="st-bar" class="st-bar">
+          <div class="st-play"></div>
+          <div class="st-track"><div id="st-fill" class="st-fill"></div></div>
+          <div class="st-time">0:15</div>
+        </div>
+      </div>
+    </div>
+    <div id="st-ready" class="st-ready">Ready ✓</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ft = (s, a, b, t) => tl.fromTo(s, a, Object.assign({ immediateRender: false }, b), t);
+    const capIn = (s, t) => ft(s, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, t);
+    const capOut = (s, t) => ft(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, t);
+
+    // Beat 2: wipe to the room scene
+    capOut("#st-c1", 2.0);
+    capIn("#st-c2", 2.12);
+    ft("#st-after", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.8, ease: "power3.inOut" }, 2.05);
+    ft("#st-chipA", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.8);
+
+    // Beat 3: it plays as a short video with the logo
+    capOut("#st-c2", 4.4);
+    capIn("#st-c3", 4.52);
+    ft("#st-chipA", { opacity: 1 }, { opacity: 0, duration: 0.2 }, 4.4);
+    ft("#st-logo", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 4.7);
+    ft("#st-bar", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 4.55);
+    ft("#st-cam", { scale: 1, x: 0 }, { scale: 1.14, x: -40, duration: 4.4, ease: "none", transformOrigin: "60% 60%" }, 4.6);
+    ft("#st-fill", { scaleX: 0 }, { scaleX: 1, duration: 4.4, ease: "none" }, 4.6);
+
+    // Beat 4: ready
+    capOut("#st-c3", 7.4);
+    capIn("#st-c4", 7.52);
+    ft("#st-ready", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 7.6);
+
+    // Loop back to the plain photo
+    ft("#st-ready, #st-logo, #st-bar", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.in" }, 9.1);
+    ft("#st-after", { clipPath: "inset(0 0% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.55, ease: "power3.inOut" }, 9.3);
+    ft("#st-cam", { scale: 1.14, x: -40 }, { scale: 1, x: 0, duration: 0.01 }, 9.88);
+    ft("#st-fill", { scaleX: 1 }, { scaleX: 0, duration: 0.01 }, 9.88);
+    ft("#st-after", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 100%)", duration: 0.01 }, 9.88);
+    capOut("#st-c4", 9.35);
+    capIn("#st-c1", 9.6);
+
+    window.__timelines["studio"] = tl;
+  </script>
+</template>

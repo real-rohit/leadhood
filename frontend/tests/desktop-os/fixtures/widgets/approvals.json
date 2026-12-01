@@ -1,0 +1,4 @@
+[
+  { "id": "appr-1", "artifactId": "conv-31", "requestedDiscount": 6, "status": "pending", "reason": "Repeat buyer, 3 trucks", "requestedBy": "u-agent1", "createdAt": "2026-11-12T01:20:00.000Z", "customerName": "Gupta Developers", "customerPhone": "919810000031" },
+  { "id": "appr-2", "artifactId": "conv-32", "requestedDiscount": 4, "status": "pending", "reason": "Bulk order", "requestedBy": "u-agent2", "createdAt": "2026-11-12T04:05:00.000Z", "customerName": "Lakshmi Homes", "customerPhone": "919810000032" }
+]

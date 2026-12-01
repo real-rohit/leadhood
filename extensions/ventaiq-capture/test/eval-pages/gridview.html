@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- A 3-page list that pages the way an ASP.NET GridView does: page numbers that are
+     javascript:__doPostBack('…','Page$N') links, the current page a plain <span>, and a full page
+     reload on every page change. For a manual run of list capture and the pager detector
+     (sites/pager-detect.js): teach it as a list, then "Capture all pages" must read 3 pages and end
+     with "This was the last page". Add ?pages=25 for a pager with a "..." block. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Active contractors (test list)</title>
+    <style>
+      body { font: 14px/1.4 sans-serif; margin: 24px; }
+      table { border-collapse: collapse; }
+      td, th { border: 1px solid #999; padding: 4px 8px; }
+      .pager td { border: 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Active contractors</h1>
+    <form id="aspnetForm" method="get">
+      <input type="hidden" name="page" id="__EVENTARGUMENT" />
+      <table id="ctl00_Main_grid" class="grid"></table>
+      <span id="ctl00_Main_lblCount"></span>
+    </form>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const PAGES = Math.max(1, Math.min(60, Number(params.get('pages')) || 3));
+      const PER_PAGE = 10;
+      const page = Math.max(1, Math.min(PAGES, Number(params.get('page')) || 1));
+      const CITIES = ['Delhi', 'Jaipur', 'Kishangarh', 'Mumbai', 'Bengaluru'];
+      const grid = document.getElementById('ctl00_Main_grid');
+      const cell = (tag, text) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        return el;
+      };
+      const head = document.createElement('tr');
+      head.append(cell('th', '#'), cell('th', 'Contractor'), cell('th', 'City'), cell('th', 'Class'));
+      grid.append(head);
+      for (let i = 0; i < PER_PAGE; i++) {
+        const n = (page - 1) * PER_PAGE + i + 1;
+        const tr = document.createElement('tr');
+        const name = document.createElement('span');
+        name.id = `ctl00_Main_grid_ctl${String(i + 2).padStart(2, '0')}_lblcontractorname`;
+        name.textContent = `Test Contractor ${n} Private Limited`;
+        const city = document.createElement('span');
+        city.id = `ctl00_Main_grid_ctl${String(i + 2).padStart(2, '0')}_lblCity`;
+        city.textContent = CITIES[n % CITIES.length];
+        const c1 = document.createElement('td');
+        c1.append(name);
+        const c2 = document.createElement('td');
+        c2.append(city);
+        tr.append(cell('td', String(n)), c1, c2, cell('td', n % 2 ? 'I' : 'II'));
+        grid.append(tr);
+      }
+      // The pager row: a block of 10 numbers, "..." links to the previous / next block.
+      const pager = document.createElement('tr');
+      pager.className = 'pager';
+      const wide = document.createElement('td');
+      wide.colSpan = 4;
+      const inner = document.createElement('table');
+      const row = document.createElement('tr');
+      const link = (label, target) => {
+        const a = document.createElement('a');
+        a.setAttribute('href', `javascript:__doPostBack('ctl00$Main$grid','Page$${target}')`);
+        a.textContent = label;
+        const td = document.createElement('td');
+        td.append(a);
+        return td;
+      };
+      const first = Math.floor((page - 1) / 10) * 10 + 1;
+      const last = Math.min(PAGES, first + 9);
+      if (first > 1) row.append(link('...', first - 1));
+      for (let p = first; p <= last; p++) {
+        if (p === page) {
+          const td = document.createElement('td');
+          td.append(cell('span', String(p)));
+          row.append(td);
+        } else row.append(link(String(p), p));
+      }
+      if (last < PAGES) row.append(link('...', last + 1));
+      inner.append(row);
+      wide.append(inner);
+      pager.append(wide);
+      if (PAGES > 1) grid.append(pager);
+      document.getElementById('ctl00_Main_lblCount').textContent = `Total no of records: ${PAGES * PER_PAGE}`;
+      // What ASP.NET's own script does: put the argument in the form and post it (a full reload).
+      window.__doPostBack = (target, argument) => {
+        const next = new URLSearchParams(location.search);
+        next.set('page', String(argument).replace('Page$', ''));
+        location.search = next.toString();
+      };
+    </script>
+  </body>
+</html>

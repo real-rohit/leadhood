@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><title>Marble showroom - Flow</title></head>
+<body>
+  <mat-nav-list role="navigation">
+    <a href="/">Projects</a>
+    <a href="/project/1111/scenes">Scenebuilder</a>
+  </mat-nav-list>
+  <main>
+    <section class="assets">
+      <flow-video-tile data-asset-id="old-1">
+        <video src="https://flow-content.google/video/0000-old" muted></video>
+        <div class="footer-title">Older clip</div>
+        <button type="button" aria-label="More options">more_vert</button>
+      </flow-video-tile>
+    </section>
+    <flow-base-prompt-box>
+      <flow-ingredient-bar>
+        <button type="button" aria-label="Add ingredients">add</button>
+        <div class="frame-trigger"><button type="button" aria-label="Start">Start</button></div>
+        <div class="frame-trigger"><button type="button" aria-label="End">End</button></div>
+      </flow-ingredient-bar>
+      <textarea placeholder="What do you want to create?" aria-label="Prompt"></textarea>
+      <button type="button" aria-label="Settings trigger" class="mat-mdc-menu-trigger">Veo 3.1 - Fast · 16:9</button>
+      <button type="button" aria-label="Start generation" disabled>arrow_forward</button>
+    </flow-base-prompt-box>
+  </main>
+  <!-- Flow's menus open here (Angular CDK overlay); hidden until the chip is pressed. -->
+  <div class="cdk-overlay-container">
+    <div class="cdk-overlay-pane" role="menu" id="settings-menu" hidden>
+      <div role="radiogroup">
+        <button role="radio" aria-checked="false">Image</button>
+        <button role="radio" aria-checked="true">Video</button>
+      </div>
+      <div role="radiogroup">
+        <button role="radio" aria-checked="true">Video from Ingredients</button>
+        <button role="radio" aria-checked="false">Video from Frames</button>
+      </div>
+      <div role="radiogroup">
+        <button role="radio" aria-checked="true">16:9</button>
+        <button role="radio" aria-checked="false">9:16</button>
+      </div>
+      <div role="radiogroup">
+        <button role="radio" aria-checked="true">x1</button>
+        <button role="radio" aria-checked="false">x2</button>
+      </div>
+      <div role="radiogroup">
+        <button role="radio" aria-checked="false">4s</button>
+        <button role="radio" aria-checked="false">6s</button>
+        <button role="radio" aria-checked="true">8s</button>
+      </div>
+      <div role="listbox">
+        <div role="option" aria-selected="true">Veo 3.1 - Fast</div>
+        <div role="option" aria-selected="false">Veo 3.1 - Quality</div>
+        <div role="option" aria-selected="false">Nano Banana Pro</div>
+      </div>
+    </div>
+    <div class="cdk-overlay-pane" role="menu" id="upload-menu" hidden>
+      <button role="menuitem">Upload media</button>
+      <button role="menuitem">Choose from library</button>
+    </div>
+  </div>
+</body></html>

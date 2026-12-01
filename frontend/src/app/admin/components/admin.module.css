@@ -1,0 +1,26 @@
+/* Console-only helpers; colors come from design tokens. */
+.rowLink {
+  display: block;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.rowLink:hover {
+  background: var(--color-bg-hover);
+}
+
+.clickRow {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.clickRow:hover {
+  background: var(--color-bg-hover);
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border-default);
+}

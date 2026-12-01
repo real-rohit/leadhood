@@ -1,0 +1,39 @@
+---
+description: Drizzle migration rules — never bypass journal; prod and fresh DB must stay safe
+globs: backend/src/core/database/**/*
+alwaysApply: false
+---
+
+# Drizzle migrations (this repo)
+
+## Never do this
+
+- **No manual `.sql` files** without `npm run db:generate` (must update `meta/_journal.json` + snapshot).
+- **No `db:push` for schema changes** that will ship to prod — push skips the journal; deploy will miss them.
+- **No editing applied migrations** — only add a new numbered migration.
+- **No duplicate SQL** already covered by an earlier journal entry (e.g. don't re-ADD a column from 0037 in 0038).
+
+## Always do this
+
+1. Change `backend/src/core/database/schema/**/*.ts`.
+2. Run `npm run db:generate` (answer prompts carefully; prefer **create column** over **rename** unless it was a real rename).
+3. Review generated SQL:
+   - Uses `IF NOT EXISTS` / `IF EXISTS` when prod may already have the change from a past manual fix.
+   - No duplicate `ADD COLUMN` for columns earlier migrations already add.
+   - Fresh DB path: `0000 → … → latest` must succeed (mental walkthrough).
+4. Run `npm run db:migrate` locally and confirm `drizzle.__drizzle_migrations` has the new row.
+5. Deploy — Dockerfile runs `db:migrate` before start.
+
+## Custom / data migrations
+
+If you hand-write SQL (TRUNCATE, backfill, ALTER TYPE):
+
+- Still run `db:generate` after updating schema, **or** add a generated migration and edit that file (not a orphan filename).
+- After custom edits, confirm `meta/*_snapshot.json` matches reality — stale snapshots cause bundled duplicate migrations on next generate.
+
+## Pre-deploy checklist
+
+- [ ] New change is in `meta/_journal.json`
+- [ ] No orphan `00XX_*.sql` files outside the journal
+- [ ] Migration is idempotent where prod/local may have drifted
+- [ ] `schema.ts` and latest snapshot agree

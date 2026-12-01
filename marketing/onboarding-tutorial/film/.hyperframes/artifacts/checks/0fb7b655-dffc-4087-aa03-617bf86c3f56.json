@@ -1,0 +1,1869 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 26,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s00-hero\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s00-hero",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s00.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.1s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s01-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s01-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s01-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s01-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s02-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s02-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s03-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s03-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s03-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s03-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s04-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s04-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s04-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s04-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s05-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s05-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s06-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s06-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s06-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s06-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s07-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s07-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s07-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s07-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s08-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s08-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s08-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s08-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s09-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s09-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s09-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s09-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s10-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s10-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s10-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s10-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s11-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s11-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s11.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s11-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s11-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s11.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s12-panel\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s12-panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.05s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s12-frame\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s12-frame",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s13-hero\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s13-hero",
+        "dataAttributes": {},
+        "sourceFile": "/Users/harshitchoudhary/Desktop/AI CRM Workspace/marketing/onboarding-tutorial/film/compositions/s13.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.1s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      }
+    ],
+    "filesScanned": 15
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 13,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s01\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s02\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s03\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s04\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s05\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s06\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s07\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s08\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s09\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s10\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s11\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s12\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-s13\" is 0.57s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.57s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "235.43",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 6,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 65.397,
+        "selector": "#s03-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 463.83,
+          "top": 9.37,
+          "right": 2018.79,
+          "bottom": 978.25,
+          "width": 1554.96,
+          "height": 968.88
+        },
+        "containerSelector": "#s03-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 177.17,
+          "right": 199.79,
+          "top": 145.63,
+          "bottom": 89.25
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s03-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s03.html",
+        "bbox": {
+          "x": 463.83,
+          "y": 9.37,
+          "width": 1554.96,
+          "height": 968.88
+        },
+        "firstSeen": 65.397,
+        "lastSeen": 65.397,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          65.397
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 91.556,
+        "selector": "#s05-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 635.91,
+          "top": 150.81,
+          "right": 1824.74,
+          "bottom": 891.57,
+          "width": 1188.84,
+          "height": 740.75
+        },
+        "containerSelector": "#s05-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 5.09,
+          "right": 5.74,
+          "top": 4.19,
+          "bottom": 2.57
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s05-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s05.html",
+        "bbox": {
+          "x": 635.91,
+          "y": 150.81,
+          "width": 1188.84,
+          "height": 740.75
+        },
+        "firstSeen": 91.556,
+        "lastSeen": 91.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          91.556
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 117.715,
+        "selector": "#s06-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 463.83,
+          "top": 9.37,
+          "right": 2018.79,
+          "bottom": 978.25,
+          "width": 1554.96,
+          "height": 968.88
+        },
+        "containerSelector": "#s06-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 177.17,
+          "right": 199.79,
+          "top": 145.63,
+          "bottom": 89.25
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s06-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s06.html",
+        "bbox": {
+          "x": 463.83,
+          "y": 9.37,
+          "width": 1554.96,
+          "height": 968.88
+        },
+        "firstSeen": 117.715,
+        "lastSeen": 117.715,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          117.715
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 143.874,
+        "selector": "#s08-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 607.56,
+          "top": 127.51,
+          "right": 1856.71,
+          "bottom": 905.85,
+          "width": 1249.15,
+          "height": 778.33
+        },
+        "containerSelector": "#s08-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 33.44,
+          "right": 37.71,
+          "top": 27.49,
+          "bottom": 16.85
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s08-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s08.html",
+        "bbox": {
+          "x": 607.56,
+          "y": 127.51,
+          "width": 1249.15,
+          "height": 778.33
+        },
+        "firstSeen": 143.874,
+        "lastSeen": 143.874,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          143.874
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 170.033,
+        "selector": "#s09-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 463.83,
+          "top": 9.37,
+          "right": 2018.79,
+          "bottom": 978.25,
+          "width": 1554.96,
+          "height": 968.88
+        },
+        "containerSelector": "#s09-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 177.17,
+          "right": 199.79,
+          "top": 145.63,
+          "bottom": 89.25
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s09-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s09.html",
+        "bbox": {
+          "x": 463.83,
+          "y": 9.37,
+          "width": 1554.96,
+          "height": 968.88
+        },
+        "firstSeen": 170.033,
+        "lastSeen": 170.033,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          170.033
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 196.192,
+        "selector": "#s11-shot",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 520.97,
+          "top": 56.34,
+          "right": 1954.36,
+          "bottom": 949.47,
+          "width": 1433.39,
+          "height": 893.13
+        },
+        "containerSelector": "#s11-frame > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 641,
+          "top": 155,
+          "right": 1819,
+          "bottom": 889,
+          "width": 1178,
+          "height": 734
+        },
+        "overflow": {
+          "left": 120.03,
+          "right": 135.36,
+          "top": 98.66,
+          "bottom": 60.47
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s11-shot",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s11.html",
+        "bbox": {
+          "x": 520.97,
+          "y": 56.34,
+          "width": 1433.39,
+          "height": 893.13
+        },
+        "firstSeen": 196.192,
+        "lastSeen": 196.192,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          196.192
+        ]
+      }
+    ],
+    "duration": 235.43,
+    "samples": [
+      13.079,
+      39.238,
+      65.397,
+      91.556,
+      117.715,
+      143.874,
+      170.033,
+      196.192,
+      222.351
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      13.079,
+      65.397,
+      117.715,
+      170.033,
+      222.351
+    ],
+    "checked": 16,
+    "passed": 16
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 32,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 11.01 s (1.97–12.97 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.965,
+        "seconds": 11.005,
+        "floorSeconds": 3,
+        "until": 12.97
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.54 s (13.36–16.90 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 13.363,
+        "seconds": 3.538,
+        "floorSeconds": 3,
+        "until": 16.901
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"app.ventaiq.ai\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s01-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01.html",
+        "bbox": {
+          "x": 744.34,
+          "y": 123.46,
+          "width": 119.28,
+          "height": 20.99
+        },
+        "time": 18.08,
+        "times": [
+          18.08,
+          18.08
+        ],
+        "fontPx": 17.99,
+        "floorPx": 28,
+        "seconds": 16.507,
+        "elements": [
+          {
+            "selector": "#s01-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.99,
+            "time": 18.08,
+            "seconds": 16.507
+          },
+          {
+            "selector": "#s01-step",
+            "text": "Step 1",
+            "fontPx": 26,
+            "time": 18.08,
+            "seconds": 16.507
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.11 s (18.47–23.58 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 18.473,
+        "seconds": 5.109,
+        "floorSeconds": 3,
+        "until": 23.582
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"app.ventaiq.ai\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s02-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02.html",
+        "bbox": {
+          "x": 745.17,
+          "y": 125.83,
+          "width": 119.07,
+          "height": 20.95
+        },
+        "time": 34.98,
+        "times": [
+          34.98,
+          34.98
+        ],
+        "fontPx": 17.96,
+        "floorPx": 28,
+        "seconds": 16.901,
+        "elements": [
+          {
+            "selector": "#s02-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.96,
+            "time": 34.98,
+            "seconds": 16.901
+          },
+          {
+            "selector": "#s02-step",
+            "text": "Step 2",
+            "fontPx": 26,
+            "time": 34.98,
+            "seconds": 16.901
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.11 s (35.77–40.88 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 35.766,
+        "seconds": 5.11,
+        "floorSeconds": 3,
+        "until": 40.876
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.14 s (47.95–51.09 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 47.951,
+        "seconds": 3.144,
+        "floorSeconds": 3,
+        "until": 51.095
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"app.ventaiq.ai\" renders at 18 px for 13.76 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s03-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03.html",
+        "bbox": {
+          "x": 744.58,
+          "y": 124.16,
+          "width": 119.22,
+          "height": 20.97
+        },
+        "time": 52.274,
+        "times": [
+          52.274
+        ],
+        "fontPx": 17.98,
+        "floorPx": 28,
+        "seconds": 13.756,
+        "elements": [
+          {
+            "selector": "#s03-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.98,
+            "time": 52.274,
+            "seconds": 13.756
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.32 s (52.67–56.99 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 52.667,
+        "seconds": 4.324,
+        "floorSeconds": 3,
+        "until": 56.991
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"app.ventaiq.ai\" renders at 18 px for 16.90 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s04-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04.html",
+        "bbox": {
+          "x": 744.58,
+          "y": 124.11,
+          "width": 119.22,
+          "height": 20.97
+        },
+        "time": 66.423,
+        "times": [
+          66.423
+        ],
+        "fontPx": 17.98,
+        "floorPx": 28,
+        "seconds": 16.901,
+        "elements": [
+          {
+            "selector": "#s04-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.98,
+            "time": 66.423,
+            "seconds": 16.901
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.32 s (66.82–71.14 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 66.817,
+        "seconds": 4.323,
+        "floorSeconds": 3,
+        "until": 71.14
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"app.ventaiq.ai\" renders at 18 px for 18.08 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s05-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05.html",
+        "bbox": {
+          "x": 746.72,
+          "y": 130.21,
+          "width": 118.69,
+          "height": 20.88
+        },
+        "time": 83.717,
+        "times": [
+          83.717
+        ],
+        "fontPx": 17.9,
+        "floorPx": 28,
+        "seconds": 18.08,
+        "elements": [
+          {
+            "selector": "#s05-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.9,
+            "time": 83.717,
+            "seconds": 18.08
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.50 s (84.50–90.01 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 84.503,
+        "seconds": 5.503,
+        "floorSeconds": 3,
+        "until": 90.006
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.54 s (97.47–101.01 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 97.474,
+        "seconds": 3.537,
+        "floorSeconds": 3,
+        "until": 101.011
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"app.ventaiq.ai\" renders at 18 px for 18.08 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s06-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06.html",
+        "bbox": {
+          "x": 747.3,
+          "y": 131.89,
+          "width": 118.55,
+          "height": 20.85
+        },
+        "time": 102.19,
+        "times": [
+          102.19
+        ],
+        "fontPx": 17.88,
+        "floorPx": 28,
+        "seconds": 18.08,
+        "elements": [
+          {
+            "selector": "#s06-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.88,
+            "time": 102.19,
+            "seconds": 18.08
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.93 s (102.98–106.91 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 102.976,
+        "seconds": 3.93,
+        "floorSeconds": 3,
+        "until": 106.906
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.54 s (115.95–119.48 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 115.946,
+        "seconds": 3.538,
+        "floorSeconds": 3,
+        "until": 119.484
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"app.ventaiq.ai\" renders at 18 px for 14.54 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s07-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07.html",
+        "bbox": {
+          "x": 745.21,
+          "y": 125.96,
+          "width": 119.07,
+          "height": 20.95
+        },
+        "time": 120.663,
+        "times": [
+          120.663
+        ],
+        "fontPx": 17.96,
+        "floorPx": 28,
+        "seconds": 14.542,
+        "elements": [
+          {
+            "selector": "#s07-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.96,
+            "time": 120.663,
+            "seconds": 14.542
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.93 s (121.45–125.38 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 121.449,
+        "seconds": 3.93,
+        "floorSeconds": 3,
+        "until": 125.379
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"app.ventaiq.ai\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s08-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s08.html",
+        "bbox": {
+          "x": 750.85,
+          "y": 141.96,
+          "width": 117.68,
+          "height": 20.71
+        },
+        "time": 135.205,
+        "times": [
+          135.205,
+          135.598
+        ],
+        "fontPx": 17.75,
+        "floorPx": 28,
+        "seconds": 16.901,
+        "elements": [
+          {
+            "selector": "#s08-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.75,
+            "time": 135.205,
+            "seconds": 16.901
+          },
+          {
+            "selector": "#s08-step",
+            "text": "Step 3",
+            "fontPx": 26,
+            "time": 135.598,
+            "seconds": 16.508
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.11 s (135.99–141.10 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 135.991,
+        "seconds": 5.11,
+        "floorSeconds": 3,
+        "until": 141.101
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"app.ventaiq.ai\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s09-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09.html",
+        "bbox": {
+          "x": 746.33,
+          "y": 129.14,
+          "width": 118.79,
+          "height": 20.9
+        },
+        "time": 152.499,
+        "times": [
+          152.499,
+          152.499
+        ],
+        "fontPx": 17.91,
+        "floorPx": 28,
+        "seconds": 18.473,
+        "elements": [
+          {
+            "selector": "#s09-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.91,
+            "time": 152.499,
+            "seconds": 18.473
+          },
+          {
+            "selector": "#s09-step",
+            "text": "Step 4",
+            "fontPx": 26,
+            "time": 152.499,
+            "seconds": 18.473
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.50 s (153.28–158.79 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 153.285,
+        "seconds": 5.503,
+        "floorSeconds": 3,
+        "until": 158.788
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.15 s (166.65–169.79 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 166.648,
+        "seconds": 3.145,
+        "floorSeconds": 3,
+        "until": 169.793
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"app.ventaiq.ai\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s10-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10.html",
+        "bbox": {
+          "x": 751.05,
+          "y": 142.44,
+          "width": 117.63,
+          "height": 20.7
+        },
+        "time": 170.972,
+        "times": [
+          170.972,
+          171.365
+        ],
+        "fontPx": 17.74,
+        "floorPx": 28,
+        "seconds": 16.114,
+        "elements": [
+          {
+            "selector": "#s10-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.74,
+            "time": 170.972,
+            "seconds": 16.114
+          },
+          {
+            "selector": "#s10-step",
+            "text": "Step 5",
+            "fontPx": 26,
+            "time": 171.365,
+            "seconds": 15.721
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.72 s (171.76–176.47 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 171.758,
+        "seconds": 4.716,
+        "floorSeconds": 3,
+        "until": 176.474
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"app.ventaiq.ai\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s11-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s11.html",
+        "bbox": {
+          "x": 750.12,
+          "y": 139.84,
+          "width": 117.86,
+          "height": 20.74
+        },
+        "time": 187.086,
+        "times": [
+          187.086,
+          187.479
+        ],
+        "fontPx": 17.77,
+        "floorPx": 28,
+        "seconds": 14.936,
+        "elements": [
+          {
+            "selector": "#s11-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.77,
+            "time": 187.086,
+            "seconds": 14.936
+          },
+          {
+            "selector": "#s11-step",
+            "text": "Step 6",
+            "fontPx": 26,
+            "time": 187.479,
+            "seconds": 14.543
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.32 s (187.87–192.20 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 187.872,
+        "seconds": 4.324,
+        "floorSeconds": 3,
+        "until": 192.196
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"app.ventaiq.ai\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "app.ventaiq.ai",
+        "selector": "#s12-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s12.html",
+        "bbox": {
+          "x": 747.21,
+          "y": 131.62,
+          "width": 118.57,
+          "height": 20.87
+        },
+        "time": 202.415,
+        "times": [
+          202.415,
+          202.415
+        ],
+        "fontPx": 17.88,
+        "floorPx": 28,
+        "seconds": 14.542,
+        "elements": [
+          {
+            "selector": "#s12-frame > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "app.ventaiq.ai",
+            "fontPx": 17.88,
+            "time": 202.415,
+            "seconds": 14.542
+          },
+          {
+            "selector": "#s12-step",
+            "text": "Step 7",
+            "fontPx": 26,
+            "time": 202.415,
+            "seconds": 14.542
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.32 s (203.20–207.52 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 203.201,
+        "seconds": 4.323,
+        "floorSeconds": 3,
+        "until": 207.524
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.15 s (218.53–221.67 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 218.529,
+        "seconds": 3.145,
+        "floorSeconds": 3,
+        "until": 221.674
+      }
+    ],
+    "enabled": true,
+    "step": 0.3930000000000007,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

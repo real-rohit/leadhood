@@ -1,0 +1,82 @@
+{
+  "emp-riya": [
+    {
+      "id": "run-r1",
+      "employeeId": "emp-riya",
+      "dutyId": null,
+      "dutyKind": "check_in",
+      "trigger": "schedule",
+      "status": "running",
+      "costUsd": 0.04,
+      "startedAt": "2026-11-13T01:33:01.564Z",
+      "finishedAt": null,
+      "outcome": {
+        "summary": "Checking in with Test Factory One"
+      },
+      "error": null
+    },
+    {
+      "id": "run-r2",
+      "employeeId": "emp-riya",
+      "dutyId": null,
+      "dutyKind": "audit",
+      "trigger": "schedule",
+      "status": "done",
+      "costUsd": 0.04,
+      "startedAt": "2026-11-13T01:00:01.564Z",
+      "finishedAt": "2026-11-13T01:01:01.564Z",
+      "outcome": {
+        "summary": "Checked 18 chats from yesterday"
+      },
+      "error": null
+    },
+    {
+      "id": "run-r3",
+      "employeeId": "emp-riya",
+      "dutyId": null,
+      "dutyKind": "task",
+      "trigger": "schedule",
+      "status": "done",
+      "costUsd": 0.04,
+      "startedAt": "2026-11-13T00:40:01.564Z",
+      "finishedAt": "2026-11-13T00:41:01.564Z",
+      "outcome": {
+        "summary": "Added 4 follow-ups"
+      },
+      "error": null
+    }
+  ],
+  "emp-arjun": [
+    {
+      "id": "run-a1",
+      "employeeId": "emp-arjun",
+      "dutyId": null,
+      "dutyKind": "audit",
+      "trigger": "schedule",
+      "status": "waiting_approval",
+      "costUsd": 0.04,
+      "startedAt": "2026-11-13T01:10:01.564Z",
+      "finishedAt": "2026-11-13T01:11:01.564Z",
+      "outcome": {
+        "summary": "Wants to send 2 reminders"
+      },
+      "error": null
+    },
+    {
+      "id": "run-a2",
+      "employeeId": "emp-arjun",
+      "dutyId": null,
+      "dutyKind": "audit",
+      "trigger": "schedule",
+      "status": "done",
+      "costUsd": 0.04,
+      "startedAt": "2026-11-12T20:35:01.564Z",
+      "finishedAt": "2026-11-12T20:36:01.564Z",
+      "outcome": {
+        "summary": "Found 3 leads without a next step"
+      },
+      "error": null
+    }
+  ],
+  "emp-meera": []
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VentaIQ</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header id="header">
+      <div class="brand">
+        <span id="dot" class="dot off" aria-hidden="true"></span>
+        <strong data-t="extPanel.title">VentaIQ</strong>
+        <span id="who" class="muted"></span>
+      </div>
+      <div class="tools">
+        <span id="today" class="pill" hidden></span>
+        <select id="lang" aria-label="Language">
+          <option value="english">English</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">हिन्दी</option>
+        </select>
+        <button id="gear" class="icon-btn" type="button" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section id="context" aria-live="polite"></section>
+
+    <main id="scroll">
+      <div id="thread"></div>
+      <div id="thinking" class="msg agent" hidden><div class="bubble dots"><span></span><span></span><span></span></div></div>
+      <section id="flow"></section>
+      <section id="hands"></section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <footer>
+      <section id="running" aria-live="polite"></section>
+      <div id="chips" class="chips"></div>
+      <form id="composer">
+        <textarea id="input" rows="1" maxlength="1000"></textarea>
+        <button id="send" type="submit" data-t="extPanel.goal.send">Send</button>
+      </form>
+    </footer>
+
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-box">
+        <div class="sheet-head">
+          <strong data-t="extPanel.settings.title">Settings</strong>
+          <button id="sheetClose" class="icon-btn" type="button" aria-label="Close">×</button>
+        </div>
+        <div id="sheetBody"></div>
+      </div>
+    </div>
+
+    <script src="agent/site-rules.data.js"></script>
+    <script src="agent/site-rules.js"></script>
+    <script src="agent/lookup.js"></script>
+    <script src="agent/actions.js"></script>
+    <script src="panel/thread.js"></script>
+    <script src="panel/cards.js"></script>
+    <script src="panel/chips.js"></script>
+    <script src="panel/teach.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
