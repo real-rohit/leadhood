@@ -71,6 +71,13 @@ const COMPARE: Array<[string, string, string]> = [
 ];
 
 /** The marketing kit's reveal contract (data-reveal + --i); primitives.reveal() is client-only. */
+/** The problem, as the three questions the four apps answer. */
+const PROBLEMS: Array<{ q: string; a: string; app: string }> = [
+  { q: 'Who should I sell to today?', a: 'Hunts and lead checks find businesses with a real gap and a reason to act now, each point linked to its source.', app: 'Hunts · Leads' },
+  { q: "Can buyers and Google's AI find me?", a: "Website Check shows your place in Google for a buyer's search, and whether AI Overview and AI Mode name you.", app: 'Website Check' },
+  { q: 'What are customers unhappy about?', a: "Review watch flags new 1–2★ reviews for you and your competitors, so you fix it before it costs you.", app: 'Review watch' },
+];
+
 const rv = (i = 0) => ({ 'data-reveal': '', style: { ['--i' as string]: i } as CSSProperties });
 
 /** Who the headline names, in turn. The first one is what screen readers and reduced motion get. */
@@ -147,9 +154,9 @@ export default function LeadhoodLanding() {
             <span className={styles.gradientText}>and show them how.</span>
           </h1>
           <p className={styles.lead}>
-            Type who you want to help. An AI agent hunts Google Maps, Search, AI answers, Jobs and News for businesses
-            with real gaps and real momentum, shows exactly what to improve with the proof, and writes an opener that
-            offers the fix.
+            Small businesses make sales and growth decisions blind, and the answers are on Google. Leadhood reads them
+            live through Scrapingdog: who to sell to today, whether buyers and Google&apos;s AI can find you, and what
+            customers complain about. Every answer comes with its proof.
           </p>
           <div className={styles.ctaRow}>
             <a className={styles.cta} href="/register">Start a hunt</a>
@@ -216,6 +223,29 @@ export default function LeadhoodLanding() {
             <div className={styles.statT}>{t}</div>
           </div>
         ))}
+      </section>
+
+      <section className={styles.section} id="problem">
+        <h2 className={styles.h2} {...rv()}>Small businesses decide blind. The answers are on Google.</h2>
+        <p className={styles.sub} {...rv(1)}>
+          Three questions an owner asks every day. The live web answers them, but nobody has time to read it.
+        </p>
+        <div className={styles.grid} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+          {PROBLEMS.map((q, i) => (
+            <div key={q.q} className={styles.apiCard} {...rv(i + 2)}>
+              <span className={styles.apiNo}>{q.app}</span>
+              <div className={styles.cardTitle}>{q.q}</div>
+              <div className={styles.cardText}>{q.a}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 20 }}>
+        <p className={styles.sub} {...rv(5)}>
+          In one live hunt of 15 dental clinics in Pune: 0 were in Google&apos;s top results for &ldquo;best dental clinic in
+          Pune&rdquo;, and 12 were never named by Google AI Mode. One clinic rated 4.7★ overall averaged 3.4★ in its latest
+          10 reviews. None of them knew.
+        </p>
+        </div>
       </section>
 
       <section className={styles.section} id="who">

@@ -24,17 +24,27 @@
 
 ## The problem
 
-Every morning, agencies and B2B sellers open a list of hundreds of businesses and ask: *who do I
-call, and what do I even say?* A lead list tells you a business exists. It doesn't tell you what the
-business needs or whether it's ready to act.
+**Small businesses make sales and growth decisions blind, and the answers are on Google.**
 
-At the same time, good businesses lose customers to gaps they can't see. Their website breaks on a
-phone, they're missing from Google, or they're invisible in Google's AI answers.
+Every day an owner has three questions the live web can answer, but nobody has time to check it by hand:
 
-**In our live demo hunt of 15 dental clinics in Pune:**
+| The question | Why it hurts today | Leadhood app that answers it |
+|---|---|---|
+| **Who should I sell to today?** | Lead lists are names and phone numbers with no reason to call | Hunts, Lead check |
+| **Can buyers and Google's AI find me?** | More buyers ask Google's AI instead of scrolling results, and businesses don't know when they're left out | Website Check |
+| **What are customers unhappy about?** | Bad reviews pile up unseen, yours and your competitors' | Review watch |
+
+The answers are all public on Google Maps, Search, AI answers, reviews, jobs and news. But they're
+scattered, they change every day, and Google blocks automated reading. **That's why Scrapingdog is
+the core of Leadhood, not an add-on.**
+
+**Proof from one live hunt of 15 dental clinics in Pune:**
 - **0 of 15** showed up in Google's top results for *"best dental clinic in Pune"*;
-- only **3 of 15** were named by Google AI Mode, so **12 were invisible to AI-led buyers**, and none
-  of them knew.
+- **12 of 15** were never named by Google AI Mode;
+- one clinic rated **4.7★** overall averaged **3.4★** in its latest 10 reviews.
+
+None of them knew. **Leadhood turns live Google data into today's sales and growth decisions: who to
+sell to, what to fix, and what to say.**
 
 ## What Leadhood does
 
